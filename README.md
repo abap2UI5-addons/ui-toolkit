@@ -714,6 +714,11 @@ z2ui5_cl_utk_layo_builder=>xml_build_table(
   order is saved with the layout like one chosen in the popup. The links
   look like links; `i_col_sort_class` puts a style class of the app on them
   for an app that styles them itself. No CSS comes with the table.
+- **Buttons of the app in the toolbar** - `i_t_toolbar_button` puts buttons
+  of the app into the header toolbar, before the settings button: each field
+  of `ty_s_toolbar_button` (`text`, `icon`, `tooltip`, `type`, `enabled`,
+  `visible`, `press`) is the value of that property of `sap.m.Button`, a
+  binding as well; `press` is `client->_event( )` of the app.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar
   out: no layout settings button, no search field (`i_search_value` is
   ignored), and `i_headertext` becomes the `headerText` of the table instead
