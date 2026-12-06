@@ -27,6 +27,10 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
         input        TYPE string VALUE `INPUT`,
         " sap.m.Button (ty_s_cell_button)
         button       TYPE string VALUE `BUTTON`,
+        " several sap.m.Button in one cell, in an HBox: an app's own type
+        " `*_CELL_BUTTONS` whose components are each a button structure
+        " (see xml_build_buttons)
+        buttons      TYPE string VALUE `BUTTONS`,
         " sap.m.ObjectStatus (ty_s_cell_objstatus)
         obj_status   TYPE string VALUE `OBJ_STATUS`,
         " sap.m.ObjectNumber (ty_s_cell_objnumber)
@@ -47,7 +51,7 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
       "! of this class, or an app's own type of such a name - and
       "! `*_UTK_S_<kind>` (a structure of an app, or a column of a layout
       "! saved with the former DDIC structures). kind is ICON, RADIALCHART,
-      "! PROGRESSIND, STATUSIND, GENERICTAG, SWITCH, INPUT, BUTTON,
+      "! PROGRESSIND, STATUSIND, GENERICTAG, SWITCH, INPUT, BUTTON, BUTTONS,
       "! OBJSTATUS, OBJNUMBER, OBJIDENT or LINK
       BEGIN OF ty_s_cell_control,
         rollname TYPE string,
@@ -347,12 +351,28 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
     "! table case: sap.m.Button over TEXT, ICON, TYPE and the event PRESS /
     "! PRESS_VALUE - each one the structure has; ENABLED when an app's own
     "! structure has it
+    "! @parameter i_path | the binding path of the button structure relative
+    "!   to the row - the column (i_layout-&gt;fname) when empty
     CLASS-METHODS xml_build_button
       IMPORTING
         i_client TYPE REF TO z2ui5_if_client
         i_layout TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions
         i_xml    TYPE REF TO z2ui5_cl_ui5_view_builder
-        i_t_comp TYPE string_table OPTIONAL.
+        i_t_comp TYPE string_table OPTIONAL
+        i_path   TYPE string       OPTIONAL.
+
+    "! table case: several sap.m.Button in one cell, side by side in an
+    "! HBox - one per component of the column's structure that is itself a
+    "! structure, in the order of the components, each drawn as
+    "! xml_build_button( ) draws a button column (TEXT, ICON, TYPE,
+    "! ENABLED, VISIBLE, PRESS / PRESS_VALUE). The HBox follows the hAlign
+    "! of the column: End or Right to the end, Center to the center
+    CLASS-METHODS xml_build_buttons
+      IMPORTING
+        i_client TYPE REF TO z2ui5_if_client
+        i_layout TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions
+        i_xml    TYPE REF TO z2ui5_cl_ui5_view_builder
+        i_data   TYPE REF TO data.
 
     "! table case: sap.m.ObjectStatus over TEXT, STATE and ICON - each one
     "! the structure has; an empty STATE is None
@@ -918,6 +938,7 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
     DATA layout LIKE REF TO temp56.
       DATA lv_index LIKE sy-tabix.
       DATA column TYPE REF TO z2ui5_cl_ui5_view_builder.
+      DATA col_sort TYPE abap_bool.
     DATA temp57 TYPE string_table.
     DATA temp15 TYPE string.
     DATA bind_to TYPE string.
@@ -1050,11 +1071,26 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
                                                                     tab       = i_layout->ms_layout-t_layout
                                                                     tab_index = lv_index ) ).
 
+      " below this screen width the column moves into the row - the app's
+      " t_column, not part of a saved layout
+      IF layout->min_screen_width IS NOT INITIAL.
+        column->a( n = `minScreenWidth` v = layout->min_screen_width
+            )->a( n = `demandPopin` v = `true` ).
+      ENDIF.
+
+      " a column of several buttons has no order to sort by
+      IF cell_control( rollname       = layout->rollname
+                       t_cell_control = i_t_cell_control ) = cs_cell_control-buttons.
+        col_sort = abap_false.
+      ELSE.
+        col_sort = i_col_sort.
+      ENDIF.
+
       xml_build_column_header( i_client = i_client
                                i_layout = i_layout
                                position = layout
                                i_index  = lv_index
-                               i_sort   = i_col_sort
+                               i_sort   = col_sort
                                i_class  = i_col_sort_class
                                i_column = column ).
 
@@ -1252,12 +1288,13 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
     " _UTK_S_<kind> (a structure of an app, a column of an older layout)
     DATA(lv_name) = to_upper( rollname ).
     DATA(lt_kind) = VALUE string_table( ( `ICON` ) ( `RADIALCHART` ) ( `PROGRESSIND` ) ( `STATUSIND` )
-                                        ( `GENERICTAG` ) ( `SWITCH` ) ( `INPUT` ) ( `BUTTON` )
+                                        ( `GENERICTAG` ) ( `SWITCH` ) ( `INPUT` ) ( `BUTTON` ) ( `BUTTONS` )
                                         ( `OBJSTATUS` ) ( `OBJNUMBER` ) ( `OBJIDENT` ) ( `LINK` ) ).
     DATA(lt_control) = VALUE string_table( ( cs_cell_control-icon ) ( cs_cell_control-radial_chart )
                                            ( cs_cell_control-progress_ind ) ( cs_cell_control-status_ind )
                                            ( cs_cell_control-generic_tag ) ( cs_cell_control-switch )
                                            ( cs_cell_control-input ) ( cs_cell_control-button )
+                                           ( cs_cell_control-buttons )
                                            ( cs_cell_control-obj_status ) ( cs_cell_control-obj_number )
                                            ( cs_cell_control-obj_ident ) ( cs_cell_control-link ) ).
     LOOP AT lt_kind INTO DATA(lv_kind).
@@ -1334,6 +1371,13 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
                           i_xml    = i_xml
                           i_t_comp = get_t_comp( i_data = i_data
                                                  fname  = i_layout->fname ) ).
+
+      WHEN cs_cell_control-buttons.
+
+        xml_build_buttons( i_client = i_client
+                           i_layout = i_layout
+                           i_xml    = i_xml
+                           i_data   = i_data ).
 
       WHEN cs_cell_control-obj_status.
 
@@ -1817,7 +1861,11 @@ GET REFERENCE OF <temp62> INTO line.
     " declared, not inline: the 702 downport needs the type
     DATA path TYPE string.
     DATA button TYPE REF TO z2ui5_cl_ui5_view_builder.
-    path = z2ui5_cl_ui5_view_builder=>component_path( i_layout->fname ).
+    IF i_path IS INITIAL.
+      path = z2ui5_cl_ui5_view_builder=>component_path( i_layout->fname ).
+    ELSE.
+      path = i_path.
+    ENDIF.
 
 
     button = i_xml->ele( `Button` ).
@@ -1847,6 +1895,66 @@ GET REFERENCE OF <temp62> INTO line.
                                             value    = `PRESS_VALUE`
                                             t_comp   = i_t_comp ) ).
     ENDIF.
+
+  ENDMETHOD.
+
+  METHOD xml_build_buttons.
+
+    " declared, not inline: the 702 downport needs the type
+    DATA t_attri TYPE abap_component_tab.
+    DATA attri TYPE abap_componentdescr.
+    DATA struct TYPE REF TO cl_abap_structdescr.
+    DATA t_button TYPE abap_component_tab.
+    DATA button TYPE abap_componentdescr.
+    DATA sub TYPE REF TO cl_abap_structdescr.
+    DATA comp TYPE abap_compdescr.
+    DATA t_comp TYPE string_table.
+    DATA comp_name TYPE string.
+    DATA path TYPE string.
+    DATA justify TYPE string.
+    DATA hbox TYPE REF TO z2ui5_cl_ui5_view_builder.
+
+    TRY.
+        t_attri = z2ui5_cl_utk_util_context=>rtti_get_t_attri_by_any( i_data ).
+        READ TABLE t_attri INTO attri WITH KEY name = i_layout->fname.
+        IF sy-subrc <> 0 OR attri-type->kind <> cl_abap_typedescr=>kind_struct.
+          RETURN.
+        ENDIF.
+        struct ?= attri-type.
+        t_button = struct->get_components( ).
+      CATCH cx_root.
+        RETURN.
+    ENDTRY.
+
+    CASE i_layout->halign.
+      WHEN `End` OR `Right`.
+        justify = `End`.
+      WHEN `Center`.
+        justify = `Center`.
+      WHEN OTHERS.
+        justify = `Start`.
+    ENDCASE.
+
+    path = z2ui5_cl_ui5_view_builder=>component_path( i_layout->fname ).
+    hbox = i_xml->ele( `HBox`
+        )->a( n = `justifyContent` v = justify ).
+
+    LOOP AT t_button INTO button.
+      IF button-type->kind <> cl_abap_typedescr=>kind_struct.
+        CONTINUE.
+      ENDIF.
+      sub ?= button-type.
+      CLEAR t_comp.
+      LOOP AT sub->components INTO comp.
+        comp_name = comp-name.
+        INSERT comp_name INTO TABLE t_comp.
+      ENDLOOP.
+      xml_build_button( i_client = i_client
+                        i_layout = i_layout
+                        i_xml    = hbox
+                        i_t_comp = t_comp
+                        i_path   = |{ path }/{ z2ui5_cl_ui5_view_builder=>component_path( button-name ) }| ).
+    ENDLOOP.
 
   ENDMETHOD.
 

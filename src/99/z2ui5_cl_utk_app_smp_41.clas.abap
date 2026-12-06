@@ -16,7 +16,11 @@
 "! search field (i_search_value), a button of the app in the toolbar
 "! (i_t_toolbar_button) and the column Light, a structure of the app drawn
 "! as an icon (i_t_cell_control), are always there. The column Approve is a
-"! button of the app's own type (*_CELL_BUTTON) with VISIBLE per row.
+"! button of the app's own type (*_CELL_BUTTON) with VISIBLE per row, the
+"! column Actions two buttons in one cell (an own type *_CELL_BUTTONS of
+"! button structures, ENABLED per row). The column Status indicator moves
+"! into the row on a screen narrower than a desktop (min_screen_width of
+"! the app's t_column, see init_layout( )).
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -41,6 +45,31 @@ CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
         press       TYPE string,
         press_value TYPE string,
       END OF ty_s_approve_cell_button.
+    TYPES:
+      "! a button of the cell Actions - any structure of the button fields
+      BEGIN OF ty_s_copy_button,
+        text        TYPE string,
+        icon        TYPE string,
+        press       TYPE string,
+        press_value TYPE string,
+      END OF ty_s_copy_button.
+    TYPES:
+      "! the other button of the cell Actions, ENABLED per row
+      BEGIN OF ty_s_remove_button,
+        text        TYPE string,
+        icon        TYPE string,
+        type        TYPE string,
+        enabled     TYPE abap_bool,
+        press       TYPE string,
+        press_value TYPE string,
+      END OF ty_s_remove_button.
+    TYPES:
+      "! several buttons in one cell - a type named *_CELL_BUTTONS whose
+      "! components are button structures, drawn side by side in their order
+      BEGIN OF ty_s_row_cell_buttons,
+        copy   TYPE ty_s_copy_button,
+        remove TYPE ty_s_remove_button,
+      END OF ty_s_row_cell_buttons.
 
     TYPES:
       BEGIN OF ty_s_tab,
@@ -59,6 +88,7 @@ CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
         details           TYPE z2ui5_cl_utk_layo_builder=>ty_s_cell_link,
         light             TYPE ty_s_light,
         approve           TYPE ty_s_approve_cell_button,
+        actions           TYPE ty_s_row_cell_buttons,
         "! the colour key of the row - i_row_color writes it to the DOM
         color             TYPE string,
         selkz             TYPE abap_bool,
@@ -134,6 +164,10 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
         " the button of the app's own type, visible only where the row is
         " not on track
         client->message_toast_display( |{ client->get_event_arg( ) } approved| ).
+
+      WHEN `ROW_COPY` OR `ROW_REMOVE`.
+        " a button of the cell Actions: its own PRESS and PRESS_VALUE
+        client->message_toast_display( |{ COND #( WHEN client->get( )-event = `ROW_COPY` THEN `Copy` ELSE `Remove` ) } { client->get_event_arg( ) }| ).
 
       WHEN 'ROW_LINK'.
         " the link and the title of the object identifier: PRESS and
@@ -373,6 +407,17 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                         visible     = boolc( state <> `Success` )
                                         press       = `ROW_APPROVE`
                                         press_value = name ).
+    " two buttons in one cell: Remove only for a row that is not active
+    result-actions           = VALUE #( copy   = VALUE #( text        = `Copy`
+                                                          icon        = `sap-icon://copy`
+                                                          press       = `ROW_COPY`
+                                                          press_value = name )
+                                        remove = VALUE #( text        = `Remove`
+                                                          icon        = `sap-icon://delete`
+                                                          type        = `Reject`
+                                                          enabled     = boolc( active = abap_false )
+                                                          press       = `ROW_REMOVE`
+                                                          press_value = name ) ).
     " the structure of the app, drawn as an icon: SRC, SIZE and COLOR
     result-light             = VALUE #( src   = `sap-icon://circle-task-2`
                                         size  = `1.25rem`
@@ -398,7 +443,15 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                                     handle01 = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( me )
                                                     handle02 = `T_01`
                                                     handle03 = ''
-                                                    handle04 = '' ).
+                                                    handle04 = ''
+                                                    " the buttons at the end of their cell, and the
+                                                    " status indicator below the row on a narrow screen -
+                                                    " that one in every layout, a saved one as well
+                                                    t_column = VALUE #( ( fname  = `ACTIONS`
+                                                                          text   = `Actions`
+                                                                          halign = `End` )
+                                                                        ( fname            = `STATUSINDICATOR`
+                                                                          min_screen_width = `Desktop` ) ) ).
 
     " a subcolumn is what the user chooses in the layout popup. The sample
     " gives the column Icon one where the layout has none - the name - so
