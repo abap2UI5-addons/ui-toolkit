@@ -31,6 +31,7 @@ installs next to them and an app switches when it is ready - see
 | `src/01` | `z2ui5_cl_utk_pop_*` | Popups: confirm, decide, inform, select, input, get values, file upload and download, import of a spreadsheet into an internal table, table, data, text editor, HTML, PDF, messages, error, value help, search help, transport request, calculator, data element and message search, range and filter popups. Every popup has `check_confirmed( )`, `value( )` and `value_string( )` |
 | `src/02` | `z2ui5_cl_utk_layo_*` | Tables and forms users lay out themselves, saved as layout variants in `z2ui5_utk1` - the one table of layouts and selection variants, `z2ui5_cl_utk_layo_db`; the popup to select rows with a layout; the authorization hook `z2ui5_if_utk_layo_auth`; the store of the layouts of a list (an ALV grid: hidden, position, sort and its rank, total, subtotal) `z2ui5_cl_utk_layo_store` |
 | `src/03` | `z2ui5_cl_utk_var_*` | Select-options for every field of a table or your data, with selection variants (`z2ui5_utk1`, CONTROL `VARIANT`); the store of the selection variants of an app's selection screen `z2ui5_cl_utk_var_store` |
+| `src/04` | `z2ui5_cl_utk_msg_*` | A message strip in your page, set by a text or by messages in any format (BAPIRET2, sy, an exception, texts) |
 | `src/00` | `z2ui5_cl_utk_util_*` | The abap-util classes the addons on ui-toolkit use - context, xlsx, key/value store (`z2ui5_utk4`), exception - with ajson and S-RTTI. An addon on ui-toolkit calls these instead of vendoring its own copies |
 | `src/99` | `z2ui5_cl_utk_app_smp_*` | A sample for every popup, layout and select-option feature |
 
@@ -1097,6 +1098,34 @@ or an ALV - use
 [Select-options or abap-cloud-gui?](docs/which.md)
 compares the two.
 
+## Messages in the page
+
+`z2ui5_cl_utk_msg_strip` is a `sap.m.MessageStrip` the app keeps as a public
+attribute, sets in its events and renders into its own view, as with the
+select-options:
+
+```abap
+" DATA mo_strip TYPE REF TO z2ui5_cl_utk_msg_strip.
+IF client->check_on_init( ) IS NOT INITIAL.
+  mo_strip = z2ui5_cl_utk_msg_strip=>factory( ).
+ENDIF.
+
+" in an event: the texts of all messages, the type of the worst one
+mo_strip->set_by_msg( lt_bapiret ).
+" or a text and a type
+mo_strip->set( val  = `Saved`
+               type = z2ui5_cl_utk_msg_strip=>cs_type-success ).
+mo_strip->clear( ).
+
+" in the view
+mo_strip->set_output( client = client
+                      view   = box ).
+```
+
+| Class | Purpose |
+|---|---|
+| `z2ui5_cl_utk_msg_strip` | a message strip: `set( )` with a text and a type of `cs_type`, `set_by_msg( )` with messages in any format `msg_get_t( )` takes (texts joined, the worst type), `clear( )`, `is_error( )`, `set_output( )` renders it bound to the instance; `text_of_msg( )` gives text and type without an instance |
+
 ## Features
 
 ### Popups
@@ -1139,6 +1168,7 @@ compares the two.
 * **Select and Copy** - Read layouts by ranges, also of every user, and copy them under other handles
 * **Authorization Hook** - Shared layouts and deletions can be restricted with `z2ui5_if_utk_layo_auth`; by default every user may save and delete shared layouts
 * **Select-Options** - For every field of a database table or an internal table, with the ranges entered in a popup - inline in your page or as a filter popup
+* **Message Strip** - A message strip in your page, filled from a text or from messages in any format
 * **Selection Variants** - Saved, loaded and deleted per app, optionally per user, with a default; saving over an existing variant asks first, and only the user's own variants can be deleted
 
 ## Samples
@@ -1198,6 +1228,7 @@ Every sample starts like any abap2UI5 app, `?app_start=<class>`.
 | `z2ui5_cl_utk_app_smp_54` | Variants of the app's own fields with `z2ui5_cl_utk_var_store`: `values_of_object( )` / `values_to_object( )`, `values_of_range( )` and a dynamic date |
 | `z2ui5_cl_utk_app_smp_55` | Select-options for a filter the app keeps (`z2ui5_cl_utk_var_filter=>factory_by_filter( )`), the variant popups called by the app (`z2ui5_cl_utk_var_pop_save`, `z2ui5_cl_utk_var_pop_read`, `read_default( )`) and the same filter as a popup (`z2ui5_cl_utk_pop_filter=>factory( )`); labels for the Name column (`t_label`); German texts (`set_language( )`), a value set by code (`set_value( )`), `is_empty( )` and `range( )` |
 | `z2ui5_cl_utk_app_smp_56` | Variants and selection keys by code: the dynamic dates and their values today (`z2ui5_cl_utk_var_store=>dynamic_value( )`), a variant resolved and as a filter per block (`resolve( )`, `filter_of_values( )`), the selection keys of the system (`z2ui5_cl_utk_var_sel=>keys( )`) and the key of the sample deleted and recorded on a transport request with its variant, after a question (`delete( )`, `transport( )` of both classes) |
+| `z2ui5_cl_utk_app_smp_61` | A message strip in the page (`z2ui5_cl_utk_msg_strip`): a text and a type, messages of a table (the worst type wins), an exception, a table of texts, cleared again |
 
 ## Demo
 

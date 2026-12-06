@@ -87,7 +87,8 @@ CLASS z2ui5_cl_utk_app_smp_00 IMPLEMENTATION.
                          ( key = `53` text = `Variant editor and selection by key` info = `var_pop_edit, var_sel` )
                          ( key = `54` text = `Variants of the app's own fields` info = `var_store` )
                          ( key = `55` text = `Select-Options and variants of the app` info = `var_filter=>factory_by_filter, var_pop_read, var_pop_save, pop_filter=>factory` )
-                         ( key = `56` text = `Variants and selection keys by code` info = `var_store=>dynamic_value, resolve, filter_of_values, transport, var_sel=>keys, delete, transport` ) ).
+                         ( key = `56` text = `Variants and selection keys by code` info = `var_store=>dynamic_value, resolve, filter_of_values, transport, var_sel=>keys, delete, transport` )
+                         ( key = `61` text = `Message strip` info = `msg_strip: set, set_by_msg, clear, set_output` ) ).
       view_display( ).
       RETURN.
     ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
@@ -224,6 +225,8 @@ CLASS z2ui5_cl_utk_app_smp_00 IMPLEMENTATION.
         CREATE OBJECT lo_app TYPE z2ui5_cl_utk_app_smp_55.
       WHEN `56`.
         CREATE OBJECT lo_app TYPE z2ui5_cl_utk_app_smp_56.
+      WHEN `61`.
+        CREATE OBJECT lo_app TYPE z2ui5_cl_utk_app_smp_61.
       WHEN OTHERS.
         RETURN.
     ENDCASE.
