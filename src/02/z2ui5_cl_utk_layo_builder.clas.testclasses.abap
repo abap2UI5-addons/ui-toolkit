@@ -55,6 +55,7 @@ CLASS ltcl_app_cells DEFINITION FINAL FOR TESTING.
       BEGIN OF ty_s_own_button,
         text    TYPE string,
         enabled TYPE abap_bool,
+        visible TYPE abap_bool,
         press   TYPE string,
       END OF ty_s_own_button.
     TYPES:
@@ -922,9 +923,9 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     cl_abap_unit_assert=>assert_char_cp(
         exp = `*<Link text="{LINK/TEXT}" press=".eB([${LINK/PRESS}], ${LINK/PRESS_VALUE})"/>*`
         act = xml ).
-    " ENABLED only where an app's own structure has it
+    " ENABLED and VISIBLE only where an app's own structure has them
     cl_abap_unit_assert=>assert_char_cp(
-        exp = `*<Button text="{OWN_BUTTON/TEXT}" enabled="{OWN_BUTTON/ENABLED}" press=".eB([${OWN_BUTTON/PRESS}])"/>*`
+        exp = `*<Button text="{OWN_BUTTON/TEXT}" enabled="{OWN_BUTTON/ENABLED}" visible="{OWN_BUTTON/VISIBLE}" press=".eB([${OWN_BUTTON/PRESS}])"/>*`
         act = xml ).
 
     cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_layo_builder=>cs_cell_control-obj_status

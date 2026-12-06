@@ -1818,6 +1818,11 @@ GET REFERENCE OF <temp62> INTO line.
     IF has_comp_strict( t_comp = i_t_comp name = `ENABLED` ) = abap_true.
       button->a( n = `enabled` v = |\{{ path }/ENABLED\}| ).
     ENDIF.
+    " only where an app's own type has it - ty_s_cell_button has no VISIBLE,
+    " an initial one would hide the button of every app that uses the type
+    IF has_comp_strict( t_comp = i_t_comp name = `VISIBLE` ) = abap_true.
+      button->a( n = `visible` v = |\{{ path }/VISIBLE\}| ).
+    ENDIF.
     IF has_comp( t_comp = i_t_comp name = `PRESS` ) = abap_true.
       button->a( n = `press` v = row_event( i_client = i_client
                                             path     = path
