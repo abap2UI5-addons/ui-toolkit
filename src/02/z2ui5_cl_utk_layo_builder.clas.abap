@@ -55,6 +55,22 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
       END OF ty_s_cell_control.
     TYPES ty_t_cell_control TYPE STANDARD TABLE OF ty_s_cell_control WITH DEFAULT KEY.
 
+    TYPES:
+      "! A button of the app in the header toolbar of a table, before the
+      "! settings button - each field is the value of the property of
+      "! sap.m.Button of that name, a binding as well; an empty one is not set.
+      "! press: client->_event( ) of the app
+      BEGIN OF ty_s_toolbar_button,
+        text    TYPE string,
+        icon    TYPE string,
+        tooltip TYPE string,
+        type    TYPE string,
+        enabled TYPE string,
+        visible TYPE string,
+        press   TYPE string,
+      END OF ty_s_toolbar_button.
+    TYPES ty_t_toolbar_button TYPE STANDARD TABLE OF ty_s_toolbar_button WITH DEFAULT KEY.
+
     " the cell structures: a component of a table typed with one of them is
     " drawn as the control (cell_control( ) by the end of the type name)
     TYPES:
@@ -182,6 +198,8 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
     "!   in the toolbar
     "! @parameter i_no_data_text | the text of the table without rows
     "!   (noDataText) - UI5's own text when empty
+    "! @parameter i_t_toolbar_button | buttons of the app in the header
+    "!   toolbar, before the settings button - ignored without the toolbar
     CLASS-METHODS xml_build_table
       IMPORTING
         i_data             TYPE REF TO data
@@ -202,7 +220,8 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
         i_t_cell_control   TYPE ty_t_cell_control OPTIONAL
         i_sel_event        TYPE string            OPTIONAL
         i_toolbar          TYPE abap_bool         DEFAULT abap_true
-        i_no_data_text     TYPE string            OPTIONAL.
+        i_no_data_text     TYPE string            OPTIONAL
+        i_t_toolbar_button TYPE ty_t_toolbar_button OPTIONAL.
 
     "! The click on a column header of a table rendered with i_col_sort:
     "! switches the sorting of the column in the layout (none -&gt; ascending
@@ -885,6 +904,8 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
     DATA table TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA temp2 TYPE xsdboolean.
       DATA toolbar TYPE REF TO z2ui5_cl_ui5_view_builder.
+      DATA button TYPE REF TO z2ui5_cl_ui5_view_builder.
+      DATA ls_button TYPE ty_s_toolbar_button.
         FIELD-SYMBOLS <search> TYPE data.
     DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA temp56 LIKE LINE OF i_layout->ms_layout-t_layout.
@@ -959,6 +980,31 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
             )->a( n = `id` v = `SEARCH`
             )->a( n = `width` v = `17.5rem` ).
       ENDIF.
+
+      LOOP AT i_t_toolbar_button INTO ls_button.
+        button = toolbar->tag( `Button` ).
+        IF ls_button-text IS NOT INITIAL.
+          button->a( n = `text` v = ls_button-text ).
+        ENDIF.
+        IF ls_button-icon IS NOT INITIAL.
+          button->a( n = `icon` v = ls_button-icon ).
+        ENDIF.
+        IF ls_button-tooltip IS NOT INITIAL.
+          button->a( n = `tooltip` v = ls_button-tooltip ).
+        ENDIF.
+        IF ls_button-type IS NOT INITIAL.
+          button->a( n = `type` v = ls_button-type ).
+        ENDIF.
+        IF ls_button-enabled IS NOT INITIAL.
+          button->a( n = `enabled` v = ls_button-enabled ).
+        ENDIF.
+        IF ls_button-visible IS NOT INITIAL.
+          button->a( n = `visible` v = ls_button-visible ).
+        ENDIF.
+        IF ls_button-press IS NOT INITIAL.
+          button->a( n = `press` v = ls_button-press ).
+        ENDIF.
+      ENDLOOP.
 
       z2ui5_cl_utk_layo_pop=>render_layout_function( client = i_client
                                                  xml    = toolbar

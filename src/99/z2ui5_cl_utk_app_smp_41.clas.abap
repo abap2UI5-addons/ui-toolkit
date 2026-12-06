@@ -12,8 +12,9 @@
 "! a selection bound to the rows (i_sel_mode, i_sel_bind_to), a colour per
 "! row (i_row_color), controls and subcolumns in one cell
 "! (i_sub_col_controls) and the table without its toolbar (i_toolbar). The
-"! search field (i_search_value) and the column Light, a structure of the
-"! app drawn as an icon (i_t_cell_control), are always there.
+"! search field (i_search_value), a button of the app in the toolbar
+"! (i_t_toolbar_button) and the column Light, a structure of the app drawn
+"! as an icon (i_t_cell_control), are always there.
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -119,6 +120,11 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
         " the switch of a row: CHANGE and CHANGE_VALUE
         client->message_toast_display( |Switch of { client->get_event_arg( ) } changed| ).
 
+      WHEN `RELOAD`.
+        " the button of the app in the toolbar (i_t_toolbar_button)
+        get_data( ).
+        client->message_toast_display( `Rows read again` ).
+
       WHEN `OPTION`.
         " a check box above the table: the table is built anew with it
         render_main( ).
@@ -221,6 +227,10 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
         i_col_sort         = abap_true
         " a search field in the toolbar, bound to mv_search - its event is SEARCH
         i_search_value     = REF #( mv_search )
+        " a button of the app in the toolbar, before the settings button
+        i_t_toolbar_button = VALUE #( ( text  = `Reload`
+                                        icon  = `sap-icon://refresh`
+                                        press = client->_event( `RELOAD` ) ) )
         " the structure of the app (the column LIGHT) drawn as an icon - the
         " rollname is the name of its type, a pattern
         i_t_cell_control   = VALUE #( ( rollname = `TY_S_LIGHT`

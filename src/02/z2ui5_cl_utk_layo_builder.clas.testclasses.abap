@@ -120,6 +120,7 @@ CLASS ltcl_xml_builder DEFINITION FINAL FOR TESTING
     METHODS sub_col_controls FOR TESTING.
     METHODS table_without_toolbar FOR TESTING.
     METHODS no_data_text FOR TESTING.
+    METHODS toolbar_buttons FOR TESTING.
     METHODS grid_span_beside_ref_field FOR TESTING.
 
     DATA mo_app    TYPE REF TO ltcl_app.
@@ -956,6 +957,40 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
 
     " without it the table has UI5's own text - golden_default( ) is unchanged
     temp = boolc( render_table( ) CS `noDataText` ).
+    cl_abap_unit_assert=>assert_false( temp ).
+
+  ENDMETHOD.
+
+  METHOD toolbar_buttons.
+
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA xml  TYPE string.
+    DATA temp TYPE xsdboolean.
+
+    view = z2ui5_cl_ui5_view_builder=>factory( ).
+    z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data             = REF #( mo_app->mt_data )
+        i_xml              = view
+        i_client           = mi_client
+        i_layout           = mo_app->mo_layout
+        i_t_toolbar_button = VALUE #( ( text = `All` press = `onAll` )
+                                      ( icon = `sap-icon://refresh` tooltip = `Reload` ) ) ).
+    xml = view->stringify( ).
+
+    " in the toolbar, in their order, only the fields given
+    cl_abap_unit_assert=>assert_char_cp( exp = `*<OverflowToolbar*<Button text="All" press="onAll"/>*<Button icon="sap-icon://refresh" tooltip="Reload"/>*</OverflowToolbar>*`
+                                         act = xml ).
+
+    " without the toolbar there are none
+    view = z2ui5_cl_ui5_view_builder=>factory( ).
+    z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data             = REF #( mo_app->mt_data )
+        i_xml              = view
+        i_client           = mi_client
+        i_layout           = mo_app->mo_layout
+        i_toolbar          = abap_false
+        i_t_toolbar_button = VALUE #( ( text = `All` press = `onAll` ) ) ).
+    temp = boolc( view->stringify( ) CS `text="All"` ).
     cl_abap_unit_assert=>assert_false( temp ).
 
   ENDMETHOD.
