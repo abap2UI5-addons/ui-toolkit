@@ -1124,7 +1124,7 @@ mo_strip->set_output( client = client
 
 | Class | Purpose |
 |---|---|
-| `z2ui5_cl_utk_msg_strip` | a message strip: `set( )` with a text and a type of `cs_type`, `set_by_msg( )` with messages in any format `msg_get_t( )` takes (texts joined, the worst type), `clear( )`, `is_error( )`, `set_output( )` renders it bound to the instance; `text_of_msg( )` gives text and type without an instance |
+| `z2ui5_cl_utk_msg_strip` | a message strip: `set( )` with a text and a type of `cs_type`, `set_by_msg( )` with messages in any format `msg_get_t( )` takes (texts joined, the worst type), `clear( )`, `is_error( )`, `set_output( )` renders it bound to the instance (`style_class` its margin, default `sapUiSmallMarginBottom`); `text_of_msg( )` gives text and type without an instance |
 
 ## Features
 
