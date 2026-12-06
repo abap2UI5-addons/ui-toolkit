@@ -122,6 +122,7 @@ CLASS ltcl_xml_builder DEFINITION FINAL FOR TESTING
     METHODS table_without_toolbar FOR TESTING.
     METHODS no_data_text FOR TESTING.
     METHODS toolbar_buttons FOR TESTING.
+    METHODS row_press_arguments FOR TESTING.
     METHODS grid_span_beside_ref_field FOR TESTING.
 
     DATA mo_app    TYPE REF TO ltcl_app.
@@ -959,6 +960,37 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     " without it the table has UI5's own text - golden_default( ) is unchanged
     temp = boolc( render_table( ) CS `noDataText` ).
     cl_abap_unit_assert=>assert_false( temp ).
+
+  ENDMETHOD.
+
+  METHOD row_press_arguments.
+
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA lt_bind TYPE string_table.
+    DATA lv_offset TYPE i.
+    DATA lv_length TYPE i.
+    DATA lv_item TYPE string.
+
+    " the field of i_col_bind_to first, then the further ones - a field of
+    " a structured column as its path
+    APPEND `YEAR` TO lt_bind.
+    APPEND `STATUS-TEXT` TO lt_bind.
+    view = z2ui5_cl_ui5_view_builder=>factory( ).
+    z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data          = REF #( mo_app->mt_data )
+        i_xml           = view
+        i_client        = mi_client
+        i_layout        = mo_app->mo_layout
+        i_col_type      = `Navigation`
+        i_col_bind_to   = `MATNR`
+        i_t_col_bind_to = lt_bind ).
+
+    FIND REGEX `<ColumnListItem[^>]*>` IN view->stringify( ) MATCH OFFSET lv_offset MATCH LENGTH lv_length.
+    lv_item = substring( val = view->stringify( )
+                         off = lv_offset
+                         len = lv_length ).
+    cl_abap_unit_assert=>assert_char_cp( exp = `*press=".eB(['ROW_SELECT'], ${MATNR}, ${YEAR}, ${STATUS/TEXT})"*`
+                                         act = lv_item ).
 
   ENDMETHOD.
 
