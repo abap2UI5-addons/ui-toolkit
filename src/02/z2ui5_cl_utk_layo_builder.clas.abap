@@ -200,6 +200,11 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
     "!   (noDataText) - UI5's own text when empty
     "! @parameter i_t_toolbar_button | buttons of the app in the header
     "!   toolbar, before the settings button - ignored without the toolbar
+    "! @parameter i_t_col_bind_to | further fields of the row (relative to
+    "!   the row, as i_col_bind_to) the press of a row passes: ROW_SELECT gets
+    "!   i_col_bind_to as its first argument and these as the second, third,
+    "!   ... - for a row that a single field does not name; a component of
+    "!   a structured column is written with a dash (`STATUS-TEXT`)
     CLASS-METHODS xml_build_table
       IMPORTING
         i_data             TYPE REF TO data
@@ -221,7 +226,8 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
         i_sel_event        TYPE string            OPTIONAL
         i_toolbar          TYPE abap_bool         DEFAULT abap_true
         i_no_data_text     TYPE string            OPTIONAL
-        i_t_toolbar_button TYPE ty_t_toolbar_button OPTIONAL.
+        i_t_toolbar_button TYPE ty_t_toolbar_button OPTIONAL
+        i_t_col_bind_to    TYPE string_table OPTIONAL.
 
     "! The click on a column header of a table rendered with i_col_sort:
     "! switches the sorting of the column in the layout (none -&gt; ascending
@@ -914,6 +920,7 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
       DATA column TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA temp57 TYPE string_table.
     DATA temp15 TYPE string.
+    DATA bind_to TYPE string.
     DATA temp16 TYPE string.
     DATA temp1 TYPE string.
     DATA column_list_item TYPE REF TO z2ui5_cl_ui5_view_builder.
@@ -1062,6 +1069,16 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
       temp15 = |$\{{ z2ui5_cl_ui5_view_builder=>component_path( i_col_bind_to ) }\}|.
     ENDIF.
     INSERT temp15 INTO TABLE temp57.
+    " further fields of the row: the arguments 2, 3, ... of ROW_SELECT; a
+    " component of a structured column (STATUS-TEXT) is bound as its path
+    LOOP AT i_t_col_bind_to INTO bind_to.
+      bind_to = replace( val  = z2ui5_cl_ui5_view_builder=>component_path( bind_to )
+                         sub  = `-`
+                         with = `/`
+                         occ  = 0 ).
+      temp15 = |$\{{ bind_to }\}|.
+      INSERT temp15 INTO TABLE temp57.
+    ENDLOOP.
 
     IF i_sel_bind_to = space.
       temp16 = ``.

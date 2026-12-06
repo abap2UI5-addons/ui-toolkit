@@ -719,6 +719,13 @@ z2ui5_cl_utk_layo_builder=>xml_build_table(
   of `ty_s_toolbar_button` (`text`, `icon`, `tooltip`, `type`, `enabled`,
   `visible`, `press`) is the value of that property of `sap.m.Button`, a
   binding as well; `press` is `client->_event( )` of the app.
+- **Press on a row** - `i_col_type = `Navigation`` (or `Active`) makes the
+  rows pressable; the press raises `ROW_SELECT` with the field
+  `i_col_bind_to` of the row as its argument, and the fields of
+  `i_t_col_bind_to` as the second, third, ... argument - for a row that one
+  field does not name (a document and its year). The app handles
+  `ROW_SELECT` before it hands the other events to
+  `z2ui5_cl_utk_layo_pop=>on_event_layout( )`.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar
   out: no layout settings button, no search field (`i_search_value` is
   ignored), and `i_headertext` becomes the `headerText` of the table instead
@@ -1218,7 +1225,7 @@ Every sample starts like any abap2UI5 app, `?app_start=<class>`.
 | `z2ui5_cl_utk_app_smp_37` | Get values (`z2ui5_cl_utk_pop_values`) |
 | `z2ui5_cl_utk_app_smp_38` | Import a spreadsheet into a table, with a sample file and a check of the rows (`z2ui5_cl_utk_pop_import`); the order of day and month (`i_date_order`) and the rows of the preview (`i_preview_rows`) chosen on the page |
 | `z2ui5_cl_utk_app_smp_39` | Export a table to Excel with the popup, and the same file without it (`z2ui5_cl_utk_pop_export`, `columns_by_tab( )`, `xlsx_by_columns( )`) |
-| `z2ui5_cl_utk_app_smp_41` | Table with every cell control - icons, tags, progress indicators, radial charts and status indicators, and an input, a switch and a button per row with their events - sorted by a click on a column header. Check boxes switch the other options of `xml_build_table( )`: a selection bound to the rows (`i_sel_mode`, `i_sel_bind_to`), a colour per row (`i_row_color`), subcolumns in the cell of a control (`i_sub_col_controls`), no toolbar (`i_toolbar`); a search field (`i_search_value`) a structure of the app drawn as an icon (`i_t_cell_control`), and a button of the app's own type that only some rows show (`VISIBLE`) |
+| `z2ui5_cl_utk_app_smp_41` | Table with every cell control - icons, tags, progress indicators, radial charts and status indicators, and an input, a switch and a button per row with their events - sorted by a click on a column header. Check boxes switch the other options of `xml_build_table( )`: a selection bound to the rows (`i_sel_mode`, `i_sel_bind_to`), a colour per row (`i_row_color`), subcolumns in the cell of a control (`i_sub_col_controls`), no toolbar (`i_toolbar`); a press on a row with two of its fields (`i_col_type`, `i_col_bind_to`, `i_t_col_bind_to`); a search field (`i_search_value`), a structure of the app drawn as an icon (`i_t_cell_control`), and a button of the app's own type that only some rows show (`VISIBLE`) |
 | `z2ui5_cl_utk_app_smp_42` | Simple form with the same field types |
 | `z2ui5_cl_utk_app_smp_43` | Table from a database table, and its layouts handled by code: the layout popup on its Select or Delete tab (`z2ui5_cl_utk_layo_pop=>factory( )` with `open_layout` / `delete_layout`), a saved layout chosen from a list and loaded by its guid (`choose_layout( )`, `factory_by_guid( )`), the user's layouts copied to other handles after a question (`copy_layouts( )`) |
 | `z2ui5_cl_utk_app_smp_44` | Simple form from a database record |
