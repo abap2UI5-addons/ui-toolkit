@@ -60,10 +60,12 @@ CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! the MessageStrip into the view given, bound to this instance - the app
     "! holds the instance in a public attribute
+    "! @parameter style_class | the CSS classes of the strip, its margin
     METHODS set_output
       IMPORTING
-        client TYPE REF TO z2ui5_if_client
-        view   TYPE REF TO z2ui5_cl_ui5_view_builder.
+        client      TYPE REF TO z2ui5_if_client
+        view        TYPE REF TO z2ui5_cl_ui5_view_builder
+        style_class TYPE clike DEFAULT `sapUiSmallMarginBottom`.
 
     "! the text and type of a strip for messages in any format msg_get_t( )
     "! takes - what set_by_msg( ) shows, without an instance
@@ -139,7 +141,7 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
         )->a( n = `type`     v = client->_bind( mv_type )
         )->a( n = `visible`  v = client->_bind( mv_visible )
         )->a( n = `showIcon` v = `true`
-        )->a( n = `class`    v = `sapUiSmallMarginBottom` ).
+        )->a( n = `class`    v = style_class ).
 
   ENDMETHOD.
 
