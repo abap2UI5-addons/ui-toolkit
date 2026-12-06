@@ -14,7 +14,8 @@
 "! (i_sub_col_controls) and the table without its toolbar (i_toolbar). The
 "! search field (i_search_value), a button of the app in the toolbar
 "! (i_t_toolbar_button) and the column Light, a structure of the app drawn
-"! as an icon (i_t_cell_control), are always there.
+"! as an icon (i_t_cell_control), are always there. The column Approve is a
+"! button of the app's own type (*_CELL_BUTTON) with VISIBLE per row.
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -29,6 +30,16 @@ CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
         size  TYPE string,
         color TYPE string,
       END OF ty_s_light.
+    TYPES:
+      "! a button of the app's own - a type named *_CELL_BUTTON is drawn as
+      "! a button; ENABLED and VISIBLE per row are only taken from such a type
+      BEGIN OF ty_s_approve_cell_button,
+        text        TYPE string,
+        icon        TYPE string,
+        visible     TYPE abap_bool,
+        press       TYPE string,
+        press_value TYPE string,
+      END OF ty_s_approve_cell_button.
 
     TYPES:
       BEGIN OF ty_s_tab,
@@ -46,6 +57,7 @@ CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
         object            TYPE z2ui5_cl_utk_layo_builder=>ty_s_cell_objident,
         details           TYPE z2ui5_cl_utk_layo_builder=>ty_s_cell_link,
         light             TYPE ty_s_light,
+        approve           TYPE ty_s_approve_cell_button,
         "! the colour key of the row - i_row_color writes it to the DOM
         color             TYPE string,
         selkz             TYPE abap_bool,
@@ -110,6 +122,11 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
         IF sy-subrc = 0.
           client->message_toast_display( |{ ls_row-names }: remark "{ ls_row-remark-value }", active "{ ls_row-active-state }"| ).
         ENDIF.
+
+      WHEN `ROW_APPROVE`.
+        " the button of the app's own type, visible only where the row is
+        " not on track
+        client->message_toast_display( |{ client->get_event_arg( ) } approved| ).
 
       WHEN 'ROW_LINK'.
         " the link and the title of the object identifier: PRESS and
@@ -332,6 +349,12 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                         press_value = name ).
     result-details           = VALUE #( text        = 'Details'
                                         press       = 'ROW_LINK'
+                                        press_value = name ).
+    " the button of the app's own type: only the rows not on track show it
+    result-approve           = VALUE #( text        = `Approve`
+                                        icon        = `sap-icon://accept`
+                                        visible     = boolc( state <> `Success` )
+                                        press       = `ROW_APPROVE`
                                         press_value = name ).
     " the structure of the app, drawn as an icon: SRC, SIZE and COLOR
     result-light             = VALUE #( src   = `sap-icon://circle-task-2`
