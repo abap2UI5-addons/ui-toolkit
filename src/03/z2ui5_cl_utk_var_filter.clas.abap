@@ -64,6 +64,28 @@ CLASS z2ui5_cl_utk_var_filter DEFINITION
     "! the texts of the range popup a field opens - empty: its English ones
     DATA ms_range_texts TYPE z2ui5_cl_utk_pop_range=>ty_s_texts.
 
+    "! The select-options of the fields named, labelled, in a language, with
+    "! selection variants when app is given - the factory of a list's search
+    "! fields. The texts of the select-options and of the range popup of a
+    "! field are those of the language (texts_by_language( ) of both).
+    "! @parameter fields | name and label of every field, in their order - a
+    "! field without a label shows its technical name
+    "! @parameter langu  | the language of the texts, sy-langu (`D`) or its ISO
+    "! code (`DE`) - German for `D` and `DE`, English for any other
+    "! @parameter title  | the title above the fields - empty: the English or
+    "! German "Selection"
+    "! @parameter app    | the name the selection variants are kept under (the
+    "! buttons Load and Save, the default variant of the user read at once) -
+    "! empty: no variants
+    CLASS-METHODS factory_by_fields
+      IMPORTING
+        fields        TYPE ty_t_label
+        langu         TYPE clike DEFAULT sy-langu
+        title         TYPE clike OPTIONAL
+        app           TYPE clike OPTIONAL
+      RETURNING
+        VALUE(result) TYPE REF TO z2ui5_cl_utk_var_filter.
+
     "! @parameter t_label     | labels of the fields - a field without one shows
     "! its technical name
     "! @parameter texts       | the texts of the select-options - an empty one
@@ -226,6 +248,44 @@ ENDCLASS.
 
 
 CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
+
+  METHOD factory_by_fields.
+
+    DATA lt_filter TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA ls_filter LIKE LINE OF lt_filter.
+    DATA ls_field  LIKE LINE OF fields.
+    DATA ls_texts  TYPE ty_s_texts.
+
+    LOOP AT fields INTO ls_field.
+      CLEAR ls_filter.
+      ls_filter-name = ls_field-name.
+      INSERT ls_filter INTO TABLE lt_filter.
+    ENDLOOP.
+
+    ls_texts = texts_by_language( langu ).
+    ls_texts-title = title.
+    IF ls_texts-title IS INITIAL.
+      CASE to_upper( condense( langu ) ).
+        WHEN `D` OR `DE`.
+          ls_texts-title = `Selektion`.
+        WHEN OTHERS.
+          ls_texts-title = `Selection`.
+      ENDCASE.
+    ENDIF.
+
+    result = factory_by_filter( val         = lt_filter
+                                t_label     = fields
+                                texts       = ls_texts
+                                range_texts = z2ui5_cl_utk_pop_range=>texts_by_language( langu ) ).
+    IF app IS INITIAL.
+      RETURN.
+    ENDIF.
+
+    result->mv_check_variant    = abap_true.
+    result->ms_variant-handle01 = app.
+    result->set_var_default( ).
+
+  ENDMETHOD.
 
   METHOD factory_by_filter.
     DATA temp1 LIKE LINE OF r_result->ms_result-t_filter.

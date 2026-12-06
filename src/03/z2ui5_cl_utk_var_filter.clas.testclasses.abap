@@ -343,3 +343,148 @@ CLASS ltcl_language IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+
+
+CLASS ltcl_fields DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+    METHODS fields_in_order_labelled FOR TESTING.
+    METHODS english_title_by_default FOR TESTING.
+    METHODS german_texts_and_title FOR TESTING.
+    METHODS title_given_kept FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltcl_fields IMPLEMENTATION.
+
+  METHOD fields_in_order_labelled.
+
+    DATA lt_field TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA ls_field LIKE LINE OF lt_field.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA ls_filter LIKE LINE OF lo_filter->ms_result-t_filter.
+
+    ls_field-name  = `PLANT`.
+    ls_field-label = `Plant`.
+    APPEND ls_field TO lt_field.
+    ls_field-name  = `MATERIAL`.
+    ls_field-label = ``.
+    APPEND ls_field TO lt_field.
+
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_fields( fields = lt_field
+                                                            langu  = `E` ).
+
+    cl_abap_unit_assert=>assert_equals( exp = 2
+                                        act = lines( lo_filter->ms_result-t_filter ) ).
+    READ TABLE lo_filter->ms_result-t_filter INDEX 1 INTO ls_filter.
+    cl_abap_unit_assert=>assert_equals( exp = `PLANT`
+                                        act = ls_filter-name ).
+    cl_abap_unit_assert=>assert_equals( exp = `Plant`
+                                        act = lo_filter->label( `PLANT` ) ).
+    cl_abap_unit_assert=>assert_equals( exp = `MATERIAL`
+                                        act = lo_filter->label( `MATERIAL` ) ).
+    " no app: no variants
+    cl_abap_unit_assert=>assert_false( lo_filter->mv_check_variant ).
+
+  ENDMETHOD.
+
+  METHOD english_title_by_default.
+
+    DATA lt_field TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA ls_field LIKE LINE OF lt_field.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA ls_exp TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
+
+    ls_field-name = `PLANT`.
+    APPEND ls_field TO lt_field.
+
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_fields( fields = lt_field
+                                                            langu  = `EN` ).
+
+    ls_exp = z2ui5_cl_utk_var_filter=>default_texts( ).
+    ls_exp-title = `Selection`.
+    cl_abap_unit_assert=>assert_equals( exp = ls_exp
+                                        act = lo_filter->ms_texts ).
+    cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_pop_range=>default_texts( )
+                                        act = lo_filter->ms_range_texts ).
+
+  ENDMETHOD.
+
+  METHOD german_texts_and_title.
+
+    DATA lt_field TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA ls_field LIKE LINE OF lt_field.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA ls_exp TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
+
+    ls_field-name = `WERKS`.
+    APPEND ls_field TO lt_field.
+
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_fields( fields = lt_field
+                                                            langu  = ` de` ).
+
+    ls_exp = z2ui5_cl_utk_var_filter=>texts_by_language( `D` ).
+    ls_exp-title = `Selektion`.
+    cl_abap_unit_assert=>assert_equals( exp = ls_exp
+                                        act = lo_filter->ms_texts ).
+    cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_pop_range=>texts_by_language( `D` )
+                                        act = lo_filter->ms_range_texts ).
+
+  ENDMETHOD.
+
+  METHOD title_given_kept.
+
+    DATA lt_field TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA ls_field LIKE LINE OF lt_field.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+
+    ls_field-name = `PLANT`.
+    APPEND ls_field TO lt_field.
+
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_fields( fields = lt_field
+                                                            langu  = `D`
+                                                            title  = `Search` ).
+
+    cl_abap_unit_assert=>assert_equals( exp = `Search`
+                                        act = lo_filter->ms_texts-title ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+
+
+CLASS ltcl_fields_app DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL DANGEROUS.
+
+  PRIVATE SECTION.
+    METHODS app_turns_on_variants FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltcl_fields_app IMPLEMENTATION.
+
+  METHOD app_turns_on_variants.
+
+    DATA lt_field TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA ls_field LIKE LINE OF lt_field.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+
+    ls_field-name = `PLANT`.
+    APPEND ls_field TO lt_field.
+
+    " reads the default variant of the user - none for this name
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_fields( fields = lt_field
+                                                            app    = `LTCL_FIELDS_APP_NO_VARIANT` ).
+
+    cl_abap_unit_assert=>assert_true( lo_filter->mv_check_variant ).
+    cl_abap_unit_assert=>assert_equals( exp = `LTCL_FIELDS_APP_NO_VARIANT`
+                                        act = lo_filter->ms_variant-handle01 ).
+    cl_abap_unit_assert=>assert_equals( exp = 1
+                                        act = lines( lo_filter->ms_result-t_filter ) ).
+
+  ENDMETHOD.
+
+ENDCLASS.
