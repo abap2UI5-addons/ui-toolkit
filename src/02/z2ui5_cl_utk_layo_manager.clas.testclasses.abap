@@ -889,6 +889,7 @@ CLASS ltcl_conv IMPLEMENTATION.
     temp47-fname = `ID`.
     temp47-convexit = `ALPHA`.
     temp47-digits = 10.
+    temp47-min_screen_width = `Desktop`.
     INSERT temp47 INTO TABLE temp46.
     CLEAR temp47.
     temp47-visible = abap_true.
@@ -1201,6 +1202,9 @@ DATA positions TYPE temp13.
                                         act = id-convexit ).
     cl_abap_unit_assert=>assert_equals( exp = 10
                                         act = id-digits ).
+    " the app's pop-in as well - a saved layout does not hold it
+    cl_abap_unit_assert=>assert_equals( exp = `Desktop`
+                                        act = id-min_screen_width ).
 
 
 
@@ -1490,6 +1494,7 @@ CLASS ltcl_columns IMPLEMENTATION.
     column-fname  = `QTY`.
     column-text   = `Menge`.
     column-halign = `End`.
+    column-min_screen_width = `Desktop`.
     INSERT column INTO TABLE t_column.
 
     pos = position( fname = `ORDER` t_column = t_column ).
@@ -1507,6 +1512,8 @@ CLASS ltcl_columns IMPLEMENTATION.
                                         act = pos-tlabel ).
     cl_abap_unit_assert=>assert_equals( exp = `End`
                                         act = condense( pos-halign ) ).
+    cl_abap_unit_assert=>assert_equals( exp = `Desktop`
+                                        act = pos-min_screen_width ).
 
     " a field the app does not name stays as it is
     pos = position( fname = `OTHER` t_column = t_column ).
