@@ -660,16 +660,14 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
     "! @parameter from     | the value to convert, when it is not VALUE itself. The
     "!                       target's type decides the result - ALPHA pads to its length
     "! @parameter value    | converted in place, or the target of FROM
-    "! @raising z2ui5_cx_utk_util_error | the exit refused the value, or does not exist
+    "! Raises z2ui5_cx_utk_util_error: the exit refused the value, or does not exist
     CLASS-METHODS conv_exit
       IMPORTING
         convexit TYPE clike
         output   TYPE abap_bool DEFAULT abap_false
         from     TYPE any       OPTIONAL
       CHANGING
-        value    TYPE data
-      RAISING
-        z2ui5_cx_utk_util_error.
+        value    TYPE data.
 
     CLASS-METHODS rtti_check_clike
       IMPORTING

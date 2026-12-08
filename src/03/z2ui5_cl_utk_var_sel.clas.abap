@@ -27,9 +27,7 @@ CLASS z2ui5_cl_utk_var_sel DEFINITION PUBLIC FINAL CREATE PRIVATE.
     "! saves the key - a key that exists is replaced
     CLASS-METHODS save
       IMPORTING
-        !key TYPE ty_s_key
-      RAISING
-        z2ui5_cx_utk_util_error.
+        !key TYPE ty_s_key.
 
     "! the key - initial when there is none
     CLASS-METHODS read
@@ -53,9 +51,7 @@ CLASS z2ui5_cl_utk_var_sel DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING
         !key      TYPE clike
         transport TYPE z2ui5_cl_utk_util_context=>ty_s_transport
-        iv_commit TYPE abap_bool DEFAULT abap_true
-      RAISING
-        z2ui5_cx_utk_util_error.
+        iv_commit TYPE abap_bool DEFAULT abap_true.
 
     "! the data of the key: its source, created by the name of its class,
     "! asked with its variant
@@ -70,9 +66,7 @@ CLASS z2ui5_cl_utk_var_sel DEFINITION PUBLIC FINAL CREATE PRIVATE.
         !filter       TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi OPTIONAL
         max_rows      TYPE i DEFAULT 0
       RETURNING
-        VALUE(result) TYPE z2ui5_if_utk_var_source=>ty_s_data
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE z2ui5_if_utk_var_source=>ty_s_data.
 
     "! the data of a source at hand for one of its variants - empty variant:
     "! no restriction
@@ -85,18 +79,14 @@ CLASS z2ui5_cl_utk_var_sel DEFINITION PUBLIC FINAL CREATE PRIVATE.
         !filter       TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi OPTIONAL
         max_rows      TYPE i DEFAULT 0
       RETURNING
-        VALUE(result) TYPE z2ui5_if_utk_var_source=>ty_s_data
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE z2ui5_if_utk_var_source=>ty_s_data.
 
     "! the source of a key, created by the name of its class
     CLASS-METHODS source_of_key
       IMPORTING
         !key          TYPE clike
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_if_utk_var_source
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE REF TO z2ui5_if_utk_var_source.
 
     "! a source created by the name of its class - it needs a public
     "! constructor without parameters
@@ -104,9 +94,7 @@ CLASS z2ui5_cl_utk_var_sel DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING
         !name         TYPE clike
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_if_utk_var_source
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE REF TO z2ui5_if_utk_var_source.
 
     "! what a source is asked for the values of a variant: the main filter
     "! and the further blocks

@@ -27,10 +27,10 @@ CLASS ltcl_test DEFINITION FINAL FOR TESTING
         is_shared    TYPE abap_bool
         is_protected TYPE abap_bool.
 
-    METHODS save_load_delete FOR TESTING RAISING z2ui5_cx_utk_util_error.
-    METHODS other_users_variants FOR TESTING RAISING z2ui5_cx_utk_util_error.
-    METHODS long_name_and_payload FOR TESTING RAISING z2ui5_cx_utk_util_error.
-    METHODS read_resolves_dynamic FOR TESTING RAISING z2ui5_cx_utk_util_error.
+    METHODS save_load_delete FOR TESTING.
+    METHODS other_users_variants FOR TESTING.
+    METHODS long_name_and_payload FOR TESTING.
+    METHODS read_resolves_dynamic FOR TESTING.
 
 ENDCLASS.
 

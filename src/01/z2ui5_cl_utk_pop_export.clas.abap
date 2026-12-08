@@ -65,7 +65,7 @@ CLASS z2ui5_cl_utk_pop_export DEFINITION
     "! @parameter i_sheet_name          | the name of the sheet - empty: Sheet1
     "! @parameter i_event_confirm       | the event the popup leaves with after the download (empty: none)
     "! @parameter i_event_cancel        | the event it leaves with when cancelled (empty: none)
-    "! @raising z2ui5_cx_utk_util_error | i_tab is no table of structures, or i_fields names a
+    "! Raises z2ui5_cx_utk_util_error: i_tab is no table of structures, or i_fields names a
     "!                                    component the line has not or that is not elementary
     CLASS-METHODS factory
       IMPORTING
@@ -80,9 +80,7 @@ CLASS z2ui5_cl_utk_pop_export DEFINITION
         i_event_confirm       TYPE string     OPTIONAL
         i_event_cancel        TYPE string     OPTIONAL
       RETURNING
-        VALUE(r_result)       TYPE REF TO z2ui5_cl_utk_pop_export
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(r_result)       TYPE REF TO z2ui5_cl_utk_pop_export.
 
     " check_confirmed( ) - the file was handed to the browser; value( ) -
     " unbound; value_string( ) - the name of the file
@@ -109,22 +107,20 @@ CLASS z2ui5_cl_utk_pop_export DEFINITION
     "! The columns of a table: every elementary component of its line, or
     "! the ones fields names, in that order - each selected, headed by the
     "! label given, the medium text of its data element or its name.
-    "! @raising z2ui5_cx_utk_util_error | see factory( )
+    "! Raises z2ui5_cx_utk_util_error: see factory( )
     CLASS-METHODS columns_by_tab
       IMPORTING
         tab           TYPE ANY TABLE
         fields        TYPE ty_t_field OPTIONAL
       RETURNING
-        VALUE(result) TYPE ty_t_column
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE ty_t_column.
 
     "! The workbook of the rows, one sheet with the selected columns in
     "! their order under a header row.
     "! @parameter sheet         | the name of the sheet - empty: Sheet1
     "! @parameter freeze_header | the header row stays in place while the sheet scrolls
     "! @parameter auto_filter   | a filter in the header row
-    "! @raising z2ui5_cx_utk_util_error | no column is selected
+    "! Raises z2ui5_cx_utk_util_error: no column is selected
     CLASS-METHODS xlsx_by_columns
       IMPORTING
         tab           TYPE ANY TABLE
@@ -133,9 +129,7 @@ CLASS z2ui5_cl_utk_pop_export DEFINITION
         freeze_header TYPE abap_bool DEFAULT abap_true
         auto_filter   TYPE abap_bool DEFAULT abap_true
       RETURNING
-        VALUE(result) TYPE xstring
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE xstring.
 
     "! A name a file can have: without \ / : * ? " < > | and the blanks
     "! around it, ending in .xlsx - `export.xlsx` when nothing is left.

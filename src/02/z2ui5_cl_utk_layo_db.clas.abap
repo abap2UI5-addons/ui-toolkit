@@ -147,23 +147,17 @@ CLASS z2ui5_cl_utk_layo_db DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING
         guid      TYPE clike
         transport TYPE z2ui5_cl_utk_util_context=>ty_s_transport
-        iv_commit TYPE abap_bool DEFAULT abap_true
-      RAISING
-        z2ui5_cx_utk_util_error.
+        iv_commit TYPE abap_bool DEFAULT abap_true.
 
     "! inserts or replaces the row - raises when the database refuses it
     CLASS-METHODS save
       IMPORTING
-        head TYPE ty_s_head
-      RAISING
-        z2ui5_cx_utk_util_error.
+        head TYPE ty_s_head.
 
     "! inserts new rows - raises when the database refuses one
     CLASS-METHODS insert
       IMPORTING
-        heads TYPE ty_t_head
-      RAISING
-        z2ui5_cx_utk_util_error.
+        heads TYPE ty_t_head.
 
     CLASS-METHODS delete
       IMPORTING

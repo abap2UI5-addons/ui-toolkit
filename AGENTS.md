@@ -121,6 +121,20 @@ SELECT arbgb, msgnr, COUNT( * ) AS cnt
   other where a row has a string in it, copy them row by row
   (`MOVE-CORRESPONDING`).
 
+**No CX_NO_CHECK exception in a RAISING clause.** `z2ui5_cx_utk_util_error`
+is a CX_NO_CHECK: it propagates out of any method without being declared,
+and 7.50 and below refuse a RAISING clause that names it - the class does not
+activate (*... was not derived from either CX_STATIC_CHECK or
+CX_DYNAMIC_CHECK*, ui-toolkit#57, 2026-12). 7.55 and ABAP Cloud accept it,
+and abaplint up to 2.120.137 did not check it, so 38 such clauses passed every
+gate here. `check_syntax` reports it from abaplint/abaplint#4985 on (the
+release after 2.120.137, below 7.55, with open-abap-core resolving
+CX_NO_CHECK); until `@abaplint/cli` is moved past it, `npm run check:raising`
+(`.github/scripts/no-check-raising.mjs`) is the gate.
+Say it in the ABAP Doc as prose (`"! Raises z2ui5_cx_utk_util_error: ...`),
+not with `@raising`, which names a declared exception. A test method lists
+nothing, or `RAISING cx_static_check`.
+
 The abap2UI5-linter rules `boolc-instead-of-xsdbool` and `lifecycle-is-initial`
 are off (`abap2ui5lint.jsonc`): the code still carries `boolc( )` and
 `IF client->check_on_init( ) IS NOT INITIAL` from its 7.02 days; new code may

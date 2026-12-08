@@ -192,9 +192,7 @@ CLASS ltcl_roundtrip DEFINITION FINAL
 
     METHODS popup
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_utk_pop_export
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE REF TO z2ui5_cl_utk_pop_export.
 
     METHODS client_create
       IMPORTING

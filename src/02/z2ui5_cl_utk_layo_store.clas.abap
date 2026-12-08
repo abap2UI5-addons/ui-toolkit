@@ -68,9 +68,7 @@ CLASS z2ui5_cl_utk_layo_store DEFINITION PUBLIC CREATE PUBLIC.
       IMPORTING
         app    TYPE clike
         handle TYPE clike
-        layout TYPE ty_s_saved
-      RAISING
-        z2ui5_cx_utk_util_error.
+        layout TYPE ty_s_saved.
 
     "! delete the layout name - refused when another user owns it and
     "! protected it; another user's private layout is left alone
@@ -78,9 +76,7 @@ CLASS z2ui5_cl_utk_layo_store DEFINITION PUBLIC CREATE PUBLIC.
       IMPORTING
         app    TYPE clike
         handle TYPE clike
-        name   TYPE clike
-      RAISING
-        z2ui5_cx_utk_util_error.
+        name   TYPE clike.
 
     "! the layout name of list handle of app into the transport request - a
     "! central layout moved with the customizing
@@ -90,9 +86,7 @@ CLASS z2ui5_cl_utk_layo_store DEFINITION PUBLIC CREATE PUBLIC.
         handle    TYPE clike
         name      TYPE clike
         transport TYPE z2ui5_cl_utk_util_context=>ty_s_transport
-        iv_commit TYPE abap_bool DEFAULT abap_true
-      RAISING
-        z2ui5_cx_utk_util_error.
+        iv_commit TYPE abap_bool DEFAULT abap_true.
 
     "! does the store keep shared and protected layouts
     METHODS check_sharing

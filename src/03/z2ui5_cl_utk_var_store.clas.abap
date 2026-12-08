@@ -155,9 +155,7 @@ CLASS z2ui5_cl_utk_var_store DEFINITION PUBLIC CREATE PUBLIC.
         app       TYPE clike
         name      TYPE clike
         transport TYPE z2ui5_cl_utk_util_context=>ty_s_transport
-        iv_commit TYPE abap_bool DEFAULT abap_true
-      RAISING
-        z2ui5_cx_utk_util_error.
+        iv_commit TYPE abap_bool DEFAULT abap_true.
 
     "! the variants of app the current user sees - the own ones and the
     "! shared ones of the other users, by name
@@ -172,18 +170,14 @@ CLASS z2ui5_cl_utk_var_store DEFINITION PUBLIC CREATE PUBLIC.
     METHODS save
       IMPORTING
         app     TYPE clike
-        variant TYPE ty_s_variant
-      RAISING
-        z2ui5_cx_utk_util_error.
+        variant TYPE ty_s_variant.
 
     "! delete the variant name - refused when another user owns it and
     "! protected it; another user's private variant is left alone
     METHODS delete
       IMPORTING
         app  TYPE clike
-        name TYPE clike
-      RAISING
-        z2ui5_cx_utk_util_error.
+        name TYPE clike.
 
     "! does the store keep shared and protected variants
     METHODS check_sharing
