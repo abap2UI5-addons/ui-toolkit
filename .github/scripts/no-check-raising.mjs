@@ -7,10 +7,12 @@
  *
  * NetWeaver 7.50 and below refuse such a clause: the class does not activate
  * with "The class ... was not derived from either CX_STATIC_CHECK or
- * CX_DYNAMIC_CHECK" (ui-toolkit#57). Newer releases accept it, and abaplint
- * (2.120) does not check the category of a RAISING exception at all - its
- * syntax check, the v750 lint, the ABAP Cloud lint and the 7.02 downport all
- * passed while 38 such clauses were in the code. So this check is the gate.
+ * CX_DYNAMIC_CHECK" (ui-toolkit#57). 7.55 and ABAP Cloud accept it, and
+ * abaplint up to 2.120.137 does not check the category of a RAISING exception
+ * - the v750 lint, the ABAP Cloud lint and the 7.02 downport all passed while
+ * 38 such clauses were in the code. check_syntax reports it from
+ * abaplint/abaplint#4985 on (the release after 2.120.137); once the pin of
+ * @abaplint/cli is past it, this script can go.
  *
  * A CX_NO_CHECK exception needs no declaration: it propagates out of any
  * method. Say in the ABAP Doc that the method raises it ("Raises ...:"),
