@@ -194,6 +194,12 @@ CLASS z2ui5_cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE REF TO object.
 
+    " raises when the system cannot run the scenario (not there, no
+    " deployment, no authorization) - the SDK ends the program instead
+    CLASS-METHODS islm_check_scenario
+      IMPORTING
+        scenario TYPE clike.
+
 ENDCLASS.
 
 
@@ -475,6 +481,7 @@ CLASS z2ui5_cl_utk_util_ai IMPLEMENTATION.
                                     name       = `GET` ).
         DATA lv_scenario TYPE c LENGTH 30.
         lv_scenario = to_upper( config-islm_scenario ).
+        islm_check_scenario( lv_scenario ).
         DATA(lo_api) = dyn_obj( obj  = lo_factory
                                 name = `CREATE_INSTANCE`
                                 arg  = lv_scenario ).
@@ -519,6 +526,50 @@ CLASS z2ui5_cl_utk_util_ai IMPLEMENTATION.
 
       CATCH z2ui5_cx_utk_util_error INTO DATA(lx_known).
         RAISE EXCEPTION lx_known.
+      CATCH cx_root INTO DATA(x).
+        RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+          EXPORTING
+            val = x.
+    ENDTRY.
+
+  ENDMETHOD.
+
+  METHOD islm_check_scenario.
+
+    " CREATE_INSTANCE of the SDK factory turns an unknown scenario into
+    " RAISE_SHORTDUMP (CX_AIC_RUNTIME_ERROR), which no CATCH sees. Below it,
+    " the constructor of CL_ISLM_GENAI_INTEGRATION_API raises a catchable
+    " CX_ISLM_GENAI_INTEGRATION_API for that and for a scenario without a
+    " deployment, connection or authorization - built here first, it only
+    " reads the database. A system without the class (another release,
+    " ABAP Cloud) leaves the decision to the SDK
+    DATA lv_class  TYPE c LENGTH 30.
+    DATA lo_descr  TYPE REF TO cl_abap_objectdescr.
+    DATA lr_arg    TYPE REF TO data.
+    DATA lt_param  TYPE abap_parmbind_tab.
+    DATA lo_api    TYPE REF TO object.
+    FIELD-SYMBOLS <arg> TYPE any.
+
+    lv_class = `CL_ISLM_GENAI_INTEGRATION_API`.
+    TRY.
+        lo_descr ?= z2ui5_cl_utk_util_context=>rtti_describe_by_name( lv_class ).
+        DATA(lo_type) = lo_descr->get_method_parameter_type( p_method_name    = `CONSTRUCTOR`
+                                                             p_parameter_name = `IV_SCENARIO_NAME` ).
+        CREATE DATA lr_arg TYPE HANDLE lo_type.
+      CATCH cx_root.
+        RETURN.
+    ENDTRY.
+    ASSIGN lr_arg->* TO <arg>.
+    <arg> = scenario.
+    INSERT VALUE #( name  = `IV_SCENARIO_NAME`
+                    kind  = cl_abap_objectdescr=>exporting
+                    value = lr_arg ) INTO TABLE lt_param.
+
+    TRY.
+        CREATE OBJECT lo_api TYPE (lv_class)
+          PARAMETER-TABLE lt_param.
+      CATCH cx_sy_create_object_error cx_sy_dyn_call_error.
+        RETURN.
       CATCH cx_root INTO DATA(x).
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
