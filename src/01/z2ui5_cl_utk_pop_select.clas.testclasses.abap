@@ -14,11 +14,82 @@ CLASS ltcl_test DEFINITION FINAL
     METHODS test_factory_data_count   FOR TESTING RAISING cx_static_check.
     METHODS test_factory_default_title FOR TESTING RAISING cx_static_check.
     METHODS test_window_and_sort      FOR TESTING RAISING cx_static_check.
+    METHODS test_columns_chosen       FOR TESTING RAISING cx_static_check.
 
 ENDCLASS.
 
 
 CLASS ltcl_test IMPLEMENTATION.
+
+  METHOD test_columns_chosen.
+
+    " two of three columns, in another order, one header given - a name the
+    " line type lacks is left out; the table passed keeps every column
+    TYPES:
+      BEGIN OF ty_s_row,
+        id    TYPE string,
+        name  TYPE string,
+        extra TYPE string,
+      END OF ty_s_row.
+    DATA lt_tab    TYPE STANDARD TABLE OF ty_s_row WITH DEFAULT KEY.
+    DATA ls_row    TYPE ty_s_row.
+    DATA lt_given  TYPE z2ui5_cl_utk_pop_select=>ty_t_column.
+    DATA ls_given  TYPE z2ui5_cl_utk_pop_select=>ty_s_column.
+    DATA lt_column TYPE z2ui5_cl_utk_pop_select=>ty_t_column.
+    DATA ls_column TYPE z2ui5_cl_utk_pop_select=>ty_s_column.
+    DATA lo_pop    TYPE REF TO z2ui5_cl_utk_pop_select.
+    FIELD-SYMBOLS <row>  TYPE ty_s_row.
+    FIELD-SYMBOLS <tab>  TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <view> TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <line> TYPE any.
+    FIELD-SYMBOLS <comp> TYPE any.
+
+    ls_row-id    = `1`.
+    ls_row-name  = `One`.
+    ls_row-extra = `x`.
+    INSERT ls_row INTO TABLE lt_tab.
+    ls_given-name  = `name`.
+    ls_given-label = `Name of it`.
+    INSERT ls_given INTO TABLE lt_given.
+    ls_given-name  = `MISSING`.
+    ls_given-label = `Missing`.
+    INSERT ls_given INTO TABLE lt_given.
+    ls_given-name  = `ID`.
+    CLEAR ls_given-label.
+    INSERT ls_given INTO TABLE lt_given.
+
+    lo_pop = z2ui5_cl_utk_pop_select=>factory( i_tab      = lt_tab
+                                              i_t_column = lt_given ).
+
+    lt_column = lo_pop->get_columns( ).
+    cl_abap_unit_assert=>assert_equals( exp = 2
+                                        act = lines( lt_column ) ).
+    READ TABLE lt_column INTO ls_column INDEX 1.
+    cl_abap_unit_assert=>assert_subrc( ).
+    cl_abap_unit_assert=>assert_equals( exp = `NAME`
+                                        act = ls_column-name ).
+    cl_abap_unit_assert=>assert_equals( exp = `Name of it`
+                                        act = ls_column-label ).
+    READ TABLE lt_column INTO ls_column INDEX 2.
+    cl_abap_unit_assert=>assert_subrc( ).
+    cl_abap_unit_assert=>assert_equals( exp = `ID`
+                                        act = ls_column-name ).
+    cl_abap_unit_assert=>assert_equals( exp = `ID`
+                                        act = ls_column-label ).
+
+    " the rows shown lack the column left out, the table passed keeps it
+    ASSIGN lo_pop->mr_view->* TO <view>.
+    READ TABLE <view> INDEX 1 ASSIGNING <line>.
+    cl_abap_unit_assert=>assert_subrc( ).
+    ASSIGN COMPONENT `EXTRA` OF STRUCTURE <line> TO <comp>.
+    cl_abap_unit_assert=>assert_subrc( exp = 4 ).
+    ASSIGN lo_pop->mr_tab->* TO <tab>.
+    READ TABLE <tab> INDEX 1 ASSIGNING <row>.
+    cl_abap_unit_assert=>assert_subrc( ).
+    cl_abap_unit_assert=>assert_equals( exp = `x`
+                                        act = <row>-extra ).
+
+  ENDMETHOD.
 
   METHOD test_window_and_sort.
 

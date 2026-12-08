@@ -2,7 +2,7 @@
 "! sees, one entry each - the data-loss question of z2ui5_cl_utk_pop_confirm,
 "! z2ui5_cl_utk_pop_decide without Cancel, several files of chosen types in
 "! z2ui5_cl_utk_pop_file_ul, a growing z2ui5_cl_utk_pop_table, a sorted
-"! z2ui5_cl_utk_pop_select, list boxes, a checkbox and a read-only field in
+"! z2ui5_cl_utk_pop_select with columns of its choice, list boxes, a checkbox and a read-only field in
 "! z2ui5_cl_utk_pop_values, an editable z2ui5_cl_utk_pop_textedit with its
 "! assistance (answered by this class, z2ui5_if_utk_pop_chat - no model
 "! needed), dates without intervals in z2ui5_cl_utk_pop_range, an HTML mail
@@ -88,7 +88,7 @@ CLASS z2ui5_cl_utk_app_smp_21 IMPLEMENTATION.
           ( key = cs_option-decide    text = `Decide without Cancel`        info = `pop_decide: i_cancel = abap_false` )
           ( key = cs_option-upload    text = `Several files, chosen types`  info = `pop_file_ul: i_multiple, i_filter` )
           ( key = cs_option-table     text = `Table that grows`             info = `pop_table: i_growing, i_growingthreshold` )
-          ( key = cs_option-select    text = `Sorted list to select from`   info = `pop_select: i_sort_field, i_descending, i_contentwidth` )
+          ( key = cs_option-select    text = `Sorted list to select from`   info = `pop_select: i_sort_field, i_descending, i_contentwidth, i_t_column` )
           ( key = cs_option-values    text = `List boxes, checkbox, read-only field` info = `pop_values: i_listbox, i_text, kinds of fields` )
           ( key = cs_option-textedit  text = `Editable text with assistance` info = `pop_textedit: i_check_editable, i_answer_class` )
           ( key = cs_option-range     text = `Dates, single values only`    info = `pop_range: setting-control, -no_intervals, -title` )
@@ -167,7 +167,9 @@ CLASS z2ui5_cl_utk_app_smp_21 IMPLEMENTATION.
                                                    i_title        = `Cities by population`
                                                    i_sort_field   = `POPULATION`
                                                    i_descending   = abap_true
-                                                   i_contentwidth = `30rem` ).
+                                                   i_contentwidth = `30rem`
+                                                   i_t_column     = VALUE #( ( name = `NAME`       label = `City` )
+                                                                             ( name = `POPULATION` label = `Inhabitants` ) ) ).
 
       WHEN cs_option-values.
         result = z2ui5_cl_utk_pop_values=>factory(
