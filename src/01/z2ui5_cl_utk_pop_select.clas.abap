@@ -90,6 +90,11 @@ CLASS z2ui5_cl_utk_pop_select DEFINITION PUBLIC.
     "! Not to be changed from outside
     DATA mr_all    TYPE REF TO data.
 
+    "! @parameter i_t_column | the columns shown and their headers, in this
+    "!                         order - an empty header is the DDIC label, a name
+    "!                         the line type lacks is left out; not supplied:
+    "!                         every elementary column. The rows returned keep
+    "!                         all their columns
     CLASS-METHODS factory
       IMPORTING
         i_tab              TYPE STANDARD TABLE
@@ -102,6 +107,7 @@ CLASS z2ui5_cl_utk_pop_select DEFINITION PUBLIC.
         i_multiselect      TYPE abap_bool OPTIONAL
         i_event_canceled   TYPE string    OPTIONAL
         i_event_confirmed  TYPE string    OPTIONAL
+        i_t_column         TYPE ty_t_column OPTIONAL
       RETURNING
         VALUE(r_result)    TYPE REF TO z2ui5_cl_utk_pop_select.
 
@@ -161,6 +167,12 @@ CLASS z2ui5_cl_utk_pop_select DEFINITION PUBLIC.
         path TYPE string.
 
     METHODS view_display.
+
+    "! the columns of the line type narrowed to those given, in their order,
+    "! with their headers - an empty header keeps the DDIC label
+    METHODS columns_choose
+      IMPORTING
+        columns TYPE ty_t_column.
 
     "! the DDIC label of an elementary type - empty without one
     CLASS-METHODS label_of
@@ -243,6 +255,9 @@ CLASS z2ui5_cl_utk_pop_select IMPLEMENTATION.
         ENDIF.
         INSERT ls_column INTO TABLE r_result->mt_column.
       ENDLOOP.
+      IF i_t_column IS NOT INITIAL.
+        r_result->columns_choose( i_t_column ).
+      ENDIF.
     ELSE.
       r_result->check_table_line = abap_true.
       CLEAR ls_column.
@@ -256,6 +271,29 @@ CLASS z2ui5_cl_utk_pop_select IMPLEMENTATION.
 
     r_result->rows_build( sort_field = to_upper( i_sort_field )
                           descending = i_descending ).
+
+  ENDMETHOD.
+
+  METHOD columns_choose.
+
+    DATA lt_all    TYPE ty_t_column.
+    DATA ls_given  TYPE ty_s_column.
+    DATA ls_column TYPE ty_s_column.
+    DATA lv_name   TYPE string.
+
+    lt_all = mt_column.
+    CLEAR mt_column.
+    LOOP AT columns INTO ls_given.
+      lv_name = to_upper( ls_given-name ).
+      READ TABLE lt_all INTO ls_column WITH KEY name = lv_name.
+      IF sy-subrc <> 0.
+        CONTINUE.
+      ENDIF.
+      IF ls_given-label IS NOT INITIAL.
+        ls_column-label = ls_given-label.
+      ENDIF.
+      INSERT ls_column INTO TABLE mt_column.
+    ENDLOOP.
 
   ENDMETHOD.
 
