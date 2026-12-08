@@ -1335,7 +1335,9 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
       END OF ty_s_amount.
     DATA lt_amount TYPE STANDARD TABLE OF ty_s_amount WITH EMPTY KEY.
 
-    lt_amount = VALUE #( ( amount = `12.50` currency = `EUR` qty = `1.5` unit = `KG` ) ).
+    " ZZZ, not a real unit: a system that lists the unit (KG has 0 decimals
+    " in T006) formats it with those decimals, not with the field's
+    lt_amount = VALUE #( ( amount = `12.50` currency = `EUR` qty = `1.5` unit = `ZZZ` ) ).
     DATA(lv_file) = z2ui5_cl_utk_util_xlsx=>xlsx_by_itab(
         val    = lt_amount
         layout = VALUE #( t_column = VALUE #( ( name = `AMOUNT` currency = `currency` )

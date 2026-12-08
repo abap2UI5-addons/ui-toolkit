@@ -310,10 +310,11 @@ CLASS ltcl_language IMPLEMENTATION.
 
     cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_var_filter=>texts_by_language( `DE` )
                                         act = z2ui5_cl_utk_var_filter=>texts_by_language( `d` ) ).
-    cl_abap_unit_assert=>assert_differs( exp = z2ui5_cl_utk_var_filter=>default_texts( )
-                                         act = z2ui5_cl_utk_var_filter=>texts_by_language( `D` ) ).
-    cl_abap_unit_assert=>assert_differs( exp = z2ui5_cl_utk_pop_range=>default_texts( )
-                                         act = z2ui5_cl_utk_pop_range=>texts_by_language( `DE` ) ).
+    " assert_differs takes simple types only - compare one text, not the structure
+    cl_abap_unit_assert=>assert_differs( exp = z2ui5_cl_utk_var_filter=>default_texts( )-name
+                                         act = z2ui5_cl_utk_var_filter=>texts_by_language( `D` )-name ).
+    cl_abap_unit_assert=>assert_differs( exp = z2ui5_cl_utk_pop_range=>default_texts( )-title
+                                         act = z2ui5_cl_utk_pop_range=>texts_by_language( `DE` )-title ).
 
   ENDMETHOD.
 
