@@ -193,9 +193,8 @@ their helpers from the master and renames them.
 3. **Periodic AI sync-back** merges what was added or fixed here into
    abap-util. The differences to the master today are named in
    `.github/abap-util.json` (`settled`, `own`): the S-RTTI class allow-list
-   of `xml_srtti_parse_pair( )` (`xml_srtti_check_classes( )`), the table
-   name check `db_get_table_name( )`, and `EMPTY KEY` where abaplint's
-   `avoid_use` refuses `DEFAULT KEY`.
+   of `xml_srtti_parse_pair( )` (`xml_srtti_check_classes( )`) and the table
+   name check `db_get_table_name( )`.
 
 `.github/abap-util.json` names the copies and their masters for abap-util's
 `sync-check`: with abap-util checked out next to this repository,
