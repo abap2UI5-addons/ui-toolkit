@@ -8,6 +8,10 @@ CLASS ltcl_strip DEFINITION FINAL FOR TESTING
     METHODS texts_are_information FOR TESTING.
     METHODS no_message_hides FOR TESTING.
     METHODS error_is_error FOR TESTING.
+    METHODS texts_keep_messages FOR TESTING.
+    METHODS one_text_no_link FOR TESTING.
+    METHODS bapiret_keeps_messages FOR TESTING.
+    METHODS set_forgets_messages FOR TESTING.
 
 ENDCLASS.
 
@@ -116,6 +120,114 @@ CLASS ltcl_strip IMPLEMENTATION.
                                         exp = `Nothing found` ).
     cl_abap_unit_assert=>assert_equals( act = lo_strip->is_error( )
                                         exp = abap_true ).
+
+  ENDMETHOD.
+
+  METHOD texts_keep_messages.
+
+    DATA lo_strip TYPE REF TO z2ui5_cl_utk_msg_strip.
+    DATA lt_text  TYPE string_table.
+    DATA ls_msg   TYPE z2ui5_cl_utk_pop_messages=>ty_s_msg.
+
+    INSERT `Quantity is missing.` INTO TABLE lt_text.
+    INSERT `Plant is missing.` INTO TABLE lt_text.
+
+    lo_strip = z2ui5_cl_utk_msg_strip=>factory( ).
+    lo_strip->set_texts( val  = lt_text
+                         type = z2ui5_cl_utk_msg_strip=>cs_type-error ).
+
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_text
+                                        exp = `Quantity is missing. Plant is missing.` ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_type
+                                        exp = `Error` ).
+    cl_abap_unit_assert=>assert_equals( act = lines( lo_strip->mt_msg )
+                                        exp = 2 ).
+    READ TABLE lo_strip->mt_msg INDEX 2 INTO ls_msg.
+    cl_abap_unit_assert=>assert_equals( act = ls_msg-title
+                                        exp = `Plant is missing.` ).
+    cl_abap_unit_assert=>assert_equals( act = ls_msg-type
+                                        exp = `Error` ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link_visible
+                                        exp = abap_true ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link
+                                        exp = `2 messages` ).
+    cl_abap_unit_assert=>assert_not_initial( lo_strip->mv_id ).
+
+  ENDMETHOD.
+
+  METHOD one_text_no_link.
+
+    DATA lo_strip TYPE REF TO z2ui5_cl_utk_msg_strip.
+    DATA lt_text  TYPE string_table.
+
+    INSERT `Saved.` INTO TABLE lt_text.
+
+    lo_strip = z2ui5_cl_utk_msg_strip=>factory( ).
+    lo_strip->set_texts( val  = lt_text
+                         type = z2ui5_cl_utk_msg_strip=>cs_type-success ).
+
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_text
+                                        exp = `Saved.` ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link_visible
+                                        exp = abap_false ).
+    cl_abap_unit_assert=>assert_initial( lo_strip->mv_link ).
+
+    CLEAR lt_text.
+    lo_strip->set_texts( lt_text ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_visible
+                                        exp = abap_false ).
+
+  ENDMETHOD.
+
+  METHOD bapiret_keeps_messages.
+
+    DATA lo_strip   TYPE REF TO z2ui5_cl_utk_msg_strip.
+    DATA lt_bapiret TYPE bapirettab.
+    DATA ls_bapiret LIKE LINE OF lt_bapiret.
+    DATA ls_msg     TYPE z2ui5_cl_utk_pop_messages=>ty_s_msg.
+
+    ls_bapiret-type    = `W`.
+    ls_bapiret-message = `Stock is low`.
+    APPEND ls_bapiret TO lt_bapiret.
+    ls_bapiret-type    = `E`.
+    ls_bapiret-message = `Order is locked`.
+    APPEND ls_bapiret TO lt_bapiret.
+
+    lo_strip = z2ui5_cl_utk_msg_strip=>factory( ).
+    lo_strip->set_by_msg( lt_bapiret ).
+
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_type
+                                        exp = `Error` ).
+    cl_abap_unit_assert=>assert_equals( act = lines( lo_strip->mt_msg )
+                                        exp = 2 ).
+    READ TABLE lo_strip->mt_msg INDEX 1 INTO ls_msg.
+    cl_abap_unit_assert=>assert_equals( act = ls_msg-type
+                                        exp = `Warning` ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link
+                                        exp = `2 messages` ).
+
+  ENDMETHOD.
+
+  METHOD set_forgets_messages.
+
+    DATA lo_strip TYPE REF TO z2ui5_cl_utk_msg_strip.
+    DATA lt_text  TYPE string_table.
+
+    INSERT `One` INTO TABLE lt_text.
+    INSERT `Two` INTO TABLE lt_text.
+
+    lo_strip = z2ui5_cl_utk_msg_strip=>factory( ).
+    lo_strip->set_texts( lt_text ).
+    lo_strip->set( `Three` ).
+    cl_abap_unit_assert=>assert_initial( lo_strip->mt_msg ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link_visible
+                                        exp = abap_false ).
+
+    lo_strip->set_texts( lt_text ).
+    lo_strip->clear( ).
+    cl_abap_unit_assert=>assert_initial( lo_strip->mt_msg ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link_visible
+                                        exp = abap_false ).
 
   ENDMETHOD.
 
