@@ -19,6 +19,7 @@ CLASS z2ui5_cl_utk_util_http DEFINITION PUBLIC.
         status_reason TYPE string,
       END OF ty_s_http_res.
 
+    "! Creates an HTTP client for a destination or a URL - if_http_client or if_web_http_client
     CLASS-METHODS client_create
       IMPORTING
         !destination  TYPE clike OPTIONAL
@@ -26,6 +27,7 @@ CLASS z2ui5_cl_utk_util_http DEFINITION PUBLIC.
       RETURNING
         VALUE(result) TYPE REF TO object.
 
+    "! Sends one HTTP request to a destination or a URL and returns status, headers and body
     CLASS-METHODS client_call
       IMPORTING
         !method       TYPE clike
@@ -58,18 +60,21 @@ CLASS z2ui5_cl_utk_util_http DEFINITION PUBLIC.
         timeout     TYPE i,
       END OF ty_s_client_req.
 
+    "! Sends the HTTP request described by a structure and returns status, headers and body
     CLASS-METHODS client_request
       IMPORTING
         is_req        TYPE ty_s_client_req
       RETURNING
         VALUE(result) TYPE ty_s_http_res.
 
+    "! Wraps the server object of an ICF handler (if_http_server)
     CLASS-METHODS factory
       IMPORTING
         server        TYPE REF TO object
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_http.
 
+    "! Wraps request and response of a cloud HTTP service (if_web_http_request / _response)
     CLASS-METHODS factory_cloud
       IMPORTING
         req           TYPE REF TO object
@@ -77,47 +82,57 @@ CLASS z2ui5_cl_utk_util_http DEFINITION PUBLIC.
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_http.
 
+    "! Body, method, path and query of the request in one structure
     METHODS get_req_info
       RETURNING
         VALUE(result) TYPE ty_s_http_req.
 
+    "! Reads a header field of the request
     METHODS get_header_field
       IMPORTING
         val           TYPE clike
       RETURNING
         VALUE(result) TYPE string.
 
+    "! Reads the body of the request as text
     METHODS get_cdata
       RETURNING
         VALUE(result) TYPE string.
 
+    "! Reads the HTTP method of the request
     METHODS get_method
       RETURNING
         VALUE(result) TYPE string.
 
+    "! Sets the body of the response
     METHODS set_cdata
       IMPORTING
         val TYPE clike.
 
+    "! Sets status code and reason of the response
     METHODS set_status
       IMPORTING
         !code  TYPE i
         reason TYPE clike.
 
+    "! Switches the session between stateful and stateless
     METHODS set_session_stateful
       IMPORTING
         val TYPE i.
 
+    "! Reads a cookie of the response
     METHODS get_response_cookie
       IMPORTING
         val           TYPE clike
       RETURNING
         VALUE(result) TYPE string.
 
+    "! Deletes a cookie of the response
     METHODS delete_response_cookie
       IMPORTING
         val TYPE clike.
 
+    "! Sets a header field of the response
     METHODS set_header_field
       IMPORTING
         !n TYPE clike
@@ -131,6 +146,7 @@ CLASS z2ui5_cl_utk_util_http DEFINITION PUBLIC.
     " of its URI, not decoded. What a proxy forwards: parsing it into
     " t_params and encoding it again is not guaranteed to give the same
     " string back (sap-startup-params, see url_param_get_tab)
+    "! Reads the query string of the request
     METHODS get_query
       RETURNING
         VALUE(result) TYPE string.
@@ -230,6 +246,14 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
     DATA lv_classname TYPE c LENGTH 14.
     lv_classname = `CL_HTTP_CLIENT`.
 
+    " Pass-by-reference EXPORTING client TYPE REF TO if_http_client requires
+    " an actual parameter typed REF TO if_http_client on dynamic CALL METHOD;
+    " created dynamically so this class keeps no static on-premise reference.
+    DATA lv_ifname TYPE c LENGTH 14.
+    lv_ifname = `IF_HTTP_CLIENT`.
+    DATA lr_client TYPE REF TO data.
+    FIELD-SYMBOLS <lo_client> TYPE any.
+
     DATA lv_destination TYPE c LENGTH 32.
     lv_destination = destination.
     DATA(lv_url) = CONV string( url ).
@@ -238,13 +262,16 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
 
     TRY.
 
+        CREATE DATA lr_client TYPE REF TO (lv_ifname).
+        ASSIGN lr_client->* TO <lo_client>.
+
         IF lv_destination IS NOT INITIAL AND lv_destination <> `NONE`.
 
           CALL METHOD (lv_classname)=>create_by_destination
             EXPORTING
               destination              = lv_destination
             IMPORTING
-              client                   = result
+              client                   = <lo_client>
             EXCEPTIONS
               argument_not_found       = 1
               destination_not_found    = 2
@@ -265,7 +292,7 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
             EXPORTING
               url                = lv_url
             IMPORTING
-              client             = result
+              client             = <lo_client>
             EXCEPTIONS
               argument_not_found = 1
               plugin_not_active  = 2
@@ -277,7 +304,9 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
 
         ENDIF.
 
-        IF lv_error IS NOT INITIAL.
+        IF lv_error IS INITIAL.
+          result = <lo_client>.
+        ELSE.
           CLEAR result.
         ENDIF.
 
