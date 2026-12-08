@@ -66,8 +66,6 @@ INTERFACE z2ui5_if_utk_var_source PUBLIC.
     IMPORTING
       selection     TYPE ty_s_selection
     RETURNING
-      VALUE(result) TYPE ty_s_data
-    RAISING
-      z2ui5_cx_utk_util_error.
+      VALUE(result) TYPE ty_s_data.
 
 ENDINTERFACE.

@@ -129,7 +129,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
     "! @parameter i_preview_rows   | the rows the preview shows at most, the bad ones first
     "! @parameter i_event_confirm  | the event the popup leaves with after an import (empty: none)
     "! @parameter i_event_cancel   | the event it leaves with when cancelled (empty: none)
-    "! @raising z2ui5_cx_utk_util_error | i_tab is no table of structures, or i_fields names a
+    "! Raises z2ui5_cx_utk_util_error: i_tab is no table of structures, or i_fields names a
     "!                                    component the line has not or that is not elementary
     CLASS-METHODS factory
       IMPORTING
@@ -146,9 +146,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         i_event_confirm       TYPE string     OPTIONAL
         i_event_cancel        TYPE string     OPTIONAL
       RETURNING
-        VALUE(r_result)       TYPE REF TO z2ui5_cl_utk_pop_import
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(r_result)       TYPE REF TO z2ui5_cl_utk_pop_import.
 
     " check_confirmed( ) - Import pressed and rows were taken; value( ) -
     " the rows imported, a standard table of the line type of i_tab
@@ -192,9 +190,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
       IMPORTING
         content       TYPE xstring
       RETURNING
-        VALUE(result) TYPE string_table
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE string_table.
 
     "! A file as its header row and its cells. The header is the first row
     "! that holds a value. A CSV file is UTF-8 text, its separator the one
@@ -203,16 +199,14 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
     "! workbook - a column without one is none.
     "! @parameter format | one of cs_format
     "! @parameter sheet  | the sheet of a workbook - empty: the first one
-    "! @raising z2ui5_cx_utk_util_error | no such format, the file is not what its format says
+    "! Raises z2ui5_cx_utk_util_error: no such format, the file is not what its format says
     CLASS-METHODS file_read
       IMPORTING
         content       TYPE xstring
         format        TYPE clike
         sheet         TYPE clike OPTIONAL
       RETURNING
-        VALUE(result) TYPE ty_s_grid
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE ty_s_grid.
 
     "! the separator of a CSV text: of `;`, `,` and the tab the one its
     "! first line has most of - `;` when it has none
@@ -225,15 +219,13 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
     "! The fields of a table: every elementary component of its line, or
     "! the ones fields names, in that order - each with its label and the
     "! texts of its data element as aliases.
-    "! @raising z2ui5_cx_utk_util_error | see factory( )
+    "! Raises z2ui5_cx_utk_util_error: see factory( )
     CLASS-METHODS fields_by_tab
       IMPORTING
         tab           TYPE ANY TABLE
         fields        TYPE ty_t_field OPTIONAL
       RETURNING
-        VALUE(result) TYPE ty_t_field
-      RAISING
-        z2ui5_cx_utk_util_error.
+        VALUE(result) TYPE ty_t_field.
 
     "! The column of every field, by the header row: first the column whose
     "! header is the name of the field, then the one whose header is its
@@ -271,16 +263,14 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
     "! @parameter kind       | the kind of a workbook cell (z2ui5_cl_utk_util_xlsx=&gt;cs_kind), whose
     "!                         value has the form get_cells( ) gives it - empty: a text
     "! @parameter date_order | DMY or MDY
-    "! @raising z2ui5_cx_utk_util_error | the text does not fit the field - its text says why
+    "! Raises z2ui5_cx_utk_util_error: the text does not fit the field - its text says why
     CLASS-METHODS cell_to_field
       IMPORTING
         val        TYPE clike
         kind       TYPE clike OPTIONAL
         date_order TYPE clike DEFAULT `DMY`
       CHANGING
-        field      TYPE any
-      RAISING
-        z2ui5_cx_utk_util_error.
+        field      TYPE any.
 
     "! The rows of a file as rows of a table. Every row that has a value in
     "! a mapped column becomes a line: its cells converted with

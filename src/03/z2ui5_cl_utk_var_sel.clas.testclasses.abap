@@ -129,13 +129,13 @@ CLASS ltcl_db DEFINITION FINAL FOR TESTING
     METHODS teardown.
     METHODS cleanup.
 
-    METHODS keys_save_read_delete FOR TESTING RAISING z2ui5_cx_utk_util_error.
-    METHODS key_not_a_layout FOR TESTING RAISING z2ui5_cx_utk_util_error.
-    METHODS run_with_variant FOR TESTING RAISING z2ui5_cx_utk_util_error.
+    METHODS keys_save_read_delete FOR TESTING.
+    METHODS key_not_a_layout FOR TESTING.
+    METHODS run_with_variant FOR TESTING.
     METHODS unknown_variant_raises FOR TESTING.
     METHODS unknown_key_raises FOR TESTING.
     METHODS unknown_class_raises FOR TESTING.
-    METHODS run_with_filter FOR TESTING RAISING z2ui5_cx_utk_util_error.
+    METHODS run_with_filter FOR TESTING.
 
 ENDCLASS.
 
