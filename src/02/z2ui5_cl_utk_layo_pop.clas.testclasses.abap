@@ -2,7 +2,8 @@ CLASS ltcl_width DEFINITION DEFERRED.
 CLASS ltcl_fixed DEFINITION DEFERRED.
 CLASS ltcl_move DEFINITION DEFERRED.
 CLASS ltcl_reset DEFINITION DEFERRED.
-CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed ltcl_move ltcl_reset.
+CLASS ltcl_texts DEFINITION DEFERRED.
+CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed ltcl_move ltcl_reset ltcl_texts.
 
 " the width a user types in the layout popup - check_width_unit( )
 CLASS ltcl_width DEFINITION FINAL FOR TESTING
@@ -602,6 +603,131 @@ CLASS ltcl_reset IMPLEMENTATION.
     cl_abap_unit_assert=>assert_initial( z2ui5_cl_utk_layo_pop=>own_layouts_to_reset(
                                              head    = lt_head
                                              current = ls_current ) ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+
+" the texts of the popup - default_texts( ), texts_by_language( ) and
+" what factory( ) takes
+CLASS ltcl_texts DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+    METHODS english_as_before FOR TESTING.
+    METHODS every_text_filled FOR TESTING.
+    METHODS german FOR TESTING.
+    METHODS empty_is_english FOR TESTING.
+    METHODS factory_layout_texts FOR TESTING.
+    METHODS factory_texts_first FOR TESTING.
+ENDCLASS.
+
+
+CLASS ltcl_texts IMPLEMENTATION.
+
+  METHOD english_as_before.
+
+    DATA ls_texts TYPE z2ui5_cl_utk_layo_pop=>ty_s_texts.
+
+    " the texts the popup had before they could be translated
+    ls_texts = z2ui5_cl_utk_layo_pop=>default_texts( ).
+    cl_abap_unit_assert=>assert_equals( exp = `Edit Layout`
+                                        act = ls_texts-title_edit ).
+    cl_abap_unit_assert=>assert_equals( exp = `Large  - Terminal`
+                                        act = ls_texts-format_l ).
+    cl_abap_unit_assert=>assert_equals( exp = `Data saved.`
+                                        act = ls_texts-msg_saved ).
+    cl_abap_unit_assert=>assert_equals( exp = `Maximum number of columns (12) exceeded`
+                                        act = ls_texts-msg_grid_max ).
+
+  ENDMETHOD.
+
+  METHOD every_text_filled.
+
+    DATA ls_texts TYPE z2ui5_cl_utk_layo_pop=>ty_s_texts.
+    FIELD-SYMBOLS <text> TYPE any.
+
+    ls_texts = z2ui5_cl_utk_layo_pop=>default_texts( ).
+    DO.
+      ASSIGN COMPONENT sy-index OF STRUCTURE ls_texts TO <text>.
+      IF sy-subrc <> 0.
+        EXIT.
+      ENDIF.
+      cl_abap_unit_assert=>assert_not_initial( act = <text>
+                                               msg = |English text { sy-index }| ).
+    ENDDO.
+
+    ls_texts = z2ui5_cl_utk_layo_pop=>texts_by_language( `DE` ).
+    DO.
+      ASSIGN COMPONENT sy-index OF STRUCTURE ls_texts TO <text>.
+      IF sy-subrc <> 0.
+        EXIT.
+      ENDIF.
+      cl_abap_unit_assert=>assert_not_initial( act = <text>
+                                               msg = |German text { sy-index }| ).
+    ENDDO.
+
+  ENDMETHOD.
+
+  METHOD german.
+
+    cl_abap_unit_assert=>assert_equals( exp = `Layout bearbeiten`
+                                        act = z2ui5_cl_utk_layo_pop=>texts_by_language( `D` )-title_edit ).
+    cl_abap_unit_assert=>assert_equals( exp = `Layout bearbeiten`
+                                        act = z2ui5_cl_utk_layo_pop=>texts_by_language( `de` )-title_edit ).
+    cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_layo_pop=>default_texts( )
+                                        act = z2ui5_cl_utk_layo_pop=>texts_by_language( `F` ) ).
+
+  ENDMETHOD.
+
+  METHOD empty_is_english.
+
+    DATA ls_texts TYPE z2ui5_cl_utk_layo_pop=>ty_s_texts.
+
+    ls_texts-ok = `Weiter`.
+    ls_texts = z2ui5_cl_utk_layo_pop=>texts_or_default( ls_texts ).
+
+    cl_abap_unit_assert=>assert_equals( exp = `Weiter`
+                                        act = ls_texts-ok ).
+    cl_abap_unit_assert=>assert_equals( exp = `Close`
+                                        act = ls_texts-close ).
+
+  ENDMETHOD.
+
+  METHOD factory_layout_texts.
+
+    DATA lo_layout TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA lo_popup  TYPE REF TO z2ui5_cl_utk_layo_pop.
+
+    CREATE OBJECT lo_layout.
+    lo_popup = z2ui5_cl_utk_layo_pop=>factory( lo_layout ).
+    cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_layo_pop=>default_texts( )
+                                        act = lo_popup->ms_texts ).
+
+    lo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( `DE` ).
+    lo_popup = z2ui5_cl_utk_layo_pop=>factory( lo_layout ).
+    cl_abap_unit_assert=>assert_equals( exp = `Layout bearbeiten`
+                                        act = lo_popup->ms_texts-title_edit ).
+
+  ENDMETHOD.
+
+  METHOD factory_texts_first.
+
+    DATA lo_layout TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA lo_popup  TYPE REF TO z2ui5_cl_utk_layo_pop.
+    DATA ls_texts  TYPE z2ui5_cl_utk_layo_pop=>ty_s_texts.
+
+    CREATE OBJECT lo_layout.
+    lo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( `DE` ).
+    ls_texts-title_edit = `My Layout`.
+
+    lo_popup = z2ui5_cl_utk_layo_pop=>factory( layout = lo_layout
+                                               texts  = ls_texts ).
+    cl_abap_unit_assert=>assert_equals( exp = `My Layout`
+                                        act = lo_popup->ms_texts-title_edit ).
+    cl_abap_unit_assert=>assert_equals( exp = `Close`
+                                        act = lo_popup->ms_texts-close ).
 
   ENDMETHOD.
 

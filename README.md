@@ -747,6 +747,7 @@ after `factory( )`:
 ```abap
 mo_layout->ms_popup-move  = abap_true.   " move columns by buttons and drag and drop
 mo_layout->ms_popup-reset = abap_true.   " a button Reset on the Edit tab
+mo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( sy-langu ).
 ```
 
 - **Moving columns** - `move` puts two buttons beside the sequence of every
@@ -763,6 +764,13 @@ mo_layout->ms_popup-reset = abap_true.   " a button Reset on the Edit tab
   `z2ui5_cl_utk_layo_manager->default_layout( )`, the shared default (or the
   first shared layout) of the control and handles, or without one the
   columns as the app defines them in `factory( )`.
+- **Texts** - every text of the popup (titles, columns, buttons, messages)
+  is a field of `texts` (`z2ui5_cl_utk_layo_manager=>ty_s_pop_texts`).
+  `z2ui5_cl_utk_layo_pop=>default_texts( )` has the English ones the popup
+  always showed, `texts_by_language( )` the German ones for `D` / `DE`; an
+  app sets its own, and a text it leaves empty is the English one. A popup
+  opened by the app itself takes them in `z2ui5_cl_utk_layo_pop=>factory(
+  texts = ... )` as well.
 - **Widths** - the width of a column takes `rem`, `em`, `px` or `%` as typed
   (`120px`, `25%`); a bare number is `rem` as before.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar

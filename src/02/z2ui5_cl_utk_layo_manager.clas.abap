@@ -398,6 +398,78 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
     DATA mv_alpha_in_browser TYPE abap_bool.
 
     TYPES:
+      "! the texts of the layout popup - z2ui5_cl_utk_layo_pop=&gt;default_texts( )
+      "! has the English ones, texts_by_language( ) the German ones as well; an
+      "! empty text is the English one
+      BEGIN OF ty_s_pop_texts,
+        title_edit           TYPE string,
+        title_select         TYPE string,
+        title_delete         TYPE string,
+        title_subcolumns     TYPE string,
+        title_grid           TYPE string,
+        title_reset          TYPE string,
+        tab_edit             TYPE string,
+        tab_select           TYPE string,
+        tab_delete           TYPE string,
+        col_row              TYPE string,
+        col_visible          TYPE string,
+        col_merge            TYPE string,
+        col_width            TYPE string,
+        col_sequence         TYPE string,
+        col_alt_text         TYPE string,
+        col_ref_field        TYPE string,
+        col_subcolumn        TYPE string,
+        col_grid             TYPE string,
+        col_no_convexit      TYPE string,
+        col_sorting          TYPE string,
+        ascending            TYPE string,
+        descending           TYPE string,
+        layout               TYPE string,
+        description          TYPE string,
+        active               TYPE string,
+        screen_format        TYPE string,
+        is_default           TYPE string,
+        save_options         TYPE string,
+        default_layout       TYPE string,
+        user_specific        TYPE string,
+        screen_size          TYPE string,
+        format_l             TYPE string,
+        format_s             TYPE string,
+        close                TYPE string,
+        ok                   TYPE string,
+        save                 TYPE string,
+        back                 TYPE string,
+        delete               TYPE string,
+        cancel               TYPE string,
+        reset                TYPE string,
+        reset_tooltip        TYPE string,
+        reset_question       TYPE string,
+        move_up              TYPE string,
+        move_down            TYPE string,
+        no_subcolumns        TYPE string,
+        delete_all           TYPE string,
+        add_item             TYPE string,
+        grid_form            TYPE string,
+        label_span           TYPE string,
+        value_span           TYPE string,
+        msg_not_found        TYPE string,
+        msg_none_selected    TYPE string,
+        msg_name_missing     TYPE string,
+        msg_no_auth_shared   TYPE string,
+        msg_no_auth_save     TYPE string,
+        msg_not_saved        TYPE string,
+        msg_saved            TYPE string,
+        msg_not_deleted      TYPE string,
+        msg_shared_no_delete TYPE string,
+        msg_other_user       TYPE string,
+        msg_no_auth_delete   TYPE string,
+        msg_deleted          TYPE string,
+        msg_default_loaded   TYPE string,
+        msg_fixed            TYPE string,
+        msg_grid_max         TYPE string,
+      END OF ty_s_pop_texts.
+
+    TYPES:
       "! what the layout popup (z2ui5_cl_utk_layo_pop) offers beyond its
       "! standard - every option off by default, the popup as it was
       BEGIN OF ty_s_popup,
@@ -409,6 +481,9 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
         "! user's own layout (the one shown and his default ones) and loads
         "! the default layout - see default_layout( )
         reset TYPE abap_bool,
+        "! the texts of the popup - empty: the English ones; e.g.
+        "! z2ui5_cl_utk_layo_pop=&gt;texts_by_language( sy-langu )
+        texts TYPE ty_s_pop_texts,
       END OF ty_s_popup.
 
     "! the options of the layout popup for this layout - set them once after

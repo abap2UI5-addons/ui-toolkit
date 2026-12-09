@@ -94,18 +94,48 @@ DATA t_col          TYPE temp1_bad50ed8a2.
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_ui5_view_builder.
 
+    "! the texts of the popup - see z2ui5_cl_utk_layo_manager=&gt;ty_s_pop_texts
+    TYPES ty_s_texts TYPE z2ui5_cl_utk_layo_manager=>ty_s_pop_texts.
+
     "! @parameter open_layout | abap_true: the popup starts on the Select tab
     "! @parameter delete_layout | abap_true: the popup starts on the Delete
     "!   tab; without either it starts on Edit
+    "! @parameter texts | the texts of the popup - empty: the texts of the
+    "!   layout (ms_popup-texts of z2ui5_cl_utk_layo_manager); an empty text
+    "!   of either is the English one
     CLASS-METHODS factory
       IMPORTING
         !layout       TYPE REF TO z2ui5_cl_utk_layo_manager
-        open_layout   TYPE abap_bool OPTIONAL
-        delete_layout TYPE abap_bool OPTIONAL
+        open_layout   TYPE abap_bool  OPTIONAL
+        delete_layout TYPE abap_bool  OPTIONAL
+        texts         TYPE ty_s_texts OPTIONAL
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_layo_pop.
 
+    "! the English texts of the popup
+    CLASS-METHODS default_texts
+      RETURNING
+        VALUE(result) TYPE ty_s_texts.
+
+    "! the texts of the popup in a language - German for `D` and `DE` (case
+    "! does not matter), English for any other
+    "! @parameter langu | the language, sy-langu (`D`) or its ISO code (`DE`)
+    CLASS-METHODS texts_by_language
+      IMPORTING
+        langu         TYPE clike DEFAULT sy-langu
+      RETURNING
+        VALUE(result) TYPE ty_s_texts.
+
+    "! the texts given, an empty one the English one
+    CLASS-METHODS texts_or_default
+      IMPORTING
+        texts         TYPE ty_s_texts
+      RETURNING
+        VALUE(result) TYPE ty_s_texts.
+
   PROTECTED SECTION.
+    "! the texts the popup shows - texts_or_default( ) of factory( )
+    DATA ms_texts       TYPE ty_s_texts.
     DATA mt_controls    TYPE z2ui5_cl_utk_layo_manager=>ty_t_controls.
     DATA mv_open        TYPE abap_bool.
     DATA mv_delete      TYPE abap_bool.
@@ -306,10 +336,10 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
       CLEAR temp1.
 
       temp2-sorting = 'ASCENDING'.
-      temp2-descr = 'Ascending'.
+      temp2-descr = ms_texts-ascending.
       INSERT temp2 INTO TABLE temp1.
       temp2-sorting = 'DESCENDING'.
-      temp2-descr = 'Descending'.
+      temp2-descr = ms_texts-descending.
       INSERT temp2 INTO TABLE temp1.
       temp2-sorting = ``.
       temp2-descr = ``.
@@ -353,7 +383,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
 
     dialog = popup->ele( `Dialog`
-                       )->a( n = `title` v = `Edit Layout`
+                       )->a( n = `title` t = ms_texts-title_edit
                        )->a( n = `contentWidth` v = `80%`
                        )->a( n = `contentHeight` v = `80%`
                        )->a( n = `afterClose` v = client->_event( 'CLOSE' ) ).
@@ -446,67 +476,67 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                           )->a( n = `width` v = `15%`
                           )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Row` ).
+              )->a( n = `text` t = ms_texts-col_row ).
         WHEN 'VISIBLE'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Visible` ).
+              )->a( n = `text` t = ms_texts-col_visible ).
         WHEN 'MERGE'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Merge` ).
+              )->a( n = `text` t = ms_texts-col_merge ).
         WHEN 'WIDTH'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Width in rem, px or %` ).
+              )->a( n = `text` t = ms_texts-col_width ).
         WHEN 'SEQUENCE'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Sequence` ).
+              )->a( n = `text` t = ms_texts-col_sequence ).
         WHEN 'ALTERNATIVE_TEXT'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Alternative Text` ).
+              )->a( n = `text` t = ms_texts-col_alt_text ).
         WHEN 'REFERENCE_FIELD'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Reference Field` ).
+              )->a( n = `text` t = ms_texts-col_ref_field ).
         WHEN 'SUBCOLUMN'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `15%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Subcolumn` ).
+              )->a( n = `text` t = ms_texts-col_subcolumn ).
         WHEN 'GRID_LAYOUT'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `5%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Layout` ).
+              )->a( n = `text` t = ms_texts-col_grid ).
         WHEN 'NO_CONVEXIT'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `No Conversion Exit` ).
+              )->a( n = `text` t = ms_texts-col_no_convexit ).
         WHEN 'SORTING'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Sorting` ).
+              )->a( n = `text` t = ms_texts-col_sorting ).
       ENDCASE.
 
     ENDLOOP.
@@ -586,14 +616,14 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                 )->a( n = `enabled` v = `{= !${FIXED} }`
                 )->tag( `Button`
                 )->a( n = `icon` v = `sap-icon://navigation-up-arrow`
-                )->a( n = `tooltip` v = `Move up`
+                )->a( n = `tooltip` t = ms_texts-move_up
                 )->a( n = `type` v = `Transparent`
                 )->a( n = `enabled` v = `{= !${FIXED} }`
                 )->a( n = `press` v = client->_event( val = 'COLUMN_UP'
                                                       arg = `${FNAME}` )
                 )->tag( `Button`
                 )->a( n = `icon` v = `sap-icon://navigation-down-arrow`
-                )->a( n = `tooltip` v = `Move down`
+                )->a( n = `tooltip` t = ms_texts-move_down
                 )->a( n = `type` v = `Transparent`
                 )->a( n = `enabled` v = `{= !${FIXED} }`
                 )->a( n = `press` v = client->_event( val = 'COLUMN_DOWN'
@@ -650,21 +680,21 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     buttons = dialog->ele( `buttons` ).
     IF mo_layout->ms_popup-reset = abap_true.
       buttons->tag( `Button`
-          )->a( n = `text` v = `Reset`
+          )->a( n = `text` t = ms_texts-reset
           )->a( n = `icon` v = `sap-icon://reset`
-          )->a( n = `tooltip` v = `Delete your own layout and load the default layout`
+          )->a( n = `tooltip` t = ms_texts-reset_tooltip
           )->a( n = `press` v = client->_event( 'EDIT_RESET' ) ).
     ENDIF.
     buttons->tag( `Button`
-        )->a( n = `text` v = `Close`
+        )->a( n = `text` t = ms_texts-close
         )->a( n = `icon` v = `sap-icon://sys-cancel-2`
         )->a( n = `press` v = client->_event( 'CLOSE' )
         )->tag( `Button`
-        )->a( n = `text` v = `OK`
+        )->a( n = `text` t = ms_texts-ok
         )->a( n = `icon` v = `sap-icon://accept`
         )->a( n = `press` v = client->_event( 'EDIT_OKAY' )
         )->tag( `Button`
-        )->a( n = `text` v = `Save`
+        )->a( n = `text` t = ms_texts-save
         )->a( n = `press` v = client->_event( 'EDIT_SAVE' )
         )->a( n = `icon` v = `sap-icon://save`
         )->a( n = `type` v = `Emphasized` ).
@@ -743,11 +773,11 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
             " a row is selected, but the list does not offer it (any more):
             " deleted meanwhile in another session - or a GUID the browser
             " made up. The list again, as it is now
-            client->message_toast_display( 'Layout no longer exists.' ).
+            client->message_toast_display( ms_texts-msg_not_found ).
             get_layouts( ).
             render_open( ).
           ELSE.
-            client->message_toast_display( 'No layout selected.' ).
+            client->message_toast_display( ms_texts-msg_none_selected ).
           ENDIF.
           RETURN.
         ENDIF.
@@ -873,6 +903,181 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
     result->mo_layout->ms_layout_tmp = result->mo_layout->ms_layout.
 
+    IF texts IS NOT INITIAL.
+      result->ms_texts = texts_or_default( texts ).
+    ELSE.
+      result->ms_texts = texts_or_default( layout->ms_popup-texts ).
+    ENDIF.
+
+  ENDMETHOD.
+
+  METHOD default_texts.
+
+    result-title_edit           = `Edit Layout`.
+    result-title_select         = `Select Layout`.
+    result-title_delete         = `Delete Layout`.
+    result-title_subcolumns     = `Define Subcolumns`.
+    result-title_grid           = `Grid Layout`.
+    result-title_reset          = `Reset Layout`.
+    result-tab_edit             = `Edit`.
+    result-tab_select           = `Select`.
+    result-tab_delete           = `Delete`.
+    result-col_row              = `Row`.
+    result-col_visible          = `Visible`.
+    result-col_merge            = `Merge`.
+    result-col_width            = `Width in rem, px or %`.
+    result-col_sequence         = `Sequence`.
+    result-col_alt_text         = `Alternative Text`.
+    result-col_ref_field        = `Reference Field`.
+    result-col_subcolumn        = `Subcolumn`.
+    result-col_grid             = `Layout`.
+    result-col_no_convexit      = `No Conversion Exit`.
+    result-col_sorting          = `Sorting`.
+    result-ascending            = `Ascending`.
+    result-descending           = `Descending`.
+    result-layout               = `Layout`.
+    result-description          = `Description`.
+    result-active               = `Active`.
+    result-screen_format        = `Screen Format`.
+    result-is_default           = `Default`.
+    result-save_options         = `Save Options`.
+    result-default_layout       = `Default Layout`.
+    result-user_specific        = `User specific`.
+    result-screen_size          = `Screen Size`.
+    result-format_l             = `Large  - Terminal`.
+    result-format_s             = `Small - Handheld`.
+    result-close                = `Close`.
+    result-ok                   = `OK`.
+    result-save                 = `Save`.
+    result-back                 = `Back`.
+    result-delete               = `Delete`.
+    result-cancel               = `Cancel`.
+    result-reset                = `Reset`.
+    result-reset_tooltip        = `Delete your own layout and load the default layout`.
+    result-reset_question       = `Your own layout is deleted and the default layout is loaded.`.
+    result-move_up              = `Move up`.
+    result-move_down            = `Move down`.
+    result-no_subcolumns        = `No subcolumns defined`.
+    result-delete_all           = `Delete All`.
+    result-add_item             = `Add Item`.
+    result-grid_form            = `Define Label and Value Span`.
+    result-label_span           = `Label Span`.
+    result-value_span           = `Value Span`.
+    result-msg_not_found        = `Layout no longer exists.`.
+    result-msg_none_selected    = `No layout selected.`.
+    result-msg_name_missing     = `Layout name missing.`.
+    result-msg_no_auth_shared   = `You are not authorized to save a layout for all users - save it as user specific.`.
+    result-msg_no_auth_save     = `You are not authorized to save this layout.`.
+    result-msg_not_saved        = `Layout could not be saved.`.
+    result-msg_saved            = `Data saved.`.
+    result-msg_not_deleted      = `Layout could not be deleted.`.
+    result-msg_shared_no_delete = `A shared layout is used by every user and cannot be deleted here.`.
+    result-msg_other_user       = `Only the user who saved this layout can delete it.`.
+    result-msg_no_auth_delete   = `You are not authorized to delete this layout.`.
+    result-msg_deleted          = `Layout deleted.`.
+    result-msg_default_loaded   = `Default layout loaded.`.
+    result-msg_fixed            = `A fixed column keeps its place.`.
+    result-msg_grid_max         = `Maximum number of columns (12) exceeded`.
+
+  ENDMETHOD.
+
+  METHOD texts_by_language.
+
+    DATA lv_langu TYPE string.
+
+    lv_langu = to_upper( condense( langu ) ).
+    IF lv_langu <> `D` AND lv_langu <> `DE`.
+      result = default_texts( ).
+      RETURN.
+    ENDIF.
+
+    result-title_edit           = `Layout bearbeiten`.
+    result-title_select         = `Layout auswählen`.
+    result-title_delete         = `Layout löschen`.
+    result-title_subcolumns     = `Unterspalten festlegen`.
+    result-title_grid           = `Rasterlayout`.
+    result-title_reset          = `Layout zurücksetzen`.
+    result-tab_edit             = `Bearbeiten`.
+    result-tab_select           = `Auswählen`.
+    result-tab_delete           = `Löschen`.
+    result-col_row              = `Zeile`.
+    result-col_visible          = `Sichtbar`.
+    result-col_merge            = `Zusammenfassen`.
+    result-col_width            = `Breite in rem, px oder %`.
+    result-col_sequence         = `Reihenfolge`.
+    result-col_alt_text         = `Alternativer Text`.
+    result-col_ref_field        = `Referenzfeld`.
+    result-col_subcolumn        = `Unterspalte`.
+    result-col_grid             = `Layout`.
+    result-col_no_convexit      = `Ohne Konvertierungsexit`.
+    result-col_sorting          = `Sortierung`.
+    result-ascending            = `Aufsteigend`.
+    result-descending           = `Absteigend`.
+    result-layout               = `Layout`.
+    result-description          = `Beschreibung`.
+    result-active               = `Aktiv`.
+    result-screen_format        = `Bildschirmformat`.
+    result-is_default           = `Standard`.
+    result-save_options         = `Sicherungsoptionen`.
+    result-default_layout       = `Standardlayout`.
+    result-user_specific        = `Benutzerspezifisch`.
+    result-screen_size          = `Bildschirmgröße`.
+    result-format_l             = `Groß - Terminal`.
+    result-format_s             = `Klein - Handgerät`.
+    result-close                = `Schließen`.
+    result-ok                   = `OK`.
+    result-save                 = `Sichern`.
+    result-back                 = `Zurück`.
+    result-delete               = `Löschen`.
+    result-cancel               = `Abbrechen`.
+    result-reset                = `Zurücksetzen`.
+    result-reset_tooltip        = `Eigenes Layout löschen und das Standardlayout laden`.
+    result-reset_question       = `Ihr eigenes Layout wird gelöscht und das Standardlayout geladen.`.
+    result-move_up              = `Nach oben`.
+    result-move_down            = `Nach unten`.
+    result-no_subcolumns        = `Keine Unterspalten festgelegt`.
+    result-delete_all           = `Alle löschen`.
+    result-add_item             = `Hinzufügen`.
+    result-grid_form            = `Spannen von Bezeichnung und Wert festlegen`.
+    result-label_span           = `Spanne Bezeichnung`.
+    result-value_span           = `Spanne Wert`.
+    result-msg_not_found        = `Das Layout existiert nicht mehr.`.
+    result-msg_none_selected    = `Kein Layout ausgewählt.`.
+    result-msg_name_missing     = `Der Name des Layouts fehlt.`.
+    result-msg_no_auth_shared   = `Sie dürfen kein Layout für alle Benutzer sichern - sichern Sie es benutzerspezifisch.`.
+    result-msg_no_auth_save     = `Sie dürfen dieses Layout nicht sichern.`.
+    result-msg_not_saved        = `Das Layout konnte nicht gesichert werden.`.
+    result-msg_saved            = `Daten gesichert.`.
+    result-msg_not_deleted      = `Das Layout konnte nicht gelöscht werden.`.
+    result-msg_shared_no_delete = `Ein gemeinsames Layout nutzen alle Benutzer, es kann hier nicht gelöscht werden.`.
+    result-msg_other_user       = `Nur der Benutzer, der dieses Layout gesichert hat, kann es löschen.`.
+    result-msg_no_auth_delete   = `Sie dürfen dieses Layout nicht löschen.`.
+    result-msg_deleted          = `Layout gelöscht.`.
+    result-msg_default_loaded   = `Standardlayout geladen.`.
+    result-msg_fixed            = `Eine feste Spalte bleibt an ihrem Platz.`.
+    result-msg_grid_max         = `Höchstzahl der Spalten (12) überschritten`.
+
+  ENDMETHOD.
+
+  METHOD texts_or_default.
+
+    FIELD-SYMBOLS <text>    TYPE any.
+    FIELD-SYMBOLS <default> TYPE any.
+    DATA ls_default TYPE ty_s_texts.
+
+    result = texts.
+    ls_default = default_texts( ).
+    DO.
+      ASSIGN COMPONENT sy-index OF STRUCTURE result TO <text>.
+      IF sy-subrc <> 0.
+        EXIT.
+      ENDIF.
+      ASSIGN COMPONENT sy-index OF STRUCTURE ls_default TO <default>.
+      IF <text> IS INITIAL.
+        <text> = <default>.
+      ENDIF.
+    ENDDO.
+
   ENDMETHOD.
 
   METHOD render_layout_function.
@@ -903,14 +1108,14 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
 
     dialog = popup->ele( `Dialog`
-        )->a( n = `title`        v = `Save`
+        )->a( n = `title`        t = ms_texts-save
         )->a( n = `contentWidth` v = `80%`
         )->a( n = `afterClose`   v = client->_event( 'SAVE_CLOSE' ) ).
 
 
     form = dialog->ele( `content`
         )->ele( n = `SimpleForm` ns = `form`
-            )->a( n = `title`                   v = `Layout`
+            )->a( n = `title`                   t = ms_texts-layout
             )->a( n = `emptySpanL`              v = `0`
             )->a( n = `emptySpanM`              v = `0`
             )->a( n = `emptySpanS`              v = `0`
@@ -931,54 +1136,54 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     form->ele( n = `content` ns = `form`
         )->ele( `Toolbar`
             )->tag( `Title`
-                )->a( n = `text` v = `Layout`
+                )->a( n = `text` t = ms_texts-layout
 
         )->end(
         )->tag( `Label`
-            )->a( n = `text` v = `Layout`
+            )->a( n = `text` t = ms_texts-layout
         )->tag( `Input`
             )->a( n = `maxLength` v = `40`
             )->a( n = `value`     v = client->_bind( mv_layout )
         )->tag( `Label`
-            )->a( n = `text` v = `Description`
+            )->a( n = `text` t = ms_texts-description
         )->tag( `Input`
             )->a( n = `value` v = client->_bind( mv_descr )
         )->ele( `Toolbar`
             )->tag( `Title`
-                )->a( n = `text` v = `Save Options`
+                )->a( n = `text` t = ms_texts-save_options
 
         )->end(
         )->tag( `Label`
-            )->a( n = `text` v = `Default Layout`
+            )->a( n = `text` t = ms_texts-default_layout
         )->tag( `Switch`
             )->a( n = `type`  v = `AcceptReject`
             )->a( n = `state` v = client->_bind( mv_def )
         )->tag( `Label`
-            )->a( n = `text` v = `User specific`
+            )->a( n = `text` t = ms_texts-user_specific
         )->tag( `Switch`
             )->a( n = `type`  v = `AcceptReject`
             )->a( n = `state` v = client->_bind( mv_usr )
         )->tag( `Label`
-            )->a( n = `text` v = `Screen Size`
+            )->a( n = `text` t = ms_texts-screen_size
         )->ele( `ComboBox`
             )->a( n = `selectedKey` v = client->_bind( mv_format )
 
             )->tag( n = `Item` ns = `core`
                 )->a( n = `key`  v = z2ui5_cl_utk_layo_manager=>screen_format_l
-                )->a( n = `text` v = `Large  - Terminal`
+                )->a( n = `text` t = ms_texts-format_l
             )->tag( n = `Item` ns = `core`
                 )->a( n = `key`  v = z2ui5_cl_utk_layo_manager=>screen_format_s
-                )->a( n = `text` v = `Small - Handheld` ).
+                )->a( n = `text` t = ms_texts-format_s ).
 
     dialog->ele( `buttons`
 
         )->tag( `Button`
             )->a( n = `press` v = client->_event( 'SAVE_CLOSE' )
-            )->a( n = `text`  v = `Back`
+            )->a( n = `text`  t = ms_texts-back
             )->a( n = `icon`  v = `sap-icon://nav-back`
         )->tag( `Button`
             )->a( n = `press` v = client->_event( 'SAVE_SAVE' )
-            )->a( n = `text`  v = `Save`
+            )->a( n = `text`  t = ms_texts-save
             )->a( n = `icon`  v = `sap-icon://save`
             )->a( n = `type`  v = `Accept` ).
 
@@ -1015,7 +1220,7 @@ DATA END OF head_db.
         DATA temp19 LIKE sy-subrc.
 
     IF mv_layout IS INITIAL.
-      client->message_toast_display( 'Layout name missing.' ).
+      client->message_toast_display( ms_texts-msg_name_missing ).
       RETURN.
     ENDIF.
 
@@ -1062,9 +1267,9 @@ DATA END OF head_db.
     IF z2ui5_cl_utk_layo_auth=>check( action = action
                                   head   = head ) = abap_false.
       IF head-uname IS INITIAL.
-        client->message_toast_display( 'You are not authorized to save a layout for all users - save it as user specific.' ).
+        client->message_toast_display( ms_texts-msg_no_auth_shared ).
       ELSE.
-        client->message_toast_display( 'You are not authorized to save this layout.' ).
+        client->message_toast_display( ms_texts-msg_no_auth_save ).
       ENDIF.
       RETURN.
     ENDIF.
@@ -1166,7 +1371,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
         z2ui5_cl_utk_layo_db=>demote_defaults( head ).
       CATCH z2ui5_cx_utk_util_error.
         ROLLBACK WORK.
-        client->message_toast_display( 'Layout could not be saved.' ).
+        client->message_toast_display( ms_texts-msg_not_saved ).
         RETURN.
     ENDTRY.
 
@@ -1183,7 +1388,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     result = abap_true.
 
-    client->message_toast_display( 'Data saved.' ).
+    client->message_toast_display( ms_texts-msg_saved ).
 
   ENDMETHOD.
 
@@ -1204,17 +1409,17 @@ MOVE-CORRESPONDING r_layout->* TO position.
     bar->ele( `items`
         )->ele( `IconTabFilter`
         )->a( n = `key` v = `EDIT`
-        )->a( n = `text` v = `Edit`
+        )->a( n = `text` t = ms_texts-tab_edit
         )->a( n = `icon` v = `sap-icon://edit`
         )->end(
         )->ele( `IconTabFilter`
         )->a( n = `key` v = `SELECT`
-        )->a( n = `text` v = `Select`
+        )->a( n = `text` t = ms_texts-tab_select
         )->a( n = `icon` v = `sap-icon://open-folder`
         )->end(
         )->ele( `IconTabFilter`
         )->a( n = `key` v = `DELETE`
-        )->a( n = `text` v = `Delete`
+        )->a( n = `text` t = ms_texts-tab_delete
         )->a( n = `icon` v = `sap-icon://delete` ).
 
     " The screen content lives in the bar-level content aggregation and is
@@ -1235,7 +1440,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
 
     dialog = popup->ele( `Dialog`
-                       )->a( n = `title` v = `Delete Layout`
+                       )->a( n = `title` t = ms_texts-title_delete
                        )->a( n = `contentWidth` v = `80%`
                        )->a( n = `contentHeight` v = `80%`
                        )->a( n = `afterClose` v = client->_event( 'CLOSE' ) ).
@@ -1250,15 +1455,15 @@ MOVE-CORRESPONDING r_layout->* TO position.
         )->ele( `columns`
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Layout`
+        )->a( n = `text` t = ms_texts-layout
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Description`
+        )->a( n = `text` t = ms_texts-description
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Active`
+        )->a( n = `text` t = ms_texts-active
         )->end(
         )->end(
         )->ele( `items`
@@ -1274,11 +1479,11 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     dialog->ele( `buttons`
         )->tag( `Button`
-        )->a( n = `text` v = `Close`
+        )->a( n = `text` t = ms_texts-close
         )->a( n = `icon` v = `sap-icon://sys-cancel-2`
         )->a( n = `press` v = client->_event( 'CLOSE' )
         )->tag( `Button`
-        )->a( n = `text` v = `Delete`
+        )->a( n = `text` t = ms_texts-delete
         )->a( n = `icon` v = `sap-icon://delete`
         )->a( n = `press` v = client->_event( 'DELETE_SELECT' )
         )->a( n = `type` v = `Reject` ).
@@ -1299,7 +1504,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
 
     dialog = popup->ele( `Dialog`
-                       )->a( n = `title` v = `Select Layout`
+                       )->a( n = `title` t = ms_texts-title_select
                        )->a( n = `contentWidth` v = `80%`
                        )->a( n = `contentHeight` v = `80%`
                        )->a( n = `afterClose` v = client->_event( 'CLOSE' ) ).
@@ -1314,23 +1519,23 @@ MOVE-CORRESPONDING r_layout->* TO position.
         )->ele( `columns`
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Layout`
+        )->a( n = `text` t = ms_texts-layout
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Active`
+        )->a( n = `text` t = ms_texts-active
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Description`
+        )->a( n = `text` t = ms_texts-description
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Screen Format`
+        )->a( n = `text` t = ms_texts-screen_format
         )->end(
         )->ele( `Column`
         )->tag( `Text`
-        )->a( n = `text` v = `Default`
+        )->a( n = `text` t = ms_texts-is_default
         )->end(
         )->end(
         )->ele( `items`
@@ -1350,11 +1555,11 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     dialog->ele( `buttons`
         )->tag( `Button`
-        )->a( n = `text` v = `Close`
+        )->a( n = `text` t = ms_texts-close
         )->a( n = `icon` v = `sap-icon://sys-cancel-2`
         )->a( n = `press` v = client->_event( 'CLOSE' )
         )->tag( `Button`
-        )->a( n = `text` v = `OK`
+        )->a( n = `text` t = ms_texts-ok
         )->a( n = `icon` v = `sap-icon://accept`
         )->a( n = `press` v = client->_event( 'OPEN_SELECT' )
         )->a( n = `type` v = `Emphasized` ).
@@ -1419,7 +1624,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
     " deleted meanwhile (another session): keep the current layout
     IF mo_layout->ms_layout-s_head IS INITIAL.
       mo_layout = lo_previous.
-      client->message_toast_display( 'Layout no longer exists.' ).
+      client->message_toast_display( ms_texts-msg_not_found ).
       RETURN.
     ENDIF.
     result = abap_true.
@@ -1539,7 +1744,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     " Nothing selected - guid initial would delete unrelated blank-guid rows.
     IF head-guid IS INITIAL.
-      client->message_toast_display( 'No layout selected.' ).
+      client->message_toast_display( ms_texts-msg_none_selected ).
       RETURN.
     ENDIF.
 
@@ -1552,18 +1757,18 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     head_db = z2ui5_cl_utk_layo_db=>read( head-guid ).
     IF head_db IS INITIAL OR head_db-control = z2ui5_cl_utk_layo_db=>cv_control_variant.
-      client->message_toast_display( 'Layout could not be deleted.' ).
+      client->message_toast_display( ms_texts-msg_not_deleted ).
       RETURN.
     ENDIF.
 
     IF z2ui5_cl_utk_layo_auth=>check( action = z2ui5_if_utk_layo_auth=>cs_action-delete
                                   head   = head_db ) = abap_false.
       IF head_db-uname IS INITIAL.
-        client->message_toast_display( 'A shared layout is used by every user and cannot be deleted here.' ).
+        client->message_toast_display( ms_texts-msg_shared_no_delete ).
       ELSEIF head_db-uname <> sy-uname.
-        client->message_toast_display( 'Only the user who saved this layout can delete it.' ).
+        client->message_toast_display( ms_texts-msg_other_user ).
       ELSE.
-        client->message_toast_display( 'You are not authorized to delete this layout.' ).
+        client->message_toast_display( ms_texts-msg_no_auth_delete ).
       ENDIF.
       RETURN.
     ENDIF.
@@ -1575,7 +1780,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
     result = abap_true.
 
-    client->message_toast_display( 'Layout deleted.' ).
+    client->message_toast_display( ms_texts-msg_deleted ).
 
   ENDMETHOD.
 
@@ -1740,22 +1945,22 @@ MOVE-CORRESPONDING r_layout->* TO position.
             )->a( n = `xmlns:core` v = `sap.ui.core` ).
 
     dialog = popup->ele( `Dialog`
-        )->a( n = `title`      v = `Reset Layout`
+        )->a( n = `title`      t = ms_texts-title_reset
         )->a( n = `type`       v = `Message`
         )->a( n = `state`      v = `Warning`
         )->a( n = `afterClose` v = client->_event( 'RESET_CANCEL' ) ).
 
     dialog->ele( `content`
         )->tag( `Text`
-            )->a( n = `text` v = `Your own layout is deleted and the default layout is loaded.` ).
+            )->a( n = `text` t = ms_texts-reset_question ).
 
     dialog->ele( `buttons`
         )->tag( `Button`
             )->a( n = `press` v = client->_event( 'RESET_CANCEL' )
-            )->a( n = `text`  v = `Cancel`
+            )->a( n = `text`  t = ms_texts-cancel
         )->tag( `Button`
             )->a( n = `press` v = client->_event( 'RESET_CONFIRM' )
-            )->a( n = `text`  v = `Reset`
+            )->a( n = `text`  t = ms_texts-reset
             )->a( n = `icon`  v = `sap-icon://reset`
             )->a( n = `type`  v = `Emphasized` ).
 
@@ -1778,7 +1983,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
       head_db = z2ui5_cl_utk_layo_db=>read( ls_own-guid ).
       IF z2ui5_cl_utk_layo_auth=>check( action = z2ui5_if_utk_layo_auth=>cs_action-delete
                                         head   = head_db ) = abap_false.
-        client->message_toast_display( 'You are not authorized to delete this layout.' ).
+        client->message_toast_display( ms_texts-msg_no_auth_delete ).
         RETURN.
       ENDIF.
     ENDLOOP.
@@ -1795,14 +2000,14 @@ MOVE-CORRESPONDING r_layout->* TO position.
     IF lo_default IS NOT BOUND.
       " deleted, but nothing to load in its place - the layout shown stays
       " until the app starts again
-      client->message_toast_display( 'Layout deleted.' ).
+      client->message_toast_display( ms_texts-msg_deleted ).
       RETURN.
     ENDIF.
 
     mo_layout = lo_default.
     result = abap_true.
 
-    client->message_toast_display( 'Default layout loaded.' ).
+    client->message_toast_display( ms_texts-msg_default_loaded ).
 
   ENDMETHOD.
 
@@ -1953,7 +2158,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
                       target = lv_target
                       after  = lv_after
                       layout = lt_free ) <> lt_free.
-        client->message_toast_display( `A fixed column keeps its place.` ).
+        client->message_toast_display( ms_texts-msg_fixed ).
       ENDIF.
       RETURN.
     ENDIF.
@@ -1976,7 +2181,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
     lo_popup = lo_popup->ele( `Dialog`
                    )->a( n = `afterClose` v = client->_event( 'SUBCOLUMN_CANCEL' )
                    )->a( n = `contentWidth` v = `50%`
-                   )->a( n = `title` v = `Define Subcolumns` ).
+                   )->a( n = `title` t = ms_texts-title_subcolumns ).
 
 
     vbox = lo_popup->ele( `VBox`
@@ -1984,7 +2189,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
 
 
     item = vbox->ele( `List`
-                     )->a( n = `noDataText` v = `No subcolumns defined`
+                     )->a( n = `noDataText` t = ms_texts-no_subcolumns
                      )->a( n = `items` v = client->_bind( mo_layout->mt_sub_cols )
                      )->a( n = `selectionChange` v = client->_event( 'SELCHANGE' )
                      )->ele( `CustomListItem` ).
@@ -1998,26 +2203,26 @@ MOVE-CORRESPONDING r_layout->* TO position.
         )->end(
         )->tag( `Button`
         )->a( n = `icon` v = `sap-icon://decline`
-        )->a( n = `tooltip` v = `Delete`
+        )->a( n = `tooltip` t = ms_texts-delete
         )->a( n = `type` v = `Transparent`
         )->a( n = `press` v = client->_event( val = `SUBCOLUMN_DELETE`
                                                 arg = `${KEY}` ) ).
 
     lo_popup->ele( `buttons`
         )->tag( `Button`
-        )->a( n = `text` v = `Delete All`
+        )->a( n = `text` t = ms_texts-delete_all
         )->a( n = `icon` v = `sap-icon://delete`
         )->a( n = `type` v = `Transparent`
         )->a( n = `press` v = client->_event( val = `SUBCOLUMN_DELETE_ALL` )
         )->tag( `Button`
-        )->a( n = `text` v = `Add Item`
+        )->a( n = `text` t = ms_texts-add_item
         )->a( n = `icon` v = `sap-icon://add`
         )->a( n = `press` v = client->_event( val = `SUBCOLUMN_ADD` )
         )->tag( `Button`
-        )->a( n = `text` v = `Cancel`
+        )->a( n = `text` t = ms_texts-cancel
         )->a( n = `press` v = client->_event( 'SUBCOLUMN_CANCEL' )
         )->tag( `Button`
-        )->a( n = `text` v = `OK`
+        )->a( n = `text` t = ms_texts-ok
         )->a( n = `press` v = client->_event( 'SUBCOLUMN_CONFIRM' )
         )->a( n = `type` v = `Emphasized` ).
 
@@ -2325,7 +2530,7 @@ GET REFERENCE OF <temp35> INTO layout.
 
       result = abap_true.
 
-      client->message_toast_display( 'Maximum number of columns (12) exceeded' ).
+      client->message_toast_display( ms_texts-msg_grid_max ).
 
     ENDIF.
 
@@ -2375,52 +2580,52 @@ GET REFERENCE OF <temp35> INTO layout.
     lo_popup = lo_popup->ele( `Dialog`
                    )->a( n = `afterClose` v = client->_event( 'GRIDLAYOUT_CANCEL' )
                    )->a( n = `contentWidth` v = `140px`
-                   )->a( n = `title` v = `Grid Layout` ).
+                   )->a( n = `title` t = ms_texts-title_grid ).
 
 
     form = lo_popup->ele( n = `SimpleForm` ns = `form`
                      )->a( n = `editable` b = abap_true
-                     )->a( n = `title` v = `Define Label and Value Span`
+                     )->a( n = `title` t = ms_texts-grid_form
                      )->ele( n = `content` ns = `form` ).
 
     render_grid_span( form  = form
                       label = `XL`
                       bind  = client->_bind( mv_xl_label )
-                      text  = `Label Span` ).
+                      text  = ms_texts-label_span ).
     render_grid_span( form = form
                       bind = client->_bind( mv_xl_value )
-                      text = `Value Span` ).
+                      text = ms_texts-value_span ).
 
     render_grid_span( form  = form
                       label = `L`
                       bind  = client->_bind( mv_l_label )
-                      text  = `Label Span` ).
+                      text  = ms_texts-label_span ).
     render_grid_span( form = form
                       bind = client->_bind( mv_l_value )
-                      text = `Value Span` ).
+                      text = ms_texts-value_span ).
 
     render_grid_span( form  = form
                       label = `M`
                       bind  = client->_bind( mv_m_label )
-                      text  = `Label Span` ).
+                      text  = ms_texts-label_span ).
     render_grid_span( form = form
                       bind = client->_bind( mv_m_value )
-                      text = `Value Span` ).
+                      text = ms_texts-value_span ).
 
     render_grid_span( form  = form
                       label = `S`
                       bind  = client->_bind( mv_s_label )
-                      text  = `Label Span` ).
+                      text  = ms_texts-label_span ).
     render_grid_span( form = form
                       bind = client->_bind( mv_s_value )
-                      text = `Value Span` ).
+                      text = ms_texts-value_span ).
 
     lo_popup->ele( `buttons`
         )->tag( `Button`
-        )->a( n = `text` v = `Cancel`
+        )->a( n = `text` t = ms_texts-cancel
         )->a( n = `press` v = client->_event( 'GRIDLAYOUT_CANCEL' )
         )->tag( `Button`
-        )->a( n = `text` v = `OK`
+        )->a( n = `text` t = ms_texts-ok
         )->a( n = `press` v = client->_event( 'GRIDLAYOUT_CONFIRM' )
         )->a( n = `type` v = `Emphasized` ).
 
@@ -2441,7 +2646,7 @@ GET REFERENCE OF <temp35> INTO layout.
         )->a( n = `items` v = client->_bind( t_col )
         )->tag( n = `Item` ns = `core`
         )->a( n = `key` v = `{COL}`
-        )->a( n = `text` v = |\{COL\} { text }| ).
+        )->a( n = `text` v = |\{COL\} { z2ui5_cl_ui5_view_builder=>escape_literal( text ) }| ).
 
   ENDMETHOD.
 
