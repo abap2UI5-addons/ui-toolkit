@@ -30,8 +30,8 @@ CLASS z2ui5_cl_utk_layo_db DEFINITION PUBLIC FINAL CREATE PRIVATE.
 
     TYPES ty_s_head     TYPE z2ui5_utk1.
     TYPES ty_t_head     TYPE STANDARD TABLE OF z2ui5_utk1 WITH DEFAULT KEY.
-    "! a column of a layout - a line of DATA of a layout row
     TYPES:
+      "! a column of a layout - a line of DATA of a layout row
       BEGIN OF ty_s_position,
         mandt            TYPE c LENGTH 3,
         guid             TYPE c LENGTH 32,
@@ -63,8 +63,8 @@ CLASS z2ui5_cl_utk_layo_db DEFINITION PUBLIC FINAL CREATE PRIVATE.
       END OF ty_s_position.
     TYPES ty_t_position TYPE STANDARD TABLE OF ty_s_position WITH DEFAULT KEY.
 
-    "! a selection variant - its head and its values, serialized, in DATA
     TYPES:
+      "! a selection variant - its head and its values, serialized, in DATA
       BEGIN OF ty_s_variant,
         mandt      TYPE c LENGTH 3,
         uuid       TYPE c LENGTH 32,

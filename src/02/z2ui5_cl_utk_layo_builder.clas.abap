@@ -47,10 +47,10 @@ CLASS z2ui5_cl_utk_layo_builder DEFINITION
       "! structure type. rollname is a pattern (CP, e.g. `ZMY_S_ICON` or
       "! `ZMY_*_SWITCH`), control one of cs_cell_control. The entries an app
       "! passes come first, in their order; behind them the built-in ones, by
-      "! the end of the type name: `*_CELL_<kind>` - the types ty_s_cell_*
+      "! the end of the type name: `*_CELL_KIND` - the types ty_s_cell_*
       "! of this class, or an app's own type of such a name - and
-      "! `*_UTK_S_<kind>` (a structure of an app, or a column of a layout
-      "! saved with the former DDIC structures). kind is ICON, RADIALCHART,
+      "! `*_UTK_S_KIND` (a structure of an app, or a column of a layout
+      "! saved with the former DDIC structures). KIND is ICON, RADIALCHART,
       "! PROGRESSIND, STATUSIND, GENERICTAG, SWITCH, INPUT, BUTTON, BUTTONS,
       "! OBJSTATUS, OBJNUMBER, OBJIDENT or LINK
       BEGIN OF ty_s_cell_control,
