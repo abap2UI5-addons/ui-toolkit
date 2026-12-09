@@ -176,6 +176,20 @@ DATA t_col          TYPE temp1_bad50ed8a2.
       RETURNING
         VALUE(result) TYPE z2ui5_cl_utk_layo_db=>ty_s_position-width.
 
+    "! the columns with the fixed columns of the app (ty_s_positions-fixed
+    "! in before) put back as they were when the popup was opened: visible,
+    "! and at their place in before - the others in the order of their
+    "! sequence around them, and the sequence of every column its place.
+    "! layout as it is when before has no fixed column
+    "! @parameter layout | the columns as the user left them
+    "! @parameter before | the columns when the popup was opened, in their order
+    CLASS-METHODS keep_fixed
+      IMPORTING
+        !layout       TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions
+        before        TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions
+      RETURNING
+        VALUE(result) TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
     METHODS on_event_gridlayout.
     METHODS render_add_gridlayout.
     METHODS update_values.
@@ -452,7 +466,15 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
           cells->tag( `Text`
               )->a( n = `text` v = |\{FNAME\} { cl_abap_char_utilities=>cr_lf } \{TLABEL\} | ).
 
-        WHEN 'VISIBLE' OR 'MERGE'.
+        WHEN 'VISIBLE'.
+
+          " a fixed column of the app cannot be hidden
+          cells->tag( `Switch`
+              )->a( n = `type` v = `AcceptReject`
+              )->a( n = `state` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
+              )->a( n = `enabled` v = `{= !${FIXED} }` ).
+
+        WHEN 'MERGE'.
 
           cells->tag( `Switch`
               )->a( n = `type` v = `AcceptReject`
@@ -480,7 +502,8 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
               )->a( n = `value` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
               )->a( n = `maxLength` v = `3`
               )->a( n = `width` v = `3rem`
-              )->a( n = `type` v = `Number` ).
+              )->a( n = `type` v = `Number`
+              )->a( n = `enabled` v = `{= !${FIXED} }` ).
 
         WHEN 'ALTERNATIVE_TEXT'.
 
@@ -695,6 +718,8 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     ENDLOOP.
 
     mo_layout->ms_layout-t_layout = z2ui5_cl_utk_layo_manager=>sort_by_sequence( mo_layout->ms_layout-t_layout ).
+    mo_layout->ms_layout-t_layout = keep_fixed( layout = mo_layout->ms_layout-t_layout
+                                                before = mo_layout->ms_layout_tmp-t_layout ).
 
     check_rerender_necessary( ).
 
@@ -942,6 +967,10 @@ DATA END OF head_db.
     ENDIF.
 
 
+
+    " the fixed columns of the app are saved visible and at their place
+    mo_layout->ms_layout-t_layout = keep_fixed( layout = mo_layout->ms_layout-t_layout
+                                                before = mo_layout->ms_layout_tmp-t_layout ).
 
     LOOP AT mo_layout->ms_layout-t_layout REFERENCE INTO r_layout.
       r_layout->guid = head-guid.
@@ -1506,6 +1535,48 @@ MOVE-CORRESPONDING r_layout->* TO position.
       WHEN OTHERS.
         result = |{ result }rem|.
     ENDCASE.
+
+  ENDMETHOD.
+
+  METHOD keep_fixed.
+
+    " which columns are fixed says before, the layout as the app had it -
+    " not what the browser sent back for the bound rows
+    DATA ls_before LIKE LINE OF before.
+    DATA ls_row    LIKE LINE OF layout.
+    DATA lv_index  TYPE i.
+    DATA lr_row    TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    READ TABLE before WITH KEY fixed = abap_true TRANSPORTING NO FIELDS.
+    IF sy-subrc <> 0.
+      result = layout.
+      RETURN.
+    ENDIF.
+
+    result = z2ui5_cl_utk_layo_manager=>sort_by_sequence( layout ).
+    LOOP AT before INTO ls_before WHERE fixed = abap_true.
+      DELETE result WHERE fname = ls_before-fname.
+    ENDLOOP.
+
+    " in the order of before: each one at its place there
+    LOOP AT before INTO ls_before WHERE fixed = abap_true.
+      lv_index = sy-tabix.
+      READ TABLE layout INTO ls_row WITH KEY fname = ls_before-fname.
+      IF sy-subrc <> 0.
+        CONTINUE.
+      ENDIF.
+      ls_row-visible = abap_true.
+      ls_row-fixed   = abap_true.
+      IF lv_index > lines( result ).
+        INSERT ls_row INTO TABLE result.
+      ELSE.
+        INSERT ls_row INTO result INDEX lv_index.
+      ENDIF.
+    ENDLOOP.
+
+    LOOP AT result REFERENCE INTO lr_row.
+      lr_row->sequence = sy-tabix.
+    ENDLOOP.
 
   ENDMETHOD.
 

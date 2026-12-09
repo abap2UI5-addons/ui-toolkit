@@ -1416,6 +1416,7 @@ CLASS ltcl_columns DEFINITION FINAL FOR TESTING
 
   PRIVATE SECTION.
     METHODS defaults_applied FOR TESTING.
+    METHODS fixed_column FOR TESTING.
     METHODS no_exit_without_ddic FOR TESTING.
 
     METHODS position
@@ -1519,6 +1520,33 @@ CLASS ltcl_columns IMPLEMENTATION.
     pos = position( fname = `OTHER` t_column = t_column ).
     cl_abap_unit_assert=>assert_equals( exp = `OTHER`
                                         act = pos-tlabel ).
+    cl_abap_unit_assert=>assert_true( pos-visible ).
+    cl_abap_unit_assert=>assert_false( pos-fixed ).
+
+  ENDMETHOD.
+
+  METHOD fixed_column.
+
+    DATA t_column TYPE z2ui5_cl_utk_layo_manager=>ty_t_column.
+    DATA column   TYPE z2ui5_cl_utk_layo_manager=>ty_s_column.
+    DATA pos      TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    column-fname = `ORDER`.
+    column-fixed = abap_true.
+    INSERT column INTO TABLE t_column.
+    " fixed wins over hidden - a fixed column cannot be hidden
+    CLEAR column.
+    column-fname  = `KEY`.
+    column-fixed  = abap_true.
+    column-hidden = abap_true.
+    INSERT column INTO TABLE t_column.
+
+    pos = position( fname = `ORDER` t_column = t_column ).
+    cl_abap_unit_assert=>assert_true( pos-fixed ).
+    cl_abap_unit_assert=>assert_true( pos-visible ).
+
+    pos = position( fname = `KEY` t_column = t_column ).
+    cl_abap_unit_assert=>assert_true( pos-fixed ).
     cl_abap_unit_assert=>assert_true( pos-visible ).
 
   ENDMETHOD.

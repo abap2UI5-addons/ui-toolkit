@@ -732,6 +732,11 @@ z2ui5_cl_utk_layo_builder=>xml_build_table(
   `demandPopin` of `sap.m.Column`) instead of squeezing the table. It is
   the app's in every layout, a saved one as well - the user does not choose
   it and a layout does not save it.
+- **Fixed columns** - `fixed = abap_true` in an entry of the app's
+  `t_column` keeps the column visible and in its place: the layout popup
+  shows its switch and its sequence disabled and puts it back where it was
+  when the user moves the other columns around it. Like `min_screen_width`
+  it is the app's in every layout and is not saved with one.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar
   out: no layout settings button, no search field (`i_search_value` is
   ignored), and `i_headertext` becomes the `headerText` of the table instead

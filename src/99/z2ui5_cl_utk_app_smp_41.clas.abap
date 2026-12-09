@@ -20,7 +20,8 @@
 "! column Actions two buttons in one cell (an own type *_CELL_BUTTONS of
 "! button structures, ENABLED per row). The column Status indicator moves
 "! into the row on a screen narrower than a desktop (min_screen_width of
-"! the app's t_column, see init_layout( )).
+"! the app's t_column, see init_layout( )). The column Names is fixed
+"! (fixed of t_column): the layout popup neither hides nor moves it.
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -445,9 +446,12 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                                     handle03 = ''
                                                     handle04 = ''
                                                     " the buttons at the end of their cell, and the
-                                                    " status indicator below the row on a narrow screen -
-                                                    " that one in every layout, a saved one as well
-                                                    t_column = VALUE #( ( fname  = `ACTIONS`
+                                                    " status indicator below the row on a narrow screen,
+                                                    " the names a column the user can neither hide nor
+                                                    " move - in every layout, a saved one as well
+                                                    t_column = VALUE #( ( fname = `NAMES`
+                                                                          fixed = abap_true )
+                                                                        ( fname  = `ACTIONS`
                                                                           text   = `Actions`
                                                                           halign = `End` )
                                                                         ( fname            = `STATUSINDICATOR`

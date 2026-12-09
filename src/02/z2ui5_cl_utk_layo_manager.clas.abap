@@ -83,6 +83,11 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
              "! the app's t_column - the user does not choose it and a
              "! saved layout does not hold it
              min_screen_width  TYPE string,
+             "! abap_true: the layout popup keeps the column visible and in
+             "! its place - the user can neither hide nor move it. Always
+             "! the app's t_column, like min_screen_width - a saved layout
+             "! does not hold it
+             fixed             TYPE abap_bool,
            END OF ty_s_positions.
     TYPES ty_t_positions TYPE STANDARD TABLE OF ty_s_positions WITH DEFAULT KEY.
 
@@ -92,7 +97,9 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
       "! and whether it is hidden. A field the app names is visible unless
       "! hidden - beyond the ten columns shown by default. min_screen_width
       "! applies to every layout, a saved one as well - see
-      "! ty_s_positions-min_screen_width
+      "! ty_s_positions-min_screen_width; so does fixed, a column the user
+      "! can neither hide nor move in the layout popup - see
+      "! ty_s_positions-fixed
       BEGIN OF ty_s_column,
         fname            TYPE string,
         text             TYPE string,
@@ -100,6 +107,7 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
         halign           TYPE string,
         hidden           TYPE abap_bool,
         min_screen_width TYPE string,
+        fixed            TYPE abap_bool,
       END OF ty_s_column.
     TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH DEFAULT KEY.
 
@@ -1112,6 +1120,7 @@ DATA END OF head.
       DATA show_convexit LIKE layout->show_convexit.
       DATA digits LIKE layout->digits.
       DATA min_screen_width LIKE layout->min_screen_width.
+      DATA fixed LIKE layout->fixed.
       DATA temp106 LIKE sy-subrc.
         DATA temp107 TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
         DATA temp108 TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
@@ -1144,8 +1153,8 @@ DATA END OF head.
     LOOP AT result->ms_layout-t_layout REFERENCE INTO layout.
 
       " what the type of the component says (conversion exit, digit type)
-      " and the app's pop-in are no part of the saved position - they are
-      " kept, not read back empty
+      " and the app's pop-in and fixed columns are no part of the saved
+      " position - they are kept, not read back empty
 
       convexit = layout->convexit.
 
@@ -1154,6 +1163,8 @@ DATA END OF head.
       digits = layout->digits.
 
       min_screen_width = layout->min_screen_width.
+
+      fixed = layout->fixed.
 
 
       READ TABLE t_pos WITH KEY fname = layout->fname TRANSPORTING NO FIELDS.
@@ -1205,6 +1216,7 @@ MOVE-CORRESPONDING pos TO layout->*.
       layout->show_convexit = show_convexit.
       layout->digits        = digits.
       layout->min_screen_width = min_screen_width.
+      layout->fixed            = fixed.
 
     ENDLOOP.
 
@@ -1300,10 +1312,12 @@ GET REFERENCE OF <temp111> INTO pos.
           layout = get_conversion_exit( layout = layout
                                         type   = r_comp->type ).
 
-          " the pop-in is the app's, a saved layout does not hold it
+          " the pop-in and a fixed column are the app's, a saved layout
+          " does not hold them
           READ TABLE t_column INTO column WITH KEY fname = layout-fname.
           IF sy-subrc = 0.
             layout-min_screen_width = column-min_screen_width.
+            layout-fixed            = column-fixed.
           ENDIF.
 
           INSERT layout INTO TABLE result->ms_layout-t_layout.
@@ -1376,6 +1390,11 @@ GET REFERENCE OF <temp111> INTO pos.
       result-halign = column-halign.
     ENDIF.
     result-min_screen_width = column-min_screen_width.
+    result-fixed            = column-fixed.
+    " a fixed column cannot be hidden - it wins over hidden
+    IF result-fixed = abap_true.
+      result-visible = abap_true.
+    ENDIF.
 
   ENDMETHOD.
 
