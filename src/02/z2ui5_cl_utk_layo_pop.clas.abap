@@ -165,7 +165,12 @@ DATA t_col          TYPE temp1_bad50ed8a2.
       RETURNING
         VALUE(result) TYPE abap_bool.
 
-    METHODS check_width_unit
+    "! the width as a CSS size: the number at its start - up to four
+    "! digits and one decimal - with the unit typed behind it when it is
+    "! rem, em, px or % (case does not matter, blanks between number and
+    "! unit dropped), rem for a bare number or any other unit; empty when
+    "! the width has no number (`auto`)
+    CLASS-METHODS check_width_unit
       IMPORTING
         !width        TYPE z2ui5_cl_utk_layo_db=>ty_s_position-width
       RETURNING
@@ -376,7 +381,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                     )->a( n = `width` v = `10%`
                     )->ele( `header` ).
           col->tag( `Text`
-              )->a( n = `text` v = `Width in rem` ).
+              )->a( n = `text` v = `Width in rem, px or %` ).
         WHEN 'SEQUENCE'.
           col = columns->ele( `Column`
                     )->a( n = `width` v = `10%`
@@ -466,8 +471,8 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
           cells->tag( `Input`
               )->a( n = `value` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
-              )->a( n = `maxLength` v = `6`
-              )->a( n = `width` v = `4rem` ).
+              )->a( n = `maxLength` v = `10`
+              )->a( n = `width` v = `5rem` ).
 
         WHEN 'SEQUENCE'.
 
@@ -1418,14 +1423,16 @@ MOVE-CORRESPONDING r_layout->* TO position.
   METHOD check_width_unit.
 
     " the number at the start of the width - up to four digits, optionally
-    " a dot and one decimal (`10`, `12.5`) - with the unit rem. A loop over
-    " the characters instead of FIND REGEX: POSIX regular expressions are
-    " deprecated (ATC), and FIND PCRE does not exist before 7.55 or in the
-    " 7.02 downport
+    " a dot and one decimal (`10`, `12.5`) - with its unit: rem, em, px or
+    " % as typed, rem for a bare number (as before the other units were
+    " taken) or an unknown unit. A loop over the characters instead of FIND
+    " REGEX: POSIX regular expressions are deprecated (ATC), and FIND PCRE
+    " does not exist before 7.55 or in the 7.02 downport
     DATA lv_pos    TYPE i.
     DATA lv_char   TYPE c LENGTH 1.
     DATA lv_digits TYPE i.
     DATA lv_len TYPE i.
+    DATA lv_unit TYPE string.
 
     IF width IS INITIAL.
       RETURN.
@@ -1474,9 +1481,31 @@ MOVE-CORRESPONDING r_layout->* TO position.
       result = |{ result }.{ substring( val = width
                                         off = lv_pos + 1
                                         len = 1 ) }|.
+      lv_pos = lv_pos + 2.
     ENDIF.
 
-    result = |{ result }rem|.
+    " the unit behind the number - further digits or decimals before it
+    " are dropped, as before (`12.55px` is `12.5px`)
+    WHILE lv_pos < lv_len.
+      lv_char = substring( val = width
+                           off = lv_pos
+                           len = 1 ).
+      IF lv_char CN '0123456789. '.
+        EXIT.
+      ENDIF.
+      lv_pos = lv_pos + 1.
+    ENDWHILE.
+    IF lv_pos < lv_len.
+      lv_unit = to_lower( condense( substring( val = width
+                                               off = lv_pos ) ) ).
+    ENDIF.
+
+    CASE lv_unit.
+      WHEN `px` OR `%` OR `em` OR `rem`.
+        result = |{ result }{ lv_unit }|.
+      WHEN OTHERS.
+        result = |{ result }rem|.
+    ENDCASE.
 
   ENDMETHOD.
 
