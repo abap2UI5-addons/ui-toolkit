@@ -20,7 +20,12 @@
 "! column Actions two buttons in one cell (an own type *_CELL_BUTTONS of
 "! button structures, ENABLED per row). The column Status indicator moves
 "! into the row on a screen narrower than a desktop (min_screen_width of
-"! the app's t_column, see init_layout( )).
+"! the app's t_column, see init_layout( )). The column Names is fixed
+"! (fixed of t_column): the layout popup neither hides nor moves it. The
+"! popup moves the other columns with buttons and by drag and drop
+"! (ms_popup-move of the layout), and its button Reset deletes the user's
+"! own layout and loads the default one (ms_popup-reset). Its texts are
+"! those of the logon language (ms_popup-texts).
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -445,13 +450,23 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                                     handle03 = ''
                                                     handle04 = ''
                                                     " the buttons at the end of their cell, and the
-                                                    " status indicator below the row on a narrow screen -
-                                                    " that one in every layout, a saved one as well
-                                                    t_column = VALUE #( ( fname  = `ACTIONS`
+                                                    " status indicator below the row on a narrow screen,
+                                                    " the names a column the user can neither hide nor
+                                                    " move - in every layout, a saved one as well
+                                                    t_column = VALUE #( ( fname = `NAMES`
+                                                                          fixed = abap_true )
+                                                                        ( fname  = `ACTIONS`
                                                                           text   = `Actions`
                                                                           halign = `End` )
                                                                         ( fname            = `STATUSINDICATOR`
                                                                           min_screen_width = `Desktop` ) ) ).
+
+    " the layout popup with the buttons that move a column, drag and drop,
+    " and the button Reset
+    mo_layout->ms_popup-move  = abap_true.
+    mo_layout->ms_popup-reset = abap_true.
+    " in the logon language - German or English
+    mo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( sy-langu ).
 
     " a subcolumn is what the user chooses in the layout popup. The sample
     " gives the column Icon one where the layout has none - the name - so

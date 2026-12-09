@@ -83,6 +83,11 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
              "! the app's t_column - the user does not choose it and a
              "! saved layout does not hold it
              min_screen_width  TYPE string,
+             "! abap_true: the layout popup keeps the column visible and in
+             "! its place - the user can neither hide nor move it. Always
+             "! the app's t_column, like min_screen_width - a saved layout
+             "! does not hold it
+             fixed             TYPE abap_bool,
            END OF ty_s_positions.
     TYPES ty_t_positions TYPE STANDARD TABLE OF ty_s_positions WITH DEFAULT KEY.
 
@@ -92,7 +97,9 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
       "! and whether it is hidden. A field the app names is visible unless
       "! hidden - beyond the ten columns shown by default. min_screen_width
       "! applies to every layout, a saved one as well - see
-      "! ty_s_positions-min_screen_width
+      "! ty_s_positions-min_screen_width; so does fixed, a column the user
+      "! can neither hide nor move in the layout popup - see
+      "! ty_s_positions-fixed
       BEGIN OF ty_s_column,
         fname            TYPE string,
         text             TYPE string,
@@ -100,6 +107,7 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
         halign           TYPE string,
         hidden           TYPE abap_bool,
         min_screen_width TYPE string,
+        fixed            TYPE abap_bool,
       END OF ty_s_column.
     TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH DEFAULT KEY.
 
@@ -389,6 +397,116 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
     "! is no conversion routine for them, the view formats them
     DATA mv_alpha_in_browser TYPE abap_bool.
 
+    TYPES:
+      "! the texts of the layout popup - z2ui5_cl_utk_layo_pop=&gt;default_texts( )
+      "! has the English ones, texts_by_language( ) the German ones as well; an
+      "! empty text is the English one
+      BEGIN OF ty_s_pop_texts,
+        title_edit           TYPE string,
+        title_select         TYPE string,
+        title_delete         TYPE string,
+        title_subcolumns     TYPE string,
+        title_grid           TYPE string,
+        title_reset          TYPE string,
+        tab_edit             TYPE string,
+        tab_select           TYPE string,
+        tab_delete           TYPE string,
+        col_row              TYPE string,
+        col_visible          TYPE string,
+        col_merge            TYPE string,
+        col_width            TYPE string,
+        col_sequence         TYPE string,
+        col_alt_text         TYPE string,
+        col_ref_field        TYPE string,
+        col_subcolumn        TYPE string,
+        col_grid             TYPE string,
+        col_no_convexit      TYPE string,
+        col_sorting          TYPE string,
+        ascending            TYPE string,
+        descending           TYPE string,
+        layout               TYPE string,
+        description          TYPE string,
+        active               TYPE string,
+        screen_format        TYPE string,
+        is_default           TYPE string,
+        save_options         TYPE string,
+        default_layout       TYPE string,
+        user_specific        TYPE string,
+        screen_size          TYPE string,
+        format_l             TYPE string,
+        format_s             TYPE string,
+        close                TYPE string,
+        ok                   TYPE string,
+        save                 TYPE string,
+        back                 TYPE string,
+        delete               TYPE string,
+        cancel               TYPE string,
+        reset                TYPE string,
+        reset_tooltip        TYPE string,
+        reset_question       TYPE string,
+        move_up              TYPE string,
+        move_down            TYPE string,
+        no_subcolumns        TYPE string,
+        delete_all           TYPE string,
+        add_item             TYPE string,
+        grid_form            TYPE string,
+        label_span           TYPE string,
+        value_span           TYPE string,
+        msg_not_found        TYPE string,
+        msg_none_selected    TYPE string,
+        msg_name_missing     TYPE string,
+        msg_no_auth_shared   TYPE string,
+        msg_no_auth_save     TYPE string,
+        msg_not_saved        TYPE string,
+        msg_saved            TYPE string,
+        msg_not_deleted      TYPE string,
+        msg_shared_no_delete TYPE string,
+        msg_other_user       TYPE string,
+        msg_no_auth_delete   TYPE string,
+        msg_deleted          TYPE string,
+        msg_default_loaded   TYPE string,
+        msg_fixed            TYPE string,
+        msg_grid_max         TYPE string,
+      END OF ty_s_pop_texts.
+
+    TYPES:
+      "! what the layout popup (z2ui5_cl_utk_layo_pop) offers beyond its
+      "! standard - every option off by default, the popup as it was
+      BEGIN OF ty_s_popup,
+        "! abap_true: on the Edit tab every column has buttons to move it
+        "! up and down, and the rows can be dragged to their place - the
+        "! sequence of every column then becomes its place
+        move  TYPE abap_bool,
+        "! abap_true: the Edit tab has a button Reset that deletes the
+        "! user's own layout (the one shown and his default ones) and loads
+        "! the default layout - see default_layout( )
+        reset TYPE abap_bool,
+        "! the texts of the popup - empty: the English ones; e.g.
+        "! z2ui5_cl_utk_layo_pop=&gt;texts_by_language( sy-langu )
+        texts TYPE ty_s_pop_texts,
+      END OF ty_s_popup.
+
+    "! the options of the layout popup for this layout - set them once after
+    "! factory( ), like mv_alpha_in_browser:
+    "!
+    "!     mo_layout-&gt;ms_popup-move = abap_true.
+    DATA ms_popup TYPE ty_s_popup.
+
+    "! The layout this one is for a user without a layout of his own: the
+    "! default layout shared with every user (or else the first shared
+    "! one) of the control, handles and screen format - read anew from the
+    "! database, so call it after the user's own layouts were deleted -,
+    "! or without one the columns as the app defines them (factory( ) with
+    "! its t_column, factory_generic( ) with the registered controls). It
+    "! keeps the table, the options and the selection settings of this
+    "! layout.
+    "! result: unbound when there is neither a shared layout nor a table to
+    "! build the columns from - a layout of factory_by_guid( ) without
+    "! set_data( )
+    METHODS default_layout
+      RETURNING
+        VALUE(result) TYPE REF TO z2ui5_cl_utk_layo_manager.
+
     "! abap_true when the view formats the column itself: a digit sequence
     "! (ALPHA on CHAR, NUMC) whose conversion the user did not switch off
     "! in the layout popup
@@ -444,6 +562,10 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
   PRIVATE SECTION.
     "! set by register( ), cleared by prepare( )
     DATA mv_slots_dirty TYPE abap_bool.
+    "! the columns and the screen format the app passed to factory( ) -
+    "! for default_layout( )
+    DATA mt_column TYPE ty_t_column.
+    DATA mv_format TYPE string.
 
     METHODS build_slot_position
       IMPORTING
@@ -662,6 +784,7 @@ CLASS z2ui5_cl_utk_layo_manager IMPLEMENTATION.
     result->ms_layout-s_head-screen_format = format.
 
     result->mv_slots_dirty = abap_true.
+    result->mv_format      = format.
 
   ENDMETHOD.
 
@@ -1112,6 +1235,7 @@ DATA END OF head.
       DATA show_convexit LIKE layout->show_convexit.
       DATA digits LIKE layout->digits.
       DATA min_screen_width LIKE layout->min_screen_width.
+      DATA fixed LIKE layout->fixed.
       DATA temp106 LIKE sy-subrc.
         DATA temp107 TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
         DATA temp108 TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
@@ -1144,8 +1268,8 @@ DATA END OF head.
     LOOP AT result->ms_layout-t_layout REFERENCE INTO layout.
 
       " what the type of the component says (conversion exit, digit type)
-      " and the app's pop-in are no part of the saved position - they are
-      " kept, not read back empty
+      " and the app's pop-in and fixed columns are no part of the saved
+      " position - they are kept, not read back empty
 
       convexit = layout->convexit.
 
@@ -1154,6 +1278,8 @@ DATA END OF head.
       digits = layout->digits.
 
       min_screen_width = layout->min_screen_width.
+
+      fixed = layout->fixed.
 
 
       READ TABLE t_pos WITH KEY fname = layout->fname TRANSPORTING NO FIELDS.
@@ -1205,6 +1331,7 @@ MOVE-CORRESPONDING pos TO layout->*.
       layout->show_convexit = show_convexit.
       layout->digits        = digits.
       layout->min_screen_width = min_screen_width.
+      layout->fixed            = fixed.
 
     ENDLOOP.
 
@@ -1233,6 +1360,8 @@ DATA pos LIKE REF TO <temp111>.
 
     " Save Ref for Sorting and Conversions
     result->mr_data = data.
+    result->mt_column = t_column.
+    result->mv_format = format.
 
 
     t_comp = z2ui5_cl_utk_util_context=>rtti_get_t_attri_by_any( data ).
@@ -1300,10 +1429,12 @@ GET REFERENCE OF <temp111> INTO pos.
           layout = get_conversion_exit( layout = layout
                                         type   = r_comp->type ).
 
-          " the pop-in is the app's, a saved layout does not hold it
+          " the pop-in and a fixed column are the app's, a saved layout
+          " does not hold them
           READ TABLE t_column INTO column WITH KEY fname = layout-fname.
           IF sy-subrc = 0.
             layout-min_screen_width = column-min_screen_width.
+            layout-fixed            = column-fixed.
           ENDIF.
 
           INSERT layout INTO TABLE result->ms_layout-t_layout.
@@ -1376,6 +1507,11 @@ GET REFERENCE OF <temp111> INTO pos.
       result-halign = column-halign.
     ENDIF.
     result-min_screen_width = column-min_screen_width.
+    result-fixed            = column-fixed.
+    " a fixed column cannot be hidden - it wins over hidden
+    IF result-fixed = abap_true.
+      result-visible = abap_true.
+    ENDIF.
 
   ENDMETHOD.
 
@@ -2149,6 +2285,68 @@ GET REFERENCE OF <temp134> INTO column.
     IF iv_commit = abap_true.
       COMMIT WORK AND WAIT.
     ENDIF.
+
+  ENDMETHOD.
+
+  METHOD default_layout.
+
+    DATA lt_head TYPE ty_t_head.
+    DATA ls_def  TYPE ty_s_head.
+
+    IF ms_layout-s_head-control = generic.
+
+      result = factory_generic( handle01 = ms_layout-s_head-handle01
+                                handle02 = ms_layout-s_head-handle02
+                                handle03 = ms_layout-s_head-handle03
+                                handle04 = ms_layout-s_head-handle04
+                                format   = mv_format ).
+      result->mt_slots = mt_slots.
+      result->prepare( ).
+
+    ELSEIF mr_data IS BOUND.
+
+      result = create_layout_obj( data     = mr_data
+                                  control  = ms_layout-s_head-control
+                                  handle01 = ms_layout-s_head-handle01
+                                  handle02 = ms_layout-s_head-handle02
+                                  handle03 = ms_layout-s_head-handle03
+                                  handle04 = ms_layout-s_head-handle04
+                                  format   = mv_format
+                                  t_column = mt_column ).
+
+    ELSE.
+
+      " no table to build the columns from - a shared layout over the
+      " columns of this one, or nothing
+      lt_head = select_layouts( control  = ms_layout-s_head-control
+                                handle01 = ms_layout-s_head-handle01
+                                handle02 = ms_layout-s_head-handle02
+                                handle03 = ms_layout-s_head-handle03
+                                handle04 = ms_layout-s_head-handle04
+                                format   = ms_layout-s_head-screen_format ).
+      ls_def = get_default_layout( handle04 = ms_layout-s_head-handle04
+                                   handle03 = ms_layout-s_head-handle03
+                                   handle02 = ms_layout-s_head-handle02
+                                   handle01 = ms_layout-s_head-handle01
+                                   format   = ms_layout-s_head-screen_format
+                                   head     = lt_head ).
+      IF ls_def-guid IS INITIAL.
+        RETURN.
+      ENDIF.
+      result = factory_by_guid( layout_guid = ls_def-guid
+                                t_comps     = ms_layout-t_layout
+                                t_slots     = mt_slots ).
+
+    ENDIF.
+
+    result->mt_column           = mt_column.
+    result->mv_format           = mv_format.
+    result->mr_data             = mr_data.
+    result->mv_alpha_in_browser = mv_alpha_in_browser.
+    result->ms_popup            = ms_popup.
+    result->set_selektion_criteria( sel_mode      = mv_sel_mode
+                                    sel_field     = mv_sel_field
+                                    sel_key_field = mv_sel_key_field ).
 
   ENDMETHOD.
 

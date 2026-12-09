@@ -732,6 +732,47 @@ z2ui5_cl_utk_layo_builder=>xml_build_table(
   `demandPopin` of `sap.m.Column`) instead of squeezing the table. It is
   the app's in every layout, a saved one as well - the user does not choose
   it and a layout does not save it.
+- **Fixed columns** - `fixed = abap_true` in an entry of the app's
+  `t_column` keeps the column visible and in its place: the layout popup
+  shows its switch and its sequence disabled and puts it back where it was
+  when the user moves the other columns around it. Like `min_screen_width`
+  it is the app's in every layout and is not saved with one.
+
+### The layout popup
+
+The popup offers more than its standard on request - each option is off by
+default, so the popup looks as before until the app switches it on, once
+after `factory( )`:
+
+```abap
+mo_layout->ms_popup-move  = abap_true.   " move columns by buttons and drag and drop
+mo_layout->ms_popup-reset = abap_true.   " a button Reset on the Edit tab
+mo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( sy-langu ).
+```
+
+- **Moving columns** - `move` puts two buttons beside the sequence of every
+  column on the Edit tab, up and down, and lets the user drag a row to its
+  place (`DragDropInfo` of `sap.ui.core.dnd`, UI5 1.56, no JavaScript of
+  its own). A moved column changes the sequence of every column into its
+  place; typing a sequence works as before. A fixed column is neither moved
+  nor passed.
+- **Reset to the default** - `reset` adds a button Reset to the Edit tab.
+  After a question it deletes the user's own layout - the one shown when it
+  is his, and his default layouts of the screen format, never a shared one
+  or another user's; `z2ui5_if_utk_layo_auth` decides as for a delete on the
+  Delete tab - and loads the default layout:
+  `z2ui5_cl_utk_layo_manager->default_layout( )`, the shared default (or the
+  first shared layout) of the control and handles, or without one the
+  columns as the app defines them in `factory( )`.
+- **Texts** - every text of the popup (titles, columns, buttons, messages)
+  is a field of `texts` (`z2ui5_cl_utk_layo_manager=>ty_s_pop_texts`).
+  `z2ui5_cl_utk_layo_pop=>default_texts( )` has the English ones the popup
+  always showed, `texts_by_language( )` the German ones for `D` / `DE`; an
+  app sets its own, and a text it leaves empty is the English one. A popup
+  opened by the app itself takes them in `z2ui5_cl_utk_layo_pop=>factory(
+  texts = ... )` as well.
+- **Widths** - the width of a column takes `rem`, `em`, `px` or `%` as typed
+  (`120px`, `25%`); a bare number is `rem` as before.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar
   out: no layout settings button, no search field (`i_search_value` is
   ignored), and `i_headertext` becomes the `headerText` of the table instead

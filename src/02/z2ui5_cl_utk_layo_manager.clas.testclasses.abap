@@ -1416,6 +1416,7 @@ CLASS ltcl_columns DEFINITION FINAL FOR TESTING
 
   PRIVATE SECTION.
     METHODS defaults_applied FOR TESTING.
+    METHODS fixed_column FOR TESTING.
     METHODS no_exit_without_ddic FOR TESTING.
 
     METHODS position
@@ -1520,6 +1521,199 @@ CLASS ltcl_columns IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals( exp = `OTHER`
                                         act = pos-tlabel ).
     cl_abap_unit_assert=>assert_true( pos-visible ).
+    cl_abap_unit_assert=>assert_false( pos-fixed ).
+
+  ENDMETHOD.
+
+  METHOD fixed_column.
+
+    DATA t_column TYPE z2ui5_cl_utk_layo_manager=>ty_t_column.
+    DATA column   TYPE z2ui5_cl_utk_layo_manager=>ty_s_column.
+    DATA pos      TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    column-fname = `ORDER`.
+    column-fixed = abap_true.
+    INSERT column INTO TABLE t_column.
+    " fixed wins over hidden - a fixed column cannot be hidden
+    CLEAR column.
+    column-fname  = `KEY`.
+    column-fixed  = abap_true.
+    column-hidden = abap_true.
+    INSERT column INTO TABLE t_column.
+
+    pos = position( fname = `ORDER` t_column = t_column ).
+    cl_abap_unit_assert=>assert_true( pos-fixed ).
+    cl_abap_unit_assert=>assert_true( pos-visible ).
+
+    pos = position( fname = `KEY` t_column = t_column ).
+    cl_abap_unit_assert=>assert_true( pos-fixed ).
+    cl_abap_unit_assert=>assert_true( pos-visible ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+
+" the layout the layout popup loads on Reset - default_layout( ), in the
+" generic mode, which reads no DDIC
+CLASS ltcl_default DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL DANGEROUS.
+
+  PRIVATE SECTION.
+    CONSTANTS c_shared TYPE z2ui5_utk1-guid VALUE 'LTCLDEFAULTSHARED000000000000001'.
+    CONSTANTS c_handle TYPE string VALUE `LTCL_DEFAULT`.
+
+    METHODS setup.
+    METHODS teardown.
+    METHODS shared_default_loaded FOR TESTING.
+    METHODS registered_without_one FOR TESTING.
+    METHODS settings_kept FOR TESTING.
+    METHODS nothing_without_data FOR TESTING.
+
+    "! a generic layout of the controls A and B
+    METHODS layout
+      RETURNING
+        VALUE(result) TYPE REF TO z2ui5_cl_utk_layo_manager.
+
+    "! the shared default layout with B hidden
+    METHODS save_shared.
+ENDCLASS.
+
+
+CLASS ltcl_default IMPLEMENTATION.
+
+  METHOD setup.
+
+    DELETE FROM z2ui5_utk1 WHERE handle01 = @c_handle ##SUBRC_OK.
+
+  ENDMETHOD.
+
+  METHOD teardown.
+
+    DELETE FROM z2ui5_utk1 WHERE handle01 = @c_handle ##SUBRC_OK.
+    COMMIT WORK AND WAIT.
+
+  ENDMETHOD.
+
+  METHOD layout.
+
+    result = z2ui5_cl_utk_layo_manager=>factory_generic( handle01 = c_handle ).
+    result->register( id    = `A`
+                      label = `Alpha` ).
+    result->register( id    = `B`
+                      label = `Beta` ).
+
+  ENDMETHOD.
+
+  METHOD save_shared.
+
+    DATA ls_head      TYPE z2ui5_utk1.
+    DATA ls_position  TYPE z2ui5_cl_utk_layo_db=>ty_s_position.
+    DATA lt_positions TYPE z2ui5_cl_utk_layo_db=>ty_t_position.
+
+    ls_position-guid     = c_shared.
+    ls_position-pos_guid = 'LTCLDEFAULTPOSA00000000000000001'.
+    ls_position-fname    = `A`.
+    ls_position-visible  = abap_true.
+    ls_position-sequence = 1.
+    INSERT ls_position INTO TABLE lt_positions.
+    ls_position-pos_guid = 'LTCLDEFAULTPOSB00000000000000001'.
+    ls_position-fname    = `B`.
+    ls_position-visible  = abap_false.
+    ls_position-sequence = 2.
+    INSERT ls_position INTO TABLE lt_positions.
+
+    ls_head-guid          = c_shared.
+    ls_head-layout        = `SHARED`.
+    ls_head-control       = z2ui5_cl_utk_layo_manager=>generic.
+    ls_head-handle01      = c_handle.
+    ls_head-screen_format = z2ui5_cl_utk_layo_manager=>screen_format_l.
+    ls_head-def           = abap_true.
+    ls_head-data          = z2ui5_cl_utk_layo_db=>data_of_positions( lt_positions ).
+    INSERT z2ui5_utk1 FROM @ls_head ##SUBRC_OK.
+
+  ENDMETHOD.
+
+  METHOD shared_default_loaded.
+
+    DATA lo_layout  TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA lo_default TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA ls_pos     TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    " the layout shown before the shared one was saved: both visible
+    lo_layout = layout( ).
+    lo_layout->prepare( ).
+    save_shared( ).
+
+    lo_default = lo_layout->default_layout( ).
+
+    cl_abap_unit_assert=>assert_equals( exp = c_shared
+                                        act = lo_default->ms_layout-s_head-guid ).
+    READ TABLE lo_default->ms_layout-t_layout INTO ls_pos WITH KEY fname = `B`.
+    cl_abap_unit_assert=>assert_subrc( ).
+    cl_abap_unit_assert=>assert_false( ls_pos-visible ).
+
+  ENDMETHOD.
+
+  METHOD registered_without_one.
+
+    DATA lo_layout  TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA lo_default TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA ls_pos     TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    lo_layout = layout( ).
+    lo_layout->prepare( ).
+    " the user hid B in the layout shown
+    LOOP AT lo_layout->ms_layout-t_layout INTO ls_pos WHERE fname = `B`.
+      ls_pos-visible = abap_false.
+      MODIFY lo_layout->ms_layout-t_layout FROM ls_pos.
+    ENDLOOP.
+
+    lo_default = lo_layout->default_layout( ).
+
+    cl_abap_unit_assert=>assert_equals( exp = `DEFAULT`
+                                        act = lo_default->ms_layout-s_head-layout ).
+    cl_abap_unit_assert=>assert_equals( exp = 2
+                                        act = lines( lo_default->ms_layout-t_layout ) ).
+    LOOP AT lo_default->ms_layout-t_layout INTO ls_pos.
+      cl_abap_unit_assert=>assert_true( ls_pos-visible ).
+    ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD settings_kept.
+
+    DATA lo_layout  TYPE REF TO z2ui5_cl_utk_layo_manager.
+    DATA lo_default TYPE REF TO z2ui5_cl_utk_layo_manager.
+
+    lo_layout = layout( ).
+    lo_layout->ms_popup-move     = abap_true.
+    lo_layout->ms_popup-reset    = abap_true.
+    lo_layout->mv_alpha_in_browser = abap_true.
+    lo_layout->set_selektion_criteria( sel_mode      = `MultiSelect`
+                                       sel_field     = `SELKZ`
+                                       sel_key_field = `KEY` ).
+
+    lo_default = lo_layout->default_layout( ).
+
+    cl_abap_unit_assert=>assert_equals( exp = lo_layout->ms_popup
+                                        act = lo_default->ms_popup ).
+    cl_abap_unit_assert=>assert_true( lo_default->mv_alpha_in_browser ).
+    cl_abap_unit_assert=>assert_equals( exp = `SELKZ`
+                                        act = lo_default->mv_sel_field ).
+
+  ENDMETHOD.
+
+  METHOD nothing_without_data.
+
+    DATA lo_layout TYPE REF TO z2ui5_cl_utk_layo_manager.
+
+    " a table layout without its table and without a shared layout
+    CREATE OBJECT lo_layout.
+    lo_layout->ms_layout-s_head-control  = z2ui5_cl_utk_layo_manager=>m_table.
+    lo_layout->ms_layout-s_head-handle01 = c_handle.
+
+    cl_abap_unit_assert=>assert_not_bound( lo_layout->default_layout( ) ).
 
   ENDMETHOD.
 
