@@ -21,7 +21,9 @@
 "! button structures, ENABLED per row). The column Status indicator moves
 "! into the row on a screen narrower than a desktop (min_screen_width of
 "! the app's t_column, see init_layout( )). The column Names is fixed
-"! (fixed of t_column): the layout popup neither hides nor moves it.
+"! (fixed of t_column): the layout popup neither hides nor moves it. The
+"! popup moves the other columns with buttons and by drag and drop
+"! (ms_popup-move of the layout).
 CLASS z2ui5_cl_utk_app_smp_41 DEFINITION
   PUBLIC
   CREATE PUBLIC.
@@ -456,6 +458,9 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
                                                                           halign = `End` )
                                                                         ( fname            = `STATUSINDICATOR`
                                                                           min_screen_width = `Desktop` ) ) ).
+
+    " the layout popup with the buttons that move a column, and drag and drop
+    mo_layout->ms_popup-move = abap_true.
 
     " a subcolumn is what the user chooses in the layout popup. The sample
     " gives the column Icon one where the layout has none - the name - so

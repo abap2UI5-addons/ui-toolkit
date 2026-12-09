@@ -190,6 +190,32 @@ DATA t_col          TYPE temp1_bad50ed8a2.
       RETURNING
         VALUE(result) TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
 
+    "! the column fname moved before the column target, behind it with
+    "! after - the sequence of every column then is its place. A fixed
+    "! column (ty_s_positions-fixed) is not moved, and no other column
+    "! is moved past one.
+    "! result: layout as it is when nothing was moved
+    CLASS-METHODS move_column
+      IMPORTING
+        fname         TYPE clike
+        target        TYPE clike
+        after         TYPE abap_bool DEFAULT abap_false
+        !layout       TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions
+      RETURNING
+        VALUE(result) TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    "! the row of the edit table the binding path of a row names - the
+    "! path the drop event sends (`/MT_LAYOUT/3`, 0-based); initial when
+    "! it names none
+    METHODS row_of_path
+      IMPORTING
+        !path         TYPE clike
+      RETURNING
+        VALUE(result) TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    "! the events of moving a column: the buttons up and down, and a drop
+    METHODS on_event_move.
+
     METHODS on_event_gridlayout.
     METHODS render_add_gridlayout.
     METHODS update_values.
@@ -296,6 +322,9 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                       )->ele( n = `FragmentDefinition` ns = `core`
                       )->a( n = `xmlns` v = `sap.m`
                       )->a( n = `xmlns:core` v = `sap.ui.core` ).
+    IF mo_layout->ms_popup-move = abap_true.
+      popup->a( n = `xmlns:dnd` v = `sap.ui.core.dnd` ).
+    ENDIF.
 
 
     dialog = popup->ele( `Dialog`
@@ -331,6 +360,21 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                                                       arg    = `${$source>/value}`
                                                       s_ctrl = temp3 ) ).
 
+
+    " the rows dragged to their place - the drop names the dragged row and
+    " the row it was dropped on by their binding paths
+    IF mo_layout->ms_popup-move = abap_true.
+      tab->ele( `dragDropConfig`
+          )->ele( n = `DragDropInfo` ns = `dnd`
+          )->a( n = `sourceAggregation` v = `items`
+          )->a( n = `targetAggregation` v = `items`
+          )->a( n = `dropPosition` v = `Between`
+          )->a( n = `drop` v = client->_event(
+                                   val   = 'COLUMN_DROP'
+                                   t_arg = VALUE #( ( `${$parameters>/draggedControl}.getBindingContext().getPath()` )
+                                                    ( `${$parameters>/droppedControl}.getBindingContext().getPath()` )
+                                                    ( `${$parameters>/dropPosition}` ) ) ) ).
+    ENDIF.
 
     list = tab->ele( `ColumnListItem` ).
 
@@ -498,12 +542,38 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
         WHEN 'SEQUENCE'.
 
-          cells->tag( `Input`
-              )->a( n = `value` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
-              )->a( n = `maxLength` v = `3`
-              )->a( n = `width` v = `3rem`
-              )->a( n = `type` v = `Number`
-              )->a( n = `enabled` v = `{= !${FIXED} }` ).
+          IF mo_layout->ms_popup-move = abap_false.
+            cells->tag( `Input`
+                )->a( n = `value` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
+                )->a( n = `maxLength` v = `3`
+                )->a( n = `width` v = `3rem`
+                )->a( n = `type` v = `Number`
+                )->a( n = `enabled` v = `{= !${FIXED} }` ).
+          ELSE.
+            " the sequence and the buttons that move the column - one cell
+            cells->ele( `HBox`
+                )->a( n = `alignItems` v = `Center`
+                )->tag( `Input`
+                )->a( n = `value` v = |\{{ z2ui5_cl_ui5_view_builder=>component_path( comp-name ) }\}|
+                )->a( n = `maxLength` v = `3`
+                )->a( n = `width` v = `3rem`
+                )->a( n = `type` v = `Number`
+                )->a( n = `enabled` v = `{= !${FIXED} }`
+                )->tag( `Button`
+                )->a( n = `icon` v = `sap-icon://navigation-up-arrow`
+                )->a( n = `tooltip` v = `Move up`
+                )->a( n = `type` v = `Transparent`
+                )->a( n = `enabled` v = `{= !${FIXED} }`
+                )->a( n = `press` v = client->_event( val = 'COLUMN_UP'
+                                                      arg = `${FNAME}` )
+                )->tag( `Button`
+                )->a( n = `icon` v = `sap-icon://navigation-down-arrow`
+                )->a( n = `tooltip` v = `Move down`
+                )->a( n = `type` v = `Transparent`
+                )->a( n = `enabled` v = `{= !${FIXED} }`
+                )->a( n = `press` v = client->_event( val = 'COLUMN_DOWN'
+                                                      arg = `${FNAME}` ) ).
+          ENDIF.
 
         WHEN 'ALTERNATIVE_TEXT'.
 
@@ -670,6 +740,10 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
           DELETE mt_head WHERE selkz = abap_true.
         ENDIF.
 
+
+      WHEN 'COLUMN_UP' OR 'COLUMN_DOWN' OR 'COLUMN_DROP'.
+
+        on_event_move( ).
 
       WHEN OTHERS.
 
@@ -1299,6 +1373,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
     " and selects the same table, which factory_by_guid( ) does not know
     mo_layout->mr_data             = lo_previous->mr_data.
     mo_layout->mv_alpha_in_browser = lo_previous->mv_alpha_in_browser.
+    mo_layout->ms_popup            = lo_previous->ms_popup.
     mo_layout->set_selektion_criteria( sel_mode      = lo_previous->mv_sel_mode
                                        sel_field     = lo_previous->mv_sel_field
                                        sel_key_field = lo_previous->mv_sel_key_field ).
@@ -1577,6 +1652,163 @@ MOVE-CORRESPONDING r_layout->* TO position.
     LOOP AT result REFERENCE INTO lr_row.
       lr_row->sequence = sy-tabix.
     ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD move_column.
+
+    DATA lt_new    TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA ls_row    LIKE LINE OF layout.
+    DATA ls_fixed  LIKE LINE OF layout.
+    DATA lv_from   TYPE i.
+    DATA lv_to     TYPE i.
+    DATA lv_old    TYPE i.
+    DATA lr_row    TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    result = layout.
+
+    READ TABLE layout INTO ls_row WITH KEY fname = fname.
+    IF sy-subrc <> 0 OR ls_row-fixed = abap_true.
+      RETURN.
+    ENDIF.
+    lv_from = sy-tabix.
+
+    READ TABLE layout WITH KEY fname = target TRANSPORTING NO FIELDS.
+    IF sy-subrc <> 0 OR lv_from = sy-tabix.
+      RETURN.
+    ENDIF.
+
+    lt_new = layout.
+    DELETE lt_new INDEX lv_from.
+    READ TABLE lt_new WITH KEY fname = target TRANSPORTING NO FIELDS.
+    lv_to = sy-tabix.
+    IF after = abap_true.
+      lv_to = lv_to + 1.
+    ENDIF.
+    IF lv_to > lines( lt_new ).
+      INSERT ls_row INTO TABLE lt_new.
+    ELSE.
+      INSERT ls_row INTO lt_new INDEX lv_to.
+    ENDIF.
+
+    " dropped where it was
+    IF lt_new = layout.
+      RETURN.
+    ENDIF.
+
+    " a fixed column keeps its place - no column is moved past one
+    LOOP AT layout INTO ls_fixed WHERE fixed = abap_true.
+      lv_old = sy-tabix.
+      READ TABLE lt_new WITH KEY fname = ls_fixed-fname TRANSPORTING NO FIELDS.
+      IF sy-tabix <> lv_old.
+        RETURN.
+      ENDIF.
+    ENDLOOP.
+
+    LOOP AT lt_new REFERENCE INTO lr_row.
+      lr_row->sequence = sy-tabix.
+    ENDLOOP.
+
+    result = lt_new.
+
+  ENDMETHOD.
+
+  METHOD row_of_path.
+
+    DATA lv_path  TYPE string.
+    DATA lv_index TYPE string.
+    DATA lv_row   TYPE i.
+
+    lv_path = path.
+    IF lv_path NS `/`.
+      RETURN.
+    ENDIF.
+    lv_index = substring_after( val = lv_path
+                                sub = `/`
+                                occ = -1 ).
+    IF lv_index IS INITIAL OR lv_index CN `0123456789` OR strlen( lv_index ) > 6.
+      RETURN.
+    ENDIF.
+    " the path counts from 0
+    lv_row = lv_index.
+    lv_row = lv_row + 1.
+
+    READ TABLE mt_layout INTO result INDEX lv_row.
+
+  ENDMETHOD.
+
+  METHOD on_event_move.
+
+    DATA lv_fname  TYPE string.
+    DATA lv_target TYPE string.
+    DATA lv_after  TYPE abap_bool.
+    DATA ls_row    TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+    DATA lv_index  TYPE i.
+    DATA lt_free   TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lr_free   TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions.
+
+    CASE client->get( )-event.
+
+      WHEN 'COLUMN_UP' OR 'COLUMN_DOWN'.
+
+        " the neighbour in the rows shown - with a search, the row above or
+        " below in the list the user sees
+        lv_fname = client->get_event_arg( ).
+        READ TABLE mt_layout WITH KEY fname = lv_fname TRANSPORTING NO FIELDS.
+        IF sy-subrc <> 0.
+          RETURN.
+        ENDIF.
+        lv_index = sy-tabix.
+        IF client->get( )-event = 'COLUMN_UP'.
+          lv_index = lv_index - 1.
+        ELSE.
+          lv_index = lv_index + 1.
+          lv_after = abap_true.
+        ENDIF.
+        IF lv_index < 1.
+          RETURN.
+        ENDIF.
+        READ TABLE mt_layout INTO ls_row INDEX lv_index.
+        IF sy-subrc <> 0.
+          RETURN.
+        ENDIF.
+        lv_target = ls_row-fname.
+
+      WHEN 'COLUMN_DROP'.
+
+        lv_fname  = row_of_path( client->get_event_arg( ) )-fname.
+        lv_target = row_of_path( client->get_event_arg( 2 ) )-fname.
+        IF client->get_event_arg( 3 ) = `After`.
+          lv_after = abap_true.
+        ENDIF.
+        IF lv_fname IS INITIAL OR lv_target IS INITIAL.
+          RETURN.
+        ENDIF.
+
+    ENDCASE.
+
+    lt_moved = move_column( fname  = lv_fname
+                            target = lv_target
+                            after  = lv_after
+                            layout = mo_layout->ms_layout-t_layout ).
+    IF lt_moved = mo_layout->ms_layout-t_layout.
+      " refused because of a fixed column - the same move without them works
+      lt_free = mo_layout->ms_layout-t_layout.
+      LOOP AT lt_free REFERENCE INTO lr_free.
+        CLEAR lr_free->fixed.
+      ENDLOOP.
+      IF move_column( fname  = lv_fname
+                      target = lv_target
+                      after  = lv_after
+                      layout = lt_free ) <> lt_free.
+        client->message_toast_display( `A fixed column keeps its place.` ).
+      ENDIF.
+      RETURN.
+    ENDIF.
+
+    mo_layout->ms_layout-t_layout = lt_moved.
+    mt_layout = lt_moved.
 
   ENDMETHOD.
 

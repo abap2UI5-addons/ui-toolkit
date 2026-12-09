@@ -1,6 +1,7 @@
 CLASS ltcl_width DEFINITION DEFERRED.
 CLASS ltcl_fixed DEFINITION DEFERRED.
-CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed.
+CLASS ltcl_move DEFINITION DEFERRED.
+CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed ltcl_move.
 
 " the width a user types in the layout popup - check_width_unit( )
 CLASS ltcl_width DEFINITION FINAL FOR TESTING
@@ -283,6 +284,227 @@ CLASS ltcl_fixed IMPLEMENTATION.
 
     cl_abap_unit_assert=>assert_equals( exp = `A B C D`
                                         act = names( lt_result ) ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+
+" a column moved by the buttons up and down or a drop - move_column( ),
+" row_of_path( )
+CLASS ltcl_move DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+    METHODS move_before FOR TESTING.
+    METHODS move_after FOR TESTING.
+    METHODS move_to_the_end FOR TESTING.
+    METHODS same_place_refused FOR TESTING.
+    METHODS unknown_refused FOR TESTING.
+    METHODS fixed_not_moved FOR TESTING.
+    METHODS not_past_fixed FOR TESTING.
+    METHODS beside_fixed FOR TESTING.
+    METHODS path_to_row FOR TESTING.
+
+    "! columns A, B, C, D in this order, the ones named in fixed fixed
+    METHODS columns
+      IMPORTING
+        fixed         TYPE string OPTIONAL
+      RETURNING
+        VALUE(result) TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    "! the field names and sequences of the columns, e.g. `A1 B2`
+    METHODS names
+      IMPORTING
+        !layout       TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions
+      RETURNING
+        VALUE(result) TYPE string.
+ENDCLASS.
+
+
+CLASS ltcl_move IMPLEMENTATION.
+
+  METHOD columns.
+
+    DATA ls_pos TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
+    DATA lt_name TYPE string_table.
+    DATA lv_name TYPE string.
+
+    " no sequence yet - as a layout nobody saved
+    SPLIT `A B C D` AT ` ` INTO TABLE lt_name.
+    LOOP AT lt_name INTO lv_name.
+      CLEAR ls_pos.
+      ls_pos-fname   = lv_name.
+      ls_pos-visible = abap_true.
+      IF fixed CS lv_name.
+        ls_pos-fixed = abap_true.
+      ENDIF.
+      INSERT ls_pos INTO TABLE result.
+    ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD names.
+
+    DATA ls_pos LIKE LINE OF layout.
+
+    LOOP AT layout INTO ls_pos.
+      result = |{ result } { ls_pos-fname }{ ls_pos-sequence }|.
+    ENDLOOP.
+    result = condense( result ).
+
+  ENDMETHOD.
+
+  METHOD move_before.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    lt_layout = columns( ).
+    lt_moved = z2ui5_cl_utk_layo_pop=>move_column( fname  = `C`
+                                                   target = `A`
+                                                   layout = lt_layout ).
+    lt_layout = lt_moved.
+    cl_abap_unit_assert=>assert_equals( exp = `C1 A2 B3 D4`
+                                        act = names( lt_layout ) ).
+
+  ENDMETHOD.
+
+  METHOD move_after.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    " the button down: behind the next one
+    lt_layout = columns( ).
+    lt_moved = z2ui5_cl_utk_layo_pop=>move_column( fname  = `A`
+                                                   target = `B`
+                                                   after  = abap_true
+                                                   layout = lt_layout ).
+    lt_layout = lt_moved.
+    cl_abap_unit_assert=>assert_equals( exp = `B1 A2 C3 D4`
+                                        act = names( lt_layout ) ).
+
+  ENDMETHOD.
+
+  METHOD move_to_the_end.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    lt_layout = columns( ).
+    lt_moved = z2ui5_cl_utk_layo_pop=>move_column( fname  = `B`
+                                                   target = `D`
+                                                   after  = abap_true
+                                                   layout = lt_layout ).
+    lt_layout = lt_moved.
+    cl_abap_unit_assert=>assert_equals( exp = `A1 C2 D3 B4`
+                                        act = names( lt_layout ) ).
+
+  ENDMETHOD.
+
+  METHOD same_place_refused.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    lt_layout = columns( ).
+    " onto itself, and before the one behind it
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `B`
+                                                                                  target = `B`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `B`
+                                                                                  target = `C`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = columns( )
+                                        act = lt_layout ).
+
+  ENDMETHOD.
+
+  METHOD unknown_refused.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    lt_layout = columns( ).
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `X`
+                                                                                  target = `A`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `A`
+                                                                                  target = `X`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = columns( )
+                                        act = lt_layout ).
+
+  ENDMETHOD.
+
+  METHOD fixed_not_moved.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    lt_layout = columns( `A` ).
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `A`
+                                                                                  target = `C`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = columns( `A` )
+                                        act = lt_layout ).
+
+  ENDMETHOD.
+
+  METHOD not_past_fixed.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    " D before B would push the fixed C one place down
+    lt_layout = columns( `C` ).
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `D`
+                                                                                  target = `B`
+                                                                                  layout = lt_layout ) ).
+    " the button up on D: before the fixed C
+    cl_abap_unit_assert=>assert_equals( exp = lt_layout
+                                        act = z2ui5_cl_utk_layo_pop=>move_column( fname  = `D`
+                                                                                  target = `C`
+                                                                                  layout = lt_layout ) ).
+    cl_abap_unit_assert=>assert_equals( exp = columns( `C` )
+                                        act = lt_layout ).
+
+  ENDMETHOD.
+
+  METHOD beside_fixed.
+
+    DATA lt_layout TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+    DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
+
+    " on one side of the fixed A the others move freely
+    lt_layout = columns( `A` ).
+    lt_moved = z2ui5_cl_utk_layo_pop=>move_column( fname  = `D`
+                                                   target = `B`
+                                                   layout = lt_layout ).
+    lt_layout = lt_moved.
+    cl_abap_unit_assert=>assert_equals( exp = `A1 D2 B3 C4`
+                                        act = names( lt_layout ) ).
+
+  ENDMETHOD.
+
+  METHOD path_to_row.
+
+    DATA lo_popup TYPE REF TO z2ui5_cl_utk_layo_pop.
+
+    CREATE OBJECT lo_popup.
+    lo_popup->mt_layout = columns( ).
+
+    " the paths count from 0
+    cl_abap_unit_assert=>assert_equals( exp = `A`
+                                        act = lo_popup->row_of_path( `/MT_LAYOUT/0` )-fname ).
+    cl_abap_unit_assert=>assert_equals( exp = `D`
+                                        act = lo_popup->row_of_path( `/XX/MT_LAYOUT/3` )-fname ).
+    cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `/MT_LAYOUT/4` ) ).
+    cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `/MT_LAYOUT/x` ) ).
+    cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `` ) ).
 
   ENDMETHOD.
 

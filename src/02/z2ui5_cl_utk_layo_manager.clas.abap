@@ -397,6 +397,22 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
     "! is no conversion routine for them, the view formats them
     DATA mv_alpha_in_browser TYPE abap_bool.
 
+    TYPES:
+      "! what the layout popup (z2ui5_cl_utk_layo_pop) offers beyond its
+      "! standard - every option off by default, the popup as it was
+      BEGIN OF ty_s_popup,
+        "! abap_true: on the Edit tab every column has buttons to move it
+        "! up and down, and the rows can be dragged to their place - the
+        "! sequence of every column then becomes its place
+        move TYPE abap_bool,
+      END OF ty_s_popup.
+
+    "! the options of the layout popup for this layout - set them once after
+    "! factory( ), like mv_alpha_in_browser:
+    "!
+    "!     mo_layout-&gt;ms_popup-move = abap_true.
+    DATA ms_popup TYPE ty_s_popup.
+
     "! abap_true when the view formats the column itself: a digit sequence
     "! (ALPHA on CHAR, NUMC) whose conversion the user did not switch off
     "! in the layout popup

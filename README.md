@@ -737,6 +737,25 @@ z2ui5_cl_utk_layo_builder=>xml_build_table(
   shows its switch and its sequence disabled and puts it back where it was
   when the user moves the other columns around it. Like `min_screen_width`
   it is the app's in every layout and is not saved with one.
+
+### The layout popup
+
+The popup offers more than its standard on request - each option is off by
+default, so the popup looks as before until the app switches it on, once
+after `factory( )`:
+
+```abap
+mo_layout->ms_popup-move = abap_true.   " move columns by buttons and drag and drop
+```
+
+- **Moving columns** - `move` puts two buttons beside the sequence of every
+  column on the Edit tab, up and down, and lets the user drag a row to its
+  place (`DragDropInfo` of `sap.ui.core.dnd`, UI5 1.56, no JavaScript of
+  its own). A moved column changes the sequence of every column into its
+  place; typing a sequence works as before. A fixed column is neither moved
+  nor passed.
+- **Widths** - the width of a column takes `rem`, `em`, `px` or `%` as typed
+  (`120px`, `25%`); a bare number is `rem` as before.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar
   out: no layout settings button, no search field (`i_search_value` is
   ignored), and `i_headertext` becomes the `headerText` of the table instead
