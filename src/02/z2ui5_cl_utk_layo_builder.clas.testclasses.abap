@@ -1109,12 +1109,7 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
         i_col_bind_to   = `MATNR`
         i_t_col_bind_to = lt_bind ).
 
-    " the opening tag of the item - no regex: POSIX is obsolete from 7.55 on
-    lv_offset = find( val = view->stringify( )
-                      sub = `<ColumnListItem` ).
-    lv_length = find( val = view->stringify( )
-                      sub = `>`
-                      off = lv_offset ) - lv_offset + 1.
+    FIND REGEX `<ColumnListItem[^>]*>` IN view->stringify( ) MATCH OFFSET lv_offset MATCH LENGTH lv_length ##REGEX_POSIX.
     lv_item = substring( val = view->stringify( )
                          off = lv_offset
                          len = lv_length ).
