@@ -1,4 +1,4 @@
-"! <p class="shorttext synchronized">util - xlsx reader and writer</p>
+"! <p class="shorttext synchronized">ui-kit - xlsx reader and writer (abap-util copy)</p>
 "! An Excel workbook (.xlsx, Office Open XML) written from internal tables and
 "! read into them - no abap2xlsx, no XCO. What the class needs of the system
 "! (ZIP, UTF-8, the XML reader, RTTI) it takes from z2ui5_cl_utk_util_context,

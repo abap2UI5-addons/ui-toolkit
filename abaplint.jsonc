@@ -28,6 +28,13 @@
     "errorNamespace": "."
   },
   "rules": {
+    // checks the SAP compiler and the extended check run as warnings on
+    // a pull - here so that CI finds them first
+    "abapdoc_html_tag": true,
+    "wrong_abapdoc_position": true,
+    "range_row_values": true,
+    "uncaught_exception": true,
+    "redundant_conversion": true,
     "downport": true,
     "begin_end_names": true,
     "check_ddic": true,

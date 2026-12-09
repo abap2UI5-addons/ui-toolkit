@@ -76,10 +76,12 @@ CLASS z2ui5_cl_utk_app_smp_30 IMPLEMENTATION.
 
       WHEN `POPUP`.
         " i_params: a parameter or select-option of the job template with its
-        " values as range lines - a line without sign and option is I EQ
+        " values as range lines
         IF mv_param IS NOT INITIAL.
           lt_param = VALUE #( ( name    = mv_param
-                                t_range = VALUE #( ( low = mv_value ) ) ) ).
+                                t_range = VALUE #( ( sign   = `I`
+                                                     option = `EQ`
+                                                     low    = mv_value ) ) ) ).
         ENDIF.
         " the report and its variant for Standard ABAP, the job template
         " and its parameters for ABAP Cloud

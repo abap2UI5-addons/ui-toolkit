@@ -213,7 +213,9 @@ CLASS ltcl_roundtrip DEFINITION FINAL
 
     METHODS follow_up_actions
       RETURNING
-        VALUE(result) TYPE string_table.
+        VALUE(result) TYPE string_table
+      RAISING
+        z2ui5_cx_ui5_ajs_error.
 
     METHODS init_displays_popup  FOR TESTING RAISING cx_static_check.
     METHODS confirm_starts_dl    FOR TESTING RAISING cx_static_check.
