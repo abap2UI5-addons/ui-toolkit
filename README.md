@@ -745,7 +745,8 @@ default, so the popup looks as before until the app switches it on, once
 after `factory( )`:
 
 ```abap
-mo_layout->ms_popup-move = abap_true.   " move columns by buttons and drag and drop
+mo_layout->ms_popup-move  = abap_true.   " move columns by buttons and drag and drop
+mo_layout->ms_popup-reset = abap_true.   " a button Reset on the Edit tab
 ```
 
 - **Moving columns** - `move` puts two buttons beside the sequence of every
@@ -754,6 +755,14 @@ mo_layout->ms_popup-move = abap_true.   " move columns by buttons and drag and d
   its own). A moved column changes the sequence of every column into its
   place; typing a sequence works as before. A fixed column is neither moved
   nor passed.
+- **Reset to the default** - `reset` adds a button Reset to the Edit tab.
+  After a question it deletes the user's own layout - the one shown when it
+  is his, and his default layouts of the screen format, never a shared one
+  or another user's; `z2ui5_if_utk_layo_auth` decides as for a delete on the
+  Delete tab - and loads the default layout:
+  `z2ui5_cl_utk_layo_manager->default_layout( )`, the shared default (or the
+  first shared layout) of the control and handles, or without one the
+  columns as the app defines them in `factory( )`.
 - **Widths** - the width of a column takes `rem`, `em`, `px` or `%` as typed
   (`120px`, `25%`); a bare number is `rem` as before.
 - **Without toolbar** - `i_toolbar = abap_false` leaves the header toolbar

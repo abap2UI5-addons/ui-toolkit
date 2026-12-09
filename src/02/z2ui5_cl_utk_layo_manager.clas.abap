@@ -404,7 +404,11 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
         "! abap_true: on the Edit tab every column has buttons to move it
         "! up and down, and the rows can be dragged to their place - the
         "! sequence of every column then becomes its place
-        move TYPE abap_bool,
+        move  TYPE abap_bool,
+        "! abap_true: the Edit tab has a button Reset that deletes the
+        "! user's own layout (the one shown and his default ones) and loads
+        "! the default layout - see default_layout( )
+        reset TYPE abap_bool,
       END OF ty_s_popup.
 
     "! the options of the layout popup for this layout - set them once after
@@ -412,6 +416,21 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
     "!
     "!     mo_layout-&gt;ms_popup-move = abap_true.
     DATA ms_popup TYPE ty_s_popup.
+
+    "! The layout this one is for a user without a layout of his own: the
+    "! default layout shared with every user (or else the first shared
+    "! one) of the control, handles and screen format - read anew from the
+    "! database, so call it after the user's own layouts were deleted -,
+    "! or without one the columns as the app defines them (factory( ) with
+    "! its t_column, factory_generic( ) with the registered controls). It
+    "! keeps the table, the options and the selection settings of this
+    "! layout.
+    "! result: unbound when there is neither a shared layout nor a table to
+    "! build the columns from - a layout of factory_by_guid( ) without
+    "! set_data( )
+    METHODS default_layout
+      RETURNING
+        VALUE(result) TYPE REF TO z2ui5_cl_utk_layo_manager.
 
     "! abap_true when the view formats the column itself: a digit sequence
     "! (ALPHA on CHAR, NUMC) whose conversion the user did not switch off
@@ -468,6 +487,10 @@ CLASS z2ui5_cl_utk_layo_manager DEFINITION
   PRIVATE SECTION.
     "! set by register( ), cleared by prepare( )
     DATA mv_slots_dirty TYPE abap_bool.
+    "! the columns and the screen format the app passed to factory( ) -
+    "! for default_layout( )
+    DATA mt_column TYPE ty_t_column.
+    DATA mv_format TYPE string.
 
     METHODS build_slot_position
       IMPORTING
@@ -686,6 +709,7 @@ CLASS z2ui5_cl_utk_layo_manager IMPLEMENTATION.
     result->ms_layout-s_head-screen_format = format.
 
     result->mv_slots_dirty = abap_true.
+    result->mv_format      = format.
 
   ENDMETHOD.
 
@@ -1261,6 +1285,8 @@ DATA pos LIKE REF TO <temp111>.
 
     " Save Ref for Sorting and Conversions
     result->mr_data = data.
+    result->mt_column = t_column.
+    result->mv_format = format.
 
 
     t_comp = z2ui5_cl_utk_util_context=>rtti_get_t_attri_by_any( data ).
@@ -2184,6 +2210,68 @@ GET REFERENCE OF <temp134> INTO column.
     IF iv_commit = abap_true.
       COMMIT WORK AND WAIT.
     ENDIF.
+
+  ENDMETHOD.
+
+  METHOD default_layout.
+
+    DATA lt_head TYPE ty_t_head.
+    DATA ls_def  TYPE ty_s_head.
+
+    IF ms_layout-s_head-control = generic.
+
+      result = factory_generic( handle01 = ms_layout-s_head-handle01
+                                handle02 = ms_layout-s_head-handle02
+                                handle03 = ms_layout-s_head-handle03
+                                handle04 = ms_layout-s_head-handle04
+                                format   = mv_format ).
+      result->mt_slots = mt_slots.
+      result->prepare( ).
+
+    ELSEIF mr_data IS BOUND.
+
+      result = create_layout_obj( data     = mr_data
+                                  control  = ms_layout-s_head-control
+                                  handle01 = ms_layout-s_head-handle01
+                                  handle02 = ms_layout-s_head-handle02
+                                  handle03 = ms_layout-s_head-handle03
+                                  handle04 = ms_layout-s_head-handle04
+                                  format   = mv_format
+                                  t_column = mt_column ).
+
+    ELSE.
+
+      " no table to build the columns from - a shared layout over the
+      " columns of this one, or nothing
+      lt_head = select_layouts( control  = ms_layout-s_head-control
+                                handle01 = ms_layout-s_head-handle01
+                                handle02 = ms_layout-s_head-handle02
+                                handle03 = ms_layout-s_head-handle03
+                                handle04 = ms_layout-s_head-handle04
+                                format   = ms_layout-s_head-screen_format ).
+      ls_def = get_default_layout( handle04 = ms_layout-s_head-handle04
+                                   handle03 = ms_layout-s_head-handle03
+                                   handle02 = ms_layout-s_head-handle02
+                                   handle01 = ms_layout-s_head-handle01
+                                   format   = ms_layout-s_head-screen_format
+                                   head     = lt_head ).
+      IF ls_def-guid IS INITIAL.
+        RETURN.
+      ENDIF.
+      result = factory_by_guid( layout_guid = ls_def-guid
+                                t_comps     = ms_layout-t_layout
+                                t_slots     = mt_slots ).
+
+    ENDIF.
+
+    result->mt_column           = mt_column.
+    result->mv_format           = mv_format.
+    result->mr_data             = mr_data.
+    result->mv_alpha_in_browser = mv_alpha_in_browser.
+    result->ms_popup            = ms_popup.
+    result->set_selektion_criteria( sel_mode      = mv_sel_mode
+                                    sel_field     = mv_sel_field
+                                    sel_key_field = mv_sel_key_field ).
 
   ENDMETHOD.
 

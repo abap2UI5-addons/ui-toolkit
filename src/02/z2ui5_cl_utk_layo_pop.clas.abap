@@ -216,6 +216,30 @@ DATA t_col          TYPE temp1_bad50ed8a2.
     "! the events of moving a column: the buttons up and down, and a drop
     METHODS on_event_move.
 
+    "! the user's own layouts the button Reset deletes: the layout shown
+    "! when it is his own, and his default layouts of its screen format -
+    "! never a shared layout or another user's
+    "! @parameter head    | the layouts offered - select_offered_layouts( )
+    "! @parameter current | the layout shown
+    CLASS-METHODS own_layouts_to_reset
+      IMPORTING
+        head          TYPE ty_t_layo
+        current       TYPE z2ui5_cl_utk_layo_manager=>ty_s_head
+      RETURNING
+        VALUE(result) TYPE ty_t_layo.
+
+    "! asks before the button Reset deletes the user's own layout
+    METHODS render_reset.
+
+    "! deletes the user's own layouts (own_layouts_to_reset( )) and loads
+    "! the default layout (z2ui5_cl_utk_layo_manager=&gt;default_layout( ))
+    "! result: abap_false when no layout was loaded - the user may not
+    "! delete his layout (nothing was deleted then), or there is nothing to
+    "! load in its place
+    METHODS reset_layout
+      RETURNING
+        VALUE(result) TYPE abap_bool.
+
     METHODS on_event_gridlayout.
     METHODS render_add_gridlayout.
     METHODS update_values.
@@ -306,6 +330,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     DATA list TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA cells TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA buttons TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA t_layout LIKE mo_layout->ms_layout-t_layout.
     DATA lt_comp TYPE abap_component_tab.
     DATA temp4 LIKE LINE OF mt_controls.
@@ -622,8 +647,15 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
 
     ENDLOOP.
 
-    dialog->ele( `buttons`
-        )->tag( `Button`
+    buttons = dialog->ele( `buttons` ).
+    IF mo_layout->ms_popup-reset = abap_true.
+      buttons->tag( `Button`
+          )->a( n = `text` v = `Reset`
+          )->a( n = `icon` v = `sap-icon://reset`
+          )->a( n = `tooltip` v = `Delete your own layout and load the default layout`
+          )->a( n = `press` v = client->_event( 'EDIT_RESET' ) ).
+    ENDIF.
+    buttons->tag( `Button`
         )->a( n = `text` v = `Close`
         )->a( n = `icon` v = `sap-icon://sys-cancel-2`
         )->a( n = `press` v = client->_event( 'CLOSE' )
@@ -740,6 +772,29 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
           DELETE mt_head WHERE selkz = abap_true.
         ENDIF.
 
+
+      WHEN 'EDIT_RESET'.
+
+        render_reset( ).
+
+      WHEN 'RESET_CANCEL'.
+
+        client->popup_destroy( ).
+        render_edit( ).
+
+      WHEN 'RESET_CONFIRM'.
+
+        IF reset_layout( ) = abap_false.
+          client->popup_destroy( ).
+          render_edit( ).
+          RETURN.
+        ENDIF.
+
+        mv_rerender = abap_true.
+
+        client->popup_destroy( ).
+
+        client->nav_app_leave( keep_messages = abap_true ).
 
       WHEN 'COLUMN_UP' OR 'COLUMN_DOWN' OR 'COLUMN_DROP'.
 
@@ -1652,6 +1707,102 @@ MOVE-CORRESPONDING r_layout->* TO position.
     LOOP AT result REFERENCE INTO lr_row.
       lr_row->sequence = sy-tabix.
     ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD own_layouts_to_reset.
+
+    DATA ls_head  LIKE LINE OF head.
+    DATA lv_format TYPE string.
+
+    lv_format = current-screen_format.
+    IF lv_format IS INITIAL.
+      lv_format = z2ui5_cl_utk_layo_manager=>screen_format_l.
+    ENDIF.
+
+    LOOP AT head INTO ls_head WHERE uname = sy-uname.
+      IF ls_head-guid = current-guid
+          OR ( ls_head-def = abap_true AND ls_head-screen_format = lv_format ).
+        INSERT ls_head INTO TABLE result.
+      ENDIF.
+    ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD render_reset.
+
+    DATA popup  TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA dialog TYPE REF TO z2ui5_cl_ui5_view_builder.
+
+    popup = z2ui5_cl_ui5_view_builder=>factory(
+        )->ele( n = `FragmentDefinition` ns = `core`
+            )->a( n = `xmlns`      v = `sap.m`
+            )->a( n = `xmlns:core` v = `sap.ui.core` ).
+
+    dialog = popup->ele( `Dialog`
+        )->a( n = `title`      v = `Reset Layout`
+        )->a( n = `type`       v = `Message`
+        )->a( n = `state`      v = `Warning`
+        )->a( n = `afterClose` v = client->_event( 'RESET_CANCEL' ) ).
+
+    dialog->ele( `content`
+        )->tag( `Text`
+            )->a( n = `text` v = `Your own layout is deleted and the default layout is loaded.` ).
+
+    dialog->ele( `buttons`
+        )->tag( `Button`
+            )->a( n = `press` v = client->_event( 'RESET_CANCEL' )
+            )->a( n = `text`  v = `Cancel`
+        )->tag( `Button`
+            )->a( n = `press` v = client->_event( 'RESET_CONFIRM' )
+            )->a( n = `text`  v = `Reset`
+            )->a( n = `icon`  v = `sap-icon://reset`
+            )->a( n = `type`  v = `Emphasized` ).
+
+    client->popup_display( popup->stringify( ) ).
+
+  ENDMETHOD.
+
+  METHOD reset_layout.
+
+    DATA lt_own     TYPE ty_t_layo.
+    DATA ls_own     TYPE ty_s_layo.
+    DATA head_db    TYPE z2ui5_utk1.
+    DATA lo_default TYPE REF TO z2ui5_cl_utk_layo_manager.
+
+    lt_own = own_layouts_to_reset( head    = select_offered_layouts( )
+                                   current = mo_layout->ms_layout-s_head ).
+
+    " every one checked before the first is deleted - nothing half reset
+    LOOP AT lt_own INTO ls_own.
+      head_db = z2ui5_cl_utk_layo_db=>read( ls_own-guid ).
+      IF z2ui5_cl_utk_layo_auth=>check( action = z2ui5_if_utk_layo_auth=>cs_action-delete
+                                        head   = head_db ) = abap_false.
+        client->message_toast_display( 'You are not authorized to delete this layout.' ).
+        RETURN.
+      ENDIF.
+    ENDLOOP.
+
+    " head and columns are one row each - nothing is left half deleted
+    IF lt_own IS NOT INITIAL.
+      LOOP AT lt_own INTO ls_own.
+        z2ui5_cl_utk_layo_db=>delete( ls_own-guid ).
+      ENDLOOP.
+      COMMIT WORK AND WAIT.
+    ENDIF.
+
+    lo_default = mo_layout->default_layout( ).
+    IF lo_default IS NOT BOUND.
+      " deleted, but nothing to load in its place - the layout shown stays
+      " until the app starts again
+      client->message_toast_display( 'Layout deleted.' ).
+      RETURN.
+    ENDIF.
+
+    mo_layout = lo_default.
+    result = abap_true.
+
+    client->message_toast_display( 'Default layout loaded.' ).
 
   ENDMETHOD.
 

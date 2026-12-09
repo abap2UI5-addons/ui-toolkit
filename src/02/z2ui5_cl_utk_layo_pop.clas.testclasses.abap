@@ -1,7 +1,8 @@
 CLASS ltcl_width DEFINITION DEFERRED.
 CLASS ltcl_fixed DEFINITION DEFERRED.
 CLASS ltcl_move DEFINITION DEFERRED.
-CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed ltcl_move.
+CLASS ltcl_reset DEFINITION DEFERRED.
+CLASS z2ui5_cl_utk_layo_pop DEFINITION LOCAL FRIENDS ltcl_width ltcl_fixed ltcl_move ltcl_reset.
 
 " the width a user types in the layout popup - check_width_unit( )
 CLASS ltcl_width DEFINITION FINAL FOR TESTING
@@ -505,6 +506,102 @@ CLASS ltcl_move IMPLEMENTATION.
     cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `/MT_LAYOUT/4` ) ).
     cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `/MT_LAYOUT/x` ) ).
     cl_abap_unit_assert=>assert_initial( lo_popup->row_of_path( `` ) ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+
+" the layouts the button Reset deletes - own_layouts_to_reset( )
+CLASS ltcl_reset DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+    METHODS own_shown_and_defaults FOR TESTING.
+    METHODS shared_never FOR TESTING.
+
+    METHODS head
+      IMPORTING
+        guid          TYPE clike
+        uname         TYPE clike OPTIONAL
+        def           TYPE abap_bool OPTIONAL
+        format        TYPE clike DEFAULT `L`
+      RETURNING
+        VALUE(result) TYPE z2ui5_cl_utk_layo_pop=>ty_s_layo.
+
+    METHODS guids
+      IMPORTING
+        head          TYPE z2ui5_cl_utk_layo_pop=>ty_t_layo
+      RETURNING
+        VALUE(result) TYPE string.
+ENDCLASS.
+
+
+CLASS ltcl_reset IMPLEMENTATION.
+
+  METHOD head.
+
+    result-guid          = guid.
+    result-uname         = uname.
+    result-def           = def.
+    result-screen_format = format.
+
+  ENDMETHOD.
+
+  METHOD guids.
+
+    DATA ls_head LIKE LINE OF head.
+
+    LOOP AT head INTO ls_head.
+      result = |{ result } { ls_head-guid }|.
+    ENDLOOP.
+    result = condense( result ).
+
+  ENDMETHOD.
+
+  METHOD own_shown_and_defaults.
+
+    DATA lt_head    TYPE z2ui5_cl_utk_layo_pop=>ty_t_layo.
+    DATA ls_current TYPE z2ui5_cl_utk_layo_manager=>ty_s_head.
+
+    INSERT head( guid  = `SHOWN`
+                 uname = sy-uname ) INTO TABLE lt_head.
+    INSERT head( guid  = `OWNDEF`
+                 uname = sy-uname
+                 def   = abap_true ) INTO TABLE lt_head.
+    INSERT head( guid  = `OWNOTHER`
+                 uname = sy-uname ) INTO TABLE lt_head.
+    INSERT head( guid   = `OWNDEFS`
+                 uname  = sy-uname
+                 def    = abap_true
+                 format = `S` ) INTO TABLE lt_head.
+
+    " a layout opened without a screen format is one of L
+    ls_current-guid = `SHOWN`.
+
+    cl_abap_unit_assert=>assert_equals( exp = `SHOWN OWNDEF`
+                                        act = guids( z2ui5_cl_utk_layo_pop=>own_layouts_to_reset(
+                                                         head    = lt_head
+                                                         current = ls_current ) ) ).
+
+  ENDMETHOD.
+
+  METHOD shared_never.
+
+    DATA lt_head    TYPE z2ui5_cl_utk_layo_pop=>ty_t_layo.
+    DATA ls_current TYPE z2ui5_cl_utk_layo_manager=>ty_s_head.
+
+    INSERT head( guid = `SHARED`
+                 def  = abap_true ) INTO TABLE lt_head.
+    INSERT head( guid  = `OTHER`
+                 uname = `LTCL_OTHER`
+                 def   = abap_true ) INTO TABLE lt_head.
+
+    ls_current-guid = `SHARED`.
+
+    cl_abap_unit_assert=>assert_initial( z2ui5_cl_utk_layo_pop=>own_layouts_to_reset(
+                                             head    = lt_head
+                                             current = ls_current ) ).
 
   ENDMETHOD.
 
