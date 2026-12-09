@@ -1,6 +1,9 @@
 "! Sample: z2ui5_cl_utk_msg_strip - a message strip in the page, set by a
 "! text and type, by messages of a BAPIRET2-like table (the worst type
-"! wins), by an exception and by a table of texts, and hidden again.
+"! wins), by an exception, by a table of texts and by texts of one type
+"! (set_texts), and hidden again. More than one message: the link of the
+"! strip opens them one by one in a popup - main( ) of the strip takes its
+"! event first.
 CLASS z2ui5_cl_utk_app_smp_61 DEFINITION PUBLIC.
 
   PUBLIC SECTION.
@@ -53,6 +56,10 @@ CLASS z2ui5_cl_utk_app_smp_61 IMPLEMENTATION.
     DATA lt_text TYPE string_table.
     DATA lx_error TYPE REF TO cx_root.
 
+    IF mo_strip->main( client ) = abap_true.
+      RETURN.
+    ENDIF.
+
     CASE client->get( )-event.
 
       WHEN `SUCCESS`.
@@ -85,6 +92,13 @@ CLASS z2ui5_cl_utk_app_smp_61 IMPLEMENTATION.
         APPEND `2 rows read.` TO lt_text.
         APPEND `1 row changed.` TO lt_text.
         mo_strip->set_by_msg( lt_text ).
+
+      WHEN `CHECKS`.
+        APPEND `Quantity is missing.` TO lt_text.
+        APPEND `Plant is missing.` TO lt_text.
+        APPEND `Delivery date is in the past.` TO lt_text.
+        mo_strip->set_texts( val  = lt_text
+                             type = z2ui5_cl_utk_msg_strip=>cs_type-error ).
 
       WHEN `CLEAR`.
         mo_strip->clear( ).
@@ -139,6 +153,9 @@ CLASS z2ui5_cl_utk_app_smp_61 IMPLEMENTATION.
         )->tag( `Button`
             )->a( n = `text`  v = `Texts`
             )->a( n = `press` v = client->_event( `TEXTS` )
+        )->tag( `Button`
+            )->a( n = `text`  v = `Checks`
+            )->a( n = `press` v = client->_event( `CHECKS` )
         )->tag( `Button`
             )->a( n = `text`  v = `Clear`
             )->a( n = `press` v = client->_event( `CLEAR` ) ).

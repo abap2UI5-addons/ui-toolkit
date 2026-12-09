@@ -6,7 +6,14 @@
 "!
 "! set_by_msg( ) fills it from messages in any format msg_get_t( ) takes -
 "! a BAPIRET2 table, sy, an exception, a table of texts: the texts joined,
-"! the type of the worst message. clear( ) hides it.
+"! the type of the worst message. set_texts( ) takes a table of texts and
+"! the one type they share. clear( ) hides it.
+"!
+"! More than one message: the strip shows a link "n messages" that opens
+"! them one by one in z2ui5_cl_utk_pop_messages. The host hands its events
+"! to main( ) first - it opens the popup on the link and answers
+"! abap_true; back from the popup the host displays its view again, as
+"! after any popup.
 CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
@@ -28,6 +35,18 @@ CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
     DATA mv_type    TYPE string VALUE `Information`.
     "! abap_true while there is a text
     DATA mv_visible TYPE abap_bool.
+    "! the messages one by one - for the popup of the link
+    DATA mt_msg     TYPE z2ui5_cl_utk_pop_messages=>ty_t_msg.
+    "! the text of the link, e.g. "3 messages" - empty: no link
+    DATA mv_link    TYPE string.
+    "! abap_true while there is more than one message
+    DATA mv_link_visible TYPE abap_bool.
+    "! this strip among others in a view - the argument of its link event
+    DATA mv_id      TYPE string.
+
+    CONSTANTS:
+      "! the event of the link; its argument is mv_id
+      cv_event_details TYPE string VALUE `UTK_MSG_STRIP_DETAILS`.
 
     CLASS-METHODS factory
       IMPORTING
@@ -50,8 +69,27 @@ CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         val TYPE any.
 
+    "! shows texts joined by a blank, all of one type of cs_type - with a
+    "! link to them one by one when there is more than one; no text hides
+    "! the strip
+    "! @parameter val | a table of texts (string or character-like rows)
+    METHODS set_texts
+      IMPORTING
+        val  TYPE STANDARD TABLE
+        type TYPE clike DEFAULT `Information`.
+
     "! hides the strip and forgets its text
     METHODS clear.
+
+    "! the event of the link: opens the messages in z2ui5_cl_utk_pop_messages
+    "! and answers abap_true; abap_false for any other event
+    "! @parameter title | the title of the popup
+    METHODS main
+      IMPORTING
+        client        TYPE REF TO z2ui5_if_client
+        title         TYPE clike DEFAULT `Messages`
+      RETURNING
+        VALUE(result) TYPE abap_bool.
 
     "! abap_true when the strip shows an error
     METHODS is_error
@@ -85,6 +123,9 @@ CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE i.
 
+    "! the link from the messages kept
+    METHODS link_set.
+
 ENDCLASS.
 
 
@@ -93,6 +134,7 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
   METHOD factory.
 
     CREATE OBJECT result.
+    result->mv_id = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
     result->set( val  = val
                  type = type ).
 
@@ -106,6 +148,8 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
       mv_type = cs_type-information.
     ENDIF.
     mv_visible = xsdbool( mv_text IS NOT INITIAL ).
+    CLEAR mt_msg.
+    link_set( ).
 
   ENDMETHOD.
 
@@ -113,12 +157,85 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
 
     DATA lv_text TYPE string.
     DATA lv_type TYPE string.
+    DATA lt_msg  TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+    DATA ls_msg  TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
+    DATA ls_row  TYPE z2ui5_cl_utk_pop_messages=>ty_s_msg.
 
     text_of_msg( EXPORTING val  = val
                  IMPORTING text = lv_text
                            type = lv_type ).
     set( val  = lv_text
          type = lv_type ).
+
+    lt_msg = z2ui5_cl_utk_util_context=>msg_get_t( val ).
+    LOOP AT lt_msg INTO ls_msg.
+      IF ls_msg-text IS INITIAL.
+        CONTINUE.
+      ENDIF.
+      CLEAR ls_row.
+      ls_row-type  = z2ui5_cl_utk_util_context=>ui5_get_msg_type( ls_msg-type ).
+      ls_row-title = ls_msg-text.
+      INSERT ls_row INTO TABLE mt_msg.
+    ENDLOOP.
+    link_set( ).
+
+  ENDMETHOD.
+
+  METHOD set_texts.
+
+    DATA lv_text TYPE string.
+    DATA lv_line TYPE string.
+    DATA lt_text TYPE string_table.
+    DATA ls_row  TYPE z2ui5_cl_utk_pop_messages=>ty_s_msg.
+    FIELD-SYMBOLS <line> TYPE any.
+
+    LOOP AT val ASSIGNING <line>.
+      lv_line = <line>.
+      INSERT lv_line INTO TABLE lt_text.
+    ENDLOOP.
+    lv_text = concat_lines_of( table = lt_text
+                               sep   = ` ` ).
+    set( val  = lv_text
+         type = type ).
+
+    LOOP AT lt_text INTO lv_line.
+      IF lv_line IS INITIAL.
+        CONTINUE.
+      ENDIF.
+      CLEAR ls_row.
+      ls_row-type  = mv_type.
+      ls_row-title = lv_line.
+      INSERT ls_row INTO TABLE mt_msg.
+    ENDLOOP.
+    link_set( ).
+
+  ENDMETHOD.
+
+  METHOD link_set.
+
+    mv_link_visible = xsdbool( lines( mt_msg ) > 1 ).
+    IF mv_link_visible = abap_true.
+      mv_link = |{ lines( mt_msg ) } messages|.
+    ELSE.
+      CLEAR mv_link.
+    ENDIF.
+
+  ENDMETHOD.
+
+  METHOD main.
+
+    DATA lo_popup TYPE REF TO z2ui5_cl_utk_pop_messages.
+    DATA lt_none  TYPE string_table.
+
+    IF client->get( )-event <> cv_event_details OR client->get_event_arg( ) <> mv_id.
+      RETURN.
+    ENDIF.
+    result = abap_true.
+
+    lo_popup = z2ui5_cl_utk_pop_messages=>factory( i_messages = lt_none
+                                                   i_title    = title ).
+    lo_popup->mt_msg = mt_msg.
+    client->nav_app_call( lo_popup ).
 
   ENDMETHOD.
 
@@ -136,12 +253,18 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
 
   METHOD set_output.
 
-    view->tag( `MessageStrip`
+    view->ele( `MessageStrip`
         )->a( n = `text`     v = client->_bind( mv_text )
         )->a( n = `type`     v = client->_bind( mv_type )
         )->a( n = `visible`  v = client->_bind( mv_visible )
         )->a( n = `showIcon` v = `true`
-        )->a( n = `class`    v = style_class ).
+        )->a( n = `class`    v = style_class
+        )->ele( `link`
+            )->tag( `Link`
+                )->a( n = `text`    v = client->_bind( mv_link )
+                )->a( n = `visible` v = client->_bind( mv_link_visible )
+                )->a( n = `press`   v = client->_event( val   = cv_event_details
+                                                        t_arg = VALUE #( ( mv_id ) ) ) ).
 
   ENDMETHOD.
 
