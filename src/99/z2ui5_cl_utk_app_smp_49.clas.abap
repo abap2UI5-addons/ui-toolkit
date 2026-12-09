@@ -19,7 +19,7 @@ CLASS z2ui5_cl_utk_app_smp_49 DEFINITION PUBLIC.
         allowed TYPE string,
         state   TYPE string,
       END OF ty_s_decision.
-    TYPES ty_t_decision TYPE STANDARD TABLE OF ty_s_decision WITH EMPTY KEY.
+    TYPES ty_t_decision TYPE STANDARD TABLE OF ty_s_decision WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_layout,
@@ -30,7 +30,7 @@ CLASS z2ui5_cl_utk_app_smp_49 DEFINITION PUBLIC.
         uname    TYPE string,
         deletable TYPE string,
       END OF ty_s_layout.
-    TYPES ty_t_layout TYPE STANDARD TABLE OF ty_s_layout WITH EMPTY KEY.
+    TYPES ty_t_layout TYPE STANDARD TABLE OF ty_s_layout WITH DEFAULT KEY.
 
     "! the hook of this sample decides instead of the system's
     DATA mv_sample_hook TYPE abap_bool.
@@ -63,12 +63,12 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       data_read( ).
       view_display( ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       view_display( ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       CASE client->get_event( ).
         WHEN `REFRESH`.
           " mv_sample_hook came with the event - the bound tables follow
@@ -82,12 +82,18 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
 
     DATA ls_layout TYPE ty_s_layout.
     DATA lv_others TYPE i.
+      DATA temp1 TYPE REF TO lcl_hook.
+        DATA temp2 TYPE z2ui5_cl_utk_layo_manager=>ty_t_head.
+        DATA ls_head LIKE LINE OF temp2.
+          DATA temp3 TYPE z2ui5_cl_utk_app_smp_49=>ty_s_layout-deletable.
+        DATA lx_error TYPE REF TO cx_root.
 
     " set_instance( ) replaces the lookup for this session - the sample
     " restores it below, so that the layouts of the other apps keep the
     " hook of the system
     IF mv_sample_hook = abap_true.
-      z2ui5_cl_utk_layo_auth=>set_instance( NEW lcl_hook( ) ).
+      CREATE OBJECT temp1 TYPE lcl_hook.
+      z2ui5_cl_utk_layo_auth=>set_instance( temp1 ).
     ENDIF.
 
     TRY.
@@ -115,7 +121,8 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
 
         " every layout of the system the user may read - of all apps
         CLEAR mt_layout.
-        LOOP AT z2ui5_cl_utk_layo_manager=>select_layouts_by_range( all_users = abap_true ) INTO DATA(ls_head).
+        temp2 = z2ui5_cl_utk_layo_manager=>select_layouts_by_range( all_users = abap_true ).
+        LOOP AT temp2 INTO ls_head.
           CLEAR ls_layout.
           ls_layout-layout   = ls_head-layout.
           ls_layout-control  = ls_head-control.
@@ -125,16 +132,17 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
           IF ls_head-uname IS NOT INITIAL AND ls_head-uname <> sy-uname.
             lv_others = lv_others + 1.
           ENDIF.
-          ls_layout-deletable = COND #( WHEN z2ui5_cl_utk_layo_auth=>check(
-                                                 action = z2ui5_if_utk_layo_auth=>cs_action-delete
-                                                 head   = ls_head ) = abap_true
-                                        THEN `yes`
-                                        ELSE `no` ).
+          IF z2ui5_cl_utk_layo_auth=>check( action = z2ui5_if_utk_layo_auth=>cs_action-delete head = ls_head ) = abap_true.
+            temp3 = `yes`.
+          ELSE.
+            temp3 = `no`.
+          ENDIF.
+          ls_layout-deletable = temp3.
           INSERT ls_layout INTO TABLE mt_layout.
         ENDLOOP.
         mv_info = |{ lines( mt_layout ) } layout(s) read with all_users, { lv_others } of them personal layouts of other users|.
 
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         " a system the layouts cannot be read on: the text instead of a dump
         mv_info = lx_error->get_text( ).
     ENDTRY.
@@ -172,14 +180,19 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA decisions TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA layouts TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Layout Authorization Hook`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
@@ -199,7 +212,7 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
         )->a( n = `title` v = `Deciding class`
         )->a( n = `text`  v = client->_bind( mv_hook_class ) ).
 
-    DATA(decisions) = page->ele( `Table`
+    decisions = page->ele( `Table`
         )->a( n = `headerText` v = `z2ui5_cl_utk_layo_auth=>check( ) for the current user`
         )->a( n = `items`      v = client->_bind( mt_decision ) ).
     decisions->ele( `columns`
@@ -229,11 +242,11 @@ CLASS z2ui5_cl_utk_app_smp_49 IMPLEMENTATION.
         )->a( n = `showIcon` v = `true`
         )->a( n = `class`    v = `sapUiSmallMarginTopBottom` ).
 
-    DATA(layouts) = page->ele( `Table`
+    layouts = page->ele( `Table`
         )->a( n = `headerText` v = `select_layouts_by_range( all_users = abap_true )`
         )->a( n = `growing`    v = `true`
         )->a( n = `items`      v = client->_bind( mt_layout ) ).
-    DATA(columns) = layouts->ele( `columns` ).
+    columns = layouts->ele( `columns` ).
     columns->ele( `Column`
         )->tag( `Text`
             )->a( n = `text` v = `Layout` ).

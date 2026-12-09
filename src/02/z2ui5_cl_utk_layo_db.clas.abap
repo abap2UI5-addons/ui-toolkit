@@ -216,9 +216,8 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    SELECT SINGLE * FROM z2ui5_utk1
-      WHERE guid = @lv_guid
-      INTO @result ##SUBRC_OK.
+    SELECT SINGLE * FROM z2ui5_utk1 INTO result
+      WHERE guid = lv_guid ##SUBRC_OK.
 
   ENDMETHOD.
 
@@ -228,6 +227,7 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
     DATA ls_control LIKE LINE OF lt_control.
     DATA lt_other   TYPE STANDARD TABLE OF ty_s_head-control WITH DEFAULT KEY.
     DATA lv_other   LIKE LINE OF lt_other.
+        DATA temp1 LIKE sy-subrc.
 
     lt_control = control.
     IF variants = abap_false.
@@ -235,7 +235,9 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       INSERT cv_control_variant INTO TABLE lt_other.
       INSERT cv_control_selection INTO TABLE lt_other.
       LOOP AT lt_other INTO lv_other.
-        IF line_exists( control[ sign = `I` option = `EQ` low = lv_other ] ).
+        READ TABLE control WITH KEY sign = `I` option = `EQ` low = lv_other TRANSPORTING NO FIELDS.
+        temp1 = sy-subrc.
+        IF temp1 = 0.
           CONTINUE.
         ENDIF.
         ls_control-sign   = `E`.
@@ -245,19 +247,18 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       ENDLOOP.
     ENDIF.
 
-    SELECT * FROM z2ui5_utk1
-      WHERE guid          IN @guid
-        AND layout        IN @layout
-        AND control       IN @lt_control
-        AND handle01      IN @handle01
-        AND handle02      IN @handle02
-        AND handle03      IN @handle03
-        AND handle04      IN @handle04
-        AND screen_format IN @format
-        AND uname         IN @uname
-        AND owner         IN @owner
-      ORDER BY PRIMARY KEY
-      INTO TABLE @result ##SUBRC_OK.
+    SELECT * FROM z2ui5_utk1 INTO TABLE result
+      WHERE guid          IN guid
+        AND layout        IN layout
+        AND control       IN lt_control
+        AND handle01      IN handle01
+        AND handle02      IN handle02
+        AND handle03      IN handle03
+        AND handle04      IN handle04
+        AND screen_format IN format
+        AND uname         IN uname
+        AND owner         IN owner
+      ORDER BY PRIMARY KEY ##SUBRC_OK.
 
   ENDMETHOD.
 
@@ -322,6 +323,7 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
     DATA lt_head TYPE ty_t_head.
     DATA ls_head TYPE ty_s_head.
     DATA lo_type TYPE REF TO cl_abap_typedescr.
+    DATA temp2 LIKE REF TO lt_head.
 
     ls_head = read( guid ).
     IF ls_head IS INITIAL.
@@ -334,7 +336,8 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
     " the table by the type of its row - a renamed installation has another
     " name for it
     lo_type = cl_abap_typedescr=>describe_by_data( ls_head ).
-    z2ui5_cl_utk_pop_show_tr=>add_data_to_transport( ir_data      = REF #( lt_head )
+    GET REFERENCE OF lt_head INTO temp2.
+z2ui5_cl_utk_pop_show_tr=>add_data_to_transport( ir_data      = temp2
                                                      iv_tabname   = lo_type->get_relative_name( )
                                                      is_transport = transport
                                                      iv_commit    = iv_commit ).
@@ -343,7 +346,7 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
 
   METHOD save.
 
-    MODIFY z2ui5_utk1 FROM @head.
+    MODIFY z2ui5_utk1 FROM head.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -358,7 +361,7 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    INSERT z2ui5_utk1 FROM TABLE @heads ACCEPTING DUPLICATE KEYS.
+    INSERT z2ui5_utk1 FROM TABLE heads ACCEPTING DUPLICATE KEYS.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -376,7 +379,7 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DELETE FROM z2ui5_utk1 WHERE guid = @lv_guid ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE guid = lv_guid ##SUBRC_OK.
 
   ENDMETHOD.
 
@@ -399,15 +402,15 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
     INSERT ls_keep INTO TABLE lt_keep.
 
     IF by_owner = abap_true.
-      UPDATE z2ui5_utk1 SET def = @abap_false
-        WHERE control  = @head-control
-          AND handle01 = @head-handle01
-          AND handle02 = @head-handle02
-          AND handle03 = @head-handle03
-          AND handle04 = @head-handle04
-          AND owner    = @head-owner
-          AND def      = @abap_true
-          AND guid NOT IN @lt_keep ##SUBRC_OK.
+      UPDATE z2ui5_utk1 SET def = abap_false
+        WHERE control  = head-control
+          AND handle01 = head-handle01
+          AND handle02 = head-handle02
+          AND handle03 = head-handle03
+          AND handle04 = head-handle04
+          AND owner    = head-owner
+          AND def      = abap_true
+          AND guid NOT IN lt_keep ##SUBRC_OK.
       RETURN.
     ENDIF.
 
@@ -425,16 +428,16 @@ CLASS z2ui5_cl_utk_layo_db IMPLEMENTATION.
       INSERT ls_format INTO TABLE lt_format.
     ENDIF.
 
-    UPDATE z2ui5_utk1 SET def = @abap_false
-      WHERE control       = @head-control
-        AND handle01      = @head-handle01
-        AND handle02      = @head-handle02
-        AND handle03      = @head-handle03
-        AND handle04      = @head-handle04
-        AND uname         = @head-uname
-        AND screen_format IN @lt_format
-        AND def           = @abap_true
-        AND guid     NOT IN @lt_keep ##SUBRC_OK.
+    UPDATE z2ui5_utk1 SET def = abap_false
+      WHERE control       = head-control
+        AND handle01      = head-handle01
+        AND handle02      = head-handle02
+        AND handle03      = head-handle03
+        AND handle04      = head-handle04
+        AND uname         = head-uname
+        AND screen_format IN lt_format
+        AND def           = abap_true
+        AND guid     NOT IN lt_keep ##SUBRC_OK.
 
   ENDMETHOD.
 

@@ -44,15 +44,30 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD prefilled.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_mail=>factory(
+    DATA temp1 TYPE z2ui5_cl_utk_util_context=>ty_t_mail_attachment.
+    DATA temp2 LIKE LINE OF temp1.
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_mail.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF lo_pop->mt_name.
+    DATA temp4 LIKE sy-tabix.
+    CLEAR temp1.
+    temp2-name = `report.xlsx`.
+    temp2-content = `00`.
+    INSERT temp2 INTO TABLE temp1.
+    lo_pop = z2ui5_cl_utk_pop_mail=>factory(
         i_to          = `a@example.com`
         i_subject     = `Report`
         i_body        = `Hello`
-        i_attachments = VALUE #( ( name = `report.xlsx` content = `00` ) ) ).
+        i_attachments = temp1 ).
     cl_abap_unit_assert=>assert_equals( exp = `a@example.com`
                                         act = lo_pop->ms_mail-to ).
+    temp4 = sy-tabix.
+    READ TABLE lo_pop->mt_name INDEX 1 ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `report.xlsx`
-                                        act = lo_pop->mt_name[ 1 ]-name ).
+                                        act = <temp3>-name ).
     cl_abap_unit_assert=>assert_equals( exp = `a@example.com`
                                         act = lo_pop->value_string( ) ).
 
@@ -61,7 +76,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD no_recipient.
 
     " nothing is sent without a recipient - the user is told
-    DATA(lo_pop) = z2ui5_cl_utk_pop_mail=>factory( i_subject = `Report` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_mail.
+    lo_pop = z2ui5_cl_utk_pop_mail=>factory( i_subject = `Report` ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_mail=>cs_event-send ).
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
@@ -72,7 +88,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD no_subject.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_mail=>factory( i_to = `a@example.com` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_mail.
+    lo_pop = z2ui5_cl_utk_pop_mail=>factory( i_to = `a@example.com` ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_mail=>cs_event-send ).
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
@@ -83,7 +100,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD cancel_not_sent.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_mail=>factory( i_to      = `a@example.com`
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_mail.
+    lo_pop = z2ui5_cl_utk_pop_mail=>factory( i_to      = `a@example.com`
                                                    i_subject = `Report` ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_mail=>cs_event-cancel ).

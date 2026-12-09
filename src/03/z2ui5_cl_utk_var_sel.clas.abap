@@ -134,9 +134,23 @@ CLASS z2ui5_cl_utk_var_sel IMPLEMENTATION.
 
     DATA lt_head TYPE z2ui5_cl_utk_layo_db=>ty_t_head.
 
+    DATA temp19 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+    DATA temp20 LIKE LINE OF temp19.
+    DATA temp12 TYPE z2ui5_cl_utk_layo_db=>ty_r_layout.
+    DATA temp13 LIKE LINE OF temp12.
+    CLEAR temp19.
+    temp20-sign = `I`.
+    temp20-option = `EQ`.
+    temp20-low = z2ui5_cl_utk_layo_db=>cv_control_selection.
+    INSERT temp20 INTO TABLE temp19.
+    CLEAR temp12.
+    temp13-sign = `I`.
+    temp13-option = `EQ`.
+    temp13-low = to_upper( key ).
+    INSERT temp13 INTO TABLE temp12.
     lt_head = z2ui5_cl_utk_layo_db=>select(
-        control = VALUE #( ( sign = `I` option = `EQ` low = z2ui5_cl_utk_layo_db=>cv_control_selection ) )
-        layout  = VALUE #( ( sign = `I` option = `EQ` low = to_upper( key ) ) ) ).
+        control = temp19
+        layout  = temp12 ).
     READ TABLE lt_head INTO result INDEX 1.
 
   ENDMETHOD.
@@ -194,8 +208,15 @@ CLASS z2ui5_cl_utk_var_sel IMPLEMENTATION.
     DATA ls_head LIKE LINE OF lt_head.
     DATA ls_key  TYPE ty_s_key.
 
+    DATA temp21 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+    DATA temp22 LIKE LINE OF temp21.
+    CLEAR temp21.
+    temp22-sign = `I`.
+    temp22-option = `EQ`.
+    temp22-low = z2ui5_cl_utk_layo_db=>cv_control_selection.
+    INSERT temp22 INTO TABLE temp21.
     lt_head = z2ui5_cl_utk_layo_db=>select(
-        control = VALUE #( ( sign = `I` option = `EQ` low = z2ui5_cl_utk_layo_db=>cv_control_selection ) ) ).
+        control = temp21 ).
     LOOP AT lt_head INTO ls_head.
       ls_key-key     = ls_head-layout.
       ls_key-source  = ls_head-handle01.
@@ -317,6 +338,7 @@ CLASS z2ui5_cl_utk_var_sel IMPLEMENTATION.
 
     DATA ls_value TYPE z2ui5_cl_utk_var_store=>ty_s_value.
     DATA ls_block TYPE z2ui5_if_utk_var_source=>ty_s_block.
+      DATA temp23 LIKE sy-subrc.
 
     result-count_only = count_only.
     result-max_rows   = max_rows.
@@ -326,7 +348,9 @@ CLASS z2ui5_cl_utk_var_sel IMPLEMENTATION.
     APPEND LINES OF filter TO result-filter.
 
     LOOP AT values INTO ls_value WHERE block > 0.
-      IF line_exists( result-blocks[ block = ls_value-block ] ).
+      READ TABLE result-blocks WITH KEY block = ls_value-block TRANSPORTING NO FIELDS.
+      temp23 = sy-subrc.
+      IF temp23 = 0.
         CONTINUE.
       ENDIF.
       CLEAR ls_block.

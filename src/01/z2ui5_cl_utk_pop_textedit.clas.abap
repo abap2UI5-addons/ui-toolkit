@@ -103,6 +103,7 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_pop_textedit IMPLEMENTATION.
 
   METHOD factory.
+    DATA temp1 TYPE xsdboolean.
 
     CREATE OBJECT r_result.
     r_result->mv_stretch_active = i_stretch_active.
@@ -112,8 +113,8 @@ CLASS z2ui5_cl_utk_pop_textedit IMPLEMENTATION.
     r_result->ms_ai_config      = i_ai_config.
     r_result->answer_class      = to_upper( i_answer_class ).
     r_result->mv_ai_language    = i_ai_language.
-    r_result->mv_ai_active      = xsdbool( i_check_editable = abap_true
-                                           AND ( i_ai_config-provider IS NOT INITIAL OR i_answer_class IS NOT INITIAL ) ).
+    temp1 = boolc( i_check_editable = abap_true AND ( i_ai_config-provider IS NOT INITIAL OR i_answer_class IS NOT INITIAL ) ).
+    r_result->mv_ai_active      = temp1.
 
   ENDMETHOD.
 
@@ -193,6 +194,10 @@ CLASS z2ui5_cl_utk_pop_textedit IMPLEMENTATION.
   METHOD display.
 
     DATA popup TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp2 TYPE xsdboolean.
+    DATA temp1 TYPE xsdboolean.
+    temp2 = boolc( mv_ai_info IS NOT INITIAL ).
+    temp1 = boolc( mv_text_before IS NOT INITIAL ).
     popup = z2ui5_cl_ui5_view_builder=>factory(
                       )->ele( n = `FragmentDefinition` ns = `core`
                       )->a( n = `xmlns` v = `sap.m`
@@ -209,7 +214,7 @@ CLASS z2ui5_cl_utk_pop_textedit IMPLEMENTATION.
                       )->tag( `MessageStrip`
                       )->a( n = `text` t = mv_ai_info
                       )->a( n = `type` v = `Error`
-                      )->a( n = `visible` b = xsdbool( mv_ai_info IS NOT INITIAL )
+                      )->a( n = `visible` b = temp2
                       )->ele( `HBox`
                       )->a( n = `wrap` v = `Wrap`
                       )->tag( `Button`
@@ -227,7 +232,7 @@ CLASS z2ui5_cl_utk_pop_textedit IMPLEMENTATION.
                       )->tag( `Button`
                       )->a( n = `text` v = `Undo`
                       )->a( n = `icon` v = `sap-icon://undo`
-                      )->a( n = `visible` b = xsdbool( mv_text_before IS NOT INITIAL )
+                      )->a( n = `visible` b = temp1
                       )->a( n = `press` v = client->_event( cs_event-undo )
                       )->end(
                       )->end(

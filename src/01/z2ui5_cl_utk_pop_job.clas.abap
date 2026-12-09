@@ -67,7 +67,7 @@ CLASS z2ui5_cl_utk_pop_job DEFINITION PUBLIC.
         key  TYPE string,
         text TYPE string,
       END OF ty_s_item.
-    TYPES ty_t_item TYPE STANDARD TABLE OF ty_s_item WITH EMPTY KEY.
+    TYPES ty_t_item TYPE STANDARD TABLE OF ty_s_item WITH DEFAULT KEY.
 
     TYPES:
       "! a job the popup scheduled and remembers - what lists the jobs on
@@ -87,7 +87,7 @@ CLASS z2ui5_cl_utk_pop_job DEFINITION PUBLIC.
         "! one of cs_period
         period       TYPE string,
       END OF ty_s_history.
-    TYPES ty_t_history TYPE STANDARD TABLE OF ty_s_history WITH EMPTY KEY.
+    TYPES ty_t_history TYPE STANDARD TABLE OF ty_s_history WITH DEFAULT KEY.
 
     "! the jobs remembered per user at most - the oldest go
     CONSTANTS cv_history_max TYPE i VALUE 200.
@@ -582,6 +582,7 @@ CLASS z2ui5_cl_utk_pop_job IMPLEMENTATION.
     DATA lv_months TYPE i.
 
     DATA lt_period TYPE ty_t_item.
+        DATA temp1 TYPE xsdboolean.
 
     check_platform( ).
     IF mv_info IS NOT INITIAL.
@@ -622,10 +623,11 @@ CLASS z2ui5_cl_utk_pop_job IMPLEMENTATION.
     ENDCASE.
 
     TRY.
+        temp1 = boolc( mv_start = cs_start-now ).
         ms_job = z2ui5_cl_utk_util_context=>job_submit( report          = report
                                                         variant         = variant
                                                         job_name        = mv_job_name
-                                                        start_immediate = xsdbool( mv_start = cs_start-now )
+                                                        start_immediate = temp1
                                                         start_date      = lv_date
                                                         start_time      = lv_time
                                                         period_hours    = lv_hours
@@ -695,8 +697,10 @@ CLASS z2ui5_cl_utk_pop_job IMPLEMENTATION.
     DATA lv_can    TYPE abap_bool.
 
     " nothing to schedule: no template on ABAP Cloud, no report elsewhere
-    lv_can = xsdbool( ( mv_cloud = abap_true AND template IS NOT INITIAL )
-                   OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
+    DATA temp2 TYPE xsdboolean.
+      DATA temp1 TYPE string.
+    temp2 = boolc( ( mv_cloud = abap_true AND template IS NOT INITIAL ) OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
+    lv_can = temp2.
 
     popup = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `FragmentDefinition` ns = `core`
@@ -732,10 +736,15 @@ CLASS z2ui5_cl_utk_pop_job IMPLEMENTATION.
               )->a( n = `value`     v = client->_bind( mv_job_text )
               )->a( n = `maxLength` v = `120` ).
     ELSE.
+      IF variant IS INITIAL.
+        temp1 = report.
+      ELSE.
+        temp1 = |{ report } / { variant }|.
+      ENDIF.
       form->tag( `Label`
               )->a( n = `text` v = `Report`
           )->tag( `Text`
-              )->a( n = `text` t = COND string( WHEN variant IS INITIAL THEN report ELSE |{ report } / { variant }| )
+              )->a( n = `text` t = temp1
           )->tag( `Label`
               )->a( n = `text`     v = `Job name`
               )->a( n = `required` v = `true`
@@ -794,7 +803,9 @@ CLASS z2ui5_cl_utk_pop_job IMPLEMENTATION.
 
   METHOD check_confirmed.
 
-    result = xsdbool( ms_job-jobcount IS NOT INITIAL ).
+    DATA temp3 TYPE xsdboolean.
+    temp3 = boolc( ms_job-jobcount IS NOT INITIAL ).
+    result = temp3.
 
   ENDMETHOD.
 

@@ -218,9 +218,8 @@ CLASS z2ui5_cl_utk_pop_val_help IMPLEMENTATION.
         ASSIGN mt_data->* TO <table>.
 
         SELECT *
-          FROM (mv_check_tab)
-          WHERE (where)
-          INTO CORRESPONDING FIELDS OF TABLE @<table> UP TO @mv_rows ROWS.
+          FROM (mv_check_tab) UP TO mv_rows ROWS INTO CORRESPONDING FIELDS OF TABLE <table>
+          WHERE (where).
 
         IF sy-subrc <> 0.
           client->message_toast_display( 'No entries found.' ).

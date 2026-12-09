@@ -17,7 +17,7 @@ CLASS z2ui5_cl_utk_app_smp_31 DEFINITION PUBLIC.
         user        TYPE string,
         msg_count   TYPE i,
       END OF ty_s_log.
-    TYPES ty_t_log TYPE STANDARD TABLE OF ty_s_log WITH EMPTY KEY.
+    TYPES ty_t_log TYPE STANDARD TABLE OF ty_s_log WITH DEFAULT KEY.
 
     DATA mv_object    TYPE string.
     DATA mv_subobject TYPE string.
@@ -64,6 +64,9 @@ CLASS z2ui5_cl_utk_app_smp_31 IMPLEMENTATION.
 
 
   METHOD on_event.
+        DATA temp1 TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+        DATA temp2 LIKE LINE OF temp1.
+        DATA temp3 LIKE sy-subrc.
 
     CASE client->get( )-event.
       WHEN `POPUP`.
@@ -71,17 +74,28 @@ CLASS z2ui5_cl_utk_app_smp_31 IMPLEMENTATION.
                                                              i_subobject = mv_subobject ) ).
       WHEN `POPUP_MSG`.
         " messages the app has at hand - no stored log needed
-        client->nav_app_call( z2ui5_cl_utk_pop_log=>factory_by_msg( VALUE #(
-            ( type = `E` text = `Material 4711 is locked by user MILLER` )
-            ( type = `W` text = `Price is older than 30 days` )
-            ( type = `S` text = `12 items checked` )
-            ( type = `I` text = `Delivery date moved to next Monday` ) ) ) ).
+        CLEAR temp1.
+        temp2-type = `E`.
+        temp2-text = `Material 4711 is locked by user MILLER`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `W`.
+        temp2-text = `Price is older than 30 days`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `S`.
+        temp2-text = `12 items checked`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `I`.
+        temp2-text = `Delivery date moved to next Monday`.
+        INSERT temp2 INTO TABLE temp1.
+        client->nav_app_call( z2ui5_cl_utk_pop_log=>factory_by_msg( temp1 ) ).
       WHEN `SEARCH`.
         logs_search( ).
       WHEN `POPUP_HANDLE`.
         " one log by its handle - the handle comes from the browser, so only
         " one of the list opens
-        IF line_exists( mt_log[ log_handle = client->get_event_arg( ) ] ).
+        READ TABLE mt_log WITH KEY log_handle = client->get_event_arg( ) TRANSPORTING NO FIELDS.
+        temp3 = sy-subrc.
+        IF temp3 = 0.
           client->nav_app_call( z2ui5_cl_utk_pop_log=>factory_by_handle(
               i_log_handle = client->get_event_arg( )
               i_title      = `One Log by its Handle` ) ).
@@ -92,24 +106,30 @@ CLASS z2ui5_cl_utk_app_smp_31 IMPLEMENTATION.
 
 
   METHOD logs_search.
+        DATA lv_from TYPE z2ui5_cl_utk_util_context=>ty_s_sy-datum.
+        DATA temp4 TYPE z2ui5_cl_utk_util_context=>ty_t_bal_header.
+        DATA ls_header LIKE LINE OF temp4.
+          DATA temp5 TYPE z2ui5_cl_utk_app_smp_31=>ty_s_log.
+        DATA lx_error TYPE REF TO cx_root.
 
     CLEAR mt_log.
     TRY.
         " bal_search( ) answers a header per log - its log_handle is what
         " factory_by_handle( ) takes. The last 30 days, so that an object
         " with many logs stays quick
-        DATA(lv_from) = z2ui5_cl_utk_util_context=>sy_get( )-datum.
+        lv_from = z2ui5_cl_utk_util_context=>sy_get( )-datum.
         lv_from = lv_from - 30.
-        LOOP AT z2ui5_cl_utk_util_context=>bal_search( object    = mv_object
-                                                       subobject = mv_subobject
-                                                       date_from = lv_from ) INTO DATA(ls_header).
+        temp4 = z2ui5_cl_utk_util_context=>bal_search( object = mv_object subobject = mv_subobject date_from = lv_from ).
+        LOOP AT temp4 INTO ls_header.
           IF lines( mt_log ) >= 50.
             EXIT.
           ENDIF.
-          INSERT CORRESPONDING #( ls_header ) INTO TABLE mt_log.
+          CLEAR temp5.
+          MOVE-CORRESPONDING ls_header TO temp5.
+          INSERT temp5 INTO TABLE mt_log.
         ENDLOOP.
         client->message_toast_display( |{ lines( mt_log ) } log(s) found| ).
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         " an object the system does not know, a platform without the log
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).

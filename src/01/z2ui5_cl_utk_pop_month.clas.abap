@@ -93,6 +93,7 @@ CLASS z2ui5_cl_utk_pop_month IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD z2ui5_if_app~main.
+        DATA temp4 LIKE sy-subrc.
 
     me->client = client.
 
@@ -107,7 +108,9 @@ CLASS z2ui5_cl_utk_pop_month IMPLEMENTATION.
     CASE client->get( )-event.
       WHEN cs_event-confirm.
         " only what the lists offer: a month of the twelve, a year of four digits
-        IF mv_year < 1000 OR mv_year > 9999 OR NOT line_exists( mt_month[ key = mv_month ] ).
+        READ TABLE mt_month WITH KEY key = mv_month TRANSPORTING NO FIELDS.
+        temp4 = sy-subrc.
+        IF mv_year < 1000 OR mv_year > 9999 OR NOT temp4 = 0.
           client->message_toast_display( `Choose a month and a year` ).
           RETURN.
         ENDIF.

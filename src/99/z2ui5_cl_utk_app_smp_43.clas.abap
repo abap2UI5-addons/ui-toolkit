@@ -164,16 +164,21 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD on_after_navigation.
+      DATA lo_prev TYPE REF TO z2ui5_if_app.
+          DATA temp1 TYPE REF TO z2ui5_cl_utk_layo_pop_sel.
+          DATA temp2 TYPE REF TO z2ui5_cl_utk_pop_confirm.
 
     IF client->check_on_nav_back( ) IS NOT INITIAL.
       " back from one of the sample's own popups - only the cast is caught
-      DATA(lo_prev) = client->get_app_prev( ).
+      lo_prev = client->get_app_prev( ).
       TRY.
-          layout_chosen( CAST #( lo_prev ) ).
+          temp1 ?= lo_prev.
+          layout_chosen( temp1 ).
         CATCH cx_sy_move_cast_error ##NO_HANDLER.
       ENDTRY.
       TRY.
-          IF CAST z2ui5_cl_utk_pop_confirm( lo_prev )->check_confirmed( ) = abap_true.
+          temp2 ?= lo_prev.
+          IF temp2->check_confirmed( ) = abap_true.
             copy( ).
           ENDIF.
         CATCH cx_sy_move_cast_error ##NO_HANDLER.
@@ -194,7 +199,9 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
 
     FIELD-SYMBOLS <head> TYPE z2ui5_cl_utk_layo_manager=>ty_s_head.
 
-    DATA(ls_result) = popup->result( ).
+    DATA ls_result TYPE z2ui5_cl_utk_layo_pop_sel=>ty_s_result.
+    DATA temp3 LIKE REF TO mt_table.
+    ls_result = popup->result( ).
     IF ls_result-check_confirmed = abap_false OR ls_result-row IS NOT BOUND.
       RETURN.
     ENDIF.
@@ -206,35 +213,47 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
     ASSIGN ls_result-row->* TO <head>.
     mo_layout = z2ui5_cl_utk_layo_manager=>factory_by_guid( layout_guid = <head>-guid
                                                             t_comps     = mo_layout->ms_layout-t_layout ).
-    mo_layout->set_data( REF #( mt_table ) ).
+    GET REFERENCE OF mt_table INTO temp3.
+mo_layout->set_data( temp3 ).
     client->message_toast_display( |Layout { <head>-layout } loaded by its guid| ).
 
   ENDMETHOD.
 
   METHOD layouts_to_copy.
 
-    DATA(lt_there) = layouts_of_list( cs_list-copy ).
-    DATA(lv_uname) = z2ui5_cl_utk_util_context=>sy_get( )-uname.
+    DATA lt_there TYPE z2ui5_cl_utk_layo_manager=>ty_t_head.
+    DATA lv_uname TYPE z2ui5_cl_utk_util_context=>ty_s_sy-uname.
+    DATA temp4 TYPE z2ui5_cl_utk_layo_manager=>ty_t_head.
+    DATA ls_head LIKE LINE OF temp4.
+      DATA temp5 LIKE sy-subrc.
+      DATA temp6 TYPE z2ui5_cl_utk_layo_manager=>ty_s_copy.
+    lt_there = layouts_of_list( cs_list-copy ).
+    lv_uname = z2ui5_cl_utk_util_context=>sy_get( )-uname.
 
     " ty_s_copy: the guid of the original and the handles of the copy - the
     " same app and table, the other list
-    LOOP AT layouts_of_list( cs_list-main ) INTO DATA(ls_head) WHERE uname = lv_uname.
-      IF line_exists( lt_there[ layout = ls_head-layout
-                                uname  = ls_head-uname ] ).
+    temp4 = layouts_of_list( cs_list-main ).
+    LOOP AT temp4 INTO ls_head WHERE uname = lv_uname.
+      READ TABLE lt_there WITH KEY layout = ls_head-layout uname = ls_head-uname TRANSPORTING NO FIELDS.
+      temp5 = sy-subrc.
+      IF temp5 = 0.
         CONTINUE.
       ENDIF.
-      INSERT VALUE #( guid     = ls_head-guid
-                      handle01 = ls_head-handle01
-                      handle02 = ls_head-handle02
-                      handle03 = handle_of_list( cs_list-copy )
-                      handle04 = ls_head-handle04 ) INTO TABLE result.
+      CLEAR temp6.
+      temp6-guid = ls_head-guid.
+      temp6-handle01 = ls_head-handle01.
+      temp6-handle02 = ls_head-handle02.
+      temp6-handle03 = handle_of_list( cs_list-copy ).
+      temp6-handle04 = ls_head-handle04.
+      INSERT temp6 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD copy_ask.
 
-    DATA(lv_count) = lines( layouts_to_copy( ) ).
+    DATA lv_count TYPE i.
+    lv_count = lines( layouts_to_copy( ) ).
     IF lv_count = 0.
       client->message_box_display( `Nothing to copy: save a layout of your own in the main list first - one the COPY list already has is not copied again.` ).
       RETURN.
@@ -247,14 +266,16 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD copy.
+        DATA lt_new TYPE z2ui5_cl_utk_layo_manager=>ty_t_head.
+        DATA lx_error TYPE REF TO z2ui5_cx_utk_util_error.
 
     TRY.
         " one LUW, committed (iv_commit = abap_true, the default); every copy
         " is checked with z2ui5_if_utk_layo_auth like a save in the popup,
         " and nothing is written when one is refused
-        DATA(lt_new) = z2ui5_cl_utk_layo_manager=>copy_layouts( layouts_to_copy( ) ).
+        lt_new = z2ui5_cl_utk_layo_manager=>copy_layouts( layouts_to_copy( ) ).
         client->message_toast_display( |{ lines( lt_new ) } layout(s) copied - switch to the list COPY to see them| ).
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_error).
+      CATCH z2ui5_cx_utk_util_error INTO lx_error.
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).
     ENDTRY.
@@ -287,7 +308,12 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
 
   METHOD render_main.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA box TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp7 LIKE REF TO mt_table.
+DATA temp1 TYPE string.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
@@ -300,14 +326,14 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
             )->a( n = `displayBlock` b = abap_true
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `Layout`
             )->a( n = `navButtonPress` v = client->_event( 'BACK' )
             )->a( n = `showNavButton`  b = client->check_app_prev_stack( )
             )->a( n = `class`          v = `sapUiContentPadding` ).
 
-    DATA(box) = page->ele( `Panel`
+    box = page->ele( `Panel`
         )->a( n = `headerText` v = `The layouts of this table, by the app's code`
         )->a( n = `expandable` v = `true`
         )->a( n = `expanded`   v = `true`
@@ -353,13 +379,17 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
                 )->a( n = `class` v = `sapUiTinyMarginBegin`
                 )->a( n = `press` v = client->_event( `COPY` ) ).
 
-    z2ui5_cl_utk_layo_builder=>xml_build_table( i_data       = REF #( mt_table )
+    GET REFERENCE OF mt_table INTO temp7.
+IF mv_list = cs_list-copy.
+  temp1 = `Rows of the layout table, with the layout of the list COPY`.
+ELSE.
+  temp1 = `Rows of the layout table, with the layout of the main list`.
+ENDIF.
+z2ui5_cl_utk_layo_builder=>xml_build_table( i_data       = temp7
                                                 i_xml        = page
                                                 i_client     = client
                                                 i_layout     = mo_layout
-                                                i_headertext = COND #( WHEN mv_list = cs_list-copy
-                                                                       THEN `Rows of the layout table, with the layout of the list COPY`
-                                                                       ELSE `Rows of the layout table, with the layout of the main list` ) ).
+                                                i_headertext = temp1 ).
 
     client->view_display( view->stringify( ) ).
 
@@ -368,13 +398,13 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
   METHOD get_data.
 
     " the rows have a column of their own (SELKZ) behind those of the table
-    SELECT * FROM z2ui5_utk1
-      ORDER BY PRIMARY KEY
-      INTO CORRESPONDING FIELDS OF TABLE @mt_table UP TO 10 ROWS ##SUBRC_OK.
+    SELECT * FROM z2ui5_utk1 UP TO 10 ROWS INTO CORRESPONDING FIELDS OF TABLE mt_table
+      ORDER BY PRIMARY KEY ##SUBRC_OK.
 
   ENDMETHOD.
 
   METHOD init_layout.
+    DATA temp8 LIKE REF TO mt_table.
 
     IF mo_layout IS BOUND.
       RETURN.
@@ -382,8 +412,9 @@ CLASS z2ui5_cl_utk_app_smp_43 IMPLEMENTATION.
 
     " the four handles are the key of the layouts: the app, its table and -
     " here - the list; the default layout of these handles is loaded
-    mo_layout = z2ui5_cl_utk_layo_manager=>factory( control  = z2ui5_cl_utk_layo_manager=>m_table
-                                                    data     = REF #( mt_table )
+    GET REFERENCE OF mt_table INTO temp8.
+mo_layout = z2ui5_cl_utk_layo_manager=>factory( control  = z2ui5_cl_utk_layo_manager=>m_table
+                                                    data     = temp8
                                                     handle01 = app_name( )
                                                     handle02 = cv_table
                                                     handle03 = handle_of_list( mv_list )
