@@ -18,7 +18,7 @@ CLASS z2ui5_cl_utk_app_smp_39 DEFINITION PUBLIC.
         delivery TYPE d,
         active   TYPE abap_bool,
       END OF ty_s_order.
-    TYPES ty_t_order TYPE STANDARD TABLE OF ty_s_order WITH EMPTY KEY.
+    TYPES ty_t_order TYPE STANDARD TABLE OF ty_s_order WITH DEFAULT KEY.
 
     DATA mt_order TYPE ty_t_order.
 
@@ -41,16 +41,53 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_app_smp_39 IMPLEMENTATION.
 
   METHOD z2ui5_if_app~main.
+      DATA temp1 TYPE z2ui5_cl_utk_app_smp_39=>ty_t_order.
+      DATA temp2 LIKE LINE OF temp1.
 
     me->client = client.
 
     IF client->check_on_init( ) IS NOT INITIAL.
-      mt_order = VALUE #(
-          ( id = 1 product = `Notebook` quantity = 5  price = `1299.00` delivery = `20270315` active = abap_true )
-          ( id = 2 product = `Monitor`  quantity = 2  price = `349.90`  delivery = `20270401` active = abap_true )
-          ( id = 3 product = `Keyboard` quantity = 12 price = `49.90`   delivery = `20270402` )
-          ( id = 4 product = `Cable`    quantity = 40 price = `4.99`    delivery = `20270410` active = abap_true )
-          ( id = 5 product = `Webcam`   quantity = 1  price = `59.00`   delivery = `20270502` active = abap_true ) ).
+      CLEAR temp1.
+      CLEAR temp2.
+      temp2-id = 1.
+      temp2-product = `Notebook`.
+      temp2-quantity = 5.
+      temp2-price = `1299.00`.
+      temp2-delivery = `20270315`.
+      temp2-active = abap_true.
+      INSERT temp2 INTO TABLE temp1.
+      CLEAR temp2.
+      temp2-id = 2.
+      temp2-product = `Monitor`.
+      temp2-quantity = 2.
+      temp2-price = `349.90`.
+      temp2-delivery = `20270401`.
+      temp2-active = abap_true.
+      INSERT temp2 INTO TABLE temp1.
+      CLEAR temp2.
+      temp2-id = 3.
+      temp2-product = `Keyboard`.
+      temp2-quantity = 12.
+      temp2-price = `49.90`.
+      temp2-delivery = `20270402`.
+      INSERT temp2 INTO TABLE temp1.
+      CLEAR temp2.
+      temp2-id = 4.
+      temp2-product = `Cable`.
+      temp2-quantity = 40.
+      temp2-price = `4.99`.
+      temp2-delivery = `20270410`.
+      temp2-active = abap_true.
+      INSERT temp2 INTO TABLE temp1.
+      CLEAR temp2.
+      temp2-id = 5.
+      temp2-product = `Webcam`.
+      temp2-quantity = 1.
+      temp2-price = `59.00`.
+      temp2-delivery = `20270502`.
+      temp2-active = abap_true.
+      INSERT temp2 INTO TABLE temp1.
+      mt_order = temp1.
       view_display( ).
       RETURN.
     ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
@@ -70,12 +107,28 @@ CLASS z2ui5_cl_utk_app_smp_39 IMPLEMENTATION.
 
   METHOD fields.
 
-    result = VALUE #( ( name = `ID`       label = `Order` )
-                      ( name = `PRODUCT`  label = `Product` )
-                      ( name = `QUANTITY` label = `Quantity` )
-                      ( name = `PRICE`    label = `Price` )
-                      ( name = `DELIVERY` label = `Delivery date` )
-                      ( name = `ACTIVE`   label = `Active` ) ).
+    DATA temp3 TYPE z2ui5_cl_utk_pop_export=>ty_t_field.
+    DATA temp4 LIKE LINE OF temp3.
+    CLEAR temp3.
+    temp4-name = `ID`.
+    temp4-label = `Order`.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `PRODUCT`.
+    temp4-label = `Product`.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `QUANTITY`.
+    temp4-label = `Quantity`.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `PRICE`.
+    temp4-label = `Price`.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `DELIVERY`.
+    temp4-label = `Delivery date`.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `ACTIVE`.
+    temp4-label = `Active`.
+    INSERT temp4 INTO TABLE temp3.
+    result = temp3.
 
   ENDMETHOD.
 
@@ -84,6 +137,8 @@ CLASS z2ui5_cl_utk_app_smp_39 IMPLEMENTATION.
 
     DATA lv_xlsx  TYPE xstring.
     DATA lx_error TYPE REF TO z2ui5_cx_utk_util_error.
+            DATA temp5 TYPE string_table.
+            DATA temp1 LIKE LINE OF temp5.
 
     TRY.
         CASE client->get( )-event.
@@ -104,11 +159,14 @@ CLASS z2ui5_cl_utk_app_smp_39 IMPLEMENTATION.
                 t_column = z2ui5_cl_utk_pop_export=>columns_by_tab( tab    = mt_order
                                                                     fields = fields( ) )
                 sheet    = `Orders` ).
+            CLEAR temp5.
+            temp1 = |data:{ z2ui5_cl_utk_util_xlsx=>mime_type };base64,| &&
+z2ui5_cl_utk_util_context=>conv_encode_x_base64( lv_xlsx ).
+            INSERT temp1 INTO TABLE temp5.
+            INSERT `orders.xlsx` INTO TABLE temp5.
             client->follow_up_action(
                 val   = z2ui5_if_client=>cs_event-download_b64_file
-                t_arg = VALUE #( ( |data:{ z2ui5_cl_utk_util_xlsx=>mime_type };base64,| &&
-                                   z2ui5_cl_utk_util_context=>conv_encode_x_base64( lv_xlsx ) )
-                                 ( `orders.xlsx` ) ) ).
+                t_arg = temp5 ).
 
         ENDCASE.
 

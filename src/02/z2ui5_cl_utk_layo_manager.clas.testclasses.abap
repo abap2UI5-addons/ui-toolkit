@@ -79,9 +79,11 @@ CLASS ltcl_copy IMPLEMENTATION.
   METHOD set_positions.
 
     DATA lv_data TYPE string.
+    DATA temp1 LIKE guid.
 
     lv_data = z2ui5_cl_utk_layo_db=>data_of_positions( positions ).
-    UPDATE z2ui5_utk1 SET data = @lv_data WHERE guid = @guid ##SUBRC_OK.
+    temp1 = guid.
+    UPDATE z2ui5_utk1 SET data = lv_data WHERE guid = temp1 ##SUBRC_OK.
 
   ENDMETHOD.
 
@@ -136,7 +138,7 @@ DATA positions TYPE temp6.
     temp2-def = abap_true.
     INSERT temp2 INTO TABLE temp1.
     heads = temp1.
-    INSERT z2ui5_utk1 FROM TABLE @heads ##SUBRC_OK.
+    INSERT z2ui5_utk1 FROM TABLE heads ##SUBRC_OK.
 
 
     CLEAR temp3.
@@ -181,7 +183,7 @@ DATA heads TYPE temp9.
     DATA temp6 LIKE guids.
     DATA h LIKE LINE OF heads.
       DATA temp7 LIKE LINE OF temp6.
-    SELECT guid FROM z2ui5_utk1 INTO TABLE @heads
+    SELECT guid FROM z2ui5_utk1 INTO TABLE heads
       WHERE handle03 = `LTCL_FROM` OR handle03 = `LTCL_TO`
       ORDER BY PRIMARY KEY
        ##SUBRC_OK.
@@ -197,10 +199,10 @@ DATA heads TYPE temp9.
     ENDLOOP.
     guids = temp6.
     IF guids IS NOT INITIAL.
-      DELETE FROM z2ui5_utk1 WHERE guid IN @guids ##SUBRC_OK.
+      DELETE FROM z2ui5_utk1 WHERE guid IN guids ##SUBRC_OK.
     ENDIF.
 
-    DELETE FROM z2ui5_utk1 WHERE handle03 = `LTCL_FROM` OR handle03 = `LTCL_TO` OR guid = @c_source ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE handle03 = `LTCL_FROM` OR handle03 = `LTCL_TO` OR guid = c_source ##SUBRC_OK.
     COMMIT WORK.
 
   ENDMETHOD.
@@ -210,7 +212,7 @@ DATA heads TYPE temp9.
     DATA count TYPE i.
     DATA temp1 TYPE xsdboolean.
 
-    SELECT COUNT(*) FROM z2ui5_utk1 INTO @count
+    SELECT COUNT(*) FROM z2ui5_utk1 INTO count
       WHERE handle03 = `LTCL_TO`
         AND layout   = `LTCL`
       .
@@ -259,7 +261,7 @@ DATA heads TYPE temp9.
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = positions ).
 
-    SELECT SINGLE def FROM z2ui5_utk1 INTO @old_def WHERE guid = @c_old_def  ##SUBRC_OK.
+    SELECT SINGLE def FROM z2ui5_utk1 INTO old_def WHERE guid = c_old_def  ##SUBRC_OK.
     cl_abap_unit_assert=>assert_equals( exp = abap_false
                                         act = old_def ).
 
@@ -311,7 +313,7 @@ DATA heads TYPE temp9.
     cl_abap_unit_assert=>assert_equals( exp = 0
                                         act = positions ).
 
-    SELECT SINGLE def FROM z2ui5_utk1 INTO @old_def WHERE guid = @c_old_def  ##SUBRC_OK.
+    SELECT SINGLE def FROM z2ui5_utk1 INTO old_def WHERE guid = c_old_def  ##SUBRC_OK.
     cl_abap_unit_assert=>assert_equals( exp = abap_true
                                         act = old_def ).
     " the original is untouched
@@ -389,7 +391,7 @@ DATA source_positions TYPE temp11.
                                         act = head-descr ).
 
 
-    SELECT SINGLE * FROM z2ui5_utk1 INTO @db_head WHERE guid = @head-guid .
+    SELECT SINGLE * FROM z2ui5_utk1 INTO db_head WHERE guid = head-guid .
     cl_abap_unit_assert=>assert_subrc( ).
     cl_abap_unit_assert=>assert_equals( exp = `LTCL_TO`
                                         act = db_head-handle03 ).
@@ -407,7 +409,7 @@ DATA source_positions TYPE temp11.
 
     " the original is untouched
 
-    SELECT SINGLE handle03 FROM z2ui5_utk1 INTO @source_handle03 WHERE guid = @c_source  ##SUBRC_OK.
+    SELECT SINGLE handle03 FROM z2ui5_utk1 INTO source_handle03 WHERE guid = c_source  ##SUBRC_OK.
     cl_abap_unit_assert=>assert_equals( exp = `LTCL_FROM`
                                         act = source_handle03 ).
 
@@ -434,12 +436,12 @@ DATA source_positions TYPE temp11.
                                          check_auth = abap_false ).
 
 
-    SELECT SINGLE def FROM z2ui5_utk1 INTO @old_def WHERE guid = @c_old_def  ##SUBRC_OK.
+    SELECT SINGLE def FROM z2ui5_utk1 INTO old_def WHERE guid = c_old_def  ##SUBRC_OK.
     cl_abap_unit_assert=>assert_equals( exp = abap_false
                                         act = old_def ).
 
 
-    SELECT SINGLE def FROM z2ui5_utk1 INTO @other_def WHERE guid = @c_other_s  ##SUBRC_OK.
+    SELECT SINGLE def FROM z2ui5_utk1 INTO other_def WHERE guid = c_other_s  ##SUBRC_OK.
     cl_abap_unit_assert=>assert_equals( exp = abap_true
                                         act = other_def ).
 
@@ -488,7 +490,7 @@ DATA source_positions TYPE temp11.
       CATCH z2ui5_cx_utk_util_error ##NO_HANDLER.
     ENDTRY.
 
-    SELECT COUNT(*) FROM z2ui5_utk1 INTO @count WHERE handle03 = `LTCL_TO` .
+    SELECT COUNT(*) FROM z2ui5_utk1 INTO count WHERE handle03 = `LTCL_TO` .
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = count ).
 
@@ -595,7 +597,7 @@ DATA heads TYPE temp12.
     temp28-handle04 = `0002`.
     INSERT temp28 INTO TABLE temp27.
     heads = temp27.
-    INSERT z2ui5_utk1 FROM TABLE @heads ##SUBRC_OK.
+    INSERT z2ui5_utk1 FROM TABLE heads ##SUBRC_OK.
 
   ENDMETHOD.
 
@@ -1178,7 +1180,7 @@ DATA positions TYPE temp13.
     INSERT temp76 INTO TABLE temp75.
     positions = temp75.
     head-data = z2ui5_cl_utk_layo_db=>data_of_positions( positions ).
-    INSERT z2ui5_utk1 FROM @head ##SUBRC_OK.
+    INSERT z2ui5_utk1 FROM head ##SUBRC_OK.
 
 
     opened = z2ui5_cl_utk_layo_manager=>factory_by_guid( layout_guid = c_guid
@@ -1267,7 +1269,7 @@ DATA positions TYPE temp14.
     INSERT temp78 INTO TABLE temp77.
     positions = temp77.
     head-data = z2ui5_cl_utk_layo_db=>data_of_positions( positions ).
-    INSERT z2ui5_utk1 FROM @head ##SUBRC_OK.
+    INSERT z2ui5_utk1 FROM head ##SUBRC_OK.
 
     " the layout shown before has subcolumns on ID, the opened one on NR only
 
@@ -1324,7 +1326,7 @@ DATA positions TYPE temp14.
 
   METHOD cleanup.
 
-    DELETE FROM z2ui5_utk1 WHERE guid = @c_guid ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE guid = c_guid ##SUBRC_OK.
     COMMIT WORK.
 
   ENDMETHOD.
@@ -1584,13 +1586,13 @@ CLASS ltcl_default IMPLEMENTATION.
 
   METHOD setup.
 
-    DELETE FROM z2ui5_utk1 WHERE handle01 = @c_handle ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE handle01 = c_handle ##SUBRC_OK.
 
   ENDMETHOD.
 
   METHOD teardown.
 
-    DELETE FROM z2ui5_utk1 WHERE handle01 = @c_handle ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE handle01 = c_handle ##SUBRC_OK.
     COMMIT WORK AND WAIT.
 
   ENDMETHOD.
@@ -1630,7 +1632,7 @@ CLASS ltcl_default IMPLEMENTATION.
     ls_head-screen_format = z2ui5_cl_utk_layo_manager=>screen_format_l.
     ls_head-def           = abap_true.
     ls_head-data          = z2ui5_cl_utk_layo_db=>data_of_positions( lt_positions ).
-    INSERT z2ui5_utk1 FROM @ls_head ##SUBRC_OK.
+    INSERT z2ui5_utk1 FROM ls_head ##SUBRC_OK.
 
   ENDMETHOD.
 

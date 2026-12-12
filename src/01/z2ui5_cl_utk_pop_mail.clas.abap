@@ -174,6 +174,7 @@ CLASS z2ui5_cl_utk_pop_mail IMPLEMENTATION.
     DATA popup  TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA dialog TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA form   TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp1 TYPE xsdboolean.
 
     popup = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `FragmentDefinition` ns = `core`
@@ -198,6 +199,7 @@ CLASS z2ui5_cl_utk_pop_mail IMPLEMENTATION.
           )->a( n = `class`    v = `sapUiSmallMarginBottom` ).
     ENDIF.
 
+    temp1 = boolc( html = abap_false ).
     form->tag( `Label`
             )->a( n = `text`     v = `To`
             )->a( n = `required` v = `true`
@@ -220,7 +222,7 @@ CLASS z2ui5_cl_utk_pop_mail IMPLEMENTATION.
             )->a( n = `value`    v = client->_bind( ms_mail-body )
             )->a( n = `rows`     v = `8`
             )->a( n = `width`    v = `100%`
-            )->a( n = `editable` b = xsdbool( html = abap_false ) ).
+            )->a( n = `editable` b = temp1 ).
 
     IF mt_name IS NOT INITIAL.
       form->ele( `List`

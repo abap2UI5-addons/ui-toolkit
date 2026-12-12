@@ -73,9 +73,18 @@ CLASS z2ui5_cl_utk_app_smp_27 IMPLEMENTATION.
   METHOD z2ui5_if_utk_pop_chat~answer.
 
     " the last message is the user's
-    DATA(lv_count) = lines( messages ).
+    DATA lv_count TYPE i.
+      FIELD-SYMBOLS <temp1> LIKE LINE OF messages.
+      DATA temp2 LIKE sy-tabix.
+    lv_count = lines( messages ).
     IF lv_count > 0.
-      result = |You wrote: { messages[ lv_count ]-content }|.
+      temp2 = sy-tabix.
+      READ TABLE messages INDEX lv_count ASSIGNING <temp1>.
+      sy-tabix = temp2.
+      IF sy-subrc <> 0.
+        ASSERT 1 = 0.
+      ENDIF.
+      result = |You wrote: { <temp1>-content }|.
     ENDIF.
 
   ENDMETHOD.

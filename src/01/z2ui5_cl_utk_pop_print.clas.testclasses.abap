@@ -52,15 +52,29 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD printers.
 
-    result = VALUE #( ( key = `LP01` text = `Floor 1`  info = `Building A` )
-                      ( key = `LP02` text = `Floor 2`  info = `Building A` )
-                      ( key = `PDF1` text = `PDF Spool` info = `` ) ).
+    DATA temp1 TYPE z2ui5_cl_utk_pop_print=>ty_t_printer.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    temp2-key = `LP01`.
+    temp2-text = `Floor 1`.
+    temp2-info = `Building A`.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-key = `LP02`.
+    temp2-text = `Floor 2`.
+    temp2-info = `Building A`.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-key = `PDF1`.
+    temp2-text = `PDF Spool`.
+    temp2-info = ``.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
 
   ENDMETHOD.
 
   METHOD given_by_long_name.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printer  = `Floor 2`
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printer  = `Floor 2`
                                                     i_printers = printers( ) ).
     cl_abap_unit_assert=>assert_equals( exp = `LP02`
                                         act = lo_pop->ms_edit-printer ).
@@ -72,7 +86,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD first_by_default.
 
     " an unknown device and no copies: the first device, one copy
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printer  = `NONE`
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printer  = `NONE`
                                                     i_copies   = 0
                                                     i_printers = printers( ) ).
     cl_abap_unit_assert=>assert_equals( exp = `LP01`
@@ -84,7 +99,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD confirm.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printers    = printers( )
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printers    = printers( )
                                                     i_spool_title = `Invoice 4711` ).
     lo_pop->ms_edit-printer     = `PDF1`.
     lo_pop->ms_edit-copies      = 3.
@@ -108,7 +124,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD crafted_printer.
 
     " the device comes from the browser - one the list does not offer is refused
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
     lo_pop->ms_edit-printer = `XXXX`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_print=>cs_event-confirm ).
@@ -119,7 +136,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD copies_checked.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
     lo_pop->ms_edit-copies = 1000.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_print=>cs_event-confirm ).
@@ -129,7 +147,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD title_cut.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
     lo_pop->ms_edit-title = repeat( val = `x`
                                     occ = 80 ).
     roundtrip( io_app   = lo_pop
@@ -142,7 +161,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD cancel.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( i_printers = printers( ) ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_print=>cs_event-cancel ).
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
@@ -152,7 +172,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD display_renders.
 
     " no devices given and none in the test runtime: the warning, Print disabled
-    DATA(lo_pop) = z2ui5_cl_utk_pop_print=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_print.
+    lo_pop = z2ui5_cl_utk_pop_print=>factory( ).
     roundtrip( io_app   = lo_pop
                iv_event = `` ).
     lo_pop->display( ).

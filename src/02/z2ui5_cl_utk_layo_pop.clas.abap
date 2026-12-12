@@ -373,6 +373,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
       DATA temp6 LIKE sy-subrc.
       FIELD-SYMBOLS <temp7> LIKE LINE OF lt_comp.
       DATA temp8 LIKE sy-tabix.
+      DATA temp1 TYPE string_table.
     popup = z2ui5_cl_ui5_view_builder=>factory(
                       )->ele( n = `FragmentDefinition` ns = `core`
                       )->a( n = `xmlns` v = `sap.m`
@@ -419,6 +420,10 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     " the rows dragged to their place - the drop names the dragged row and
     " the row it was dropped on by their binding paths
     IF mo_layout->ms_popup-move = abap_true.
+      CLEAR temp1.
+      INSERT `${$parameters>/draggedControl}.getBindingContext().getPath()` INTO TABLE temp1.
+      INSERT `${$parameters>/droppedControl}.getBindingContext().getPath()` INTO TABLE temp1.
+      INSERT `${$parameters>/dropPosition}` INTO TABLE temp1.
       tab->ele( `dragDropConfig`
           )->ele( n = `DragDropInfo` ns = `dnd`
           )->a( n = `sourceAggregation` v = `items`
@@ -426,9 +431,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
           )->a( n = `dropPosition` v = `Between`
           )->a( n = `drop` v = client->_event(
                                    val   = 'COLUMN_DROP'
-                                   t_arg = VALUE #( ( `${$parameters>/draggedControl}.getBindingContext().getPath()` )
-                                                    ( `${$parameters>/droppedControl}.getBindingContext().getPath()` )
-                                                    ( `${$parameters>/dropPosition}` ) ) ) ).
+                                   t_arg = temp1 ) ).
     ENDIF.
 
     list = tab->ele( `ColumnListItem` ).
