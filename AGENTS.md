@@ -127,10 +127,10 @@ and 7.50 and below refuse a RAISING clause that names it - the class does not
 activate (*... was not derived from either CX_STATIC_CHECK or
 CX_DYNAMIC_CHECK*, ui-toolkit#57, 2026-12). 7.55 and ABAP Cloud accept it,
 and abaplint up to 2.120.137 did not check it, so 38 such clauses passed every
-gate here. `check_syntax` reports it from abaplint/abaplint#4985 on (the
-release after 2.120.137, below 7.55, with open-abap-core resolving
-CX_NO_CHECK); until `@abaplint/cli` is moved past it, `npm run check:raising`
-(`.github/scripts/no-check-raising.mjs`) is the gate.
+gate here. `check_syntax` reports it from abaplint/abaplint#4985 on (below
+7.55, with open-abap-core resolving CX_NO_CHECK), so the v750 lint of
+`abaplint.jsonc` is the gate; the stopgap `npm run check:raising` went with
+the move to @abaplint/cli 2.120.144.
 Say it in the ABAP Doc as prose (`"! Raises z2ui5_cx_utk_util_error: ...`),
 not with `@raising`, which names a declared exception. A test method lists
 nothing, or `RAISING cx_static_check`.
