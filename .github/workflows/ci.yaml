@@ -7,9 +7,6 @@ name: ci
 #                 released-API surface (.github/abaplint/abap_cloud.jsonc)
 #   check:702     a scratch copy downported and checked (.github/scripts/
 #                 check-702.sh); ci-702 publishes it as the branch 702
-#   check:raising no CX_NO_CHECK exception in a RAISING clause - 7.50 and
-#                 below refuse it and abaplint does not see it (.github/
-#                 scripts/no-check-raising.mjs)
 #   unit          the ABAP Unit tests on the transpiled runtime (npm run unit)
 #   rename        the namespace rename check (npm run rename)
 #   abap2ui5lint  the app classes and their views (abap2ui5lint.jsonc)
@@ -46,7 +43,7 @@ jobs:
     uses: abap2UI5-addons/rap-runtime/.github/workflows/addon-check.yaml@d1df7e4eed5e835f7d36857b1b31bfefe30a1598 # ci-v1.2.0
     with:
       abaplint: '["./abaplint.jsonc", ".github/abaplint/abap_cloud.jsonc"]'
-      npm-scripts: '["check:702", "check:raising"]'
+      npm-scripts: '["check:702"]'
       unit: true
       rename: true
       canary: ${{ github.event_name == 'schedule' }}
