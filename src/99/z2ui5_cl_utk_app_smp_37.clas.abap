@@ -40,12 +40,24 @@ CLASS z2ui5_cl_utk_app_smp_37 IMPLEMENTATION.
 
 
   METHOD on_event.
+        DATA temp1 TYPE z2ui5_cl_utk_pop_values=>ty_t_field.
+        DATA temp2 LIKE LINE OF temp1.
 
     CASE client->get( )-event.
       WHEN `POPUP`.
+        CLEAR temp1.
+        CLEAR temp2.
+        temp2-name = `CARRID`.
+        temp2-text = `Airline`.
+        temp2-required = abap_true.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `FLDATE`.
+        temp2-text = `Date`.
+        temp2-kind = z2ui5_cl_utk_pop_values=>cs_kind-date.
+        INSERT temp2 INTO TABLE temp1.
         client->nav_app_call( z2ui5_cl_utk_pop_values=>factory(
-                                  i_fields = VALUE #( ( name = `CARRID` text = `Airline` required = abap_true )
-                                                      ( name = `FLDATE` text = `Date`    kind = z2ui5_cl_utk_pop_values=>cs_kind-date ) ) ) ).
+                                  i_fields = temp1 ) ).
     ENDCASE.
 
   ENDMETHOD.

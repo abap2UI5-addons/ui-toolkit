@@ -63,13 +63,21 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
 
   METHOD z2ui5_if_app~main.
+      DATA temp1 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+      DATA temp2 LIKE LINE OF temp1.
 
     me->client = client.
 
     IF client->check_on_init( ) IS NOT INITIAL.
       p_carrid = `LH`.
       p_date   = sy-datum.
-      s_connid = VALUE #( ( sign = `I` option = `BT` low = `0400` high = `0500` ) ).
+      CLEAR temp1.
+      temp2-sign = `I`.
+      temp2-option = `BT`.
+      temp2-low = `0400`.
+      temp2-high = `0500`.
+      INSERT temp2 INTO TABLE temp1.
+      s_connid = temp1.
       mv_sharing = z2ui5_cl_utk_var_store=>factory( )->check_sharing( ).
       connid_text( ).
       variants_load( ).
@@ -93,6 +101,10 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
   METHOD on_event.
 
     DATA lt_arg TYPE string_table.
+          FIELD-SYMBOLS <temp3> LIKE LINE OF lt_arg.
+          DATA temp4 LIKE sy-tabix.
+          FIELD-SYMBOLS <temp5> LIKE LINE OF lt_arg.
+          DATA temp6 LIKE sy-tabix.
 
     lt_arg = client->get( )-t_event_arg.
 
@@ -103,11 +115,23 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
         variant_save( ).
       WHEN `LOAD`.
         IF lt_arg IS NOT INITIAL.
-          variant_apply( lt_arg[ 1 ] ).
+          temp4 = sy-tabix.
+          READ TABLE lt_arg INDEX 1 ASSIGNING <temp3>.
+          sy-tabix = temp4.
+          IF sy-subrc <> 0.
+            ASSERT 1 = 0.
+          ENDIF.
+          variant_apply( <temp3> ).
         ENDIF.
       WHEN `DELETE`.
         IF lt_arg IS NOT INITIAL.
-          variant_delete( lt_arg[ 1 ] ).
+          temp6 = sy-tabix.
+          READ TABLE lt_arg INDEX 1 ASSIGNING <temp5>.
+          sy-tabix = temp6.
+          IF sy-subrc <> 0.
+            ASSERT 1 = 0.
+          ENDIF.
+          variant_delete( <temp5> ).
         ENDIF.
     ENDCASE.
 
@@ -134,9 +158,11 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
 
     DATA ls_variant TYPE z2ui5_cl_utk_var_store=>ty_s_variant.
     DATA ls_row     TYPE ty_s_row.
+    DATA temp7 TYPE z2ui5_cl_utk_var_store=>ty_t_variant.
 
     CLEAR mt_row.
-    LOOP AT z2ui5_cl_utk_var_store=>factory( )->load( app_name( ) ) INTO ls_variant.
+    temp7 = z2ui5_cl_utk_var_store=>factory( )->load( app_name( ) ).
+    LOOP AT temp7 INTO ls_variant.
       CLEAR ls_row.
       ls_row-name   = ls_variant-name.
       ls_row-text   = ls_variant-text.
@@ -154,6 +180,7 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
     DATA ls_variant TYPE z2ui5_cl_utk_var_store=>ty_s_variant.
     DATA lx_error   TYPE REF TO z2ui5_cx_utk_util_error.
     FIELD-SYMBOLS <value> TYPE z2ui5_cl_utk_var_store=>ty_s_value.
+    DATA temp8 TYPE string_table.
 
     IF mv_name IS INITIAL.
       client->message_toast_display( `Enter a name for the variant` ).
@@ -164,9 +191,13 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
     ls_variant-text   = mv_text.
     ls_variant-shared = mv_shared.
     " the current values of the selection fields, by their names
+    CLEAR temp8.
+    INSERT `P_CARRID` INTO TABLE temp8.
+    INSERT `P_DATE` INTO TABLE temp8.
+    INSERT `S_CONNID` INTO TABLE temp8.
     ls_variant-values = z2ui5_cl_utk_var_store=>values_of_object(
                             app   = me
-                            names = VALUE #( ( `P_CARRID` ) ( `P_DATE` ) ( `S_CONNID` ) ) ).
+                            names = temp8 ).
 
     " a dynamic date is kept instead of the date of today - loaded
     " tomorrow, the variant brings tomorrow's date
@@ -247,12 +278,13 @@ CLASS z2ui5_cl_utk_app_smp_54 IMPLEMENTATION.
   METHOD connid_text.
 
     DATA ls_value TYPE z2ui5_cl_utk_var_store=>ty_s_value.
+    DATA temp10 TYPE z2ui5_cl_utk_var_store=>ty_t_value.
 
     " the select-option as the values a variant keeps of it - an empty one
     " is a single line without sign
     CLEAR mv_connid.
-    LOOP AT z2ui5_cl_utk_var_store=>values_of_range( name  = `S_CONNID`
-                                                     range = s_connid ) INTO ls_value.
+    temp10 = z2ui5_cl_utk_var_store=>values_of_range( name = `S_CONNID` range = s_connid ).
+    LOOP AT temp10 INTO ls_value.
       IF ls_value-sign IS INITIAL.
         mv_connid = `(empty)`.
         CONTINUE.
