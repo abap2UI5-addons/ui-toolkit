@@ -1,0 +1,377 @@
+CLASS /z2ui5/cl_utk_pop_file_ul DEFINITION PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES /z2ui5/if_app.
+    " check_confirmed( ) - OK pressed; value( ) - REF TO ty_s_result, the
+    " picked files with name, bytes and text (ms_result); value_string( ) -
+    " the last file as UTF-8 text (ms_result-value)
+    "! abap_true when the user confirmed the popup - OK, Save, a chosen row,
+    "! an option, a transport; abap_false when cancelled or closed without a
+    "! choice. A popup that only shows something returns abap_true
+    METHODS check_confirmed
+      RETURNING
+        VALUE(result) TYPE abap_bool.
+
+    "! a reference to the popup's own attribute that holds its value, typed
+    "! as said above - unbound for a popup without a value
+    METHODS value
+      RETURNING
+        VALUE(result) TYPE REF TO data.
+
+    "! the value as text, for a popup with a single value - else empty
+    METHODS value_string
+      RETURNING
+        VALUE(result) TYPE string.
+
+    "! i_file_type - the extensions the picker offers (`csv,txt`); i_filter
+    "! the same as a file filter of SAP GUI (`CSV (*.csv)|*.csv|`), taken
+    "! when i_file_type is empty; i_event_confirm / i_event_cancel - the
+    "! events the popup leaves with (empty: none)
+    CLASS-METHODS factory
+      IMPORTING
+        i_text                TYPE string DEFAULT `Choose the file to upload:`
+        i_title               TYPE string DEFAULT `File Upload`
+        i_button_text_confirm TYPE string DEFAULT `OK`
+        i_button_text_cancel  TYPE string DEFAULT `Cancel`
+        i_placeholder         TYPE string DEFAULT `Choose a file`
+        i_path                TYPE string OPTIONAL
+        i_multiple            TYPE abap_bool DEFAULT abap_false
+        i_file_type           TYPE string OPTIONAL
+        i_filter              TYPE string OPTIONAL
+        i_event_confirm       TYPE string OPTIONAL
+        i_event_cancel        TYPE string OPTIONAL
+      RETURNING
+        VALUE(r_result)       TYPE REF TO /z2ui5/cl_utk_pop_file_ul.
+
+    "! the extensions of a file filter of SAP GUI, as the picker takes them:
+    "! `Text (*.txt)|*.txt|CSV|*.csv;*.tsv|` is `txt,csv,tsv`; *.* none
+    CLASS-METHODS file_types
+      IMPORTING
+        filter        TYPE clike
+      RETURNING
+        VALUE(result) TYPE string.
+
+    TYPES:
+      "! a picked file - its name without the folder and its bytes
+      BEGIN OF ty_s_file,
+        name    TYPE string,
+        content TYPE xstring,
+      END OF ty_s_file.
+    TYPES ty_t_file TYPE STANDARD TABLE OF ty_s_file WITH DEFAULT KEY.
+
+    TYPES:
+      "! value is the last file as UTF-8 text (empty when it is no text),
+      "! name and content its name and bytes - binary files too; files every
+      "! file picked (with i_multiple
+      "! all of them, else the last one). In ms_result, value, name and
+      "! content are filled when the popup closes; result( ) has them at
+      "! any time
+      BEGIN OF ty_s_result,
+        value           TYPE string,
+        check_confirmed TYPE abap_bool,
+        name            TYPE string,
+        content         TYPE xstring,
+        files           TYPE ty_t_file,
+      END OF ty_s_result.
+
+    TYPES:
+      BEGIN OF ty_s_name,
+        name TYPE string,
+        "! the size of the file - `1234 B`
+        size TYPE string,
+      END OF ty_s_name.
+    TYPES ty_t_name TYPE STANDARD TABLE OF ty_s_name WITH DEFAULT KEY.
+
+    DATA ms_result             TYPE ty_s_result.
+    DATA mv_path               TYPE string.
+    DATA mv_value              TYPE string.
+    DATA check_confirm_enabled TYPE abap_bool.
+    "! the names of the picked files, shown under the uploader
+    DATA mt_name               TYPE ty_t_name.
+
+    METHODS result
+      RETURNING
+        VALUE(result) TYPE ty_s_result.
+
+  PROTECTED SECTION.
+    DATA client              TYPE REF TO /z2ui5/if_client.
+    DATA title               TYPE string.
+    DATA question_text       TYPE string.
+    DATA button_text_confirm TYPE string.
+    DATA button_text_cancel  TYPE string.
+    DATA multiple            TYPE abap_bool.
+    DATA file_type           TYPE string.
+    DATA placeholder         TYPE string.
+    DATA event_confirm       TYPE string.
+    DATA event_canceled      TYPE string.
+
+    METHODS leave
+      IMPORTING
+        event TYPE string.
+
+    METHODS view_display.
+
+    METHODS on_upload.
+
+    "! name, content and value of cs_result from the last of its files -
+    "! derived when the result is read, not kept beside files[] in the
+    "! draft, which every roundtrip writes (an upload sat there three times)
+    METHODS set_last_file
+      CHANGING
+        cs_result TYPE ty_s_result.
+
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+CLASS /z2ui5/cl_utk_pop_file_ul IMPLEMENTATION.
+
+  METHOD factory.
+
+    CREATE OBJECT r_result.
+    r_result->title               = i_title.
+
+    r_result->question_text       = i_text.
+    r_result->button_text_confirm = i_button_text_confirm.
+    r_result->button_text_cancel  = i_button_text_cancel.
+    r_result->mv_path             = i_path.
+    r_result->multiple            = i_multiple.
+    r_result->file_type           = i_file_type.
+    IF r_result->file_type IS INITIAL AND i_filter IS NOT INITIAL.
+      r_result->file_type = file_types( i_filter ).
+    ENDIF.
+    r_result->placeholder         = i_placeholder.
+    r_result->event_confirm       = i_event_confirm.
+    r_result->event_canceled      = i_event_cancel.
+
+  ENDMETHOD.
+
+  METHOD result.
+
+    result = ms_result.
+    set_last_file( CHANGING cs_result = result ).
+
+  ENDMETHOD.
+
+  METHOD view_display.
+
+    DATA popup TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    popup = /z2ui5/cl_ui5_view_builder=>factory(
+                      )->ele( n = `FragmentDefinition` ns = `core`
+                      )->a( n = `xmlns` v = `sap.m`
+                      )->a( n = `xmlns:core` v = `sap.ui.core`
+                      )->a( n = `xmlns:z2ui5` v = `z2ui5.cc`
+                      )->ele( `Dialog`
+                      )->a( n = `title` t = title
+                      )->a( n = `afterClose` v = client->_event( `BUTTON_CANCEL` )
+                      )->ele( `content`
+                      )->ele( `VBox`
+                      )->a( n = `class` v = `sapUiMediumMargin`
+                      )->tag( `Label`
+                      )->a( n = `text` t = question_text
+                      )->tag( n = `FileUploader` ns = `z2ui5`
+                      )->a( n = `value` v = client->_bind( mv_value )
+                      )->a( n = `path` v = client->_bind( mv_path )
+                      )->a( n = `placeholder` t = placeholder
+                      )->a( n = `checkDirectUpload` b = abap_true
+                      )->a( n = `multiple` b = multiple
+                      )->a( n = `fileType` t = file_type
+                      )->a( n = `upload` v = client->_event( `UPLOAD` )
+                      )->ele( `List`
+                      )->a( n = `items` v = client->_bind( mt_name )
+                      )->a( n = `showNoData` v = `false`
+                      )->ele( `items`
+                      )->tag( `StandardListItem`
+                      )->a( n = `title` v = `{NAME}`
+                      )->a( n = `info` v = `{SIZE}`
+                      )->a( n = `icon` v = `sap-icon://document`
+                      )->end(
+                      )->end(
+                      )->end(
+                      )->end(
+                      )->ele( `buttons`
+                      )->tag( `Button`
+                      )->a( n = `text` t = button_text_cancel
+                      )->a( n = `press` v = client->_event( `BUTTON_CANCEL` )
+                      )->tag( `Button`
+                      )->a( n = `text` t = button_text_confirm
+                      )->a( n = `press` v = client->_event( `BUTTON_CONFIRM` )
+                      )->a( n = `enabled` v = client->_bind( check_confirm_enabled )
+                      )->a( n = `type` v = `Emphasized` ).
+
+    client->popup_display( popup->stringify( ) ).
+
+  ENDMETHOD.
+
+  METHOD on_upload.
+
+    DATA ls_file TYPE ty_s_file.
+    DATA lv_slash TYPE i.
+    DATA temp10 TYPE /z2ui5/cl_utk_pop_file_ul=>ty_s_name.
+
+    ls_file-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_data_uri( mv_value ).
+    " the name without the folder - the browser hands C:\fakepath\name over
+    ls_file-name = mv_path.
+    ls_file-name = replace( val = ls_file-name sub = `\` with = `/` occ = 0 ).
+
+    lv_slash = find( val = ls_file-name sub = `/` occ = -1 ).
+    IF lv_slash >= 0.
+      ls_file-name = substring( val = ls_file-name off = lv_slash + 1 ).
+    ENDIF.
+
+    IF multiple = abap_false.
+      CLEAR: ms_result-files, mt_name.
+    ENDIF.
+    DELETE ms_result-files WHERE name = ls_file-name.
+    DELETE mt_name WHERE name = ls_file-name.
+    INSERT ls_file INTO TABLE ms_result-files.
+
+    CLEAR temp10.
+    temp10-name = ls_file-name.
+    temp10-size = |{ xstrlen( ls_file-content ) } B|.
+    INSERT temp10 INTO TABLE mt_name.
+    check_confirm_enabled = abap_true.
+
+    CLEAR mv_value.
+    CLEAR mv_path.
+
+  ENDMETHOD.
+
+  METHOD /z2ui5/if_app~main.
+    DATA lv_event TYPE /z2ui5/if_client=>ty_s_get-event.
+        DATA temp1 TYPE xsdboolean.
+
+    me->client = client.
+
+    IF client->check_on_init( ) IS NOT INITIAL.
+      view_display( ).
+      RETURN.
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
+      " a restored draft (browser Forward, a reload): the popup went with
+      " the page - show it again
+      view_display( ).
+      RETURN.
+    ENDIF.
+
+
+    lv_event = client->get( )-event.
+    CASE lv_event.
+
+      WHEN `UPLOAD`.
+        on_upload( ).
+
+      WHEN `BUTTON_CONFIRM` OR `BUTTON_CANCEL`.
+
+        " OK without a file confirms nothing - a crafted request can send it
+        temp1 = boolc( lv_event = `BUTTON_CONFIRM` AND ms_result-files IS NOT INITIAL ).
+        ms_result-check_confirmed = temp1.
+        set_last_file( CHANGING cs_result = ms_result ).
+        IF lv_event = `BUTTON_CONFIRM`.
+          leave( event_confirm ).
+        ELSE.
+          leave( event_canceled ).
+        ENDIF.
+    ENDCASE.
+
+  ENDMETHOD.
+
+  METHOD leave.
+
+    client->popup_destroy( ).
+    IF event IS INITIAL.
+      client->nav_app_leave( ).
+    ELSE.
+      client->nav_app_leave( event = event ).
+    ENDIF.
+
+  ENDMETHOD.
+
+  METHOD file_types.
+
+    DATA lt_part TYPE string_table.
+    DATA lt_type TYPE string_table.
+    DATA lt_pattern TYPE string_table.
+    DATA lv_part TYPE string.
+    DATA lv_pattern TYPE string.
+    DATA lv_index TYPE i.
+
+    SPLIT filter AT `|` INTO TABLE lt_part.
+    " the filter alternates text and patterns - the patterns are every
+    " second part, separated by ;
+    LOOP AT lt_part INTO lv_part.
+      lv_index = sy-tabix.
+      IF lv_index MOD 2 = 1.
+        CONTINUE.
+      ENDIF.
+      SPLIT lv_part AT `;` INTO TABLE lt_pattern.
+      LOOP AT lt_pattern INTO lv_pattern.
+        lv_pattern = to_lower( condense( lv_pattern ) ).
+        IF lv_pattern = `*.*` OR lv_pattern = `*`.
+          CLEAR result.
+          RETURN.
+        ENDIF.
+        IF strlen( lv_pattern ) > 2 AND substring( val = lv_pattern len = 2 ) = `*.`.
+          lv_pattern = substring( val = lv_pattern off = 2 ).
+          READ TABLE lt_type WITH KEY table_line = lv_pattern TRANSPORTING NO FIELDS.
+          IF sy-subrc <> 0.
+            INSERT lv_pattern INTO TABLE lt_type.
+          ENDIF.
+        ENDIF.
+      ENDLOOP.
+    ENDLOOP.
+    result = concat_lines_of( table = lt_type
+                              sep   = `,` ).
+
+  ENDMETHOD.
+
+  METHOD set_last_file.
+
+    DATA lv_lines TYPE i.
+    DATA ls_file TYPE /z2ui5/cl_utk_pop_file_ul=>ty_s_file.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF cs_result-files.
+    DATA temp4 LIKE sy-tabix.
+    lv_lines = lines( cs_result-files ).
+    IF lv_lines = 0.
+      RETURN.
+    ENDIF.
+
+
+
+
+    temp4 = sy-tabix.
+    READ TABLE cs_result-files INDEX lv_lines ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    ls_file = <temp3>.
+    cs_result-name    = ls_file-name.
+    cs_result-content = ls_file-content.
+    " the text of a UTF-8 file - a binary one has its bytes only
+    TRY.
+        cs_result-value = /z2ui5/cl_utk_util_context=>conv_get_string_by_xstring( ls_file-content ).
+      CATCH cx_root.
+        CLEAR cs_result-value.
+    ENDTRY.
+
+  ENDMETHOD.
+
+  METHOD check_confirmed.
+
+    result = ms_result-check_confirmed.
+
+  ENDMETHOD.
+
+  METHOD value.
+
+    GET REFERENCE OF ms_result INTO result.
+
+  ENDMETHOD.
+
+  METHOD value_string.
+
+    result = ms_result-value.
+
+  ENDMETHOD.
+
+ENDCLASS.

@@ -1,7 +1,0 @@
-{
-  "note": "abap2ui5-linter baseline: findings that existed when the linter was adopted. Suppressed on every run; NEW findings still fail, a STALE entry fails too. Regenerate with --update-baseline.",
-  "findings": {
-    "src/03/z2ui5_cl_utk_var_pop_read.clas.abap|unused-public-attribute||ms_variant_save|": 1,
-    "src/01/z2ui5_cl_utk_pop_shlp.clas.abap|start-param-by-hand||url_param_get|s_config-search": 1
-  }
-}
