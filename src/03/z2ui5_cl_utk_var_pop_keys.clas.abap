@@ -50,7 +50,7 @@ CLASS z2ui5_cl_utk_var_pop_keys DEFINITION PUBLIC FINAL CREATE PUBLIC.
     METHODS on_back.
     METHODS on_transport_back
       IMPORTING
-        !transport TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+        transport TYPE REF TO z2ui5_cl_utk_pop_show_tr.
 
   PRIVATE SECTION.
 ENDCLASS.
