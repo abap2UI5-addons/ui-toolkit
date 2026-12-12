@@ -1423,7 +1423,7 @@ CLASS ltcl_columns DEFINITION FINAL FOR TESTING
 
     METHODS position
       IMPORTING
-        !fname        TYPE string
+        fname         TYPE string
         t_column      TYPE /z2ui5/cl_utk_layo_manager=>ty_t_column
       RETURNING
         VALUE(result) TYPE /z2ui5/cl_utk_layo_manager=>ty_s_positions.

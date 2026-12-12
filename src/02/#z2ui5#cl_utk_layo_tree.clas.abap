@@ -822,8 +822,9 @@ GET REFERENCE OF <temp64> INTO lr_parent.
     temp8 = sy-subrc.
     temp9 = sy-tabix.
     READ TABLE lr_parent->t_child WITH KEY table_line = index TRANSPORTING NO FIELDS.
-    temp7 = sy-tabix.
-    IF sy-subrc <> 0.
+    IF sy-subrc = 0.
+      temp7 = sy-tabix.
+    ELSE.
       temp7 = 0.
     ENDIF.
     sy-subrc = temp8.

@@ -20,8 +20,8 @@ CLASS ltcl_width DEFINITION FINAL FOR TESTING
 
     METHODS assert_width
       IMPORTING
-        !width TYPE clike
-        !exp   TYPE clike.
+        width TYPE clike
+        exp   TYPE clike.
 ENDCLASS.
 
 

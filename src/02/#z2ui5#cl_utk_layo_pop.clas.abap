@@ -239,7 +239,7 @@ DATA t_col          TYPE temp1_bad50ed8a2.
     "! it names none
     METHODS row_of_path
       IMPORTING
-        !path         TYPE clike
+        path          TYPE clike
       RETURNING
         VALUE(result) TYPE /z2ui5/cl_utk_layo_manager=>ty_s_positions.
 
@@ -2040,6 +2040,9 @@ MOVE-CORRESPONDING r_layout->* TO position.
     lt_new = layout.
     DELETE lt_new INDEX lv_from.
     READ TABLE lt_new WITH KEY fname = target TRANSPORTING NO FIELDS.
+    IF sy-subrc <> 0.
+      RETURN.
+    ENDIF.
     lv_to = sy-tabix.
     IF after = abap_true.
       lv_to = lv_to + 1.
@@ -2059,7 +2062,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
     LOOP AT layout INTO ls_fixed WHERE fixed = abap_true.
       lv_old = sy-tabix.
       READ TABLE lt_new WITH KEY fname = ls_fixed-fname TRANSPORTING NO FIELDS.
-      IF sy-tabix <> lv_old.
+      IF sy-subrc <> 0 OR sy-tabix <> lv_old.
         RETURN.
       ENDIF.
     ENDLOOP.
