@@ -5592,7 +5592,8 @@ DATA lt_index TYPE temp2.
         " answers true
         temp46 ?= lo_typdescr.
         lo_referenced = temp46->get_referenced_type( ).
-        temp2 = boolc( lo_referenced->kind <> cl_abap_typedescr=>kind_class AND lo_referenced->kind <> cl_abap_typedescr=>kind_intf ).
+        temp2 = boolc( lo_referenced->kind <> cl_abap_typedescr=>kind_class
+AND lo_referenced->kind <> cl_abap_typedescr=>kind_intf ).
         result = temp2.
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
@@ -6434,7 +6435,8 @@ DATA lt_param TYPE temp3.
     ENDIF.
 
     lv_type_kind = rtti_get_type_kind( val ).
-    temp3 = boolc( lv_type_kind = cl_abap_datadescr=>typekind_hex OR rtti_check_typekind_number( lv_type_kind ) = abap_true ).
+    temp3 = boolc( lv_type_kind = cl_abap_datadescr=>typekind_hex
+OR rtti_check_typekind_number( lv_type_kind ) = abap_true ).
     result = temp3.
 
   ENDMETHOD.
@@ -6722,8 +6724,10 @@ DATA lt_param TYPE temp3.
             val = `RTTI_CREATE_SEL_TAB_TYPE: a table of tables or references has no selectable line`.
     ENDCASE.
 
-    READ TABLE lt_comp WITH KEY name = sel_field_name TRANSPORTING NO FIELDS.
-    temp81 = sy-subrc.
+    IF add_sel_field = abap_true.
+      READ TABLE lt_comp WITH KEY name = sel_field_name TRANSPORTING NO FIELDS.
+      temp81 = sy-subrc.
+    ENDIF.
     IF add_sel_field = abap_true
         AND NOT temp81 = 0. "#EC CI_SORTSEQ
       lo_type_bool = cl_abap_typedescr=>describe_by_name( `ABAP_BOOL` ).
@@ -12115,7 +12119,8 @@ INSERT temp24 INTO TABLE lt_copy.
         IF html = abap_true.
           temp25 = temp190.
         ELSE.
-          temp25 = c_split( val = body sep = cv_char_util_newline ).
+          temp25 = c_split( val = body
+sep = cv_char_util_newline ).
         ENDIF.
         lt_lines = temp25.
         LOOP AT lt_lines INTO lv_body_line.
@@ -12379,7 +12384,8 @@ DATA lt_close_val TYPE temp15.
         " only what is asked for goes to JOB_CLOSE, each value typed like
         " its parameter (PRDDAYS is NUMC 3, the other periods NUMC 2)
         lt_close_if = sys_fm_get_interface( lv_fm ).
-        temp16 = boolc( period_minutes > 0 OR period_hours > 0 OR period_days > 0 OR period_weeks > 0 OR period_months > 0 ).
+        temp16 = boolc( period_minutes > 0 OR period_hours > 0 OR period_days > 0
+OR period_weeks > 0 OR period_months > 0 ).
         lv_periodic = temp16.
         temp17 = boolc( start_date IS NOT INITIAL OR start_time IS NOT INITIAL ).
         lv_at = temp17.
@@ -13415,7 +13421,8 @@ INSERT temp34 INTO TABLE lt_extra.
       " legacy long text through a broken codepage conversion carries them,
       " and the XMLView parser refuses the whole document for one of them
       TRY.
-          temp233 = `000102030405060708` && `0B0C` && `0E0F101112131415161718191A1B1C1D1E1F` && `EFBFBE` && `EFBFBF`.
+          temp233 = `000102030405060708` && `0B0C` && `0E0F101112131415161718191A1B1C1D1E1F`
+&& `EFBFBE` && `EFBFBF`.
           gv_xml_escape_controls = conv_get_string_by_xstring(
               temp233 ).
         CATCH /z2ui5/cx_utk_util_error.
@@ -13951,7 +13958,10 @@ lt_call = temp14.
     DATA lv_kind TYPE string.
     DATA temp20 TYPE xsdboolean.
     lv_kind = rtti_get_type_kind( val ).
-    temp20 = boolc( lv_kind = cl_abap_datadescr=>typekind_table OR lv_kind = cl_abap_datadescr=>typekind_struct1 OR lv_kind = cl_abap_datadescr=>typekind_struct2 OR lv_kind = cl_abap_datadescr=>typekind_oref ).
+    temp20 = boolc( lv_kind = cl_abap_datadescr=>typekind_table
+OR lv_kind = cl_abap_datadescr=>typekind_struct1
+OR lv_kind = cl_abap_datadescr=>typekind_struct2
+OR lv_kind = cl_abap_datadescr=>typekind_oref ).
     result = temp20.
 
   ENDMETHOD.
@@ -15098,7 +15108,8 @@ lt_param = temp38.
     IF description IS NOT INITIAL.
       temp261 = description.
     ELSEIF lv_dot > 0.
-      temp261 = substring( val = lv_file len = lv_dot ).
+      temp261 = substring( val = lv_file
+len = lv_dot ).
     ELSE.
       temp261 = lv_file.
     ENDIF.
@@ -15493,10 +15504,12 @@ lt_param = temp38.
         lv_id = c_trim( temp274 ).
         lt_attached = gos_list( object_type = object_type
                                       object_key  = object_key ).
-        temp276 = sy-subrc.
-        READ TABLE lt_attached WITH KEY doc_id = lv_id TRANSPORTING NO FIELDS.
-        temp275 = sy-subrc.
-        sy-subrc = temp276.
+        IF NOT ( lv_id IS INITIAL ).
+          temp276 = sy-subrc.
+          READ TABLE lt_attached WITH KEY doc_id = lv_id TRANSPORTING NO FIELDS.
+          temp275 = sy-subrc.
+          sy-subrc = temp276.
+        ENDIF.
         IF lv_id IS INITIAL OR NOT temp275 = 0.
           RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
             EXPORTING
@@ -15747,7 +15760,8 @@ lt_param = temp38.
     lv_mime = temp281.
     IF doc_type IS NOT INITIAL.
       temp282 = c_trim_upper( doc_type ).
-    ELSEIF c_starts_with( val = lv_mime prefix = `image/` ) IS NOT INITIAL.
+    ELSEIF c_starts_with( val = lv_mime
+prefix = `image/` ) IS NOT INITIAL.
       temp282 = `BDS_IMAGE`.
     ELSE.
       temp282 = `BDS_ATTACH`.
@@ -15756,7 +15770,8 @@ lt_param = temp38.
     IF description IS NOT INITIAL.
       temp283 = description.
     ELSEIF lv_dot > 0.
-      temp283 = substring( val = lv_file len = lv_dot ).
+      temp283 = substring( val = lv_file
+len = lv_dot ).
     ELSE.
       temp283 = lv_file.
     ENDIF.
@@ -17769,8 +17784,8 @@ DATA lt_nriv   TYPE temp37.
       DATA temp55 TYPE string.
       DATA temp56 TYPE string.
       DATA temp57 TYPE string.
-      DATA temp58 TYPE string.
-      DATA temp16 TYPE /z2ui5/cl_utk_util_context=>ty_s_numrange_interval-toyear.
+      DATA temp58 TYPE /z2ui5/cl_utk_util_context=>ty_s_numrange_interval-toyear.
+        DATA temp16 TYPE string.
       DATA temp59 TYPE string.
       DATA temp60 TYPE string.
       DATA temp61 TYPE string.
@@ -17811,13 +17826,13 @@ DATA lt_nriv   TYPE temp37.
       temp346-subobject = c_trim( temp56 ).
       temp57 = ls_nriv-nrrangenr.
       temp346-interval = c_trim( temp57 ).
-      temp58 = ls_nriv-toyear.
       IF ls_nriv-toyear IS NOT INITIAL.
-        temp16 = temp58.
+        temp16 = ls_nriv-toyear.
+        temp58 = temp16.
       ELSE.
-        CLEAR temp16.
+        CLEAR temp58.
       ENDIF.
-      temp346-toyear = temp16.
+      temp346-toyear = temp58.
       temp59 = ls_nriv-fromnumber.
       temp346-from_number = c_trim( temp59 ).
       temp60 = ls_nriv-tonumber.
@@ -18551,10 +18566,12 @@ DATA lt_text_by_key TYPE temp39.
     TRY.
         temp373 = lo_text->get_components( ).
         LOOP AT temp373 REFERENCE INTO lr_tcomp.
-          temp375 = sy-subrc.
-          READ TABLE lt_comp WITH KEY name = lr_tcomp->name TRANSPORTING NO FIELDS.
-          temp374 = sy-subrc.
-          sy-subrc = temp375.
+          IF lr_tcomp->name <> lv_lang_field AND lr_tcomp->name <> lv_text_field.
+            temp375 = sy-subrc.
+            READ TABLE lt_comp WITH KEY name = lr_tcomp->name TRANSPORTING NO FIELDS.
+            temp374 = sy-subrc.
+            sy-subrc = temp375.
+          ENDIF.
           IF lr_tcomp->name <> lv_lang_field AND lr_tcomp->name <> lv_text_field
               AND temp374 = 0.
             temp376 = lr_tcomp->name.
@@ -20485,7 +20502,8 @@ INSERT temp75 INTO TABLE lt_call.
       RETURN.
     ENDIF.
     " case-sensitive: the application job framework has lower-case letters
-    temp44 = boolc( lv_status <> `P` AND lv_status <> `S` AND lv_status <> `Y` AND lv_status <> `Z` AND lv_status <> `R` ).
+    temp44 = boolc( lv_status <> `P` AND lv_status <> `S` AND lv_status <> `Y`
+AND lv_status <> `Z` AND lv_status <> `R` ).
     result = temp44.
 
   ENDMETHOD.
@@ -20870,8 +20888,10 @@ INSERT temp77 INTO TABLE lt_call.
         ENDIF.
         " the module selects by destination where it has the parameter;
         " the rows are compared below in any case
-        READ TABLE lt_interface WITH KEY parameter = `DEST` TRANSPORTING NO FIELDS.
-        temp460 = sy-subrc.
+        IF lv_dest IS NOT INITIAL.
+          READ TABLE lt_interface WITH KEY parameter = `DEST` TRANSPORTING NO FIELDS.
+          temp460 = sy-subrc.
+        ENDIF.
         IF lv_dest IS NOT INITIAL AND temp460 = 0.
           sys_fm_param_set( EXPORTING function    = lv_function
                                       t_interface = lt_interface

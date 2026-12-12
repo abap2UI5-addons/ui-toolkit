@@ -113,7 +113,8 @@ CLASS /z2ui5/cl_utk_pop_textedit IMPLEMENTATION.
     r_result->ms_ai_config      = i_ai_config.
     r_result->answer_class      = to_upper( i_answer_class ).
     r_result->mv_ai_language    = i_ai_language.
-    temp1 = boolc( i_check_editable = abap_true AND ( i_ai_config-provider IS NOT INITIAL OR i_answer_class IS NOT INITIAL ) ).
+    temp1 = boolc( i_check_editable = abap_true
+AND ( i_ai_config-provider IS NOT INITIAL OR i_answer_class IS NOT INITIAL ) ).
     r_result->mv_ai_active      = temp1.
 
   ENDMETHOD.

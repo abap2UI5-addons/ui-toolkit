@@ -756,9 +756,12 @@ DATA lt_date TYPE temp1.
     cl_abap_unit_assert=>assert_true( temp73 ).
 
     " Excel is asked to work the formulas out when it opens the file
-    temp74 = boolc( ltcl_file=>part( file = lv_file name = `xl/workbook.xml` ) CS `</sheets><calcPr fullCalcOnLoad="1"/></workbook>` ).
+    temp74 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/workbook.xml` )
+CS `</sheets><calcPr fullCalcOnLoad="1"/></workbook>` ).
     cl_abap_unit_assert=>assert_true( temp74 ).
-    temp75 = boolc( ltcl_file=>part( file = /z2ui5/cl_utk_util_xlsx=>xlsx_by_itab( rows( ) ) name = `xl/workbook.xml` ) CS `calcPr` ).
+    temp75 = boolc( ltcl_file=>part( file = /z2ui5/cl_utk_util_xlsx=>xlsx_by_itab( rows( ) )
+name = `xl/workbook.xml` ) CS `calcPr` ).
     cl_abap_unit_assert=>assert_false( temp75 ).
 
     " read back, a totals cell holds the value that was written with it
@@ -905,7 +908,8 @@ DATA lt_date TYPE temp1.
     " its total is a formula too, and nothing was added up for it here
     temp89 = boolc( lv_sheet CS `<c r="C4" s="1"><f>SUBTOTAL(109,C2:C3)</f></c>` ).
     cl_abap_unit_assert=>assert_true( temp89 ).
-    temp90 = boolc( ltcl_file=>part( file = lv_file name = `xl/workbook.xml` ) CS `fullCalcOnLoad` ).
+    temp90 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/workbook.xml` ) CS `fullCalcOnLoad` ).
     cl_abap_unit_assert=>assert_true( temp90 ).
 
     " read back, a formula without a value is no cell - the columns with
@@ -1222,7 +1226,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( temp103 ).
     temp104 = boolc( lv_sheet CS `<dimension ref="A1:G4"/>` ).
     cl_abap_unit_assert=>assert_true( temp104 ).
-    temp105 = boolc( lv_sheet CS `<tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts>` ).
+    temp105 = boolc( lv_sheet CS
+`<tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts>` ).
     cl_abap_unit_assert=>assert_true( temp105 ).
     lv_rels = ltcl_file=>part( file = lv_file
                                      name = `xl/worksheets/_rels/sheet1.xml.rels` ).
@@ -1230,7 +1235,9 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( temp106 ).
     temp107 = boolc( lv_rels CS `Target="../tables/table2.xml"` ).
     cl_abap_unit_assert=>assert_true( temp107 ).
-    temp108 = boolc( ltcl_file=>part( file = lv_file name = `xl/tables/table2.xml` ) CS `name="Table2" displayName="Table2" ref="E1:G4"` ).
+    temp108 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/tables/table2.xml` )
+CS `name="Table2" displayName="Table2" ref="E1:G4"` ).
     cl_abap_unit_assert=>assert_true( temp108 ).
   ENDMETHOD.
 
@@ -1349,7 +1356,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     " a cell without a value, with a fill
     temp118 = boolc( lv_sheet CS `<c r="B5" s="3"/>` ).
     cl_abap_unit_assert=>assert_true( temp118 ).
-    temp119 = boolc( ltcl_file=>part( file = lv_file name = `xl/workbook.xml` ) CS `fullCalcOnLoad` ).
+    temp119 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/workbook.xml` ) CS `fullCalcOnLoad` ).
     cl_abap_unit_assert=>assert_true( temp119 ).
   ENDMETHOD.
 
@@ -1453,7 +1461,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     ENDTRY.
 
     lv_sheet = sheet( lo_xlsx->get_xlsx( ) ).
-    temp130 = boolc( lv_sheet CS `</sheetData><mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="F2:F5"/></mergeCells>` ).
+    temp130 = boolc( lv_sheet CS
+`</sheetData><mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="F2:F5"/></mergeCells>` ).
     cl_abap_unit_assert=>assert_true( temp130 ).
   ENDMETHOD.
 
@@ -1620,14 +1629,17 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( temp148 ).
     lv_rels = ltcl_file=>part( file = lv_file
                                      name = `xl/worksheets/_rels/sheet1.xml.rels` ).
-    temp149 = boolc( lv_rels CS `Target="https://example.com/a?x=1&amp;y=2" TargetMode="External"/>` ).
+    temp149 = boolc( lv_rels CS
+`Target="https://example.com/a?x=1&amp;y=2" TargetMode="External"/>` ).
     cl_abap_unit_assert=>assert_true( temp149 ).
     temp150 = boolc( lv_rels CS `Id="rId2"` ).
     cl_abap_unit_assert=>assert_true( temp150 ).
     temp151 = boolc( lv_rels CS `Id="rId3"` ).
     cl_abap_unit_assert=>assert_false( temp151 ).
     " blue and underlined
-    temp152 = boolc( ltcl_file=>part( file = lv_file name = `xl/styles.xml` ) CS `<font><u/><sz val="11"/><color rgb="FF0563C1"/>` ).
+    temp152 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/styles.xml` )
+CS `<font><u/><sz val="11"/><color rgb="FF0563C1"/>` ).
     cl_abap_unit_assert=>assert_true( temp152 ).
 
     TRY.
@@ -1697,7 +1709,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
 
     temp154 = boolc( lv_sheet CS `<dataValidations count="2">` ).
     cl_abap_unit_assert=>assert_true( temp154 ).
-    temp155 = boolc( lv_sheet CS `<dataValidation type="list" allowBlank="1" showErrorMessage="1" error="a, b or c &amp; d" sqref="A2:A4">` ).
+    temp155 = boolc( lv_sheet CS
+`<dataValidation type="list" allowBlank="1" showErrorMessage="1" error="a, b or c &amp; d" sqref="A2:A4">` ).
     cl_abap_unit_assert=>assert_true( temp155 ).
     temp156 = boolc( lv_sheet CS `<formula1>&quot;a,b,c &amp; d&quot;</formula1>` ).
     cl_abap_unit_assert=>assert_true( temp156 ).
@@ -1762,7 +1775,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
 
     lv_book = ltcl_file=>part( file = lo_xlsx->get_xlsx( )
                                      name = `xl/workbook.xml` ).
-    temp162 = boolc( lv_book CS `</sheets><definedNames><definedName name="Texts">'It''s data'!$A$2:$A$4</definedName>` ).
+    temp162 = boolc( lv_book CS
+`</sheets><definedNames><definedName name="Texts">'It''s data'!$A$2:$A$4</definedName>` ).
     cl_abap_unit_assert=>assert_true( temp162 ).
     temp163 = boolc( lv_book CS `<definedName name="Local" localSheetId="0">$B$2</definedName>` ).
     cl_abap_unit_assert=>assert_true( temp163 ).
@@ -1802,18 +1816,23 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
 
     temp164 = boolc( lv_sheet CS `<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` ).
     cl_abap_unit_assert=>assert_true( temp164 ).
-    temp165 = boolc( lv_sheet CS `<pageMargins left="0.3937" right="0.3937" top="0.3937" bottom="0.3937" header="0.3" footer="0.3"/>` ).
+    temp165 = boolc( lv_sheet CS
+`<pageMargins left="0.3937" right="0.3937" top="0.3937" bottom="0.3937" header="0.3" footer="0.3"/>` ).
     cl_abap_unit_assert=>assert_true( temp165 ).
-    temp166 = boolc( lv_sheet CS `<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>` ).
+    temp166 = boolc( lv_sheet CS
+`<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>` ).
     cl_abap_unit_assert=>assert_true( temp166 ).
-    temp167 = boolc( lv_sheet CS `<headerFooter><oddHeader>&amp;COrders &amp; more</oddHeader><oddFooter>&amp;LPage &amp;P of &amp;N</oddFooter>` ).
+    temp167 = boolc( lv_sheet CS
+`<headerFooter><oddHeader>&amp;COrders &amp; more</oddHeader><oddFooter>&amp;LPage &amp;P of &amp;N</oddFooter>` ).
     cl_abap_unit_assert=>assert_true( temp167 ).
 
     lv_book = ltcl_file=>part( file = lv_file
                                      name = `xl/workbook.xml` ).
-    temp168 = boolc( lv_book CS `<definedName name="_xlnm.Print_Area" localSheetId="1">'Q1 2024'!$B$2:$D$5</definedName>` ).
+    temp168 = boolc( lv_book CS
+`<definedName name="_xlnm.Print_Area" localSheetId="1">'Q1 2024'!$B$2:$D$5</definedName>` ).
     cl_abap_unit_assert=>assert_true( temp168 ).
-    temp169 = boolc( lv_book CS `<definedName name="_xlnm.Print_Titles" localSheetId="1">'Q1 2024'!$2:$2</definedName>` ).
+    temp169 = boolc( lv_book CS
+`<definedName name="_xlnm.Print_Titles" localSheetId="1">'Q1 2024'!$2:$2</definedName>` ).
     cl_abap_unit_assert=>assert_true( temp169 ).
   ENDMETHOD.
 
@@ -1864,13 +1883,16 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
                             index = 2 ).
     temp173 = boolc( lv_sheet CS `<sheetPr><tabColor rgb="FF00B050"/></sheetPr>` ).
     cl_abap_unit_assert=>assert_true( temp173 ).
-    temp174 = boolc( lv_sheet CS `<sheetView workbookViewId="0" tabSelected="1" showGridLines="0" zoomScale="85" zoomScaleNormal="85">` ).
+    temp174 = boolc( lv_sheet CS
+`<sheetView workbookViewId="0" tabSelected="1" showGridLines="0" zoomScale="85" zoomScaleNormal="85">` ).
     cl_abap_unit_assert=>assert_true( temp174 ).
-    temp175 = boolc( lv_sheet CS `<pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/>` ).
+    temp175 = boolc( lv_sheet CS
+`<pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/>` ).
     cl_abap_unit_assert=>assert_true( temp175 ).
     lv_sheet = sheet( file  = lv_file
                       index = 3 ).
-    temp176 = boolc( lv_sheet CS `<pane xSplit="2" topLeftCell="C1" activePane="topRight" state="frozen"/>` ).
+    temp176 = boolc( lv_sheet CS
+`<pane xSplit="2" topLeftCell="C1" activePane="topRight" state="frozen"/>` ).
     cl_abap_unit_assert=>assert_true( temp176 ).
   ENDMETHOD.
 
@@ -1917,15 +1939,20 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( temp178 ).
     temp179 = boolc( lv_core CS `<dc:creator>Jane</dc:creator>` ).
     cl_abap_unit_assert=>assert_true( temp179 ).
-    temp180 = boolc( lv_core CS `<dcterms:created xsi:type="dcterms:W3CDTF">2024-03-15T10:30:00Z</dcterms:created>` ).
+    temp180 = boolc( lv_core CS
+`<dcterms:created xsi:type="dcterms:W3CDTF">2024-03-15T10:30:00Z</dcterms:created>` ).
     cl_abap_unit_assert=>assert_true( temp180 ).
     lv_app = ltcl_file=>part( file = lv_file
                                     name = `docProps/app.xml` ).
     temp181 = boolc( lv_app CS `<Application>abap-util</Application><Company>ACME</Company>` ).
     cl_abap_unit_assert=>assert_true( temp181 ).
-    temp182 = boolc( ltcl_file=>part( file = lv_file name = `_rels/.rels` ) CS `Target="docProps/core.xml"` ).
+    temp182 = boolc( ltcl_file=>part( file = lv_file
+name = `_rels/.rels` )
+CS `Target="docProps/core.xml"` ).
     cl_abap_unit_assert=>assert_true( temp182 ).
-    temp183 = boolc( ltcl_file=>part( file = lv_file name = `[Content_Types].xml` ) CS `PartName="/docProps/app.xml"` ).
+    temp183 = boolc( ltcl_file=>part( file = lv_file
+name = `[Content_Types].xml` )
+CS `PartName="/docProps/app.xml"` ).
     cl_abap_unit_assert=>assert_true( temp183 ).
     " without, no part
     cl_abap_unit_assert=>assert_false( ltcl_file=>has_part( file = /z2ui5/cl_utk_util_xlsx=>xlsx_by_itab( rows( ) )
@@ -1955,7 +1982,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
                    val    = rows( )
                    layout = temp61 )
         name = `xl/tables/table1.xml` ).
-    temp184 = boolc( lv_table CS `<tableColumn id="2" name="Double"><calculatedColumnFormula>A4*2</calculatedColumnFormula></tableColumn>` ).
+    temp184 = boolc( lv_table CS
+`<tableColumn id="2" name="Double"><calculatedColumnFormula>A4*2</calculatedColumnFormula></tableColumn>` ).
     cl_abap_unit_assert=>assert_true( temp184 ).
   ENDMETHOD.
 
@@ -2019,19 +2047,24 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
         )->get_xlsx( ).
     lv_sheet = sheet( lv_file ).
 
-    temp185 = boolc( lv_sheet CS `<conditionalFormatting sqref="A2:A4"><cfRule type="containsText" priority="2" dxfId="1" operator="containsText" text="b">` ).
+    temp185 = boolc( lv_sheet CS
+`<conditionalFormatting sqref="A2:A4"><cfRule type="containsText" priority="2" dxfId="1" operator="containsText" text="b">` ).
     cl_abap_unit_assert=>assert_true( temp185 ).
     temp186 = boolc( lv_sheet CS `<formula>NOT(ISERROR(SEARCH(&quot;b&quot;,A2)))</formula>` ).
     cl_abap_unit_assert=>assert_true( temp186 ).
-    temp187 = boolc( lv_sheet CS `<conditionalFormatting sqref="B2:B4"><cfRule type="cellIs" priority="1" dxfId="0" operator="greaterThan"><formula>1</formula>` ).
+    temp187 = boolc( lv_sheet CS
+`<conditionalFormatting sqref="B2:B4"><cfRule type="cellIs" priority="1" dxfId="0" operator="greaterThan"><formula>1</formula>` ).
     cl_abap_unit_assert=>assert_true( temp187 ).
-    temp188 = boolc( lv_sheet CS `<cfvo type="percentile" val="50"/><cfvo type="max"/><color rgb="FFF8696B"/><color rgb="FFFFEB84"/>` ).
+    temp188 = boolc( lv_sheet CS
+`<cfvo type="percentile" val="50"/><cfvo type="max"/><color rgb="FFF8696B"/><color rgb="FFFFEB84"/>` ).
     cl_abap_unit_assert=>assert_true( temp188 ).
-    temp189 = boolc( lv_sheet CS `<iconSet iconSet="3Arrows"><cfvo type="percent" val="0"/><cfvo type="percent" val="33"/><cfvo type="percent" val="66"/>` ).
+    temp189 = boolc( lv_sheet CS
+`<iconSet iconSet="3Arrows"><cfvo type="percent" val="0"/><cfvo type="percent" val="33"/><cfvo type="percent" val="66"/>` ).
     cl_abap_unit_assert=>assert_true( temp189 ).
     lv_styles = ltcl_file=>part( file = lv_file
                                        name = `xl/styles.xml` ).
-    temp190 = boolc( lv_styles CS `<dxfs count="2"><dxf><font><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/>` ).
+    temp190 = boolc( lv_styles CS
+`<dxfs count="2"><dxf><font><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/>` ).
     cl_abap_unit_assert=>assert_true( temp190 ).
 
     TRY.
@@ -2071,11 +2104,16 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
         )->get_xlsx( ).
 
     " the legacy hash, as openpyxl and Excel work it out
-    temp192 = boolc( sheet( lv_file ) CS `</sheetData><sheetProtection sheet="1" objects="1" scenarios="1" password="83AF" autoFilter="0" sort="0"/>` ).
+    temp192 = boolc( sheet( lv_file ) CS
+`</sheetData><sheetProtection sheet="1" objects="1" scenarios="1" password="83AF" autoFilter="0" sort="0"/>` ).
     cl_abap_unit_assert=>assert_true( temp192 ).
-    temp193 = boolc( ltcl_file=>part( file = lv_file name = `xl/workbook.xml` ) CS `<workbookProtection lockStructure="1" workbookPassword="CC1A"/><bookViews>` ).
+    temp193 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/workbook.xml` )
+CS `<workbookProtection lockStructure="1" workbookPassword="CC1A"/><bookViews>` ).
     cl_abap_unit_assert=>assert_true( temp193 ).
-    temp194 = boolc( ltcl_file=>part( file = lv_file name = `xl/styles.xml` ) CS `applyProtection="1"><protection locked="0"/></xf>` ).
+    temp194 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/styles.xml` )
+CS `applyProtection="1"><protection locked="0"/></xf>` ).
     cl_abap_unit_assert=>assert_true( temp194 ).
     TRY.
         /z2ui5/cl_utk_util_xlsx=>factory( )->protect_workbook( `a password longer than fifteen` ).
@@ -2113,7 +2151,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
                                          name = `xl/comments1.xml` ).
     temp195 = boolc( lv_comments CS `<authors><author>Jane</author><author></author></authors>` ).
     cl_abap_unit_assert=>assert_true( temp195 ).
-    temp196 = boolc( lv_comments CS `<comment ref="B2" authorId="0"><text><r><t xml:space="preserve">checked &lt;ok&gt;</t>` ).
+    temp196 = boolc( lv_comments CS
+`<comment ref="B2" authorId="0"><text><r><t xml:space="preserve">checked &lt;ok&gt;</t>` ).
     cl_abap_unit_assert=>assert_true( temp196 ).
     temp197 = boolc( lv_comments CS `<comment ref="A3" authorId="1">` ).
     cl_abap_unit_assert=>assert_true( temp197 ).
@@ -2149,7 +2188,8 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
         DATA temp66 TYPE xstring.
         DATA x TYPE REF TO /z2ui5/cx_utk_util_error.
         DATA temp208 TYPE xsdboolean.
-    temp65 = `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34` && `0000001049444154789C63F8CFC000470CC81C006FAA07F980DC00280000000049454E44AE426082`.
+    temp65 = `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
+&& `0000001049444154789C63F8CFC000470CC81C006FAA07F980DC00280000000049454E44AE426082`.
     lv_png = temp65.
     lv_file = /z2ui5/cl_utk_util_xlsx=>factory(
         )->add_sheet( rows( )
@@ -2168,11 +2208,15 @@ CLASS ltcl_write_sheet IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( temp204 ).
     cl_abap_unit_assert=>assert_true( ltcl_file=>has_part( file = lv_file
                                                            name = `xl/media/image1.png` ) ).
-    temp205 = boolc( ltcl_file=>part( file = lv_file name = `xl/drawings/_rels/drawing1.xml.rels` ) CS `Target="../media/image1.png"` ).
+    temp205 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/drawings/_rels/drawing1.xml.rels` )
+CS `Target="../media/image1.png"` ).
     cl_abap_unit_assert=>assert_true( temp205 ).
     temp206 = boolc( sheet( lv_file ) CS `<drawing r:id="rId1"/></worksheet>` ).
     cl_abap_unit_assert=>assert_true( temp206 ).
-    temp207 = boolc( ltcl_file=>part( file = lv_file name = `[Content_Types].xml` ) CS `<Default Extension="png" ContentType="image/png"/>` ).
+    temp207 = boolc( ltcl_file=>part( file = lv_file
+name = `[Content_Types].xml` )
+CS `<Default Extension="png" ContentType="image/png"/>` ).
     cl_abap_unit_assert=>assert_true( temp207 ).
     TRY.
         temp66 = `47494638`.
@@ -3725,7 +3769,8 @@ DATA lt_back TYPE temp10.
     INSERT 0 INTO TABLE temp199.
     lt_num = temp199.
     lv_file = /z2ui5/cl_utk_util_xlsx=>xlsx_by_itab( lt_num ).
-    temp226 = boolc( ltcl_file=>part( file = lv_file name = `xl/worksheets/sheet1.xml` ) CS `>TABLE_LINE<` ).
+    temp226 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/worksheets/sheet1.xml` ) CS `>TABLE_LINE<` ).
     cl_abap_unit_assert=>assert_true( temp226 ).
     /z2ui5/cl_utk_util_xlsx=>itab_by_xlsx( EXPORTING val    = lv_file
                                           IMPORTING result = lt_back ).
@@ -3794,7 +3839,9 @@ DATA lt_back  TYPE temp12.
 
     lv_file = /z2ui5/cl_utk_util_xlsx=>xlsx_by_itab( lt_stamp ).
     " the day and the fraction of the day, in the date-and-time format
-    temp227 = boolc( ltcl_file=>part( file = lv_file name = `xl/worksheets/sheet1.xml` ) CS `<c r="A2" s="1"><v>45366.4375</v></c>` ).
+    temp227 = boolc( ltcl_file=>part( file = lv_file
+name = `xl/worksheets/sheet1.xml` )
+CS `<c r="A2" s="1"><v>45366.4375</v></c>` ).
     cl_abap_unit_assert=>assert_true( temp227 ).
     lt_cell = /z2ui5/cl_utk_util_xlsx=>factory_by_xlsx( lv_file )->get_cells( ).
     temp208 = sy-tabix.

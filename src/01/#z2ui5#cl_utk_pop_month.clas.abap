@@ -108,8 +108,10 @@ CLASS /z2ui5/cl_utk_pop_month IMPLEMENTATION.
     CASE client->get( )-event.
       WHEN cs_event-confirm.
         " only what the lists offer: a month of the twelve, a year of four digits
-        READ TABLE mt_month WITH KEY key = mv_month TRANSPORTING NO FIELDS.
-        temp4 = sy-subrc.
+        IF NOT ( mv_year < 1000 ) AND NOT ( mv_year > 9999 ).
+          READ TABLE mt_month WITH KEY key = mv_month TRANSPORTING NO FIELDS.
+          temp4 = sy-subrc.
+        ENDIF.
         IF mv_year < 1000 OR mv_year > 9999 OR NOT temp4 = 0.
           client->message_toast_display( `Choose a month and a year` ).
           RETURN.

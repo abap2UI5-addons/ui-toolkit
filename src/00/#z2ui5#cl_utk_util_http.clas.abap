@@ -364,12 +364,19 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
   METHOD client_create_error.
     DATA lt_name TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
     DATA temp19 TYPE string.
+    DATA temp20 TYPE string.
 
     IF subrc = 0.
       RETURN.
     ENDIF.
     SPLIT names AT ` ` INTO TABLE lt_name.
     CLEAR temp19.
+    READ TABLE lt_name INTO temp20 INDEX subrc.
+    IF sy-subrc = 0.
+      temp19 = temp20.
+    ELSE.
+      temp19 = `OTHERS`.
+    ENDIF.
     result = temp19.
 
   ENDMETHOD.
@@ -604,12 +611,12 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
     DATA lt_part TYPE string_table.
     FIELD-SYMBOLS <authn> TYPE any.
       DATA lv_url LIKE is_req-url.
-      DATA temp20 LIKE lv_scenario.
-      DATA temp21 TYPE string.
-      DATA temp22 LIKE lv_service_id.
-      DATA temp23 TYPE string.
-      DATA temp24 LIKE lv_system_id.
-      DATA temp25 TYPE string.
+      DATA temp21 LIKE lv_scenario.
+      DATA temp22 TYPE string.
+      DATA temp23 LIKE lv_service_id.
+      DATA temp24 TYPE string.
+      DATA temp25 LIKE lv_system_id.
+      DATA temp26 TYPE string.
       DATA lv_name LIKE is_req-destination.
 
     lv_provider = `CL_HTTP_DESTINATION_PROVIDER`.
@@ -624,24 +631,24 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
           r_http_destination = result.
     ELSEIF is_req-destination CS `/`.
       SPLIT is_req-destination AT `/` INTO TABLE lt_part.
-      CLEAR temp20.
-      READ TABLE lt_part INTO temp21 INDEX 1.
+      CLEAR temp21.
+      READ TABLE lt_part INTO temp22 INDEX 1.
       IF sy-subrc = 0.
-        temp20 = temp21.
+        temp21 = temp22.
       ENDIF.
-      lv_scenario   = temp20.
-      CLEAR temp22.
-      READ TABLE lt_part INTO temp23 INDEX 2.
+      lv_scenario   = temp21.
+      CLEAR temp23.
+      READ TABLE lt_part INTO temp24 INDEX 2.
       IF sy-subrc = 0.
-        temp22 = temp23.
+        temp23 = temp24.
       ENDIF.
-      lv_service_id = temp22.
-      CLEAR temp24.
-      READ TABLE lt_part INTO temp25 INDEX 3.
+      lv_service_id = temp23.
+      CLEAR temp25.
+      READ TABLE lt_part INTO temp26 INDEX 3.
       IF sy-subrc = 0.
-        temp24 = temp25.
+        temp25 = temp26.
       ENDIF.
-      lv_system_id  = temp24.
+      lv_system_id  = temp25.
       CALL METHOD (lv_provider)=>create_by_comm_arrangement
         EXPORTING
           comm_scenario      = lv_scenario
@@ -812,11 +819,11 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
 
   METHOD delete_response_cookie.
 
-    DATA temp26 TYPE string.
-    DATA lv_val LIKE temp26.
+    DATA temp27 TYPE string.
+    DATA lv_val LIKE temp27.
       DATA object TYPE REF TO object.
-    temp26 = val.
-    lv_val = temp26.
+    temp27 = val.
+    lv_val = temp27.
 
     IF mo_server_onprem IS BOUND.
 
@@ -832,11 +839,11 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
 
   METHOD get_response_cookie.
 
-    DATA temp27 TYPE string.
-    DATA lv_val LIKE temp27.
+    DATA temp28 TYPE string.
+    DATA lv_val LIKE temp28.
       DATA object TYPE REF TO object.
-    temp27 = val.
-    lv_val = temp27.
+    temp28 = val.
+    lv_val = temp28.
 
     IF mo_server_onprem IS BOUND.
 
@@ -856,11 +863,11 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
 
   METHOD get_header_field.
 
-    DATA temp28 TYPE string.
-    DATA lv_val LIKE temp28.
+    DATA temp29 TYPE string.
+    DATA lv_val LIKE temp29.
       DATA object TYPE REF TO object.
-    temp28 = val.
-    lv_val = temp28.
+    temp29 = val.
+    lv_val = temp29.
 
     IF mo_server_onprem IS BOUND.
 
@@ -886,19 +893,19 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
 
   METHOD set_header_field.
 
-    DATA temp29 TYPE string.
-    DATA lv_n LIKE temp29.
     DATA temp30 TYPE string.
-    DATA lv_v LIKE temp30.
-      DATA temp31 TYPE string.
-      DATA lv_cr LIKE temp31.
+    DATA lv_n LIKE temp30.
+    DATA temp31 TYPE string.
+    DATA lv_v LIKE temp31.
       DATA temp32 TYPE string.
-      DATA lv_lf LIKE temp32.
+      DATA lv_cr LIKE temp32.
+      DATA temp33 TYPE string.
+      DATA lv_lf LIKE temp33.
       DATA object TYPE REF TO object.
-    temp29 = n.
-    lv_n = temp29.
-    temp30 = v.
-    lv_v = temp30.
+    temp30 = n.
+    lv_n = temp30.
+    temp31 = v.
+    lv_v = temp31.
 
     " strip CR/LF from both halves before they reach the stack: a header
     " name or value that carries a line break splits the response into two
@@ -907,10 +914,10 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
     " embedded CRLF itself, but nothing here should depend on it
     IF lv_n CA /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf
         OR lv_v CA /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf.
-      temp31 = /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf(1).
-      lv_cr = temp31.
-      temp32 = /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf+1(1).
-      lv_lf = temp32.
+      temp32 = /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf(1).
+      lv_cr = temp32.
+      temp33 = /z2ui5/cl_utk_util_context=>cv_char_util_cr_lf+1(1).
+      lv_lf = temp33.
       lv_n = replace( val = lv_n sub = lv_cr with = `` occ = 0 ).
       lv_n = replace( val = lv_n sub = lv_lf with = `` occ = 0 ).
       lv_v = replace( val = lv_v sub = lv_cr with = `` occ = 0 ).
@@ -1002,11 +1009,11 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
     " call would have converted. Converted ONCE, above the branch: the cloud
     " half used to pass the generic value through, so a CHAR caller worked
     " on-prem and failed on cloud only
-    DATA temp33 TYPE string.
-    DATA lv_data LIKE temp33.
+    DATA temp34 TYPE string.
+    DATA lv_data LIKE temp34.
       DATA object TYPE REF TO object.
-    temp33 = val.
-    lv_data = temp33.
+    temp34 = val.
+    lv_data = temp34.
 
     IF mo_server_onprem IS BOUND.
 
@@ -1028,11 +1035,11 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
 
   METHOD set_status.
 
-    DATA temp34 TYPE string.
-    DATA lv_reason LIKE temp34.
+    DATA temp35 TYPE string.
+    DATA lv_reason LIKE temp35.
       DATA object TYPE REF TO object.
-    temp34 = reason.
-    lv_reason = temp34.
+    temp35 = reason.
+    lv_reason = temp35.
 
     IF mo_server_onprem IS BOUND.
 
@@ -1151,13 +1158,13 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
     " prefix - so the path stays the one maintained in SM59. The destination
     " test is client_create's, which decides between the two
     DATA lv_destination TYPE c LENGTH 32.
-    DATA temp35 TYPE string.
-    DATA lv_query LIKE temp35.
+    DATA temp36 TYPE string.
+    DATA lv_query LIKE temp36.
     lv_destination = destination.
 
     result-url = url.
-    temp35 = query.
-    lv_query = temp35.
+    temp36 = query.
+    lv_query = temp36.
     lv_query = shift_left( val = lv_query
                            sub = `?` ).
 

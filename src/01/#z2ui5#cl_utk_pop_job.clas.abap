@@ -699,7 +699,8 @@ CLASS /z2ui5/cl_utk_pop_job IMPLEMENTATION.
     " nothing to schedule: no template on ABAP Cloud, no report elsewhere
     DATA temp2 TYPE xsdboolean.
       DATA temp1 TYPE string.
-    temp2 = boolc( ( mv_cloud = abap_true AND template IS NOT INITIAL ) OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
+    temp2 = boolc( ( mv_cloud = abap_true AND template IS NOT INITIAL )
+OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
     lv_can = temp2.
 
     popup = /z2ui5/cl_ui5_view_builder=>factory(

@@ -79,9 +79,11 @@ CLASS ltcl_copy IMPLEMENTATION.
   METHOD set_positions.
 
     DATA lv_data TYPE string.
+    DATA temp1 LIKE guid.
 
     lv_data = /z2ui5/cl_utk_layo_db=>data_of_positions( positions ).
-    UPDATE /z2ui5/utk1 SET data = lv_data WHERE guid = guid ##SUBRC_OK.
+    temp1 = guid.
+    UPDATE /z2ui5/utk1 SET data = lv_data WHERE guid = temp1 ##SUBRC_OK.
 
   ENDMETHOD.
 

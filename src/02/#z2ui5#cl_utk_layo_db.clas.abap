@@ -228,6 +228,14 @@ CLASS /z2ui5/cl_utk_layo_db IMPLEMENTATION.
     DATA lt_other   TYPE STANDARD TABLE OF ty_s_head-control WITH DEFAULT KEY.
     DATA lv_other   LIKE LINE OF lt_other.
         DATA temp1 LIKE sy-subrc.
+    DATA temp2 LIKE owner.
+    DATA temp3 LIKE uname.
+    DATA temp4 LIKE handle04.
+    DATA temp5 LIKE handle03.
+    DATA temp6 LIKE handle02.
+    DATA temp7 LIKE handle01.
+    DATA temp8 LIKE layout.
+    DATA temp9 LIKE guid.
 
     lt_control = control.
     IF variants = abap_false.
@@ -247,17 +255,25 @@ CLASS /z2ui5/cl_utk_layo_db IMPLEMENTATION.
       ENDLOOP.
     ENDIF.
 
+    temp2 = owner.
+    temp3 = uname.
+    temp4 = handle04.
+    temp5 = handle03.
+    temp6 = handle02.
+    temp7 = handle01.
+    temp8 = layout.
+    temp9 = guid.
     SELECT * FROM /z2ui5/utk1 INTO TABLE result
-      WHERE guid          IN guid
-        AND layout        IN layout
+      WHERE guid          IN temp9
+        AND layout        IN temp8
         AND control       IN lt_control
-        AND handle01      IN handle01
-        AND handle02      IN handle02
-        AND handle03      IN handle03
-        AND handle04      IN handle04
+        AND handle01      IN temp7
+        AND handle02      IN temp6
+        AND handle03      IN temp5
+        AND handle04      IN temp4
         AND screen_format IN format
-        AND uname         IN uname
-        AND owner         IN owner
+        AND uname         IN temp3
+        AND owner         IN temp2
       ORDER BY PRIMARY KEY ##SUBRC_OK.
 
   ENDMETHOD.

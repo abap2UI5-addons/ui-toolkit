@@ -2789,7 +2789,8 @@ DATA lt_dec_style TYPE temp9.
       RETURN.
     ENDIF.
 
-    temp1 = boolc( layout-table_style IS NOT INITIAL AND layout-no_header = abap_false AND val IS NOT INITIAL ).
+    temp1 = boolc( layout-table_style IS NOT INITIAL AND layout-no_header = abap_false
+AND val IS NOT INITIAL ).
     lv_table = temp1.
     IF lv_table = abap_true.
       lv_table_name = table_name_get( layout-table_name ).
@@ -3467,10 +3468,12 @@ DATA lt_dec_style TYPE temp9.
         ENDIF.
         lv_row = lr_seg->row.
         lv_attr = lr_seg->attr.
-        temp283 = sy-tabix.
-        READ TABLE ms_cur-t_row WITH KEY pos = lv_row TRANSPORTING NO FIELDS.
-        temp282 = sy-subrc.
-        sy-tabix = temp283.
+        IF ms_cur-t_row IS NOT INITIAL.
+          temp283 = sy-tabix.
+          READ TABLE ms_cur-t_row WITH KEY pos = lv_row TRANSPORTING NO FIELDS.
+          temp282 = sy-subrc.
+          sy-tabix = temp283.
+        ENDIF.
         IF ms_cur-t_row IS NOT INITIAL AND temp282 = 0.
           temp285 = sy-tabix.
           READ TABLE ms_cur-t_row WITH KEY pos = lv_row ASSIGNING <temp284>.

@@ -132,7 +132,9 @@ CLASS /z2ui5/cl_utk_app_smp_49 IMPLEMENTATION.
           IF ls_head-uname IS NOT INITIAL AND ls_head-uname <> sy-uname.
             lv_others = lv_others + 1.
           ENDIF.
-          IF /z2ui5/cl_utk_layo_auth=>check( action = /z2ui5/if_utk_layo_auth=>cs_action-delete head = ls_head ) = abap_true.
+          IF /z2ui5/cl_utk_layo_auth=>check(
+action = /z2ui5/if_utk_layo_auth=>cs_action-delete
+head = ls_head ) = abap_true.
             temp3 = `yes`.
           ELSE.
             temp3 = `no`.
