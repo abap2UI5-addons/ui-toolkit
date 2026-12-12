@@ -304,7 +304,7 @@ CLASS /z2ui5/cl_utk_var_pop_edit IMPLEMENTATION.
       CATCH cx_root.
         RETURN.
     ENDTRY.
-    IF lo_prev IS NOT INSTANCE OF z2ui5_cl_utk_pop_show_tr.
+    IF lo_prev IS NOT INSTANCE OF /z2ui5/cl_utk_pop_show_tr.
       RETURN.
     ENDIF.
 
