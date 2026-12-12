@@ -20,7 +20,7 @@ INTERFACE z2ui5_if_utk_pop_import PUBLIC.
       type  TYPE string,
       text  TYPE string,
     END OF ty_s_message.
-  TYPES ty_t_message TYPE STANDARD TABLE OF ty_s_message WITH EMPTY KEY.
+  TYPES ty_t_message TYPE STANDARD TABLE OF ty_s_message WITH DEFAULT KEY.
 
   "! One row of the file, converted - called for every row whose cells all
   "! fit their fields. Return nothing for a row that is fine. The popup

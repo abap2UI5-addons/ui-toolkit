@@ -302,11 +302,39 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
     DATA lt_head TYPE z2ui5_cl_utk_layo_db=>ty_t_head.
     DATA ls_head LIKE LINE OF lt_head.
 
+    DATA temp59 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+    DATA temp60 LIKE LINE OF temp59.
+    DATA temp1 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp2 LIKE LINE OF temp1.
+    DATA temp3 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp4 LIKE LINE OF temp3.
+    DATA temp5 TYPE z2ui5_cl_utk_layo_db=>ty_r_layout.
+    DATA temp6 LIKE LINE OF temp5.
+    CLEAR temp59.
+    temp60-sign = `I`.
+    temp60-option = `EQ`.
+    temp60-low = z2ui5_cl_utk_layo_db=>cv_control_variant.
+    INSERT temp60 INTO TABLE temp59.
+    CLEAR temp1.
+    temp2-sign = `I`.
+    temp2-option = `EQ`.
+    temp2-low = to_upper( app ).
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp3.
+    temp4-sign = `I`.
+    temp4-option = `EQ`.
+    temp4-low = cv_kind.
+    INSERT temp4 INTO TABLE temp3.
+    CLEAR temp5.
+    temp6-sign = `I`.
+    temp6-option = `EQ`.
+    temp6-low = name.
+    INSERT temp6 INTO TABLE temp5.
     lt_head = z2ui5_cl_utk_layo_db=>select(
-        control  = VALUE #( ( sign = `I` option = `EQ` low = z2ui5_cl_utk_layo_db=>cv_control_variant ) )
-        handle01 = VALUE #( ( sign = `I` option = `EQ` low = to_upper( app ) ) )
-        handle04 = VALUE #( ( sign = `I` option = `EQ` low = cv_kind ) )
-        layout   = VALUE #( ( sign = `I` option = `EQ` low = name ) ) ).
+        control  = temp59
+        handle01 = temp1
+        handle04 = temp3
+        layout   = temp5 ).
     READ TABLE lt_head INTO ls_head INDEX 1.
     IF sy-subrc = 0.
       result = z2ui5_cl_utk_layo_db=>variant_of_head( ls_head ).
@@ -336,13 +364,34 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
     DATA lt_head    TYPE z2ui5_cl_utk_layo_db=>ty_t_head.
     DATA ls_head    LIKE LINE OF lt_head.
     DATA lv_user    TYPE string.
+    DATA temp61 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+    DATA temp62 LIKE LINE OF temp61.
+    DATA temp3 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp4 LIKE LINE OF temp3.
+    DATA temp5 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp6 LIKE LINE OF temp5.
 
     lv_user = user( ).
 
+    CLEAR temp61.
+    temp62-sign = `I`.
+    temp62-option = `EQ`.
+    temp62-low = z2ui5_cl_utk_layo_db=>cv_control_variant.
+    INSERT temp62 INTO TABLE temp61.
+    CLEAR temp3.
+    temp4-sign = `I`.
+    temp4-option = `EQ`.
+    temp4-low = to_upper( app ).
+    INSERT temp4 INTO TABLE temp3.
+    CLEAR temp5.
+    temp6-sign = `I`.
+    temp6-option = `EQ`.
+    temp6-low = cv_kind.
+    INSERT temp6 INTO TABLE temp5.
     lt_head = z2ui5_cl_utk_layo_db=>select(
-        control  = VALUE #( ( sign = `I` option = `EQ` low = z2ui5_cl_utk_layo_db=>cv_control_variant ) )
-        handle01 = VALUE #( ( sign = `I` option = `EQ` low = to_upper( app ) ) )
-        handle04 = VALUE #( ( sign = `I` option = `EQ` low = cv_kind ) ) ).
+        control  = temp61
+        handle01 = temp3
+        handle04 = temp5 ).
     SORT lt_head BY layout.
 
     LOOP AT lt_head INTO ls_head WHERE owner = lv_user OR uname IS INITIAL.
@@ -567,11 +616,13 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
 
     FIELD-SYMBOLS <attri> TYPE any.
     FIELD-SYMBOLS <range> TYPE ANY TABLE.
+    DATA lv_name LIKE LINE OF names.
+        DATA temp63 TYPE z2ui5_cl_utk_var_store=>ty_s_value.
 
     IF app IS NOT BOUND.
       RETURN.
     ENDIF.
-    LOOP AT names INTO DATA(lv_name).
+    LOOP AT names INTO lv_name.
       UNASSIGN <attri>.
       ASSIGN app->(lv_name) TO <attri>.
       IF <attri> IS NOT ASSIGNED.
@@ -583,9 +634,11 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
         INSERT LINES OF values_of_range( name  = lv_name
                                          range = <range> ) INTO TABLE result.
       ELSE.
-        INSERT VALUE #( name = lv_name
-                        kind = cs_kind-parameter
-                        low  = <attri> ) INTO TABLE result.
+        CLEAR temp63.
+        temp63-name = lv_name.
+        temp63-kind = cs_kind-parameter.
+        temp63-low = <attri>.
+        INSERT temp63 INTO TABLE result.
       ENDIF.
     ENDLOOP.
 
@@ -596,6 +649,7 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
     FIELD-SYMBOLS <line> TYPE any.
     FIELD-SYMBOLS <comp> TYPE any.
     DATA ls_value TYPE ty_s_value.
+      DATA temp64 TYPE z2ui5_cl_utk_var_store=>ty_s_value.
 
     LOOP AT range ASSIGNING <line>.
       CLEAR ls_value.
@@ -626,8 +680,10 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
     ENDLOOP.
 
     IF result IS INITIAL.
-      INSERT VALUE #( name = name
-                      kind = cs_kind-select_option ) INTO TABLE result.
+      CLEAR temp64.
+      temp64-name = name.
+      temp64-kind = cs_kind-select_option.
+      INSERT temp64 INTO TABLE result.
     ENDIF.
 
   ENDMETHOD.
@@ -638,12 +694,13 @@ CLASS z2ui5_cl_utk_var_store IMPLEMENTATION.
     FIELD-SYMBOLS <range> TYPE STANDARD TABLE.
     DATA lv_last  TYPE string.
     DATA ls_value TYPE ty_s_value.
+    DATA temp65 TYPE z2ui5_cl_utk_var_store=>ty_t_value.
 
     IF app IS NOT BOUND.
       RETURN.
     ENDIF.
-    LOOP AT resolve( values = values
-                     today  = today ) INTO ls_value.
+    temp65 = resolve( values = values today = today ).
+    LOOP AT temp65 INTO ls_value.
       UNASSIGN <attri>.
       ASSIGN app->(ls_value-name) TO <attri>.
       IF <attri> IS NOT ASSIGNED.

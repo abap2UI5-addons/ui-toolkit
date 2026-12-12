@@ -9,7 +9,7 @@ CLASS ltcl_static DEFINITION FINAL
         delivery TYPE d,
         active   TYPE abap_bool,
       END OF ty_s_row.
-    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH EMPTY KEY.
+    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH DEFAULT KEY.
 
     METHODS rows
       RETURNING
@@ -30,8 +30,21 @@ CLASS ltcl_static IMPLEMENTATION.
 
   METHOD rows.
 
-    result = VALUE #( ( id = 1 product = `Notebook` delivery = `20270315` active = abap_true )
-                      ( id = 2 product = `Monitor`  delivery = `20270401` ) ).
+    DATA temp1 TYPE ltcl_static=>ty_t_row.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    CLEAR temp2.
+    temp2-id = 1.
+    temp2-product = `Notebook`.
+    temp2-delivery = `20270315`.
+    temp2-active = abap_true.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-id = 2.
+    temp2-product = `Monitor`.
+    temp2-delivery = `20270401`.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
 
   ENDMETHOD.
 
@@ -58,10 +71,19 @@ CLASS ltcl_static IMPLEMENTATION.
     DATA lt_column TYPE z2ui5_cl_utk_pop_export=>ty_t_column.
     DATA ls_column TYPE z2ui5_cl_utk_pop_export=>ty_s_column.
 
+    DATA temp3 TYPE z2ui5_cl_utk_pop_export=>ty_t_field.
+    DATA temp4 LIKE LINE OF temp3.
+    CLEAR temp3.
+    CLEAR temp4.
+    temp4-name = `product`.
+    temp4-label = `Product`.
+    INSERT temp4 INTO TABLE temp3.
+    CLEAR temp4.
+    temp4-name = `ID`.
+    INSERT temp4 INTO TABLE temp3.
     lt_column = z2ui5_cl_utk_pop_export=>columns_by_tab(
         tab    = rows( )
-        fields = VALUE #( ( name = `product` label = `Product` )
-                          ( name = `ID` ) ) ).
+        fields = temp3 ).
 
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = lines( lt_column ) ).
@@ -74,10 +96,15 @@ CLASS ltcl_static IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD columns_unknown_field.
+        DATA temp5 TYPE z2ui5_cl_utk_pop_export=>ty_t_field.
+        DATA temp6 LIKE LINE OF temp5.
 
     TRY.
+        CLEAR temp5.
+        temp6-name = `PRICE`.
+        INSERT temp6 INTO TABLE temp5.
         z2ui5_cl_utk_pop_export=>columns_by_tab( tab    = rows( )
-                                                 fields = VALUE #( ( name = `PRICE` ) ) ).
+                                                 fields = temp5 ).
         cl_abap_unit_assert=>fail( `PRICE is no component - it has to be refused` ).
       CATCH z2ui5_cx_utk_util_error ##NO_HANDLER.
     ENDTRY.
@@ -85,10 +112,17 @@ CLASS ltcl_static IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD columns_field_twice.
+        DATA temp7 TYPE z2ui5_cl_utk_pop_export=>ty_t_field.
+        DATA temp8 LIKE LINE OF temp7.
 
     TRY.
+        CLEAR temp7.
+        temp8-name = `ID`.
+        INSERT temp8 INTO TABLE temp7.
+        temp8-name = `id`.
+        INSERT temp8 INTO TABLE temp7.
         z2ui5_cl_utk_pop_export=>columns_by_tab( tab    = rows( )
-                                                 fields = VALUE #( ( name = `ID` ) ( name = `id` ) ) ).
+                                                 fields = temp7 ).
         cl_abap_unit_assert=>fail( `ID is named twice - it has to be refused` ).
       CATCH z2ui5_cx_utk_util_error ##NO_HANDLER.
     ENDTRY.
@@ -102,10 +136,11 @@ CLASS ltcl_static IMPLEMENTATION.
     DATA lt_cell   TYPE z2ui5_cl_utk_util_xlsx=>ty_t_cell.
     DATA ls_cell   LIKE LINE OF lt_cell.
     DATA lv_max    TYPE i.
+    FIELD-SYMBOLS <column> LIKE LINE OF lt_column.
 
     lt_column = z2ui5_cl_utk_pop_export=>columns_by_tab( rows( ) ).
     " leave out the delivery date, rename the product
-    LOOP AT lt_column ASSIGNING FIELD-SYMBOL(<column>).
+    LOOP AT lt_column ASSIGNING <column>.
       CASE <column>-name.
         WHEN `DELIVERY`.
           <column>-selected = abap_false.
@@ -145,9 +180,10 @@ CLASS ltcl_static IMPLEMENTATION.
   METHOD xlsx_no_column.
 
     DATA lt_column TYPE z2ui5_cl_utk_pop_export=>ty_t_column.
+    FIELD-SYMBOLS <column> LIKE LINE OF lt_column.
 
     lt_column = z2ui5_cl_utk_pop_export=>columns_by_tab( rows( ) ).
-    LOOP AT lt_column ASSIGNING FIELD-SYMBOL(<column>).
+    LOOP AT lt_column ASSIGNING <column>.
       <column>-selected = abap_false.
     ENDLOOP.
 
@@ -185,7 +221,7 @@ CLASS ltcl_roundtrip DEFINITION FINAL
         id      TYPE i,
         product TYPE string,
       END OF ty_s_row.
-    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH EMPTY KEY.
+    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH DEFAULT KEY.
 
     DATA mo_action TYPE REF TO z2ui5_cl_ui5_action.
     DATA mi_client TYPE REF TO z2ui5_if_client.
@@ -232,8 +268,16 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
 
     DATA lt_row TYPE ty_t_row.
 
-    lt_row = VALUE #( ( id = 1 product = `Notebook` )
-                      ( id = 2 product = `Monitor` ) ).
+    DATA temp9 TYPE ltcl_roundtrip=>ty_t_row.
+    DATA temp10 LIKE LINE OF temp9.
+    CLEAR temp9.
+    temp10-id = 1.
+    temp10-product = `Notebook`.
+    INSERT temp10 INTO TABLE temp9.
+    temp10-id = 2.
+    temp10-product = `Monitor`.
+    INSERT temp10 INTO TABLE temp9.
+    lt_row = temp9.
     result = z2ui5_cl_utk_pop_export=>factory( i_tab       = lt_row
                                                i_file_name = `orders`
                                                i_title     = `Export Orders` ).
@@ -304,9 +348,10 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
   METHOD confirm_no_column.
 
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_export.
+    FIELD-SYMBOLS <column> LIKE LINE OF lo_pop->mt_column.
 
     lo_pop = popup( ).
-    LOOP AT lo_pop->mt_column ASSIGNING FIELD-SYMBOL(<column>).
+    LOOP AT lo_pop->mt_column ASSIGNING <column>.
       <column>-selected = abap_false.
     ENDLOOP.
     roundtrip_event( io_app   = lo_pop
