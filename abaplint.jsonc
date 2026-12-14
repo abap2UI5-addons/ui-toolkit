@@ -198,6 +198,18 @@
     "sy_tabix_after_read": true,
     "try_cast_empty_catch": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] },
     "unnecessary_continue": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] },
+    // switched on 2026-12-14, each 0 findings over src on 2.120.144 and 2.120.145.
+    // forbidden_addition reports nothing until additions are named: a partial
+    // interface implementation hides missing methods until runtime.
+    // parser_702_chaining guards the downported branch 702 from the source.
+    "forbidden_addition": {
+      "additions": [{ "statement": "InterfaceDef", "addition": "PARTIALLY IMPLEMENTED" }]
+    },
+    "parser_702_chaining": true,
+    "prefer_raise_message": true,
+    "space_before_colon": true,
+    "start_at_tab": true,
+    "sy_read_restriction": true,
     // string templates instead of && chains with a literal, switched on with the
     // chains rewritten - the abap-util copies stay as abap-util ships them
     "prefer_string_template": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] }
