@@ -98,11 +98,9 @@ CLASS z2ui5_cl_utk_app_smp_18 IMPLEMENTATION.
     t_carriers = temp1.
 
 
-    xml = `<?xml version="1.0" encoding="UTF-8"?>` &&
-                `<flightplan>` &&
-                `<flight carrid="LH" connid="0400" cityfrom="FRANKFURT" cityto="NEW YORK"/>` &&
-                `<flight carrid="AA" connid="0017" cityfrom="NEW YORK" cityto="SAN FRANCISCO"/>` &&
-                `</flightplan>`.
+    xml = |<?xml version="1.0" encoding="UTF-8"?><flightplan>| &&
+                |<flight carrid="LH" connid="0400" cityfrom="FRANKFURT" cityto="NEW YORK"/>| &&
+                |<flight carrid="AA" connid="0017" cityfrom="NEW YORK" cityto="SAN FRANCISCO"/></flightplan>|.
 
     " CL_DEMO_OUTPUT is a classic ABAP class (not released for ABAP Cloud),
     " so it is instantiated dynamically here to keep the sample portable.
@@ -119,9 +117,9 @@ CLASS z2ui5_cl_utk_app_smp_18 IMPLEMENTATION.
             output = output.
         CALL METHOD output->(`WRITE_TEXT`)
           EXPORTING
-            text = `The HTML below is produced by the standard SAP class CL_DEMO_OUTPUT` &&
-                   ` and rendered inside abap2UI5 - either as a popup or as a fullscreen` &&
-                   ` app with a back button. It contains text, table data and XML.`.
+            text = |The HTML below is produced by the standard SAP class CL_DEMO_OUTPUT| &&
+                   | and rendered inside abap2UI5 - either as a popup or as a fullscreen| &&
+                   | app with a back button. It contains text, table data and XML.|.
         CALL METHOD output->(`WRITE_DATA`)
           EXPORTING
             value = t_carriers.

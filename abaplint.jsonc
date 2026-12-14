@@ -209,6 +209,9 @@
     "prefer_raise_message": true,
     "space_before_colon": true,
     "start_at_tab": true,
-    "sy_read_restriction": true
+    "sy_read_restriction": true,
+    // string templates instead of && chains with a literal, switched on with the
+    // chains rewritten - the abap-util copies stay as abap-util ships them
+    "prefer_string_template": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] }
   }
 }
