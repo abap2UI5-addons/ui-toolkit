@@ -255,24 +255,24 @@ CLASS /z2ui5/cl_utk_pop_calc IMPLEMENTATION.
 
   METHOD get_style.
 
-    result = |.{ css_prefix }Display \{| && |\n| &&
-             `    font-size: 2.5rem !important;` && |\n| &&
-             `    line-height: 3rem !important;` && |\n| &&
-             `}` && |\n| &&
-             |.{ css_prefix }History \{| && |\n| &&
-             `    font-size: 1.25rem !important;` && |\n| &&
-             `    min-height: 1.5rem;` && |\n| &&
-             `}` && |\n| &&
-             |.{ css_prefix }Key, .{ css_prefix }Key .sapMBtnInner \{| && |\n| &&
-             `    width: 100% !important;` && |\n| &&
-             `    height: 4.5rem !important;` && |\n| &&
-             `}` && |\n| &&
-             |.{ css_prefix }Key .sapMBtnContent, .{ css_prefix }Key .sapMBtnText, .{ css_prefix }Key .sapMBtnIcon \{| && |\n| &&
-             `    font-size: 1.75rem !important;` && |\n| &&
-             `    line-height: 4.5rem !important;` && |\n| &&
-             `    max-height: none !important;` && |\n| &&
-             `}` && |\n|.
-    result = `<style>` && |\n| && result && `</style>`.
+    result = |.{ css_prefix }Display \{\n| &&
+             |    font-size: 2.5rem !important;\n| &&
+             |    line-height: 3rem !important;\n| &&
+             |\}\n| &&
+             |.{ css_prefix }History \{\n| &&
+             |    font-size: 1.25rem !important;\n| &&
+             |    min-height: 1.5rem;\n| &&
+             |\}\n| &&
+             |.{ css_prefix }Key, .{ css_prefix }Key .sapMBtnInner \{\n| &&
+             |    width: 100% !important;\n| &&
+             |    height: 4.5rem !important;\n| &&
+             |\}\n| &&
+             |.{ css_prefix }Key .sapMBtnContent, .{ css_prefix }Key .sapMBtnText, .{ css_prefix }Key .sapMBtnIcon \{\n| &&
+             |    font-size: 1.75rem !important;\n| &&
+             |    line-height: 4.5rem !important;\n| &&
+             |    max-height: none !important;\n| &&
+             |\}\n|.
+    result = |<style>\n{ result }</style>|.
 
   ENDMETHOD.
 
@@ -379,7 +379,7 @@ CLASS /z2ui5/cl_utk_pop_calc IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    display = display && `.`.
+    display = |{ display }.|.
 
   ENDMETHOD.
 
@@ -470,7 +470,7 @@ CLASS /z2ui5/cl_utk_pop_calc IMPLEMENTATION.
     IF display(1) = `-`.
       display = substring( val = display off = 1 ).
     ELSE.
-      display = `-` && display.
+      display = |-{ display }|.
     ENDIF.
 
     " a negated result is the start of a new input

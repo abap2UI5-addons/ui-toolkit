@@ -365,13 +365,13 @@ CLASS /z2ui5/cl_utk_pop_select IMPLEMENTATION.
           lv_dot = strlen( lv_number ).
         ENDIF.
         WHILE lv_dot < 31.
-          lv_number = `0` && lv_number.
+          lv_number = |0{ lv_number }|.
           lv_dot = lv_dot + 1.
         ENDWHILE.
         IF val < 0.
-          result = `0` && lv_number.
+          result = |0{ lv_number }|.
         ELSE.
-          result = `1` && lv_number.
+          result = |1{ lv_number }|.
         ENDIF.
       WHEN OTHERS.
         result = |{ val }|.

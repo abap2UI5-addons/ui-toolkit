@@ -517,7 +517,7 @@ CLASS /z2ui5/cl_utk_layo_tree IMPLEMENTATION.
       DATA lv_quote TYPE string.
     DATA lv_index TYPE i.
 
-    lv_ws = ` ` && cl_abap_char_utilities=>newline && cl_abap_char_utilities=>cr_lf(1) && cl_abap_char_utilities=>horizontal_tab.
+    lv_ws = | { cl_abap_char_utilities=>newline }{ cl_abap_char_utilities=>cr_lf(1) }{ cl_abap_char_utilities=>horizontal_tab }|.
 
     lv_tag = tag.
     lv_len = strlen( lv_tag ).
