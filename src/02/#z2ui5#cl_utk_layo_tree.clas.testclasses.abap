@@ -42,16 +42,14 @@ CLASS ltcl_apply IMPLEMENTATION.
 
   METHOD view.
 
-    result = `<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"><Page title="P">`
-          && `<Panel id="pnl" headerText="Customer">`
-          && `<Label text="Name" labelFor="inpName"/><Input id="inpName" value="{/NAME}"/>`
-          && `<Label text="City" labelFor="inpCity"/><Input id="inpCity" value="{/CITY}"/>`
-          && `<Input id="inpFree" value="{/FREE}"/>`
-          && `</Panel>`
-          && `<Toolbar id="tb"><Button id="btnSave" text="Save" press="X"/><ToolbarSpacer/>`
-          && `<Button id="btnCancel" text="Cancel"/><Button id="btnReset" text="Reset"/></Toolbar>`
-          && `<List id="lst" headerText="Notes" items="{/T_NOTE}"/>`
-          && `</Page></mvc:View>`.
+    result = |<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"><Page title="P">| &&
+          |<Panel id="pnl" headerText="Customer">| &&
+          |<Label text="Name" labelFor="inpName"/><Input id="inpName" value="\{/NAME\}"/>| &&
+          |<Label text="City" labelFor="inpCity"/><Input id="inpCity" value="\{/CITY\}"/>| &&
+          |<Input id="inpFree" value="\{/FREE\}"/></Panel>| &&
+          |<Toolbar id="tb"><Button id="btnSave" text="Save" press="X"/><ToolbarSpacer/>| &&
+          |<Button id="btnCancel" text="Cancel"/><Button id="btnReset" text="Reset"/></Toolbar>| &&
+          |<List id="lst" headerText="Notes" items="\{/T_NOTE\}"/></Page></mvc:View>|.
 
   ENDMETHOD.
 
@@ -105,9 +103,9 @@ CLASS ltcl_apply IMPLEMENTATION.
     DATA lv_xml TYPE string.
     DATA temp3 TYPE /z2ui5/cl_utk_layo_tree=>ty_t_slot.
     DATA temp4 LIKE LINE OF temp3.
-    lv_xml = `<?xml version="1.0"?><!-- a comment --><mvc:View xmlns:mvc="sap.ui.core.mvc">` &&
-                   `<Text id="t" text="a &amp; b &lt; c"/>` && cl_abap_char_utilities=>newline &&
-                   `<Text text="plain">inner text</Text></mvc:View>` && cl_abap_char_utilities=>newline.
+    lv_xml = |<?xml version="1.0"?><!-- a comment --><mvc:View xmlns:mvc="sap.ui.core.mvc">| &&
+                   |<Text id="t" text="a &amp; b &lt; c"/>{ cl_abap_char_utilities=>newline }| &&
+                   |<Text text="plain">inner text</Text></mvc:View>{ cl_abap_char_utilities=>newline }|.
 
 
     CLEAR temp3.
@@ -489,8 +487,8 @@ CLASS ltcl_apply IMPLEMENTATION.
     DATA temp31 TYPE /z2ui5/cl_utk_layo_tree=>ty_t_slot.
     DATA temp32 LIKE LINE OF temp31.
     DATA lt_slot LIKE temp31.
-    lv_xml = `<VBox id="box"><Label id="lblName" text="Name" labelFor="inpName"/>` &&
-                   `<Input id="inpName"/><Input id="inpCity"/></VBox>`.
+    lv_xml = |<VBox id="box"><Label id="lblName" text="Name" labelFor="inpName"/>| &&
+                   |<Input id="inpName"/><Input id="inpCity"/></VBox>|.
 
     CLEAR temp31.
 
@@ -507,8 +505,8 @@ CLASS ltcl_apply IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       act = /z2ui5/cl_utk_layo_tree=>apply( xml    = lv_xml
                                            t_slot = lt_slot )
-      exp = `<VBox id="box"><Input id="inpCity"/><Label id="lblName" text="Name" labelFor="inpName"/>` &&
-            `<Input id="inpName"/></VBox>` ).
+      exp = |<VBox id="box"><Input id="inpCity"/><Label id="lblName" text="Name" labelFor="inpName"/>| &&
+            |<Input id="inpName"/></VBox>| ).
 
   ENDMETHOD.
 
@@ -699,8 +697,8 @@ CLASS ltcl_apply IMPLEMENTATION.
 
     " line feed, carriage return and tab travel as character references
 
-    lv_text = `a` && cl_abap_char_utilities=>newline && `b` && cl_abap_char_utilities=>cr_lf(1) && `c`
-                 && cl_abap_char_utilities=>horizontal_tab && `d`.
+    lv_text = |a{ cl_abap_char_utilities=>newline }b{ cl_abap_char_utilities=>cr_lf(1) }c| &&
+                 |{ cl_abap_char_utilities=>horizontal_tab }d|.
     cl_abap_unit_assert=>assert_equals( act = /z2ui5/cl_utk_layo_tree=>escape_xml( lv_text )
                                         exp = `a&#xA;b&#xD;c&#x9;d` ).
     cl_abap_unit_assert=>assert_equals( act = /z2ui5/cl_utk_layo_tree=>unescape_xml( `a&#xA;b&#xD;c&#x9;d` )
@@ -722,10 +720,8 @@ CLASS ltcl_apply IMPLEMENTATION.
     DATA lv_xml TYPE string.
     DATA temp44 TYPE /z2ui5/cl_utk_layo_tree=>ty_t_slot.
     DATA temp45 LIKE LINE OF temp44.
-    lv_xml = `<Page>` && cl_abap_char_utilities=>newline &&
-                   `  <Button id='b'` && cl_abap_char_utilities=>newline &&
-                   `          text="a > b"/>` && cl_abap_char_utilities=>newline &&
-                   `</Page>`.
+    lv_xml = |<Page>{ cl_abap_char_utilities=>newline }  <Button id='b'{ cl_abap_char_utilities=>newline }| &&
+                   |          text="a > b"/>{ cl_abap_char_utilities=>newline }</Page>|.
 
 
     CLEAR temp44.
@@ -736,9 +732,8 @@ CLASS ltcl_apply IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       act = /z2ui5/cl_utk_layo_tree=>apply( xml    = lv_xml
                                            t_slot = temp44 )
-      exp = `<Page>` && cl_abap_char_utilities=>newline &&
-            `  <Button id="b" text="a > b" visible="false"/>` && cl_abap_char_utilities=>newline &&
-            `</Page>` ).
+      exp = |<Page>{ cl_abap_char_utilities=>newline }| &&
+            |  <Button id="b" text="a > b" visible="false"/>{ cl_abap_char_utilities=>newline }</Page>| ).
 
   ENDMETHOD.
 

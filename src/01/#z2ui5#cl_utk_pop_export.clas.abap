@@ -362,7 +362,7 @@ CLASS /z2ui5/cl_utk_pop_export IMPLEMENTATION.
       result = `export`.
     ENDIF.
     IF to_lower( result ) NP `*.xlsx`.
-      result = result && `.xlsx`.
+      result = |{ result }.xlsx|.
     ENDIF.
 
   ENDMETHOD.

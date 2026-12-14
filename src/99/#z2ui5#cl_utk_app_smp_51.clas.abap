@@ -224,8 +224,8 @@ CLASS /z2ui5/cl_utk_app_smp_51 IMPLEMENTATION.
           mo_multiselect = /z2ui5/cl_utk_var_filter=>factory_by_name( val       = mv_tabname
                                                                      s_variant = ls_variant ).
         ELSE.
-          mv_error = |Table { mv_tabname } is not known on this system (ABAP Cloud has no { mv_tabname }) - |
-                  && `this sample needs it. The other select-option samples run on every platform.`.
+          mv_error = |Table { mv_tabname } is not known on this system (ABAP Cloud has no { mv_tabname }) - | &&
+                  |this sample needs it. The other select-option samples run on every platform.|.
         ENDIF.
       CATCH cx_root INTO lx_error.
         CLEAR mo_multiselect.

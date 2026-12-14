@@ -1809,7 +1809,7 @@ CLASS /z2ui5/cl_utk_pop_import IMPLEMENTATION.
       ms_result-t_message = lt_error.
       LOOP AT lt_error INTO ls_message.
         IF mv_error IS NOT INITIAL.
-          mv_error = mv_error && `. `.
+          mv_error = |{ mv_error }. |.
         ENDIF.
         mv_error = mv_error && ls_message-text.
       ENDLOOP.
@@ -1847,13 +1847,13 @@ CLASS /z2ui5/cl_utk_pop_import IMPLEMENTATION.
       mv_summary_type = `Success`.
       mv_import_enabled = abap_true.
     ELSEIF all_or_nothing = abap_true.
-      mv_summary = |{ ms_result-rows_total } rows: { ms_result-rows_good } good, { ms_result-rows_bad }|
-                && ` with errors - nothing is imported while a row has an error`.
+      mv_summary = |{ ms_result-rows_total } rows: { ms_result-rows_good } good, { ms_result-rows_bad }| &&
+                | with errors - nothing is imported while a row has an error|.
     ELSEIF ms_result-rows_good = 0.
       mv_summary = |{ ms_result-rows_total } rows, all with errors|.
     ELSE.
-      mv_summary = |{ ms_result-rows_total } rows: { ms_result-rows_good } good, { ms_result-rows_bad }|
-                && ` with errors - the good rows are imported`.
+      mv_summary = |{ ms_result-rows_total } rows: { ms_result-rows_good } good, { ms_result-rows_bad }| &&
+                | with errors - the good rows are imported|.
       mv_summary_type = `Warning`.
       mv_import_enabled = abap_true.
     ENDIF.
