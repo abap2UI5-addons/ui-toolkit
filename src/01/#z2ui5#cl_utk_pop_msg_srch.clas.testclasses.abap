@@ -178,32 +178,31 @@ CLASS ltcl_display IMPLEMENTATION.
     mo_pop->display( ).
 
     cl_abap_unit_assert=>assert_equals(
-        exp = `POPUP:` &&
-              `<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"><Dialog title="Message Sea` &&
-              `rch" contentWidth="90%" contentHeight="80%" afterClose=".eB(['CANCEL'])"><content><VBox cl` &&
-              `ass="sapUiSmallMargin"><MessageStrip text="{/MV_INFO}" type="Warning" visible="{/MV_CHECK_` &&
-              `INFO}"/><HBox alignItems="Center" wrap="Wrap"><SearchField value="{/MV_SEARCH}" search=".e` &&
-              `B(['SEARCH'])" placeholder="Message text, * as wildcard" enabled="true" width="25rem"/><La` &&
-              `bel text="Message Class" class="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Input value="{` &&
-              `/MV_MSGID}" submit=".eB(['SEARCH'])" enabled="true" width="12rem"/><Label text="Number" cl` &&
-              `ass="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Input value="{/MV_MSGNO}" submit=".eB(['S` &&
-              `EARCH'])" enabled="true" width="5rem"/><Label text="Language" class="sapUiSmallMarginBegin` &&
-              ` sapUiTinyMarginEnd"/><Select selectedKey="{/MV_LANGU}" items="{/MT_LANGU}" change=".eB(['` &&
-              `SEARCH'])" enabled="true"><core:Item key="{KEY}" text="{TEXT}"/></Select><Label text="2nd ` &&
-              `Language" class="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Select selectedKey="{/MV_LANG` &&
-              `U2}" items="{/MT_LANGU}" change=".eB(['SEARCH'])" enabled="true"><core:Item key="{KEY}" te` &&
-              `xt="{TEXT}"/></Select><Button text="Search" icon="sap-icon://search" press=".eB(['SEARCH']` &&
-              `)" enabled="true" class="sapUiSmallMarginBegin"/></HBox><Table mode="SingleSelectLeft" ite` &&
-              `ms="{/MT_RESULT}" growing="true" growingThreshold="50" noDataText="Enter a text, a message` &&
-              ` class or a number and press Enter"><columns><Column width="12rem"><Text text="Message Cla` &&
-              `ss"/></Column><Column width="5rem"><Text text="Number"/></Column><Column width="6rem"><Tex` &&
-              `t text="Languages"/></Column><Column width=""><Text text="Text"/></Column><Column width=""` &&
-              `><Text text="Text (2nd Language)"/></Column><Column width=""><Text text="Statement"/></Col` &&
-              `umn></columns><items><ColumnListItem selected="{SELKZ}"><cells><Text text="{ARBGB}"/><Text` &&
-              ` text="{MSGNR}"/><Text text="{COUNT}"/><Text text="{TEXT}"/><Text text="{TEXT2}"/><Text te` &&
-              `xt="{STATEMENT}"/></cells></ColumnListItem></items></Table></VBox></content><buttons><Butt` &&
-              `on text="Cancel" press=".eB(['CANCEL'])"/><Button text="OK" press=".eB(['CONFIRM'])" enabl` &&
-              `ed="true" type="Emphasized"/></buttons></Dialog></core:FragmentDefinition>`
+        exp = |POPUP:<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"><Dialog title="Message Sea| &&
+              |rch" contentWidth="90%" contentHeight="80%" afterClose=".eB(['CANCEL'])"><content><VBox cl| &&
+              |ass="sapUiSmallMargin"><MessageStrip text="\{/MV_INFO\}" type="Warning" visible="\{/MV_CHECK_| &&
+              |INFO\}"/><HBox alignItems="Center" wrap="Wrap"><SearchField value="\{/MV_SEARCH\}" search=".e| &&
+              |B(['SEARCH'])" placeholder="Message text, * as wildcard" enabled="true" width="25rem"/><La| &&
+              |bel text="Message Class" class="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Input value="\{| &&
+              |/MV_MSGID\}" submit=".eB(['SEARCH'])" enabled="true" width="12rem"/><Label text="Number" cl| &&
+              |ass="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Input value="\{/MV_MSGNO\}" submit=".eB(['S| &&
+              |EARCH'])" enabled="true" width="5rem"/><Label text="Language" class="sapUiSmallMarginBegin| &&
+              | sapUiTinyMarginEnd"/><Select selectedKey="\{/MV_LANGU\}" items="\{/MT_LANGU\}" change=".eB(['| &&
+              |SEARCH'])" enabled="true"><core:Item key="\{KEY\}" text="\{TEXT\}"/></Select><Label text="2nd | &&
+              |Language" class="sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Select selectedKey="\{/MV_LANG| &&
+              |U2\}" items="\{/MT_LANGU\}" change=".eB(['SEARCH'])" enabled="true"><core:Item key="\{KEY\}" te| &&
+              |xt="\{TEXT\}"/></Select><Button text="Search" icon="sap-icon://search" press=".eB(['SEARCH']| &&
+              |)" enabled="true" class="sapUiSmallMarginBegin"/></HBox><Table mode="SingleSelectLeft" ite| &&
+              |ms="\{/MT_RESULT\}" growing="true" growingThreshold="50" noDataText="Enter a text, a message| &&
+              | class or a number and press Enter"><columns><Column width="12rem"><Text text="Message Cla| &&
+              |ss"/></Column><Column width="5rem"><Text text="Number"/></Column><Column width="6rem"><Tex| &&
+              |t text="Languages"/></Column><Column width=""><Text text="Text"/></Column><Column width=""| &&
+              |><Text text="Text (2nd Language)"/></Column><Column width=""><Text text="Statement"/></Col| &&
+              |umn></columns><items><ColumnListItem selected="\{SELKZ\}"><cells><Text text="\{ARBGB\}"/><Text| &&
+              | text="\{MSGNR\}"/><Text text="\{COUNT\}"/><Text text="\{TEXT\}"/><Text text="\{TEXT2\}"/><Text te| &&
+              |xt="\{STATEMENT\}"/></cells></ColumnListItem></items></Table></VBox></content><buttons><Butt| &&
+              |on text="Cancel" press=".eB(['CANCEL'])"/><Button text="OK" press=".eB(['CONFIRM'])" enabl| &&
+              |ed="true" type="Emphasized"/></buttons></Dialog></core:FragmentDefinition>|
         act = front_xml( `display` ) ).
 
   ENDMETHOD.

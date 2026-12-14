@@ -156,8 +156,8 @@ CLASS /z2ui5/cl_utk_app_smp_45 IMPLEMENTATION.
     " one a namespace rename gave it) - the rename rewrites the class name,
     " never a literal
 
-    table = substring_before( val = class
-                                    sub = `CL_LAYO_` ) && `T_01`.
+    table = |{ substring_before( val = class
+                                       sub = `CL_LAYO_` ) }T_01|.
 
 
     GET REFERENCE OF mt_table INTO temp5.

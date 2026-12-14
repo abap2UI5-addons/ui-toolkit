@@ -314,10 +314,7 @@ DATA temp13 TYPE string_table.
     " (<tr data-color="warn">) - the colour of a key is CSS of the app
     IF mv_opt_color = abap_true.
       page->tag( n = `HTML` ns = `core`
-          )->a( n = `content` t = `<style>`
-                               && `tr[data-color="warn"] > td { background-color: #FFF8D6; } `
-                               && `tr[data-color="bad"] > td { background-color: #FFEAF4; }`
-                               && `</style>` ).
+          )->a( n = `content` t = `<style>tr[data-color="warn"] > td { background-color: #FFF8D6; } tr[data-color="bad"] > td { background-color: #FFEAF4; }</style>` ).
     ENDIF.
 
     GET REFERENCE OF mv_search INTO temp7.

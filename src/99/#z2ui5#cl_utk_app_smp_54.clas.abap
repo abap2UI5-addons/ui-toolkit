@@ -290,7 +290,7 @@ CLASS /z2ui5/cl_utk_app_smp_54 IMPLEMENTATION.
         CONTINUE.
       ENDIF.
       IF mv_connid IS NOT INITIAL.
-        mv_connid = mv_connid && `; `.
+        mv_connid = |{ mv_connid }; |.
       ENDIF.
       mv_connid = |{ mv_connid }{ ls_value-sign } { ls_value-option } { ls_value-low }|.
       IF ls_value-high IS NOT INITIAL.

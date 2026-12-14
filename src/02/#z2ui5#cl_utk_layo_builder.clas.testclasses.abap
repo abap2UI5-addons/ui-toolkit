@@ -1056,8 +1056,8 @@ cl_abap_unit_assert=>assert_true( /z2ui5/cl_utk_layo_builder=>on_event_column_so
     " the buttons side by side, in the order of the components, each with
     " what its own structure has - at the end, as the column is aligned
     cl_abap_unit_assert=>assert_char_cp(
-        exp = `*<HBox justifyContent="End"><Button text="{ACTION/MESSAGE/TEXT}" icon="{ACTION/MESSAGE/ICON}" press=".eB([${ACTION/MESSAGE/PRESS}], ${ACTION/MESSAGE/PRESS_VALUE})"/>`
-           && `<Button text="{ACTION/LOGOFF/TEXT}" type="{= ${ACTION/LOGOFF/TYPE} || 'Default' }" enabled="{ACTION/LOGOFF/ENABLED}" press=".eB([${ACTION/LOGOFF/PRESS}], ${ACTION/LOGOFF/PRESS_VALUE})"/></HBox>*`
+        exp = |*<HBox justifyContent="End"><Button text="\{ACTION/MESSAGE/TEXT\}" icon="\{ACTION/MESSAGE/ICON\}" press=".eB([$\{ACTION/MESSAGE/PRESS\}], $\{ACTION/MESSAGE/PRESS_VALUE\})"/>| &&
+           |<Button text="\{ACTION/LOGOFF/TEXT\}" type="\{= $\{ACTION/LOGOFF/TYPE\} \|\| 'Default' \}" enabled="\{ACTION/LOGOFF/ENABLED\}" press=".eB([$\{ACTION/LOGOFF/PRESS\}], $\{ACTION/LOGOFF/PRESS_VALUE\})"/></HBox>*|
         act = xml ).
     " the column of the buttons has no sort link, the other one has
     cl_abap_unit_assert=>assert_char_cp( exp = `*<Link text="Resource"*`
@@ -1284,97 +1284,97 @@ GET REFERENCE OF mo_app->mt_data INTO temp13.
 
   METHOD golden_default.
 
-    result = `<Table growing="false" growingThreshold="" width="auto" mode="None" items="{/MT_DATA}" sel`
-          && `ectionChange=".eB(['SELECTION_CHANGE'])" xmlns:core="sap.ui.core" core:require="{LayoDigit`
-          && `String:'sap/ui/model/odata/type/String'}"><headerToolbar><OverflowToolbar><ToolbarSpacer/>`
-          && `<Button icon="sap-icon://action-settings" press=".eB(['GUID1'])"/></OverflowToolbar></head`
-          && `erToolbar><columns><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/VISIBLE}" mergeDuplic`
-          && `ates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/WID`
-          && `TH}"><Text text="Order"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/VISIBL`
-          && `E}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT`
-          && `/T_LAYOUT/1/WIDTH}"><Text text="Material"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT`
-          && `/T_LAYOUT/2/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/MERGE}" width="{/M`
-          && `O_LAYOUT/MS_LAYOUT/T_LAYOUT/2/WIDTH}"><Text text="Qty"/></Column><Column visible="{/MO_LAY`
-          && `OUT/MS_LAYOUT/T_LAYOUT/3/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/MERGE`
-          && `}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/WIDTH}"><Text text="Unit"/></Column><Column vis`
-          && `ible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_`
-          && `LAYOUT/4/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/WIDTH}"><Text text="Icon"/></Colu`
-          && `mn><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/VISIBLE}" mergeDuplicates="{/MO_LAYOU`
-          && `T/MS_LAYOUT/T_LAYOUT/5/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/WIDTH}"><Text text=`
-          && `"Tag"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/VISIBLE}" mergeDuplicate`
-          && `s="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/WIDTH}`
-          && `"><Text text="Progress"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/VISIBL`
-          && `E}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT`
-          && `/T_LAYOUT/7/WIDTH}"><Text text="Radial"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T`
-          && `_LAYOUT/8/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/MERGE}" width="{/MO_`
-          && `LAYOUT/MS_LAYOUT/T_LAYOUT/8/WIDTH}"><Text text="Status"/></Column><Column visible="{/MO_LA`
-          && `YOUT/MS_LAYOUT/T_LAYOUT/9/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/MERG`
-          && `E}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/WIDTH}"><Text text="Sel"/></Column></columns><`
-          && `items><ColumnListItem vAlign="Middle" selected="" type="Inactive" press=".eB(['ROW_SELECT'`
-          && `])"><cells><ObjectIdentifier title="{path:'VBELN',type:'LayoDigitString',constraints:{isDi`
-          && `gitSequence:true,maxLength:10}}" text="Material: {MATNR}&#xD;&#xA;Qty: {MENGE} {MEINS}&#xD`
-          && `;&#xA;Icon: {ICON}"/><ObjectIdentifier text="{MATNR}"/><ObjectIdentifier text="{MENGE} {ME`
-          && `INS}"/><ObjectIdentifier text="{MEINS}"/><core:Icon src="{ICON/SRC}" size="{ICON/ICON_SIZE`
-          && `}"/><GenericTag text="{TAG/TEXT}" design="{TAG/DESIGN}" status="{TAG/STATUS}"/><ProgressIn`
-          && `dicator class="sapUiSmallMarginBottom" percentValue="{PROGRESS/PERCENTVALUE}" displayValue`
-          && `="{PROGRESS/DISPLAYVALUE}" showValue="{PROGRESS/SHOWVALUE}" state="{PROGRESS/STATE}"/><mch`
-          && `art:RadialMicroChart size="{RADIAL/RADIALMICROCHART_SIZE}" percentage="{RADIAL/PERCENTAGE}`
-          && `" valueColor="{RADIAL/VALUECOLOR}" hideOnNoData="{RADIAL/HIDEONNODATA}"/><si:StatusIndicat`
-          && `or class="{STATUS/CLASS}" size="{STATUS/STATUSINDICATOR_SIZE}" value="{STATUS/VALUE}"><si:`
-          && `propertyThresholds><si:PropertyThreshold fillColor="Good" toValue="{STATUS/FILLCOLOR_GOOD}`
-          && `"/><si:PropertyThreshold fillColor="Critical" toValue="{STATUS/FILLCOLOR_CRITICAL}"/><si:P`
-          && `ropertyThreshold fillColor="Error" toValue="{STATUS/FILLCOLOR_ERROR}"/></si:propertyThresh`
-          && `olds><si:ShapeGroup><si:LibraryShape shapeId="{STATUS/SHAPEID}"/></si:ShapeGroup></si:Stat`
-          && `usIndicator><ObjectIdentifier text="{SELKZ}"/></cells></ColumnListItem></items></Table>`.
+    result = |<Table growing="false" growingThreshold="" width="auto" mode="None" items="\{/MT_DATA\}" sel| &&
+          |ectionChange=".eB(['SELECTION_CHANGE'])" xmlns:core="sap.ui.core" core:require="\{LayoDigit| &&
+          |String:'sap/ui/model/odata/type/String'\}"><headerToolbar><OverflowToolbar><ToolbarSpacer/>| &&
+          |<Button icon="sap-icon://action-settings" press=".eB(['GUID1'])"/></OverflowToolbar></head| &&
+          |erToolbar><columns><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/VISIBLE\}" mergeDuplic| &&
+          |ates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/WID| &&
+          |TH\}"><Text text="Order"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/VISIBL| &&
+          |E\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT| &&
+          |/T_LAYOUT/1/WIDTH\}"><Text text="Material"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT| &&
+          |/T_LAYOUT/2/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/MERGE\}" width="\{/M| &&
+          |O_LAYOUT/MS_LAYOUT/T_LAYOUT/2/WIDTH\}"><Text text="Qty"/></Column><Column visible="\{/MO_LAY| &&
+          |OUT/MS_LAYOUT/T_LAYOUT/3/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/MERGE| &&
+          |\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/WIDTH\}"><Text text="Unit"/></Column><Column vis| &&
+          |ible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_| &&
+          |LAYOUT/4/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/WIDTH\}"><Text text="Icon"/></Colu| &&
+          |mn><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/VISIBLE\}" mergeDuplicates="\{/MO_LAYOU| &&
+          |T/MS_LAYOUT/T_LAYOUT/5/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/WIDTH\}"><Text text=| &&
+          |"Tag"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/VISIBLE\}" mergeDuplicate| &&
+          |s="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/WIDTH\}| &&
+          |"><Text text="Progress"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/VISIBL| &&
+          |E\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT| &&
+          |/T_LAYOUT/7/WIDTH\}"><Text text="Radial"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T| &&
+          |_LAYOUT/8/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/MERGE\}" width="\{/MO_| &&
+          |LAYOUT/MS_LAYOUT/T_LAYOUT/8/WIDTH\}"><Text text="Status"/></Column><Column visible="\{/MO_LA| &&
+          |YOUT/MS_LAYOUT/T_LAYOUT/9/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/MERG| &&
+          |E\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/WIDTH\}"><Text text="Sel"/></Column></columns><| &&
+          |items><ColumnListItem vAlign="Middle" selected="" type="Inactive" press=".eB(['ROW_SELECT'| &&
+          |])"><cells><ObjectIdentifier title="\{path:'VBELN',type:'LayoDigitString',constraints:\{isDi| &&
+          |gitSequence:true,maxLength:10\}\}" text="Material: \{MATNR\}&#xD;&#xA;Qty: \{MENGE\} \{MEINS\}&#xD| &&
+          |;&#xA;Icon: \{ICON\}"/><ObjectIdentifier text="\{MATNR\}"/><ObjectIdentifier text="\{MENGE\} \{ME| &&
+          |INS\}"/><ObjectIdentifier text="\{MEINS\}"/><core:Icon src="\{ICON/SRC\}" size="\{ICON/ICON_SIZE| &&
+          |\}"/><GenericTag text="\{TAG/TEXT\}" design="\{TAG/DESIGN\}" status="\{TAG/STATUS\}"/><ProgressIn| &&
+          |dicator class="sapUiSmallMarginBottom" percentValue="\{PROGRESS/PERCENTVALUE\}" displayValue| &&
+          |="\{PROGRESS/DISPLAYVALUE\}" showValue="\{PROGRESS/SHOWVALUE\}" state="\{PROGRESS/STATE\}"/><mch| &&
+          |art:RadialMicroChart size="\{RADIAL/RADIALMICROCHART_SIZE\}" percentage="\{RADIAL/PERCENTAGE\}| &&
+          |" valueColor="\{RADIAL/VALUECOLOR\}" hideOnNoData="\{RADIAL/HIDEONNODATA\}"/><si:StatusIndicat| &&
+          |or class="\{STATUS/CLASS\}" size="\{STATUS/STATUSINDICATOR_SIZE\}" value="\{STATUS/VALUE\}"><si:| &&
+          |propertyThresholds><si:PropertyThreshold fillColor="Good" toValue="\{STATUS/FILLCOLOR_GOOD\}| &&
+          |"/><si:PropertyThreshold fillColor="Critical" toValue="\{STATUS/FILLCOLOR_CRITICAL\}"/><si:P| &&
+          |ropertyThreshold fillColor="Error" toValue="\{STATUS/FILLCOLOR_ERROR\}"/></si:propertyThresh| &&
+          |olds><si:ShapeGroup><si:LibraryShape shapeId="\{STATUS/SHAPEID\}"/></si:ShapeGroup></si:Stat| &&
+          |usIndicator><ObjectIdentifier text="\{SELKZ\}"/></cells></ColumnListItem></items></Table>|.
 
   ENDMETHOD.
 
   METHOD golden_options.
 
-    result = `<Table growing="true" growingThreshold="50" width="auto" mode="MultiSelect" items="{/MT_DA`
-          && `TA}" selectionChange=".eB(['SELECTION_CHANGE'])" xmlns:core="sap.ui.core" core:require="{L`
-          && `ayoDigitString:'sap/ui/model/odata/type/String'}"><headerToolbar><OverflowToolbar><Title t`
-          && `ext="Orders" level="H2"/><ToolbarSpacer/><SearchField value="{/MV_SEARCH}" search=".eB(['S`
-          && `EARCH'])" change=".eB(['SEARCH'])" id="SEARCH" width="17.5rem"/><Button icon="sap-icon://a`
-          && `ction-settings" press=".eB(['GUID1'])"/></OverflowToolbar></headerToolbar><columns><Column`
-          && ` visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOU`
-          && `T/T_LAYOUT/0/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/WIDTH}"><Text text="Order"/><`
-          && `/Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/VISIBLE}" mergeDuplicates="{/MO_`
-          && `LAYOUT/MS_LAYOUT/T_LAYOUT/1/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/WIDTH}"><Text `
-          && `text="Material"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/VISIBLE}" merg`
-          && `eDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOU`
-          && `T/2/WIDTH}"><Text text="Qty"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/V`
-          && `ISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/MERGE}" width="{/MO_LAYOUT/MS_L`
-          && `AYOUT/T_LAYOUT/3/WIDTH}"><Text text="Unit"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOU`
-          && `T/T_LAYOUT/4/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/MERGE}" width="{/`
-          && `MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/WIDTH}"><Text text="Icon"/></Column><Column visible="{/MO_L`
-          && `AYOUT/MS_LAYOUT/T_LAYOUT/5/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/MER`
-          && `GE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/WIDTH}"><Text text="Tag"/></Column><Column vi`
-          && `sible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T`
-          && `_LAYOUT/6/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/WIDTH}"><Text text="Progress"/><`
-          && `/Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/VISIBLE}" mergeDuplicates="{/MO_`
-          && `LAYOUT/MS_LAYOUT/T_LAYOUT/7/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/WIDTH}"><Text `
-          && `text="Radial"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/VISIBLE}" mergeD`
-          && `uplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/MERGE}" width="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/`
-          && `8/WIDTH}"><Text text="Status"/></Column><Column visible="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/`
-          && `VISIBLE}" mergeDuplicates="{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/MERGE}" width="{/MO_LAYOUT/MS_`
-          && `LAYOUT/T_LAYOUT/9/WIDTH}"><Text text="Sel"/></Column></columns><items><ColumnListItem vAli`
-          && `gn="Middle" selected="{SELKZ}" type="Active" press=".eB(['ROW_SELECT'], ${VBELN})"><cells>`
-          && `<ObjectIdentifier title="{path:'VBELN',type:'LayoDigitString',constraints:{isDigitSequence`
-          && `:true,maxLength:10}}" text="Material: {MATNR}&#xD;&#xA;Qty: {MENGE} {MEINS}&#xD;&#xA;Icon:`
-          && ` {ICON}"/><ObjectIdentifier text="{MATNR}"/><ObjectIdentifier text="{MENGE} {MEINS}"/><Obj`
-          && `ectIdentifier text="{MEINS}"/><core:Icon src="{ICON/SRC}" size="{ICON/ICON_SIZE}"/><Generi`
-          && `cTag text="{TAG/TEXT}" design="{TAG/DESIGN}" status="{TAG/STATUS}"/><ProgressIndicator cla`
-          && `ss="sapUiSmallMarginBottom" percentValue="{PROGRESS/PERCENTVALUE}" displayValue="{PROGRESS`
-          && `/DISPLAYVALUE}" showValue="{PROGRESS/SHOWVALUE}" state="{PROGRESS/STATE}"/><mchart:RadialM`
-          && `icroChart size="{RADIAL/RADIALMICROCHART_SIZE}" percentage="{RADIAL/PERCENTAGE}" valueColo`
-          && `r="{RADIAL/VALUECOLOR}" hideOnNoData="{RADIAL/HIDEONNODATA}"/><si:StatusIndicator class="{`
-          && `STATUS/CLASS}" size="{STATUS/STATUSINDICATOR_SIZE}" value="{STATUS/VALUE}"><si:propertyThr`
-          && `esholds><si:PropertyThreshold fillColor="Good" toValue="{STATUS/FILLCOLOR_GOOD}"/><si:Prop`
-          && `ertyThreshold fillColor="Critical" toValue="{STATUS/FILLCOLOR_CRITICAL}"/><si:PropertyThre`
-          && `shold fillColor="Error" toValue="{STATUS/FILLCOLOR_ERROR}"/></si:propertyThresholds><si:Sh`
-          && `apeGroup><si:LibraryShape shapeId="{STATUS/SHAPEID}"/></si:ShapeGroup></si:StatusIndicator`
-          && `><ObjectIdentifier text="{SELKZ}"/></cells></ColumnListItem></items></Table>`.
+    result = |<Table growing="true" growingThreshold="50" width="auto" mode="MultiSelect" items="\{/MT_DA| &&
+          |TA\}" selectionChange=".eB(['SELECTION_CHANGE'])" xmlns:core="sap.ui.core" core:require="\{L| &&
+          |ayoDigitString:'sap/ui/model/odata/type/String'\}"><headerToolbar><OverflowToolbar><Title t| &&
+          |ext="Orders" level="H2"/><ToolbarSpacer/><SearchField value="\{/MV_SEARCH\}" search=".eB(['S| &&
+          |EARCH'])" change=".eB(['SEARCH'])" id="SEARCH" width="17.5rem"/><Button icon="sap-icon://a| &&
+          |ction-settings" press=".eB(['GUID1'])"/></OverflowToolbar></headerToolbar><columns><Column| &&
+          | visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOU| &&
+          |T/T_LAYOUT/0/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/0/WIDTH\}"><Text text="Order"/><| &&
+          |/Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/VISIBLE\}" mergeDuplicates="\{/MO_| &&
+          |LAYOUT/MS_LAYOUT/T_LAYOUT/1/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/1/WIDTH\}"><Text | &&
+          |text="Material"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/VISIBLE\}" merg| &&
+          |eDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/2/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOU| &&
+          |T/2/WIDTH\}"><Text text="Qty"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/V| &&
+          |ISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/3/MERGE\}" width="\{/MO_LAYOUT/MS_L| &&
+          |AYOUT/T_LAYOUT/3/WIDTH\}"><Text text="Unit"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOU| &&
+          |T/T_LAYOUT/4/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/MERGE\}" width="\{/| &&
+          |MO_LAYOUT/MS_LAYOUT/T_LAYOUT/4/WIDTH\}"><Text text="Icon"/></Column><Column visible="\{/MO_L| &&
+          |AYOUT/MS_LAYOUT/T_LAYOUT/5/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/MER| &&
+          |GE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/5/WIDTH\}"><Text text="Tag"/></Column><Column vi| &&
+          |sible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T| &&
+          |_LAYOUT/6/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/6/WIDTH\}"><Text text="Progress"/><| &&
+          |/Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/VISIBLE\}" mergeDuplicates="\{/MO_| &&
+          |LAYOUT/MS_LAYOUT/T_LAYOUT/7/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/7/WIDTH\}"><Text | &&
+          |text="Radial"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/VISIBLE\}" mergeD| &&
+          |uplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/8/MERGE\}" width="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/| &&
+          |8/WIDTH\}"><Text text="Status"/></Column><Column visible="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/| &&
+          |VISIBLE\}" mergeDuplicates="\{/MO_LAYOUT/MS_LAYOUT/T_LAYOUT/9/MERGE\}" width="\{/MO_LAYOUT/MS_| &&
+          |LAYOUT/T_LAYOUT/9/WIDTH\}"><Text text="Sel"/></Column></columns><items><ColumnListItem vAli| &&
+          |gn="Middle" selected="\{SELKZ\}" type="Active" press=".eB(['ROW_SELECT'], $\{VBELN\})"><cells>| &&
+          |<ObjectIdentifier title="\{path:'VBELN',type:'LayoDigitString',constraints:\{isDigitSequence| &&
+          |:true,maxLength:10\}\}" text="Material: \{MATNR\}&#xD;&#xA;Qty: \{MENGE\} \{MEINS\}&#xD;&#xA;Icon:| &&
+          | \{ICON\}"/><ObjectIdentifier text="\{MATNR\}"/><ObjectIdentifier text="\{MENGE\} \{MEINS\}"/><Obj| &&
+          |ectIdentifier text="\{MEINS\}"/><core:Icon src="\{ICON/SRC\}" size="\{ICON/ICON_SIZE\}"/><Generi| &&
+          |cTag text="\{TAG/TEXT\}" design="\{TAG/DESIGN\}" status="\{TAG/STATUS\}"/><ProgressIndicator cla| &&
+          |ss="sapUiSmallMarginBottom" percentValue="\{PROGRESS/PERCENTVALUE\}" displayValue="\{PROGRESS| &&
+          |/DISPLAYVALUE\}" showValue="\{PROGRESS/SHOWVALUE\}" state="\{PROGRESS/STATE\}"/><mchart:RadialM| &&
+          |icroChart size="\{RADIAL/RADIALMICROCHART_SIZE\}" percentage="\{RADIAL/PERCENTAGE\}" valueColo| &&
+          |r="\{RADIAL/VALUECOLOR\}" hideOnNoData="\{RADIAL/HIDEONNODATA\}"/><si:StatusIndicator class="\{| &&
+          |STATUS/CLASS\}" size="\{STATUS/STATUSINDICATOR_SIZE\}" value="\{STATUS/VALUE\}"><si:propertyThr| &&
+          |esholds><si:PropertyThreshold fillColor="Good" toValue="\{STATUS/FILLCOLOR_GOOD\}"/><si:Prop| &&
+          |ertyThreshold fillColor="Critical" toValue="\{STATUS/FILLCOLOR_CRITICAL\}"/><si:PropertyThre| &&
+          |shold fillColor="Error" toValue="\{STATUS/FILLCOLOR_ERROR\}"/></si:propertyThresholds><si:Sh| &&
+          |apeGroup><si:LibraryShape shapeId="\{STATUS/SHAPEID\}"/></si:ShapeGroup></si:StatusIndicator| &&
+          |><ObjectIdentifier text="\{SELKZ\}"/></cells></ColumnListItem></items></Table>|.
 
   ENDMETHOD.
 

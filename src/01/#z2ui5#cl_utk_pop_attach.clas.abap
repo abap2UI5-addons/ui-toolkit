@@ -354,7 +354,7 @@ CLASS /z2ui5/cl_utk_pop_attach IMPLEMENTATION.
         ENDIF.
         " the browser saves the file through the DOWNLOAD_B64_FILE frontend
         " action (a data: URL on a temporary anchor, named after the file)
-        lv_arg = `data:application/octet-stream;base64,` &&
+        lv_arg = |data:application/octet-stream;base64,| &&
                  /z2ui5/cl_utk_util_context=>conv_encode_x_base64( lv_content ).
         INSERT lv_arg INTO TABLE lt_arg.
         INSERT lv_name INTO TABLE lt_arg.

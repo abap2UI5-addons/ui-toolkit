@@ -1347,8 +1347,8 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
   METHOD upload.
 
     io_pop->mv_path  = |C:\\fakepath\\{ iv_name }|.
-    io_pop->mv_value = `data:text/csv;base64,` && /z2ui5/cl_utk_util_context=>conv_encode_x_base64(
-                           /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( iv_text ) ).
+    io_pop->mv_value = |data:text/csv;base64,{ /z2ui5/cl_utk_util_context=>conv_encode_x_base64(
+                        /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( iv_text ) ) }|.
     roundtrip( io_app   = io_pop
                iv_event = `UPLOAD` ).
 
@@ -1737,8 +1737,8 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     CLEAR lt_row.
     lo_pop = /z2ui5/cl_utk_pop_import=>factory( lt_row ).
     lo_pop->mv_path  = `book.xlsx`.
-    lo_pop->mv_value = `data:application/octet-stream;base64,`
-                    && /z2ui5/cl_utk_util_context=>conv_encode_x_base64( lo_xlsx->get_xlsx( ) ).
+    lo_pop->mv_value = |data:application/octet-stream;base64,| &&
+                    /z2ui5/cl_utk_util_context=>conv_encode_x_base64( lo_xlsx->get_xlsx( ) ).
     roundtrip( io_app   = lo_pop
                iv_event = `UPLOAD` ).
 

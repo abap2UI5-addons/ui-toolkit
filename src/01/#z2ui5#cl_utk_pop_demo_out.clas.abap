@@ -202,94 +202,94 @@ CLASS /z2ui5/cl_utk_pop_demo_out IMPLEMENTATION.
     " the view builder has no raw-text node (the ZZPLAIN pseudo-tag of the
     " old xml_view is rendered as an element of its own, so the CSS never
     " reached the page)
-    result = `<style type="text/css">` && |\n| &&
-              " abap2ui5lint-disable-next-line unescaped-brace-in-style -- plain CSS: render_popup( ) and render_page( ) pass it through `t =`, which escapes every brace
-              `  body {` && |\n| &&
-              `    font-family: Arial;` && |\n| &&
-              `    font-size: 90%;` && |\n| &&
-              `  }` && |\n| &&
-              `  table {` && |\n| &&
-              `    font-family: Arial;` && |\n| &&
-              `    font-size: 90%;` && |\n| &&
-              `  }` && |\n| &&
-              `  caption {` && |\n| &&
-              `    font-family: Arial;` && |\n| &&
-              `    font-size: 90%;` && |\n| &&
-              `    font-weight: bold;` && |\n| &&
-              `    text-align: left;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.heading1 {` && |\n| &&
-              `    font-size: 150%;` && |\n| &&
-              `    color: #000080;` && |\n| &&
-              `    font-weight: bold;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.heading2 {` && |\n| &&
-              `    font-size: 135%;` && |\n| &&
-              `    color: #000080;` && |\n| &&
-              `    font-weight: bold;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.heading3 {` && |\n| &&
-              `    font-size: 120%;` && |\n| &&
-              `    color: #000080;` && |\n| &&
-              `    font-weight: bold;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.heading4 {` && |\n| &&
-              `    font-size: 105%;` && |\n| &&
-              `    color: #000080;` && |\n| &&
-              `    font-weight: bold;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.normal {` && |\n| &&
-              `    font-family: Arial;` && |\n| &&
-              `    font-size: 100%;` && |\n| &&
-              `    color: #000000;` && |\n| &&
-              `    font-weight: normal;` && |\n| &&
-              `    white-space: pre;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.nonprop {` && |\n| &&
-              `    font-family: Courier New;` && |\n| &&
-              `    font-size: 100%;` && |\n| &&
-              `    color: #000000;` && |\n| &&
-              `    font-weight: 400;` && |\n| &&
-              `    white-space: pre;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.nowrap {` && |\n| &&
-              `    white-space: nowrap;` && |\n| &&
-              `  }` && |\n| &&
-              `  span.nprpnwrp {` && |\n| &&
-              `    font-family: Courier New;` && |\n| &&
-              `    font-size: 100%;` && |\n| &&
-              `    color: #000000;` && |\n| &&
-              `    font-weight: 400;` && |\n| &&
-              `    white-space: nowrap;` && |\n| &&
-              `  }` && |\n| &&
-              `  tr.header {` && |\n| &&
-              `    background-color: #D1D1D1;` && |\n| &&
-              `  }` && |\n| &&
-              `  tr.body {` && |\n| &&
-              `    background-color: #F4F4F4;` && |\n| &&
-              `  }` && |\n| &&
-              `  th {` && |\n| &&
-              `    text-align: left;` && |\n| &&
-              `  }` && |\n| &&
-              `  table.nested_table {` && |\n| &&
-              `    border: 1px solid #D1D1D1;` && |\n| &&
-              `    border-collapse: collapse;` && |\n| &&
-              `    padding: 4px;` && |\n| &&
-              `    text-align: center;` && |\n| &&
-              `  }` && |\n| &&
-              `  .nested_table td {` && |\n| &&
-              `    border: 1px solid #D1D1D1;` && |\n| &&
-              `    border-collapse: collapse;` && |\n| &&
-              `    padding: 4px;` && |\n| &&
-              `    text-align: left;` && |\n| &&
-              `  }` && |\n| &&
-              `  .nested_table th {` && |\n| &&
-              `    border: 1px solid #D1D1D1;` && |\n| &&
-              `    border-collapse: collapse;` && |\n| &&
-              `    background-color: #D1D1D1;` && |\n| &&
-              `    padding: 4px;` && |\n| &&
-              `  }` && |\n| &&
-              `</style>`.
+    result = |<style type="text/css">\n| &&
+              " abap2ui5lint-disable-next-line collapsed-brace-in-style -- plain CSS, the template's \{ is a plain brace: render_popup( ) and render_page( ) pass it through `t =`, which escapes every brace
+              |  body \{\n| &&
+              |    font-family: Arial;\n| &&
+              |    font-size: 90%;\n| &&
+              |  \}\n| &&
+              |  table \{\n| &&
+              |    font-family: Arial;\n| &&
+              |    font-size: 90%;\n| &&
+              |  \}\n| &&
+              |  caption \{\n| &&
+              |    font-family: Arial;\n| &&
+              |    font-size: 90%;\n| &&
+              |    font-weight: bold;\n| &&
+              |    text-align: left;\n| &&
+              |  \}\n| &&
+              |  span.heading1 \{\n| &&
+              |    font-size: 150%;\n| &&
+              |    color: #000080;\n| &&
+              |    font-weight: bold;\n| &&
+              |  \}\n| &&
+              |  span.heading2 \{\n| &&
+              |    font-size: 135%;\n| &&
+              |    color: #000080;\n| &&
+              |    font-weight: bold;\n| &&
+              |  \}\n| &&
+              |  span.heading3 \{\n| &&
+              |    font-size: 120%;\n| &&
+              |    color: #000080;\n| &&
+              |    font-weight: bold;\n| &&
+              |  \}\n| &&
+              |  span.heading4 \{\n| &&
+              |    font-size: 105%;\n| &&
+              |    color: #000080;\n| &&
+              |    font-weight: bold;\n| &&
+              |  \}\n| &&
+              |  span.normal \{\n| &&
+              |    font-family: Arial;\n| &&
+              |    font-size: 100%;\n| &&
+              |    color: #000000;\n| &&
+              |    font-weight: normal;\n| &&
+              |    white-space: pre;\n| &&
+              |  \}\n| &&
+              |  span.nonprop \{\n| &&
+              |    font-family: Courier New;\n| &&
+              |    font-size: 100%;\n| &&
+              |    color: #000000;\n| &&
+              |    font-weight: 400;\n| &&
+              |    white-space: pre;\n| &&
+              |  \}\n| &&
+              |  span.nowrap \{\n| &&
+              |    white-space: nowrap;\n| &&
+              |  \}\n| &&
+              |  span.nprpnwrp \{\n| &&
+              |    font-family: Courier New;\n| &&
+              |    font-size: 100%;\n| &&
+              |    color: #000000;\n| &&
+              |    font-weight: 400;\n| &&
+              |    white-space: nowrap;\n| &&
+              |  \}\n| &&
+              |  tr.header \{\n| &&
+              |    background-color: #D1D1D1;\n| &&
+              |  \}\n| &&
+              |  tr.body \{\n| &&
+              |    background-color: #F4F4F4;\n| &&
+              |  \}\n| &&
+              |  th \{\n| &&
+              |    text-align: left;\n| &&
+              |  \}\n| &&
+              |  table.nested_table \{\n| &&
+              |    border: 1px solid #D1D1D1;\n| &&
+              |    border-collapse: collapse;\n| &&
+              |    padding: 4px;\n| &&
+              |    text-align: center;\n| &&
+              |  \}\n| &&
+              |  .nested_table td \{\n| &&
+              |    border: 1px solid #D1D1D1;\n| &&
+              |    border-collapse: collapse;\n| &&
+              |    padding: 4px;\n| &&
+              |    text-align: left;\n| &&
+              |  \}\n| &&
+              |  .nested_table th \{\n| &&
+              |    border: 1px solid #D1D1D1;\n| &&
+              |    border-collapse: collapse;\n| &&
+              |    background-color: #D1D1D1;\n| &&
+              |    padding: 4px;\n| &&
+              |  \}\n| &&
+              |</style>|.
 
   ENDMETHOD.
 
