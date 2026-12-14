@@ -124,9 +124,8 @@ z2ui5_cl_utk_layo_builder=>xml_build_simple_form( i_data   = temp2
     DATA temp4 TYPE z2ui5_cl_utk_app_smp_45=>ty_s_data.
 
     " the rows have a column of their own (SELKZ) behind those of the table
-    SELECT * FROM z2ui5_utk1
-      ORDER BY PRIMARY KEY
-      INTO CORRESPONDING FIELDS OF TABLE @mt_table UP TO 5 ROWS ##SUBRC_OK.
+    SELECT * FROM z2ui5_utk1 UP TO 5 ROWS INTO CORRESPONDING FIELDS OF TABLE mt_table
+      ORDER BY PRIMARY KEY ##SUBRC_OK.
 
 
     CLEAR temp3.

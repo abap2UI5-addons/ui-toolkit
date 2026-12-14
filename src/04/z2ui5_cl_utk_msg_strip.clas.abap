@@ -141,13 +141,15 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD set.
+    DATA temp1 TYPE xsdboolean.
 
     mv_text = val.
     mv_type = type.
     IF mv_type IS INITIAL.
       mv_type = cs_type-information.
     ENDIF.
-    mv_visible = xsdbool( mv_text IS NOT INITIAL ).
+    temp1 = boolc( mv_text IS NOT INITIAL ).
+    mv_visible = temp1.
     CLEAR mt_msg.
     link_set( ).
 
@@ -213,7 +215,9 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
 
   METHOD link_set.
 
-    mv_link_visible = xsdbool( lines( mt_msg ) > 1 ).
+    DATA temp2 TYPE xsdboolean.
+    temp2 = boolc( lines( mt_msg ) > 1 ).
+    mv_link_visible = temp2.
     IF mv_link_visible = abap_true.
       mv_link = |{ lines( mt_msg ) } messages|.
     ELSE.
@@ -247,12 +251,17 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
 
   METHOD is_error.
 
-    result = xsdbool( mv_visible = abap_true AND mv_type = cs_type-error ).
+    DATA temp3 TYPE xsdboolean.
+    temp3 = boolc( mv_visible = abap_true AND mv_type = cs_type-error ).
+    result = temp3.
 
   ENDMETHOD.
 
   METHOD set_output.
 
+    DATA temp1 TYPE string_table.
+    CLEAR temp1.
+    INSERT mv_id INTO TABLE temp1.
     view->ele( `MessageStrip`
         )->a( n = `text`     v = client->_bind( mv_text )
         )->a( n = `type`     v = client->_bind( mv_type )
@@ -264,7 +273,7 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
                 )->a( n = `text`    v = client->_bind( mv_link )
                 )->a( n = `visible` v = client->_bind( mv_link_visible )
                 )->a( n = `press`   v = client->_event( val   = cv_event_details
-                                                        t_arg = VALUE #( ( mv_id ) ) ) ).
+                                                        t_arg = temp1 ) ).
 
   ENDMETHOD.
 
