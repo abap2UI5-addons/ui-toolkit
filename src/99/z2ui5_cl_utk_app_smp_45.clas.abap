@@ -157,8 +157,8 @@ z2ui5_cl_utk_layo_builder=>xml_build_simple_form( i_data   = temp2
     " one a namespace rename gave it) - the rename rewrites the class name,
     " never a literal
 
-    table = substring_before( val = class
-                                    sub = `CL_LAYO_` ) && `T_01`.
+    table = |{ substring_before( val = class
+                                       sub = `CL_LAYO_` ) }T_01|.
 
 
     GET REFERENCE OF mt_table INTO temp5.

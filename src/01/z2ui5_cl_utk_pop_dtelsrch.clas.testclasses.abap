@@ -206,32 +206,31 @@ CLASS ltcl_display IMPLEMENTATION.
     mo_pop->display( ).
 
     cl_abap_unit_assert=>assert_equals(
-        exp = `POPUP:` &&
-              `<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"><Dialog title="Data Elemen` &&
-              `t Search" contentWidth="90%" contentHeight="80%" afterClose=".eB(['CANCEL'])"><content><VB` &&
-              `ox class="sapUiSmallMargin"><MessageStrip text="{/MV_INFO}" type="Warning" visible="{/MV_C` &&
-              `HECK_INFO}"/><HBox alignItems="Center" wrap="Wrap"><SearchField value="{/MV_SEARCH}" searc` &&
-              `h=".eB(['SEARCH'])" placeholder="Text or name of the data element, * as wildcard" enabled=` &&
-              `"true" width="30rem"/><Label text="Language" class="sapUiSmallMarginBegin sapUiTinyMarginE` &&
-              `nd"/><Select selectedKey="{/MV_LANGU}" items="{/MT_LANGU}" change=".eB(['SEARCH'])" enable` &&
-              `d="true"><core:Item key="{KEY}" text="{TEXT}"/></Select><Label text="2nd Language" class="` &&
-              `sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Select selectedKey="{/MV_LANGU2}" items="{/MT_` &&
-              `LANGU}" change=".eB(['SEARCH'])" enabled="true"><core:Item key="{KEY}" text="{TEXT}"/></Se` &&
-              `lect></HBox><Table mode="SingleSelectLeft" items="{/MT_RESULT}" growing="true" growingThre` &&
-              `shold="50" noDataText="Enter a search text and press Enter"><columns><Column width="14rem"` &&
-              `><Text text="Data Element"/></Column><Column width="5rem"><Text text="Type"/></Column><Col` &&
-              `umn width="5rem"><Text text="Length"/></Column><Column width="6rem"><Text text="Languages"` &&
-              `/></Column><Column width=""><Text text="Description"/></Column><Column width=""><Text text` &&
-              `="Short"/></Column><Column width=""><Text text="Medium"/></Column><Column width=""><Text t` &&
-              `ext="Long"/></Column><Column width=""><Text text="Heading"/></Column><Column width=""><Tex` &&
-              `t text="Description (2nd Language)"/></Column><Column width=""><Text text="Long (2nd Langu` &&
-              `age)"/></Column></columns><items><ColumnListItem selected="{SELKZ}"><cells><Text text="{RO` &&
-              `LLNAME}"/><Text text="{DATATYPE}"/><Text text="{LENG}"/><Text text="{COUNT}"/><Text text="` &&
-              `{DESCRIPTION}"/><Text text="{SHORT}"/><Text text="{MEDIUM}"/><Text text="{LONG}"/><Text te` &&
-              `xt="{HEADING}"/><Text text="{DESCRIPTION2}"/><Text text="{LONG2}"/></cells></ColumnListIte` &&
-              `m></items></Table></VBox></content><buttons><Button text="Cancel" press=".eB(['CANCEL'])"/` &&
-              `><Button text="OK" press=".eB(['CONFIRM'])" enabled="true" type="Emphasized"/></buttons></` &&
-              `Dialog></core:FragmentDefinition>`
+        exp = |POPUP:<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"><Dialog title="Data Elemen| &&
+              |t Search" contentWidth="90%" contentHeight="80%" afterClose=".eB(['CANCEL'])"><content><VB| &&
+              |ox class="sapUiSmallMargin"><MessageStrip text="\{/MV_INFO\}" type="Warning" visible="\{/MV_C| &&
+              |HECK_INFO\}"/><HBox alignItems="Center" wrap="Wrap"><SearchField value="\{/MV_SEARCH\}" searc| &&
+              |h=".eB(['SEARCH'])" placeholder="Text or name of the data element, * as wildcard" enabled=| &&
+              |"true" width="30rem"/><Label text="Language" class="sapUiSmallMarginBegin sapUiTinyMarginE| &&
+              |nd"/><Select selectedKey="\{/MV_LANGU\}" items="\{/MT_LANGU\}" change=".eB(['SEARCH'])" enable| &&
+              |d="true"><core:Item key="\{KEY\}" text="\{TEXT\}"/></Select><Label text="2nd Language" class="| &&
+              |sapUiSmallMarginBegin sapUiTinyMarginEnd"/><Select selectedKey="\{/MV_LANGU2\}" items="\{/MT_| &&
+              |LANGU\}" change=".eB(['SEARCH'])" enabled="true"><core:Item key="\{KEY\}" text="\{TEXT\}"/></Se| &&
+              |lect></HBox><Table mode="SingleSelectLeft" items="\{/MT_RESULT\}" growing="true" growingThre| &&
+              |shold="50" noDataText="Enter a search text and press Enter"><columns><Column width="14rem"| &&
+              |><Text text="Data Element"/></Column><Column width="5rem"><Text text="Type"/></Column><Col| &&
+              |umn width="5rem"><Text text="Length"/></Column><Column width="6rem"><Text text="Languages"| &&
+              |/></Column><Column width=""><Text text="Description"/></Column><Column width=""><Text text| &&
+              |="Short"/></Column><Column width=""><Text text="Medium"/></Column><Column width=""><Text t| &&
+              |ext="Long"/></Column><Column width=""><Text text="Heading"/></Column><Column width=""><Tex| &&
+              |t text="Description (2nd Language)"/></Column><Column width=""><Text text="Long (2nd Langu| &&
+              |age)"/></Column></columns><items><ColumnListItem selected="\{SELKZ\}"><cells><Text text="\{RO| &&
+              |LLNAME\}"/><Text text="\{DATATYPE\}"/><Text text="\{LENG\}"/><Text text="\{COUNT\}"/><Text text="| &&
+              |\{DESCRIPTION\}"/><Text text="\{SHORT\}"/><Text text="\{MEDIUM\}"/><Text text="\{LONG\}"/><Text te| &&
+              |xt="\{HEADING\}"/><Text text="\{DESCRIPTION2\}"/><Text text="\{LONG2\}"/></cells></ColumnListIte| &&
+              |m></items></Table></VBox></content><buttons><Button text="Cancel" press=".eB(['CANCEL'])"/| &&
+              |><Button text="OK" press=".eB(['CONFIRM'])" enabled="true" type="Emphasized"/></buttons></| &&
+              |Dialog></core:FragmentDefinition>|
         act = front_xml( `display` ) ).
 
   ENDMETHOD.

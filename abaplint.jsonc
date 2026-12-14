@@ -197,6 +197,9 @@
     "no_exclamation_escape": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] },
     "sy_tabix_after_read": true,
     "try_cast_empty_catch": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] },
-    "unnecessary_continue": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] }
+    "unnecessary_continue": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] },
+    // string templates instead of && chains with a literal, switched on with the
+    // chains rewritten - the abap-util copies stay as abap-util ships them
+    "prefer_string_template": { "exclude": ["/src/00/z2ui5_cl_utk_util_", "/src/00/z2ui5_cx_utk_util_"] }
   }
 }
