@@ -136,9 +136,10 @@ not with `@raising`, which names a declared exception. A test method lists
 nothing, or `RAISING cx_static_check`.
 
 **No RFC with a parameter table.** `CALL FUNCTION ... DESTINATION` with
-`PARAMETER-TABLE` / `EXCEPTION-TABLE` does not compile on 7.40 and 7.50
-(*Use of PARAMETER-TABLE and EXCEPTION-TABLE is not allowed in RFC and
-bgRFC*, ui-toolkit#73, 2026-12) and no gate here sees it. `sys_fm_call`
+`PARAMETER-TABLE` / `EXCEPTION-TABLE` does not compile below 7.57 (*Use of
+PARAMETER-TABLE and EXCEPTION-TABLE is not allowed in RFC and bgRFC*, seen
+on 7.40 and 7.50, ui-toolkit#73, 2026-12; the ABAP keyword documentation
+lists the two additions for sRFC from 7.57 on) and no gate here sees it. `sys_fm_call`
 calls in this session only; a remote call writes its parameter list out, as
 `sys_fm_get_interface` does.
 

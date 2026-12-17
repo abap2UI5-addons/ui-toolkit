@@ -115,7 +115,7 @@
       "settled": {
         "class_constructor": "sets only the attributes this trimmed copy keeps; the master also sets cv_typedescr_typekind_float, which no method here reads",
         "xml_srtti_parse_pair": "refuses a document that names a class other than the S-RTTI ones (xml_srtti_check_classes) before deserializing it, and a document without a type description - the history documents of app-sql-console come back from the database; to be synced back",
-        "sys_fm_call": "calls in this session only, without a destination: 7.40 and 7.50 refuse PARAMETER-TABLE and EXCEPTION-TABLE in RFC and the class did not activate (ui-toolkit#73); the same change is on the branch claude/compassionate-volta-p149he of abap-util - drop this entry when commit moves past it",
+        "sys_fm_call": "calls in this session only, without a destination: releases below 7.57 refuse PARAMETER-TABLE and EXCEPTION-TABLE in RFC and the class did not activate (ui-toolkit#73); the same change is on the branch claude/compassionate-volta-p149he of abap-util - drop this entry when commit moves past it",
         "sys_fm_get_interface": "calls RFC_GET_FUNCTION_INTERFACE with a static parameter list, the RFC rule of sys_fm_call (ui-toolkit#73); the same change is on the branch claude/compassionate-volta-p149he of abap-util - drop this entry when commit moves past it"
       },
       "own": {
