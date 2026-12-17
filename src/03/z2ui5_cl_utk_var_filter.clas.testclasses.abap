@@ -29,14 +29,21 @@ CLASS ltcl_label IMPLEMENTATION.
 
   METHOD filter.
 
-    result = VALUE #( ( name = `JOBNAME` )
-                      ( name = `USER` ) ).
+    DATA temp1 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    temp2-name = `JOBNAME`.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-name = `USER`.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
 
   ENDMETHOD.
 
   METHOD name_without_label.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter( filter( ) ).
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter( filter( ) ).
 
     cl_abap_unit_assert=>assert_equals( exp = `JOBNAME`
                                         act = lo_cut->label( `JOBNAME` ) ).
@@ -48,9 +55,16 @@ CLASS ltcl_label IMPLEMENTATION.
 
   METHOD label_of_caller.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter(
+    DATA temp3 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp4 LIKE LINE OF temp3.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp3.
+    temp4-name = `JOBNAME`.
+    temp4-label = `Job Name`.
+    INSERT temp4 INTO TABLE temp3.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter(
                        val     = filter( )
-                       t_label = VALUE #( ( name = `JOBNAME` label = `Job Name` ) ) ).
+                       t_label = temp3 ).
 
     cl_abap_unit_assert=>assert_equals( exp = `Job Name`
                                         act = lo_cut->label( `JOBNAME` ) ).
@@ -61,9 +75,16 @@ CLASS ltcl_label IMPLEMENTATION.
 
   METHOD case_does_not_matter.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter(
+    DATA temp5 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp6 LIKE LINE OF temp5.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp5.
+    temp6-name = `user`.
+    temp6-label = `User`.
+    INSERT temp6 INTO TABLE temp5.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter(
                        val     = filter( )
-                       t_label = VALUE #( ( name = `user` label = `User` ) ) ).
+                       t_label = temp5 ).
 
     cl_abap_unit_assert=>assert_equals( exp = `User`
                                         act = lo_cut->label( `User` ) ).
@@ -72,12 +93,27 @@ CLASS ltcl_label IMPLEMENTATION.
 
   METHOD unknown_and_empty_ignored.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter(
+    DATA temp7 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp8 LIKE LINE OF temp7.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA temp9 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp10 LIKE LINE OF temp9.
+    CLEAR temp7.
+    temp8-name = `JOBNAME`.
+    temp8-label = `Job Name`.
+    INSERT temp8 INTO TABLE temp7.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter(
                        val     = filter( )
-                       t_label = VALUE #( ( name = `JOBNAME` label = `Job Name` ) ) ).
+                       t_label = temp7 ).
 
-    lo_cut->set_labels( VALUE #( ( name = `NO_FIELD` label = `Nothing` )
-                                 ( name = `JOBNAME`  label = `` ) ) ).
+    CLEAR temp9.
+    temp10-name = `NO_FIELD`.
+    temp10-label = `Nothing`.
+    INSERT temp10 INTO TABLE temp9.
+    temp10-name = `JOBNAME`.
+    temp10-label = ``.
+    INSERT temp10 INTO TABLE temp9.
+    lo_cut->set_labels( temp9 ).
 
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = lines( lo_cut->mt_component ) ).
@@ -88,11 +124,24 @@ CLASS ltcl_label IMPLEMENTATION.
 
   METHOD later_label_replaces.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter(
+    DATA temp11 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp12 LIKE LINE OF temp11.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA temp13 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp14 LIKE LINE OF temp13.
+    CLEAR temp11.
+    temp12-name = `JOBNAME`.
+    temp12-label = `Job`.
+    INSERT temp12 INTO TABLE temp11.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter(
                        val     = filter( )
-                       t_label = VALUE #( ( name = `JOBNAME` label = `Job` ) ) ).
+                       t_label = temp11 ).
 
-    lo_cut->set_labels( VALUE #( ( name = `JOBNAME` label = `Job Name` ) ) ).
+    CLEAR temp13.
+    temp14-name = `JOBNAME`.
+    temp14-label = `Job Name`.
+    INSERT temp14 INTO TABLE temp13.
+    lo_cut->set_labels( temp13 ).
 
     cl_abap_unit_assert=>assert_equals( exp = `Job Name`
                                         act = lo_cut->label( `JOBNAME` ) ).
@@ -102,9 +151,16 @@ CLASS ltcl_label IMPLEMENTATION.
   METHOD filter_keeps_names.
 
     " what a variant stores and the WHERE clause reads is untouched
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter(
+    DATA temp15 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp16 LIKE LINE OF temp15.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp15.
+    temp16-name = `JOBNAME`.
+    temp16-label = `Job Name`.
+    INSERT temp16 INTO TABLE temp15.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter(
                        val     = filter( )
-                       t_label = VALUE #( ( name = `JOBNAME` label = `Job Name` ) ) ).
+                       t_label = temp15 ).
 
     cl_abap_unit_assert=>assert_equals( exp = filter( )
                                         act = lo_cut->result( )-t_filter ).
@@ -137,7 +193,13 @@ CLASS ltcl_texts IMPLEMENTATION.
 
   METHOD english_without_texts.
 
-    DATA(lo_filter) = z2ui5_cl_utk_var_filter=>factory_by_filter( VALUE #( ( name = `MATNR` ) ) ).
+    DATA temp17 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp18 LIKE LINE OF temp17.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp17.
+    temp18-name = `MATNR`.
+    INSERT temp18 INTO TABLE temp17.
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_filter( temp17 ).
 
     cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_var_filter=>default_texts( )
                                         act = lo_filter->ms_texts ).
@@ -147,9 +209,19 @@ CLASS ltcl_texts IMPLEMENTATION.
 
   METHOD texts_completed.
 
-    DATA(lo_filter) = z2ui5_cl_utk_var_filter=>factory_by_filter(
-                          val   = VALUE #( ( name = `MATNR` ) )
-                          texts = VALUE #( title = `Selection` clear = `Reset` ) ).
+    DATA temp19 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp20 LIKE LINE OF temp19.
+    DATA temp1 TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp19.
+    temp20-name = `MATNR`.
+    INSERT temp20 INTO TABLE temp19.
+    CLEAR temp1.
+    temp1-title = `Selection`.
+    temp1-clear = `Reset`.
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_filter(
+                          val   = temp19
+                          texts = temp1 ).
 
     cl_abap_unit_assert=>assert_equals( exp = `Selection`
                                         act = lo_filter->ms_texts-title ).
@@ -162,9 +234,18 @@ CLASS ltcl_texts IMPLEMENTATION.
 
   METHOD range_texts_kept.
 
-    DATA(lo_filter) = z2ui5_cl_utk_var_filter=>factory_by_filter(
-                          val         = VALUE #( ( name = `MATNR` ) )
-                          range_texts = VALUE #( ok = `Weiter` ) ).
+    DATA temp21 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp22 LIKE LINE OF temp21.
+    DATA temp2 TYPE z2ui5_cl_utk_pop_range=>ty_s_texts.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp21.
+    temp22-name = `MATNR`.
+    INSERT temp22 INTO TABLE temp21.
+    CLEAR temp2.
+    temp2-ok = `Weiter`.
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_filter(
+                          val         = temp21
+                          range_texts = temp2 ).
 
     cl_abap_unit_assert=>assert_equals( exp = `Weiter`
                                         act = lo_filter->ms_range_texts-ok ).
@@ -197,24 +278,52 @@ CLASS ltcl_values IMPLEMENTATION.
 
   METHOD cut.
 
+    DATA temp23 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp24 LIKE LINE OF temp23.
+    DATA temp3 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp4 LIKE LINE OF temp3.
+    CLEAR temp23.
+    CLEAR temp24.
+    temp24-name = `MATNR`.
+    CLEAR temp3.
+    temp4-sign = `I`.
+    temp4-option = `EQ`.
+    temp4-low = ` ab1 `.
+    INSERT temp4 INTO TABLE temp3.
+    temp24-t_range = temp3.
+    INSERT temp24 INTO TABLE temp23.
+    CLEAR temp24.
+    temp24-name = `WERKS`.
+    INSERT temp24 INTO TABLE temp23.
     result = z2ui5_cl_utk_var_filter=>factory_by_filter(
-                 VALUE #( ( name = `MATNR` t_range = VALUE #( ( sign = `I` option = `EQ` low = ` ab1 ` ) ) )
-                          ( name = `WERKS` ) ) ).
+                 temp23 ).
 
   ENDMETHOD.
 
   METHOD range_as_given.
 
-    cl_abap_unit_assert=>assert_equals( exp = VALUE z2ui5_cl_utk_util_context=>ty_t_range(
-                                                  ( sign = `I` option = `EQ` low = ` ab1 ` ) )
+    DATA temp25 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp26 LIKE LINE OF temp25.
+    CLEAR temp25.
+    temp26-sign = `I`.
+    temp26-option = `EQ`.
+    temp26-low = ` ab1 `.
+    INSERT temp26 INTO TABLE temp25.
+    cl_abap_unit_assert=>assert_equals( exp = temp25
                                         act = cut( )->range( `matnr` ) ).
 
   ENDMETHOD.
 
   METHOD range_upper.
 
-    cl_abap_unit_assert=>assert_equals( exp = VALUE z2ui5_cl_utk_util_context=>ty_t_range(
-                                                  ( sign = `I` option = `EQ` low = `AB1` ) )
+    DATA temp27 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp28 LIKE LINE OF temp27.
+    CLEAR temp27.
+    temp28-sign = `I`.
+    temp28-option = `EQ`.
+    temp28-low = `AB1`.
+    INSERT temp28 INTO TABLE temp27.
+    cl_abap_unit_assert=>assert_equals( exp = temp27
                                         act = cut( )->range( name  = `MATNR`
                                                              upper = abap_true ) ).
 
@@ -229,16 +338,24 @@ CLASS ltcl_values IMPLEMENTATION.
 
   METHOD set_value_eq.
 
-    DATA(lo_cut) = cut( ).
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA temp29 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp30 LIKE LINE OF temp29.
+    DATA ls_filter TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    lo_cut = cut( ).
 
     lo_cut->set_value( name  = `werks`
                        val   = ` 1000 `
                        upper = abap_true ).
 
-    cl_abap_unit_assert=>assert_equals( exp = VALUE z2ui5_cl_utk_util_context=>ty_t_range(
-                                                  ( sign = `I` option = `EQ` low = `1000` ) )
+    CLEAR temp29.
+    temp30-sign = `I`.
+    temp30-option = `EQ`.
+    temp30-low = `1000`.
+    INSERT temp30 INTO TABLE temp29.
+    cl_abap_unit_assert=>assert_equals( exp = temp29
                                         act = lo_cut->range( `WERKS` ) ).
-    READ TABLE lo_cut->ms_result-t_filter INTO DATA(ls_filter) WITH KEY name = `WERKS`.
+    READ TABLE lo_cut->ms_result-t_filter INTO ls_filter WITH KEY name = `WERKS`.
     cl_abap_unit_assert=>assert_equals( exp = 1
                                         act = lines( ls_filter-t_token ) ).
 
@@ -246,28 +363,42 @@ CLASS ltcl_values IMPLEMENTATION.
 
   METHOD set_value_pattern.
 
-    DATA(lo_cut) = cut( ).
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    DATA temp31 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp32 LIKE LINE OF temp31.
+    DATA temp33 TYPE z2ui5_cl_utk_util_context=>ty_t_range.
+    DATA temp34 LIKE LINE OF temp33.
+    lo_cut = cut( ).
 
     lo_cut->set_value( name  = `MATNR`
                        val   = `ab*`
                        upper = abap_true ).
 
-    cl_abap_unit_assert=>assert_equals( exp = VALUE z2ui5_cl_utk_util_context=>ty_t_range(
-                                                  ( sign = `I` option = `CP` low = `AB*` ) )
+    CLEAR temp31.
+    temp32-sign = `I`.
+    temp32-option = `CP`.
+    temp32-low = `AB*`.
+    INSERT temp32 INTO TABLE temp31.
+    cl_abap_unit_assert=>assert_equals( exp = temp31
                                         act = lo_cut->range( `MATNR` ) ).
 
     lo_cut->set_value( name = `MATNR`
                        val  = `ab*` ).
 
-    cl_abap_unit_assert=>assert_equals( exp = VALUE z2ui5_cl_utk_util_context=>ty_t_range(
-                                                  ( sign = `I` option = `CP` low = `ab*` ) )
+    CLEAR temp33.
+    temp34-sign = `I`.
+    temp34-option = `CP`.
+    temp34-low = `ab*`.
+    INSERT temp34 INTO TABLE temp33.
+    cl_abap_unit_assert=>assert_equals( exp = temp33
                                         act = lo_cut->range( `MATNR` ) ).
 
   ENDMETHOD.
 
   METHOD set_value_empty_ignored.
 
-    DATA(lo_cut) = cut( ).
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    lo_cut = cut( ).
 
     lo_cut->set_value( name = `MATNR`
                        val  = `  ` ).
@@ -281,7 +412,13 @@ CLASS ltcl_values IMPLEMENTATION.
 
   METHOD is_empty.
 
-    DATA(lo_cut) = z2ui5_cl_utk_var_filter=>factory_by_filter( VALUE #( ( name = `MATNR` ) ) ).
+    DATA temp35 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp36 LIKE LINE OF temp35.
+    DATA lo_cut TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp35.
+    temp36-name = `MATNR`.
+    INSERT temp36 INTO TABLE temp35.
+    lo_cut = z2ui5_cl_utk_var_filter=>factory_by_filter( temp35 ).
 
     cl_abap_unit_assert=>assert_equals( exp = abap_true
                                         act = lo_cut->is_empty( ) ).
@@ -329,8 +466,17 @@ CLASS ltcl_language IMPLEMENTATION.
 
   METHOD set_language_keeps_title.
 
-    DATA(lo_filter) = z2ui5_cl_utk_var_filter=>factory_by_filter( val   = VALUE #( ( name = `MATNR` ) )
-                                                                  texts = VALUE #( title = `Material` ) ).
+    DATA temp37 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+    DATA temp38 LIKE LINE OF temp37.
+    DATA temp5 TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
+    DATA lo_filter TYPE REF TO z2ui5_cl_utk_var_filter.
+    CLEAR temp37.
+    temp38-name = `MATNR`.
+    INSERT temp38 INTO TABLE temp37.
+    CLEAR temp5.
+    temp5-title = `Material`.
+    lo_filter = z2ui5_cl_utk_var_filter=>factory_by_filter( val   = temp37
+                                                                  texts = temp5 ).
 
     lo_filter->set_language( `DE` ).
 

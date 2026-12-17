@@ -129,6 +129,7 @@ CLASS z2ui5_cl_utk_app_smp_47 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD on_event.
+        DATA temp1 TYPE z2ui5_cl_utk_layo_manager=>handle.
 
     CASE client->get( )-event.
 
@@ -142,12 +143,13 @@ CLASS z2ui5_cl_utk_app_smp_47 IMPLEMENTATION.
         " single select (no i_multiselect): a click on a row confirms. The
         " handles are the key of the layouts - the class of the app and a
         " name for the list, 40 characters each
+        temp1 = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( me ).
         client->nav_app_call( z2ui5_cl_utk_layo_pop_sel=>factory(
             i_tab        = mt_tab
             i_title      = `Select one Product`
             i_sort_field = `QUANTITY`
             i_descending = abap_true
-            i_handle01   = CONV #( z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( me ) )
+            i_handle01   = temp1
             i_handle02   = `PRODUCTS` ) ).
 
     ENDCASE.

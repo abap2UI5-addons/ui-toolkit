@@ -79,10 +79,9 @@ CLASS z2ui5_cl_utk_app_smp_51 IMPLEMENTATION.
     " the statement half rewritten
     " T100 is not released on ABAP Cloud: the text of the error instead of a dump
     TRY.
-        SELECT * FROM (mv_tabname)
+        SELECT * FROM (mv_tabname) UP TO 100 ROWS INTO CORRESPONDING FIELDS OF TABLE <tab>
           WHERE (lv_where)
-          ORDER BY PRIMARY KEY
-          INTO CORRESPONDING FIELDS OF TABLE @<tab> UP TO 100 ROWS ##SUBRC_OK.
+          ORDER BY PRIMARY KEY ##SUBRC_OK.
       CATCH cx_root INTO lx_error.
         client->message_box_display( lx_error->get_text( ) ).
     ENDTRY.

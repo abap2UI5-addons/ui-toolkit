@@ -175,7 +175,7 @@ CLASS z2ui5_cl_utk_pop_print IMPLEMENTATION.
     FIELD-SYMBOLS <ls_printer> TYPE ty_s_printer.
 
     " the device comes from the browser - only one the list offers is taken
-    ASSIGN mt_printer[ key = ms_edit-printer ] TO <ls_printer>.
+    READ TABLE mt_printer WITH KEY key = ms_edit-printer ASSIGNING <ls_printer>.
     IF sy-subrc <> 0 OR ms_edit-printer IS INITIAL.
       client->message_toast_display( `Choose an output device` ).
       RETURN.
@@ -202,6 +202,7 @@ CLASS z2ui5_cl_utk_pop_print IMPLEMENTATION.
     DATA popup  TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA dialog TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA form   TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp3 TYPE string.
 
     popup = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `FragmentDefinition` ns = `core`
@@ -259,6 +260,11 @@ CLASS z2ui5_cl_utk_pop_print IMPLEMENTATION.
                 )->a( n = `text`     v = `Delete After Output`
                 )->a( n = `selected` v = client->_bind( ms_edit-release ) ).
 
+    IF mt_printer IS INITIAL.
+      temp3 = `false`.
+    ELSE.
+      temp3 = `true`.
+    ENDIF.
     dialog->ele( `buttons`
             )->tag( `Button`
                 )->a( n = `text`  v = `Cancel`
@@ -266,7 +272,7 @@ CLASS z2ui5_cl_utk_pop_print IMPLEMENTATION.
             )->tag( `Button`
                 )->a( n = `text`    v = `Print`
                 )->a( n = `type`    v = `Emphasized`
-                )->a( n = `enabled` v = COND string( WHEN mt_printer IS INITIAL THEN `false` ELSE `true` )
+                )->a( n = `enabled` v = temp3
                 )->a( n = `press`   v = client->_event( cs_event-confirm ) ).
 
     client->popup_display( popup->stringify( ) ).

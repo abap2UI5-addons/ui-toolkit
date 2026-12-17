@@ -27,7 +27,7 @@ CLASS z2ui5_cl_utk_app_smp_55 DEFINITION PUBLIC.
         cityto   TYPE string,
         seats    TYPE i,
       END OF ty_s_flight.
-    TYPES ty_t_flight TYPE STANDARD TABLE OF ty_s_flight WITH EMPTY KEY.
+    TYPES ty_t_flight TYPE STANDARD TABLE OF ty_s_flight WITH DEFAULT KEY.
 
     DATA mt_flight TYPE ty_t_flight.
     "! the select-options - public, their table is bound to them
@@ -79,29 +79,32 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
 
   METHOD z2ui5_if_app~main.
+      DATA temp1 TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       mt_flight = flights( ).
       " a filter the app keeps: one line per field of the table, no variants
+      CLEAR temp1.
+      temp1-title = `Flights`.
       mo_filter = z2ui5_cl_utk_var_filter=>factory_by_filter(
                       val     = z2ui5_cl_utk_util_context=>filter_get_multi_by_data( mt_flight )
                       t_label = labels( )
                       " the title of the select-options; the other texts
                       " (buttons, columns, range popup) are English here
-                      texts   = VALUE #( title = `Flights` ) ).
+                      texts   = temp1 ).
       view_display( ).
-    ELSEIF client->check_on_nav_back( ).
+    ELSEIF client->check_on_nav_back( ) IS NOT INITIAL.
       " back from a popup: the select-options take the return of the range
       " popup they opened, every other one is the app's
       IF mo_filter->main( client ) = abap_false.
         on_navigation( ).
       ENDIF.
       view_display( ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       view_display( ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       " the events of the select-options first - abap_false: not one of theirs
       IF mo_filter->main( client ) = abap_false.
         on_event( ).
@@ -111,6 +114,8 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD on_event.
+        DATA temp2 TYPE string.
+        DATA ls_default TYPE z2ui5_cl_utk_var_pop_read=>ty_s_result.
 
     CASE client->get_event( ).
 
@@ -126,7 +131,12 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
         " the texts of the select-options and their range popup - the title
         " the app gave stays
         mv_german = boolc( mv_german = abap_false ).
-        mo_filter->set_language( COND string( WHEN mv_german = abap_true THEN `DE` ELSE `EN` ) ).
+        IF mv_german = abap_true.
+          temp2 = `DE`.
+        ELSE.
+          temp2 = `EN`.
+        ENDIF.
+        mo_filter->set_language( temp2 ).
         view_display( ).
 
       WHEN `LUFTHANSA`.
@@ -147,7 +157,7 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
 
       WHEN `VARIANT_DEFAULT`.
         " the default variant of the user, else the shared one - no popup
-        DATA(ls_default) = z2ui5_cl_utk_var_pop_read=>read_default( var_handle1 = cv_handle ).
+        ls_default = z2ui5_cl_utk_var_pop_read=>read_default( var_handle1 = cv_handle ).
         IF ls_default-s_variant IS INITIAL.
           client->message_toast_display( `No default variant - save one as default first` ).
         ELSE.
@@ -168,18 +178,26 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
 
   METHOD on_navigation.
 
-    DATA(lo_prev) = client->get_app_prev( ).
+    DATA lo_prev TYPE REF TO z2ui5_if_app.
+            DATA temp3 TYPE REF TO z2ui5_cl_utk_var_pop_save.
+            DATA temp4 TYPE REF TO z2ui5_cl_utk_var_pop_read.
+            DATA ls_read TYPE z2ui5_cl_utk_var_pop_read=>ty_s_result.
+            DATA temp5 TYPE REF TO z2ui5_cl_utk_pop_filter.
+            DATA ls_filter TYPE z2ui5_cl_utk_pop_filter=>ty_s_result.
+    lo_prev = client->get_app_prev( ).
 
     TRY.
         CASE client->get_nav_tag( ).
 
           WHEN cs_tag-save.
-            IF CAST z2ui5_cl_utk_var_pop_save( lo_prev )->result( )-check_confirmed = abap_true.
+            temp3 ?= lo_prev.
+            IF temp3->result( )-check_confirmed = abap_true.
               client->message_toast_display( `Variant saved` ).
             ENDIF.
 
           WHEN cs_tag-load.
-            DATA(ls_read) = CAST z2ui5_cl_utk_var_pop_read( lo_prev )->result( ).
+            temp4 ?= lo_prev.
+            ls_read = temp4->result( ).
             IF ls_read-check_confirmed = abap_true.
               filter_take( ls_read-t_filter ).
               select( ).
@@ -187,7 +205,8 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
             ENDIF.
 
           WHEN cs_tag-filter.
-            DATA(ls_filter) = CAST z2ui5_cl_utk_pop_filter( lo_prev )->result( ).
+            temp5 ?= lo_prev.
+            ls_filter = temp5->result( ).
             IF ls_filter-check_confirmed = abap_true.
               filter_take( ls_filter-t_filter ).
               select( ).
@@ -204,13 +223,15 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
   METHOD filter_take.
 
     DATA ls_result TYPE z2ui5_cl_utk_var_filter=>ty_s_result.
+    FIELD-SYMBOLS <ls_field> LIKE LINE OF ls_result-t_filter.
+      DATA ls_given TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
 
     " a variant saved for an older shape of the table may name fields the
     " table no longer has - the fields of the select-options decide
     ls_result = mo_filter->result( ).
-    LOOP AT ls_result-t_filter ASSIGNING FIELD-SYMBOL(<ls_field>).
+    LOOP AT ls_result-t_filter ASSIGNING <ls_field>.
       CLEAR: <ls_field>-t_range, <ls_field>-t_token.
-      READ TABLE filter INTO DATA(ls_given) WITH KEY name = <ls_field>-name.
+      READ TABLE filter INTO ls_given WITH KEY name = <ls_field>-name.
       IF sy-subrc = 0.
         <ls_field>-t_range = ls_given-t_range.
         <ls_field>-t_token = z2ui5_cl_utk_util_context=>filter_get_token_t_by_range_t( <ls_field>-t_range ).
@@ -230,58 +251,127 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
 
   METHOD flights.
 
-    result = VALUE #( ( carrid = `LH` connid = `0400` cityfrom = `Frankfurt` cityto = `New York`  seats = 280 )
-                      ( carrid = `LH` connid = `0402` cityfrom = `Frankfurt` cityto = `Chicago`   seats = 260 )
-                      ( carrid = `LH` connid = `2402` cityfrom = `Frankfurt` cityto = `Berlin`    seats = 180 )
-                      ( carrid = `AA` connid = `0017` cityfrom = `New York`  cityto = `San Francisco` seats = 240 )
-                      ( carrid = `AA` connid = `0064` cityfrom = `San Francisco` cityto = `New York` seats = 240 )
-                      ( carrid = `SQ` connid = `0002` cityfrom = `Singapore` cityto = `San Francisco` seats = 380 )
-                      ( carrid = `SQ` connid = `0015` cityfrom = `San Francisco` cityto = `Singapore` seats = 380 )
-                      ( carrid = `JL` connid = `0407` cityfrom = `Tokyo`     cityto = `Frankfurt` seats = 300 ) ).
+    DATA temp6 TYPE z2ui5_cl_utk_app_smp_55=>ty_t_flight.
+    DATA temp7 LIKE LINE OF temp6.
+    CLEAR temp6.
+    temp7-carrid = `LH`.
+    temp7-connid = `0400`.
+    temp7-cityfrom = `Frankfurt`.
+    temp7-cityto = `New York`.
+    temp7-seats = 280.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `LH`.
+    temp7-connid = `0402`.
+    temp7-cityfrom = `Frankfurt`.
+    temp7-cityto = `Chicago`.
+    temp7-seats = 260.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `LH`.
+    temp7-connid = `2402`.
+    temp7-cityfrom = `Frankfurt`.
+    temp7-cityto = `Berlin`.
+    temp7-seats = 180.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `AA`.
+    temp7-connid = `0017`.
+    temp7-cityfrom = `New York`.
+    temp7-cityto = `San Francisco`.
+    temp7-seats = 240.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `AA`.
+    temp7-connid = `0064`.
+    temp7-cityfrom = `San Francisco`.
+    temp7-cityto = `New York`.
+    temp7-seats = 240.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `SQ`.
+    temp7-connid = `0002`.
+    temp7-cityfrom = `Singapore`.
+    temp7-cityto = `San Francisco`.
+    temp7-seats = 380.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `SQ`.
+    temp7-connid = `0015`.
+    temp7-cityfrom = `San Francisco`.
+    temp7-cityto = `Singapore`.
+    temp7-seats = 380.
+    INSERT temp7 INTO TABLE temp6.
+    temp7-carrid = `JL`.
+    temp7-connid = `0407`.
+    temp7-cityfrom = `Tokyo`.
+    temp7-cityto = `Frankfurt`.
+    temp7-seats = 300.
+    INSERT temp7 INTO TABLE temp6.
+    result = temp6.
 
   ENDMETHOD.
 
   METHOD labels.
 
-    result = VALUE #( ( name = `CARRID`   label = `Airline` )
-                      ( name = `CONNID`   label = `Flight Number` )
-                      ( name = `CITYFROM` label = `Departure City` )
-                      ( name = `CITYTO`   label = `Arrival City` )
-                      ( name = `SEATS`    label = `Seats` ) ).
+    DATA temp8 TYPE z2ui5_cl_utk_var_filter=>ty_t_label.
+    DATA temp9 LIKE LINE OF temp8.
+    CLEAR temp8.
+    temp9-name = `CARRID`.
+    temp9-label = `Airline`.
+    INSERT temp9 INTO TABLE temp8.
+    temp9-name = `CONNID`.
+    temp9-label = `Flight Number`.
+    INSERT temp9 INTO TABLE temp8.
+    temp9-name = `CITYFROM`.
+    temp9-label = `Departure City`.
+    INSERT temp9 INTO TABLE temp8.
+    temp9-name = `CITYTO`.
+    temp9-label = `Arrival City`.
+    INSERT temp9 INTO TABLE temp8.
+    temp9-name = `SEATS`.
+    temp9-label = `Seats`.
+    INSERT temp9 INTO TABLE temp8.
+    result = temp8.
 
   ENDMETHOD.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA panel TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA table TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp10 TYPE string.
+    DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Select-Options and Variants of the App`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
             )->a( n = `showNavButton`  b = client->check_app_prev_stack( ) ).
 
-    DATA(panel) = page->ele( `Panel`
+    panel = page->ele( `Panel`
         )->a( n = `expandable` v = `true`
         )->a( n = `expanded`   v = `true`
         )->a( n = `headerText` v = `Selection` ).
     mo_filter->set_output( client = client
                            view   = panel ).
 
-    DATA(table) = page->ele( `Table`
+    table = page->ele( `Table`
         )->a( n = `items` v = client->_bind( mt_flight ) ).
+    IF mv_german = abap_true.
+      temp10 = `English`.
+    ELSE.
+      temp10 = `Deutsch`.
+    ENDIF.
     table->ele( `headerToolbar`
         )->ele( `OverflowToolbar`
             )->tag( `Title`
                 )->a( n = `text` v = `Flights`
             )->tag( `ToolbarSpacer`
             )->tag( `Button`
-                )->a( n = `text`  v = COND string( WHEN mv_german = abap_true THEN `English` ELSE `Deutsch` )
+                )->a( n = `text`  v = temp10
                 )->a( n = `icon`  v = `sap-icon://globe`
                 )->a( n = `press` v = client->_event( `LANGUAGE` )
             )->tag( `Button`
@@ -305,7 +395,7 @@ CLASS z2ui5_cl_utk_app_smp_55 IMPLEMENTATION.
                 )->a( n = `type`  v = `Emphasized`
                 )->a( n = `press` v = client->_event( `GO` ) ).
 
-    DATA(columns) = table->ele( `columns` ).
+    columns = table->ele( `columns` ).
     columns->ele( `Column`
         )->tag( `Text`
             )->a( n = `text` v = `Airline` ).

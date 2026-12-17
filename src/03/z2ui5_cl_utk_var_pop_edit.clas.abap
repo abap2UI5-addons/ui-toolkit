@@ -101,6 +101,8 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
     DATA ls_name  TYPE ty_s_name.
     DATA lv_option TYPE string.
     DATA lt_option TYPE string_table.
+      DATA temp1 TYPE z2ui5_cl_utk_var_pop_edit=>ty_s_name-text.
+    DATA temp2 TYPE string_table.
 
     CREATE OBJECT result.
     result->mv_app    = z2ui5_cl_utk_var_sel=>app_of_source( source ).
@@ -112,12 +114,27 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
     result->mt_kind = lt_field.
     LOOP AT lt_field INTO ls_field.
       ls_name-name = ls_field-name.
-      ls_name-text = COND #( WHEN ls_field-text IS INITIAL THEN ls_field-name ELSE ls_field-text ).
+      IF ls_field-text IS INITIAL.
+        temp1 = ls_field-name.
+      ELSE.
+        temp1 = ls_field-text.
+      ENDIF.
+      ls_name-text = temp1.
       INSERT ls_name INTO TABLE result->mt_field.
     ENDLOOP.
 
-    lt_option = VALUE #( ( `EQ` ) ( `NE` ) ( `BT` ) ( `NB` ) ( `CP` ) ( `NP` )
-                         ( `GT` ) ( `GE` ) ( `LT` ) ( `LE` ) ).
+    CLEAR temp2.
+    INSERT `EQ` INTO TABLE temp2.
+    INSERT `NE` INTO TABLE temp2.
+    INSERT `BT` INTO TABLE temp2.
+    INSERT `NB` INTO TABLE temp2.
+    INSERT `CP` INTO TABLE temp2.
+    INSERT `NP` INTO TABLE temp2.
+    INSERT `GT` INTO TABLE temp2.
+    INSERT `GE` INTO TABLE temp2.
+    INSERT `LT` INTO TABLE temp2.
+    INSERT `LE` INTO TABLE temp2.
+    lt_option = temp2.
     LOOP AT lt_option INTO lv_option.
       ls_name-name = lv_option.
       ls_name-text = lv_option.
@@ -214,6 +231,7 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
     DATA ls_line    TYPE ty_s_line.
     DATA ls_variant TYPE z2ui5_cl_utk_var_store=>ty_s_variant.
     DATA lx         TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA temp4 LIKE sy-subrc.
 
     CASE client->get( )-event.
 
@@ -274,7 +292,9 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
         ENDTRY.
 
       WHEN `TRANSPORT`.
-        IF NOT line_exists( mt_variant[ name = mv_name ] ).
+        READ TABLE mt_variant WITH KEY name = mv_name TRANSPORTING NO FIELDS.
+        temp4 = sy-subrc.
+        IF NOT temp4 = 0.
           client->message_toast_display( `Save the variant before it is transported` ).
           RETURN.
         ENDIF.
@@ -298,13 +318,21 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
     DATA lo_transport TYPE REF TO z2ui5_cl_utk_pop_show_tr.
     DATA lr_transport TYPE REF TO z2ui5_cl_utk_util_context=>ty_s_transport.
     DATA lx           TYPE REF TO z2ui5_cx_utk_util_error.
+    DATA temp5 TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+    DATA temp6 TYPE abap_bool.
 
     TRY.
         lo_prev = client->get_app_prev( ).
       CATCH cx_root.
         RETURN.
     ENDTRY.
-    IF lo_prev IS NOT INSTANCE OF z2ui5_cl_utk_pop_show_tr.
+    TRY.
+        temp5 ?= lo_prev.
+        temp6 = boolc( temp5 IS BOUND ).
+      CATCH cx_sy_move_cast_error.
+        temp6 = abap_false.
+    ENDTRY.
+    IF temp6 = abap_false.
       RETURN.
     ENDIF.
 
@@ -357,10 +385,16 @@ CLASS z2ui5_cl_utk_var_pop_edit IMPLEMENTATION.
 
     DATA ls_line  TYPE ty_s_line.
     DATA lv_index TYPE i.
+      DATA temp7 LIKE sy-subrc.
+      DATA temp8 LIKE sy-tabix.
 
     LOOP AT mt_line INTO ls_line.
       lv_index = sy-tabix.
-      IF NOT line_exists( mt_kind[ name = ls_line-name ] ).
+      temp8 = sy-tabix.
+      READ TABLE mt_kind WITH KEY name = ls_line-name TRANSPORTING NO FIELDS.
+      temp7 = sy-subrc.
+      sy-tabix = temp8.
+      IF NOT temp7 = 0.
         client->message_toast_display( |Line { lv_index }: choose a field| ).
         RETURN.
       ENDIF.
