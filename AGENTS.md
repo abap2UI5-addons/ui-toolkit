@@ -135,6 +135,13 @@ Say it in the ABAP Doc as prose (`"! Raises z2ui5_cx_utk_util_error: ...`),
 not with `@raising`, which names a declared exception. A test method lists
 nothing, or `RAISING cx_static_check`.
 
+**No RFC with a parameter table.** `CALL FUNCTION ... DESTINATION` with
+`PARAMETER-TABLE` / `EXCEPTION-TABLE` does not compile on 7.40 and 7.50
+(*Use of PARAMETER-TABLE and EXCEPTION-TABLE is not allowed in RFC and
+bgRFC*, ui-toolkit#73, 2026-12) and no gate here sees it. `sys_fm_call`
+calls in this session only; a remote call writes its parameter list out, as
+`sys_fm_get_interface` does.
+
 The abap2UI5-linter rules `boolc-instead-of-xsdbool` and `lifecycle-is-initial`
 are off (`abap2ui5lint.jsonc`): the code still carries `boolc( )` and
 `IF client->check_on_init( ) IS NOT INITIAL` from its 7.02 days; new code may
