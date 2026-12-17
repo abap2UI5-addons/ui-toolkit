@@ -64,6 +64,11 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
   METHOD on_event.
 
     DATA lv_error TYPE string.
+        DATA temp1 TYPE string_table.
+          FIELD-SYMBOLS <temp3> LIKE LINE OF mt_row.
+          DATA temp4 LIKE sy-tabix.
+        DATA temp5 TYPE string.
+            DATA lx_error TYPE REF TO cx_sy_conversion_error.
 
     CASE client->get( )-event.
 
@@ -78,7 +83,10 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
       WHEN `ADD_VALUES`.
         " values picked with F4 as lines I EQ - an empty line is filled
         " first, a value that is there already is not added twice
-        z2ui5_cl_utk_pop_range=>rows_add_values( EXPORTING values = VALUE #( ( `LH` ) ( `SQ` ) )
+        CLEAR temp1.
+        INSERT `LH` INTO TABLE temp1.
+        INSERT `SQ` INTO TABLE temp1.
+        z2ui5_cl_utk_pop_range=>rows_add_values( EXPORTING values = temp1
                                                  CHANGING  rows   = mt_row ).
         mv_info = `rows_add_values( ): LH and SQ added - LH only when it was not there`.
 
@@ -87,7 +95,13 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
         IF mt_row IS INITIAL.
           mv_info = `row_set_value( ): no line to set a value in`.
         ELSE.
-          z2ui5_cl_utk_pop_range=>row_set_value( EXPORTING row_key = mt_row[ 1 ]-key
+          temp4 = sy-tabix.
+          READ TABLE mt_row INDEX 1 ASSIGNING <temp3>.
+          sy-tabix = temp4.
+          IF sy-subrc <> 0.
+            ASSERT 1 = 0.
+          ENDIF.
+          z2ui5_cl_utk_pop_range=>row_set_value( EXPORTING row_key = <temp3>-key
                                                            part    = z2ui5_cl_utk_pop_range=>cs_part-low
                                                            value   = `QF`
                                                  CHANGING  rows    = mt_row ).
@@ -101,9 +115,12 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
                                                          upper = abap_true
                                                IMPORTING error = lv_error
                                                CHANGING  range = mt_range ).
-        mv_info = COND #( WHEN lv_error IS INITIAL
-                          THEN |rows_to_range( ): the range has { lines( mt_range ) } line(s)|
-                          ELSE |rows_to_range( ): { lv_error }| ).
+        IF lv_error IS INITIAL.
+          temp5 = |rows_to_range( ): the range has { lines( mt_range ) } line(s)|.
+        ELSE.
+          temp5 = |rows_to_range( ): { lv_error }|.
+        ENDIF.
+        mv_info = temp5.
 
       WHEN `APPEND`.
         " a line of the range itself - low and high converted to its type
@@ -113,7 +130,7 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
                                                            high   = `AZ`
                                                  CHANGING  range  = mt_range ).
             mv_info = `line_append( ): I BT AA - AZ appended to the range`.
-          CATCH cx_sy_conversion_error INTO DATA(lx_error).
+          CATCH cx_sy_conversion_error INTO lx_error.
             mv_info = |line_append( ): { lx_error->get_text( ) }|.
         ENDTRY.
 
@@ -147,11 +164,18 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
 
 
   METHOD range_text.
+    DATA ls_range LIKE LINE OF mt_range.
+      DATA temp6 TYPE string.
 
     CLEAR mv_range.
-    LOOP AT mt_range INTO DATA(ls_range).
+    LOOP AT mt_range INTO ls_range.
+      IF ls_range-high IS NOT INITIAL.
+        temp6 = | - { ls_range-high }|.
+      ELSE.
+        CLEAR temp6.
+      ENDIF.
       mv_range = |{ mv_range }{ ls_range-sign } { ls_range-option } { ls_range-low }|
-              && |{ COND string( WHEN ls_range-high IS NOT INITIAL THEN | - { ls_range-high }| ) }; |.
+              && |{ temp6 }; |.
     ENDLOOP.
     IF mv_range IS INITIAL.
       mv_range = `(empty)`.
