@@ -4141,9 +4141,9 @@ CLASS /z2ui5/cl_utk_util_context DEFINITION
         VALUE(result) TYPE REF TO data.
 
     " CALL FUNCTION with parameter and exception table in this session -
-    " returns sy-subrc. Never through a destination: 7.40 and 7.50 refuse
-    " PARAMETER-TABLE and EXCEPTION-TABLE in RFC, and the class would not
-    " activate (abap2UI5-addons/ui-toolkit#73)
+    " returns sy-subrc. Never through a destination: releases below 7.57
+    " refuse PARAMETER-TABLE and EXCEPTION-TABLE in RFC, and the class would
+    " not activate (abap2UI5-addons/ui-toolkit#73)
     CLASS-METHODS sys_fm_call
       IMPORTING
         function      TYPE clike
@@ -13502,8 +13502,8 @@ CLASS /z2ui5/cl_utk_util_context IMPLEMENTATION.
     CREATE DATA lr_params TYPE STANDARD TABLE OF (`RFC_FUNINT`).
     ASSIGN lr_params->* TO <params>.
 
-    " a static parameter list: RFC takes no parameter table on 7.40 and
-    " 7.50 (sys_fm_call), the name stays dynamic for ABAP Cloud
+    " a static parameter list: RFC takes no parameter table below 7.57
+    " (sys_fm_call), the name stays dynamic for ABAP Cloud
     lv_fm = `RFC_GET_FUNCTION_INTERFACE`.
     IF lv_destination IS INITIAL.
       CALL FUNCTION lv_fm
