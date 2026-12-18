@@ -19,7 +19,13 @@ CLASS /z2ui5/cl_utk_util_http DEFINITION PUBLIC.
         status_reason TYPE string,
       END OF ty_s_http_res.
 
-    "! Creates an HTTP client for a destination or a URL - if_http_client or if_web_http_client
+    "! Creates an HTTP client for a destination or a URL - if_http_client of CL_HTTP_CLIENT.
+    "! Raises with HTTP_CLIENT_CREATE_ERROR and the name of the cause
+    "! (DESTINATION_NOT_FOUND, DESTINATION_NO_AUTHORITY,
+    "! PLUGIN_NOT_ACTIVE, ...) when the client cannot be created.
+    "! @parameter destination | the SM59 destination, at most 32 characters; empty or NONE: the url is used
+    "! @parameter url         | the full URL; used only without a destination
+    "! @parameter result      | the client of CL_HTTP_CLIENT (if_http_client) with the logon popup switched off; never initial
     CLASS-METHODS client_create
       IMPORTING
         !destination  TYPE clike OPTIONAL
@@ -27,7 +33,17 @@ CLASS /z2ui5/cl_utk_util_http DEFINITION PUBLIC.
       RETURNING
         VALUE(result) TYPE REF TO object.
 
-    "! Sends one HTTP request to a destination or a URL and returns status, headers and body
+    "! Sends one HTTP request to a destination or a URL and returns status and body.
+    "! Raises when the client cannot be created or the request cannot be
+    "! sent or gets no response (HTTP_COMMUNICATION_ERROR in the text).
+    "! Header fields and a timeout are not possible here - client_request
+    "! takes both.
+    "! @parameter method      | the HTTP method, upper or lower case, for example GET or POST
+    "! @parameter body        | the request body as text; initial sends an empty body
+    "! @parameter destination | the SM59 destination; on ABAP Cloud SCENARIO/SERVICE_ID[/COMM_SYSTEM] or a BTP destination name; empty or NONE: the url is used
+    "! @parameter url         | the full URL; ignored when a destination is given
+    "! @parameter query       | the query string, with or without the leading ?; sent as it is, not encoded - appended to the url or to the path of the destination
+    "! @parameter result      | body, status_code and status_reason; an error status like 404 or 500 is returned, not raised
     CLASS-METHODS client_call
       IMPORTING
         !method       TYPE clike
@@ -60,21 +76,37 @@ CLASS /z2ui5/cl_utk_util_http DEFINITION PUBLIC.
         timeout     TYPE i,
       END OF ty_s_client_req.
 
-    "! Sends the HTTP request described by a structure and returns status, headers and body
+    "! Sends the HTTP request described by a structure and returns status and body.
+    "! Raises when the client cannot be created or the request cannot be
+    "! sent or gets no response (HTTP_COMMUNICATION_ERROR in the text),
+    "! on ABAP Cloud also for a method the client does not know. A
+    "! timeout of 0 keeps the default of the client.
+    "! @parameter is_req | method, url (with a destination: the path below it), destination, query, body, t_header (n name, v value), timeout in seconds
+    "! @parameter result | body, status_code and status_reason; an error status like 404 or 500 is returned, not raised
     CLASS-METHODS client_request
       IMPORTING
         is_req        TYPE ty_s_client_req
       RETURNING
         VALUE(result) TYPE ty_s_http_res.
 
-    "! Wraps the server object of an ICF handler (if_http_server)
+    "! Wraps the server object of an ICF handler (if_http_server).
+    "! Never raises: a server object without the attribute REQUEST or
+    "! RESPONSE raises at the first read or write.
+    "! @parameter server | the server object the handler got; its REQUEST and RESPONSE attributes are read by name at the first access
+    "! @parameter result | a new instance for this request; the server object is not checked here
     CLASS-METHODS factory
       IMPORTING
         server        TYPE REF TO object
       RETURNING
         VALUE(result) TYPE REF TO /z2ui5/cl_utk_util_http.
 
-    "! Wraps request and response of a cloud HTTP service (if_web_http_request / _response)
+    "! Wraps request and response of a cloud HTTP service (if_web_http_request / _response).
+    "! Cookies and the stateful session do not exist on this instance:
+    "! get_response_cookie answers empty, delete_response_cookie and
+    "! set_session_stateful do nothing.
+    "! @parameter req    | the request object of the service, read through if_web_http_request
+    "! @parameter res    | the response object of the service, written through if_web_http_response
+    "! @parameter result | a new instance for this request; the two objects are not checked here
     CLASS-METHODS factory_cloud
       IMPORTING
         req           TYPE REF TO object
@@ -82,57 +114,90 @@ CLASS /z2ui5/cl_utk_util_http DEFINITION PUBLIC.
       RETURNING
         VALUE(result) TYPE REF TO /z2ui5/cl_utk_util_http.
 
-    "! Body, method, path and query of the request in one structure
+    "! Body, method, path and query of the request in one structure.
+    "! Raises when the server object given to factory has no REQUEST
+    "! attribute.
+    "! @parameter result | method, body, path (the header ~path), query (raw, after the first ?) and t_params parsed from it - both empty without a query
     METHODS get_req_info
       RETURNING
         VALUE(result) TYPE ty_s_http_req.
 
-    "! Reads a header field of the request
+    "! Reads a header field of the request.
+    "! Raises when the server object given to factory has no REQUEST
+    "! attribute.
+    "! @parameter val    | the name of the header field, for example content-type; the pseudo fields ~request_uri and ~path are read the same way
+    "! @parameter result | the value as the request object answers it, not changed here
     METHODS get_header_field
       IMPORTING
         val           TYPE clike
       RETURNING
         VALUE(result) TYPE string.
 
-    "! Reads the body of the request as text
+    "! Reads the body of the request as text.
+    "! Raises when the server object given to factory has no REQUEST
+    "! attribute.
+    "! @parameter result | the body as the request object decodes it, not changed here
     METHODS get_cdata
       RETURNING
         VALUE(result) TYPE string.
 
-    "! Reads the HTTP method of the request
+    "! Reads the HTTP method of the request.
+    "! Raises when the server object given to factory has no REQUEST
+    "! attribute.
+    "! @parameter result | the method as the request object names it; no case conversion here
     METHODS get_method
       RETURNING
         VALUE(result) TYPE string.
 
-    "! Sets the body of the response
+    "! Sets the body of the response.
+    "! Raises when the server object given to factory has no RESPONSE
+    "! attribute.
+    "! @parameter val | the body as text; any character-like value, converted to a string
     METHODS set_cdata
       IMPORTING
         val TYPE clike.
 
-    "! Sets status code and reason of the response
+    "! Sets status code and reason of the response.
+    "! Raises when the server object given to factory has no RESPONSE
+    "! attribute.
+    "! @parameter code   | the HTTP status code, for example 200 or 404
+    "! @parameter reason | the reason text that goes with the code; any character-like value, converted to a string
     METHODS set_status
       IMPORTING
         !code  TYPE i
         reason TYPE clike.
 
-    "! Switches the session between stateful and stateless
+    "! Switches the session between stateful and stateless.
+    "! Does nothing on an instance of factory_cloud.
+    "! @parameter val | 1 makes the session stateful, 0 stateless again (IF_HTTP_SERVER CO_ENABLED, CO_DISABLED); passed unchanged as STATEFUL to SET_SESSION_STATEFUL of the server object
     METHODS set_session_stateful
       IMPORTING
         val TYPE i.
 
-    "! Reads a cookie of the response
+    "! Reads a cookie of the response.
+    "! Raises when the server object given to factory has no RESPONSE
+    "! attribute.
+    "! @parameter val    | the name of the cookie
+    "! @parameter result | the value of the cookie; always empty on an instance of factory_cloud
     METHODS get_response_cookie
       IMPORTING
         val           TYPE clike
       RETURNING
         VALUE(result) TYPE string.
 
-    "! Deletes a cookie of the response
+    "! Deletes a cookie of the response.
+    "! Does nothing on an instance of factory_cloud. Raises when the
+    "! server object given to factory has no RESPONSE attribute.
+    "! @parameter val | the name of the cookie
     METHODS delete_response_cookie
       IMPORTING
         val TYPE clike.
 
-    "! Sets a header field of the response
+    "! Sets a header field of the response.
+    "! Raises when the server object given to factory has no RESPONSE
+    "! attribute.
+    "! @parameter n | the name of the header field; CR and LF are removed
+    "! @parameter v | the value; CR and LF are removed, so it cannot start a second header line
     METHODS set_header_field
       IMPORTING
         !n TYPE clike
@@ -146,7 +211,10 @@ CLASS /z2ui5/cl_utk_util_http DEFINITION PUBLIC.
     " of its URI, not decoded. What a proxy forwards: parsing it into
     " t_params and encoding it again is not guaranteed to give the same
     " string back (sap-startup-params, see url_param_get_tab)
-    "! Reads the query string of the request
+    "! Reads the query string of the request.
+    "! Raises when the server object given to factory has no REQUEST
+    "! attribute.
+    "! @parameter result | everything after the first ? of the request URI, not decoded; empty when the URI has no ?
     METHODS get_query
       RETURNING
         VALUE(result) TYPE string.
@@ -1079,7 +1147,13 @@ CLASS /z2ui5/cl_utk_util_http IMPLEMENTATION.
     " passes none), and the query follows that path
     IF lv_destination IS NOT INITIAL AND lv_destination <> `NONE`.
       result-request_uri = url.
-      IF lv_query IS NOT INITIAL.
+      IF lv_query IS INITIAL.
+        RETURN.
+      ELSEIF result-request_uri CS `?`.
+        " a path that holds a query already takes the next one with an
+        " ampersand, as a URL does below
+        result-request_uri = |{ result-request_uri }&{ lv_query }|.
+      ELSE.
         result-request_uri = |{ result-request_uri }?{ lv_query }|.
       ENDIF.
       RETURN.

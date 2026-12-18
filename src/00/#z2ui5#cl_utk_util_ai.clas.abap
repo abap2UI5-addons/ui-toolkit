@@ -94,9 +94,13 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
         raw           TYPE string,
       END OF ty_s_answer.
 
-    "! The defaults of a provider: endpoint, model, max_tokens, timeout and
-    "! the version header. ANTHROPIC: claude-opus-5-5, api.anthropic.com,
+    "! The defaults of a provider: endpoint, model, max_tokens and timeout -
+    "! no header. ANTHROPIC: claude-opus-5-5, api.anthropic.com,
     "! fallback on. OPENAI: no URL and no model - they are the caller's.
+    "! Never raises: an unknown provider gives a config with the provider
+    "! name and the timeout only.
+    "! @parameter provider | one of ANTHROPIC, OPENAI or ISLM (cs_provider), upper or lower case; any other name gets only the timeout
+    "! @parameter result   | timeout 300 seconds; max_tokens 16000 (ANTHROPIC) or 4096 (OPENAI, ISLM); destination, api_key and t_header stay empty
     CLASS-METHODS config_default
       IMPORTING
         provider      TYPE clike
@@ -107,6 +111,13 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! z2ui5_cx_utk_util_error when the call fails or the endpoint answers
     "! with an error (status and message of the provider in the text). A
     "! model that declines is no error: answer-refused.
+    "! Raises as well for an unknown provider, for ANTHROPIC or OPENAI
+    "! without url and destination and for ISLM without islm_scenario.
+    "! Every HTTP status outside 200 to 299 counts as an error of the
+    "! endpoint.
+    "! @parameter messages | the turns in their order, role system, user or assistant (cs_role); system messages are moved into the system text
+    "! @parameter config   | the provider with url or destination (ANTHROPIC, OPENAI) or with islm_scenario (ISLM) - best started from config_default
+    "! @parameter result   | text, stop_reason, refused, model, token counts, status_code and raw; ISLM fills only text and model (the scenario name)
     CLASS-METHODS chat
       IMPORTING
         messages      TYPE ty_t_message
@@ -114,7 +125,11 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE ty_s_answer.
 
-    "! chat( ) with one user message
+    "! chat( ) with one user message.
+    "! Raises as chat does.
+    "! @parameter prompt | the text of the one user message
+    "! @parameter config | as in chat; a system text goes into config-system
+    "! @parameter result | as in chat
     CLASS-METHODS complete
       IMPORTING
         prompt        TYPE clike
@@ -122,7 +137,13 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE ty_s_answer.
 
-    "! The JSON body chat( ) sends to an HTTP provider
+    "! The JSON body chat( ) sends to an HTTP provider.
+    "! Any provider other than ANTHROPIC gives the OPENAI format. Raises
+    "! when the body cannot be built, for example for a temperature that
+    "! is no number.
+    "! @parameter messages | as in chat; system messages become the system text - a field of its own (ANTHROPIC) or the first message (OPENAI)
+    "! @parameter config   | read: provider, model, max_tokens, system and json, plus effort and fallback (ANTHROPIC) or temperature (OPENAI)
+    "! @parameter result   | the JSON text; model and max_tokens are left out when initial
     CLASS-METHODS request_body
       IMPORTING
         messages      TYPE ty_t_message
@@ -130,7 +151,13 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE string.
 
-    "! The header fields chat( ) sends to an HTTP provider
+    "! The header fields chat( ) sends to an HTTP provider.
+    "! Never raises. ANTHROPIC adds anthropic-version, anthropic-beta
+    "! with fallback and x-api-key with an api_key; OPENAI adds
+    "! authorization as a bearer token with an api_key. Any other
+    "! provider gets content-type and the fields of t_header only.
+    "! @parameter config | read: provider, fallback, api_key and t_header; a field of t_header replaces the default of the same name
+    "! @parameter result | n the field name, v its value; content-type is application/json unless t_header sets it; the names from t_header in lower case
     CLASS-METHODS request_header
       IMPORTING
         config        TYPE ty_s_config
@@ -139,6 +166,10 @@ CLASS /z2ui5/cl_utk_util_ai DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! The answer in the body of a response of an HTTP provider. The text is
     "! the text blocks joined - thinking and other blocks are left out.
+    "! Raises when the body is no JSON.
+    "! @parameter provider | the format of the body: ANTHROPIC reads the Messages format, any other value the OPENAI chat completions format; upper or lower case
+    "! @parameter body     | the JSON body of the response, as it came
+    "! @parameter result   | raw is the body; refused for stop_reason refusal (ANTHROPIC) or content_filter (OPENAI); status_code stays 0
     CLASS-METHODS answer_parse
       IMPORTING
         provider      TYPE clike
@@ -432,13 +463,17 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
         IF to_upper( provider ) = cs_provider-anthropic.
           " content is a list of blocks: text, thinking, fallback, ... -
           " the answer is the text blocks, in their order
-          LOOP AT li_json->members( `/content` ) INTO DATA(lv_member).
+          " by their number: the members of an array come sorted as text
+          " (1, 10, 11, 2), which mixed the blocks of a longer answer
+          DATA(lt_member) = li_json->members( `/content` ).
+          DO lines( lt_member ) TIMES.
+            DATA(lv_member) = sy-index.
             IF li_json->get_string( |/content/{ lv_member }/type| ) = `text`.
               DATA(lv_text) = li_json->get_string( |/content/{ lv_member }/text| ).
               result-text = COND #( WHEN result-text IS INITIAL THEN lv_text
                                     ELSE |{ result-text }{ lv_text }| ).
             ENDIF.
-          ENDLOOP.
+          ENDDO.
           result-stop_reason   = li_json->get_string( `/stop_reason` ).
           result-refused       = xsdbool( result-stop_reason = `refusal` ).
           result-input_tokens  = li_json->get_integer( `/usage/input_tokens` ).
@@ -598,14 +633,27 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
 
   METHOD dyn.
 
+    DATA lo_any    TYPE REF TO cl_abap_typedescr.
     DATA lo_descr  TYPE REF TO cl_abap_objectdescr.
+    DATA lo_type   TYPE REF TO cl_abap_datadescr.
     DATA lt_param  TYPE abap_parmbind_tab.
     DATA lr_arg    TYPE REF TO data.
     FIELD-SYMBOLS <arg> TYPE any.
 
     DATA(lv_name) = to_upper( name ).
     IF obj IS BOUND.
-      lo_descr ?= cl_abap_typedescr=>describe_by_object_ref( obj ).
+      " REFERENCE_IS_INITIAL is a classic exception: called functionally,
+      " it ends the program where no CATCH sees it
+      cl_abap_typedescr=>describe_by_object_ref( EXPORTING  p_object_ref         = obj
+                                                 RECEIVING  p_descr_ref          = lo_any
+                                                 EXCEPTIONS reference_is_initial = 1
+                                                            OTHERS               = 2 ).
+      IF sy-subrc <> 0.
+        RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
+          EXPORTING
+            val = `RTTI_REFERENCE_IS_INITIAL`.
+      ENDIF.
+      lo_descr ?= lo_any.
     ELSE.
       " a class that is not there raises here - describe_by_name would end
       " the program with TYPE_NOT_FOUND, which no CATCH sees
@@ -634,11 +682,22 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
 
     LOOP AT lo_descr->methods INTO ls_method WHERE name = lv_method.
       LOOP AT ls_method-parameters INTO DATA(ls_parameter).
+        " PARAMETER_NOT_FOUND and METHOD_NOT_FOUND are classic exceptions,
+        " as REFERENCE_IS_INITIAL above
+        lo_descr->get_method_parameter_type( EXPORTING  p_method_name       = lv_method
+                                                        p_parameter_name    = ls_parameter-name
+                                             RECEIVING  p_descr_ref         = lo_type
+                                             EXCEPTIONS parameter_not_found = 1
+                                                        method_not_found    = 2
+                                                        OTHERS              = 3 ).
+        IF sy-subrc <> 0.
+          RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
+            EXPORTING
+              val = |{ lv_name }: no type for parameter { ls_parameter-name }|.
+        ENDIF.
         CASE ls_parameter-parm_kind.
           WHEN cl_abap_objectdescr=>returning.
             " the returning value in a field of its own type
-            DATA(lo_type) = lo_descr->get_method_parameter_type( p_method_name    = lv_method
-                                                                 p_parameter_name = ls_parameter-name ).
             CREATE DATA result TYPE HANDLE lo_type.
             INSERT VALUE #( name  = ls_parameter-name
                             kind  = cl_abap_objectdescr=>receiving
@@ -646,8 +705,6 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
           WHEN cl_abap_objectdescr=>importing.
             " the one argument goes to the first importing parameter, in its type
             IF arg IS SUPPLIED AND lr_arg IS NOT BOUND.
-              lo_type = lo_descr->get_method_parameter_type( p_method_name    = lv_method
-                                                             p_parameter_name = ls_parameter-name ).
               CREATE DATA lr_arg TYPE HANDLE lo_type.
               ASSIGN lr_arg->* TO <arg>.
               <arg> = arg.
