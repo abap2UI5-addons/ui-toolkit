@@ -132,7 +132,8 @@ CLASS z2ui5_cl_utk_util_db IMPLEMENTATION.
       WHERE uname   IN @lr_uname
         AND handle  IN @lr_handle
         AND handle2 IN @lr_handle2
-        AND handle3 IN @lr_handle3 "#EC WARNOK
+        AND handle3 IN @lr_handle3                          "#EC WARNOK
+      ORDER BY PRIMARY KEY
       INTO CORRESPONDING FIELDS OF TABLE @result.
 
   ENDMETHOD.

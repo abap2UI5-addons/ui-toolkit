@@ -280,9 +280,7 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         "! a timestamp is written in this time zone (an SAP key: `CET`,
         "! `EST`) - empty: as it is stored, in UTC
         time_zone      TYPE string,
-
         " -- the sheet: of the layout add_sheet( ) gets, not add_table( )
-
         "! the rows above and the columns left of this cell (`B2`) stay in
         "! place while the sheet scrolls - instead of freeze_header
         freeze_cell    TYPE string,
@@ -423,11 +421,12 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
 
     "! the MIME type of an .xlsx file - for a download or a mail attachment
     CONSTANTS mime_type TYPE string
-      VALUE `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` ##NO_TEXT.
+      VALUE `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` ##NO_TEXT ##NEEDED.
 
     "! a new workbook, to be filled with add_sheet( )
     "! @parameter shared_strings | every text once in a table of the workbook, not in its cell:
-    "!                             a smaller file where texts repeat, what some readers expect
+    "! a smaller file where texts repeat, what some readers expect
+    "! @parameter result         | an empty workbook to write; the reading methods (get_cells( ), get_table( ), ...) raise on it
     CLASS-METHODS factory
       IMPORTING
         shared_strings TYPE abap_bool OPTIONAL
@@ -435,14 +434,25 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result)  TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! the workbook of a file, to be read - z2ui5_cx_utk_util_error when the
-    "! file is no .xlsx workbook
+    "! file is no .xlsx workbook.
+    "! Raises also for an .xls file of Excel 97-2003 and for a workbook
+    "! encrypted with a password.
+    "! @parameter val    | the bytes of the .xlsx file
+    "! @parameter result | the workbook, for reading only: add_sheet( ) and get_xlsx( ) raise on it
     CLASS-METHODS factory_by_xlsx
       IMPORTING
         val           TYPE xstring
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
-    "! a workbook of one sheet, in one call
+    "! a workbook of one sheet, in one call.
+    "! Raises for a column of the layout that names no component of the
+    "! rows, a value of the layout Excel does not take (zoom, colour,
+    "! start_cell) and more rows than a sheet holds. A layout with hidden
+    "! set raises too: a workbook shows one sheet at least.
+    "! @parameter val    | the rows: a table of structures or of an elementary line type; an empty table gives the header row only
+    "! @parameter layout | how the sheet is written; initial: every elementary component under a bold header row of the component names
+    "! @parameter result | the bytes of the .xlsx file, with one sheet named Sheet1
     CLASS-METHODS xlsx_by_itab
       IMPORTING
         val           TYPE ANY TABLE
@@ -451,7 +461,12 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE xstring.
 
     "! the first sheet of a file into a table, by its header row - see
-    "! get_table( )
+    "! get_table( ).
+    "! Raises when the file is no .xlsx workbook and at the first cell
+    "! that does not fit the type of its component. A sheet without rows,
+    "! or without a header that names a component, gives an empty result.
+    "! @parameter val    | the bytes of the .xlsx file
+    "! @parameter result | the table to fill, cleared first; its components are matched with the header in row 1 of the first sheet
     CLASS-METHODS itab_by_xlsx
       IMPORTING
         val    TYPE xstring
@@ -462,10 +477,19 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! at once, so val is not kept. The methods below (add_table( ),
     "! set_cell( ), merge( ), ...) write to the sheet added last. A name
     "! Excel does not take (longer than 31 characters, one of \ / ? * [ ] :,
-    "! a name the workbook has) is made valid.
-    "! @parameter val | the rows - not given: a sheet without a table
-    "! @parameter name | empty: Sheet1, Sheet2, ...
+    "! an apostrophe in front or at the end, a name the workbook has) is
+    "! made valid.
+    "! Raises on a workbook that was read (factory_by_xlsx( )), for a
+    "! column of the layout that names no component of the rows and for a
+    "! value of the layout Excel does not take (a zoom outside 10 to 400,
+    "! a colour, a start_cell, a print_area that is no range, a password
+    "! of a protected sheet longer than 15 characters). A sheet whose
+    "! sheet layout raises is not added: the next call needs an
+    "! add_sheet( ) again.
+    "! @parameter val    | the rows - not given: a sheet without a table
+    "! @parameter name   | empty: Sheet1, Sheet2, ...
     "! @parameter layout | the table and the sheet (the fields below "the sheet")
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_sheet
       IMPORTING
         val           TYPE ANY TABLE   OPTIONAL
@@ -481,6 +505,13 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! first table with a header is the one freeze_header and repeat_header
     "! go by, and a sheet has one filter - an auto_filter on a second table
     "! raises, as does a cell of the table that is taken already.
+    "! Raises also without a sheet (add_sheet( ) first), for a start_cell
+    "! that is no cell, a column of the layout that names no component of
+    "! the rows and more rows than a sheet holds. Rows without an
+    "! elementary component write nothing.
+    "! @parameter val    | the rows: a table of structures or of an elementary line type; an empty table gives the header row only
+    "! @parameter layout | how the table is written; initial: every elementary component at A1 under a bold header row of the component names
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_table
       IMPORTING
         val           TYPE ANY TABLE
@@ -491,12 +522,18 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! One cell of the sheet added last - a title, a label, a note under a
     "! table. The value is written by its type like a cell of a table (a
     "! number, a date, a flag); raises when the cell is taken already.
-    "! @parameter row | 1 to 1048576
-    "! @parameter col | 1 (A) to 16384 (XFD) - column_to_number( `C` ) gives it
-    "! @parameter val | the value - not given: an empty cell with a style or a formula
+    "! Raises also without a sheet (add_sheet( ) first), for a row or
+    "! column outside of a sheet, a val that is a structure, a table or a
+    "! reference and a style value that is none. With a formula val is
+    "! not written; format holds for a number, a date and a time only.
+    "! @parameter row     | 1 to 1048576
+    "! @parameter col     | 1 (A) to 16384 (XFD) - column_to_number( `C` ) gives it
+    "! @parameter val     | the value - not given: an empty cell with a style or a formula
     "! @parameter formula | a formula instead of a value (`SUM(B2:B9)`), without =
-    "! @parameter format | a number format (`#,##0.00`)
-    "! @parameter link | a URL or a place in the workbook (`#Sheet2!A1`)
+    "! @parameter format  | a number format (`#,##0.00`)
+    "! @parameter style   | how the cell looks; initial: as Excel shows a cell - a cell with a link in blue and underlined
+    "! @parameter link    | a URL or a place in the workbook (`#Sheet2!A1`)
+    "! @parameter result  | the workbook itself, to chain the next call
     METHODS set_cell
       IMPORTING
         row           TYPE i
@@ -510,8 +547,17 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! The height, visibility or outline level of a row of the sheet added
-    "! last - instead of what its table set
-    "! @parameter height | in points - 0: as Excel sets it
+    "! last - instead of what its table set.
+    "! Every call sets height, hidden and outline level of the row
+    "! together - what is not given goes back to its default. Raises
+    "! without a sheet (add_sheet( ) first), for a row outside of a
+    "! sheet, a height outside 0 to 409 and an outline level outside 0 to
+    "! 7.
+    "! @parameter row           | 1 to 1048576
+    "! @parameter height        | in points - 0: as Excel sets it
+    "! @parameter hidden        | abap_true hides the row; not given: the row is shown, also one that a call before hid
+    "! @parameter outline_level | 0 to 7 - the level the row is folded at; not given: 0, no outline
+    "! @parameter result        | the workbook itself, to chain the next call
     METHODS set_row
       IMPORTING
         row           TYPE i
@@ -522,8 +568,17 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! The width, visibility or outline level of a column of the sheet
-    "! added last - instead of what its table set
-    "! @parameter width | in characters - 0: as the table set it, or Excel's
+    "! added last - instead of what its table set.
+    "! Every call sets hidden and outline level together - not given,
+    "! they go back to shown and 0; a width of 0 keeps the width set
+    "! before. Raises without a sheet (add_sheet( ) first), for a column
+    "! outside of a sheet, a width outside 0 to 255 and an outline level
+    "! outside 0 to 7.
+    "! @parameter col           | 1 (A) to 16384 (XFD) - column_to_number( `C` ) gives it
+    "! @parameter width         | in characters - 0: as the table set it; 9 for a column no table wrote
+    "! @parameter hidden        | abap_true hides the column; not given: the column is shown, also one that a call before hid
+    "! @parameter outline_level | 0 to 7 - the level the column is folded at; not given: 0, no outline
+    "! @parameter result        | the workbook itself, to chain the next call
     METHODS set_column
       IMPORTING
         col           TYPE i
@@ -535,7 +590,12 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
 
     "! The cells of a range (`A1:D1`) as one cell of the sheet added last,
     "! which shows the value of the first. Raises for a range that overlaps
-    "! one merged already
+    "! one merged already.
+    "! Raises also without a sheet (add_sheet( ) first), for a range of
+    "! one cell and for a text that is no range or lies outside of a
+    "! sheet.
+    "! @parameter range  | two corner cells with a colon (`A1:D1`), upper or lower case, with or without $
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS merge
       IMPORTING
         range         TYPE clike
@@ -543,7 +603,14 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! What the cells of a range (`B2:B100`) of the sheet added last take
-    "! when they are typed in Excel
+    "! when they are typed in Excel.
+    "! Raises without a sheet (add_sheet( ) first), for a range that is
+    "! none, a type, operator or error style that is none, a list value
+    "! with a comma or a double quote and a list longer than 255
+    "! characters. A title is cut to 32 characters, a message to 255.
+    "! @parameter range      | one cell (`B2`) or two corner cells with a colon (`B2:B100`), upper or lower case, with or without $
+    "! @parameter validation | type is required: list, whole, decimal, date, time, textLength or custom; a list takes t_value or formula1
+    "! @parameter result     | the workbook itself, to chain the next call
     METHODS add_validation
       IMPORTING
         range         TYPE clike
@@ -552,10 +619,16 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! A name for a range, as a formula names it (`Rates` for
-    "! `'Rates'!$A$2:$B$20`). Raises for a name that is none, or one the
-    "! workbook has
-    "! @parameter ref | what the name stands for, as Excel writes it
-    "! @parameter local | the name holds on the sheet added last only
+    "! `'Rates'!$A$2:$B$20`). Raises for a name that is none, or one its
+    "! scope has already.
+    "! Raises also for an empty ref and, with local, without a sheet
+    "! (add_sheet( ) first). A name is taken once per scope, upper and
+    "! lower case alike: the same name can hold on the workbook and on a
+    "! sheet. A = in front of ref is cut.
+    "! @parameter name   | a letter or _ in front, no blanks or operator characters, at most 255 characters; no cell address (A1), not R or C
+    "! @parameter ref    | what the name stands for, as Excel writes it
+    "! @parameter local  | the name holds on the sheet added last only
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_name
       IMPORTING
         name          TYPE clike
@@ -565,7 +638,14 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! A rule of conditional formatting for the cells of a range
-    "! (`C2:C100`) of the sheet added last
+    "! (`C2:C100`) of the sheet added last.
+    "! Raises without a sheet (add_sheet( ) first), for a range that is
+    "! none, a type that is none, an operator of cellIs that is none, an
+    "! icon set whose name does not start with 3, 4 or 5 and a colour or
+    "! border of the style that is none.
+    "! @parameter range  | one cell (`C2`) or two corner cells with a colon (`C2:C100`), upper or lower case, with or without $
+    "! @parameter rule   | type is required; colorScale needs color_min and color_max; top10 without rank takes 10, iconSet without icon_set 3TrafficLights1
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_rule
       IMPORTING
         range         TYPE clike
@@ -574,7 +654,14 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! A note on a cell of the sheet added last, shown when the mouse is
-    "! on it
+    "! on it.
+    "! Raises without a sheet (add_sheet( ) first), for a row or column
+    "! outside of a sheet and for a cell that has a comment already.
+    "! @parameter row    | 1 to 1048576
+    "! @parameter col    | 1 (A) to 16384 (XFD) - column_to_number( `C` ) gives it
+    "! @parameter text   | the text of the note
+    "! @parameter author | the author the file names for the note; not given: an author without a name
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_comment
       IMPORTING
         row           TYPE i
@@ -584,10 +671,17 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
-    "! A picture on the sheet added last, its top left corner in a cell
-    "! @parameter image | the bytes of a PNG or JPEG file
-    "! @parameter width | in pixels - 0: as the picture is
+    "! A picture on the sheet added last, its top left corner in a cell.
+    "! Raises without a sheet (add_sheet( ) first), for a row or column
+    "! outside of a sheet, for bytes that are no PNG and no JPEG file and
+    "! for a picture whose size cannot be read while width and height are
+    "! not both given.
+    "! @parameter row    | the row of the cell the top left corner lies in, 1 to 1048576
+    "! @parameter col    | the column of that cell, 1 (A) to 16384 (XFD)
+    "! @parameter image  | the bytes of a PNG or JPEG file
+    "! @parameter width  | in pixels - 0: as the picture is
     "! @parameter height | in pixels - 0: as the picture is, or by the width
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS add_image
       IMPORTING
         row           TYPE i
@@ -599,27 +693,43 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
     "! The sheets of the workbook can be neither added, deleted, moved nor
-    "! renamed - with Excel's legacy hash of the password, no encryption
+    "! renamed - with Excel's legacy hash of the password, no encryption.
+    "! Raises for a password of more than 15 characters. It needs no
+    "! sheet and holds for the whole workbook.
+    "! @parameter password | the password that lifts the protection, at most 15 characters; empty: protected without a password
+    "! @parameter result   | the workbook itself, to chain the next call
     METHODS protect_workbook
       IMPORTING
         password      TYPE clike OPTIONAL
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
-    "! the title, the author and the other document properties
+    "! the title, the author and the other document properties.
+    "! Never raises: a created that is neither 0 nor a time stamp of 14
+    "! digits is written as 1900-01-01.
+    "! @parameter val    | all properties at once - a second call replaces the first; without a call the file has no document properties
+    "! @parameter result | the workbook itself, to chain the next call
     METHODS set_properties
       IMPORTING
         val           TYPE ty_s_properties
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
-    "! the file of the workbook built with add_sheet( )
+    "! the file of the workbook built with add_sheet( ).
+    "! Closes the sheet added last: add_table( ), set_cell( ) and the
+    "! like raise until the next add_sheet( ). A workbook without a sheet
+    "! gets an empty Sheet1. Raises for a workbook that was read and when
+    "! every sheet is hidden.
+    "! @parameter result | the bytes of the .xlsx file, a ZIP archive
     METHODS get_xlsx
       RETURNING
         VALUE(result) TYPE xstring.
 
-    "! the names of the sheets, in the order of the workbook
+    "! the names of the sheets, in the order of the workbook.
+    "! Never raises: it works on a workbook that was read and on one that
+    "! is built, where the sheet added last is among the names.
     "! @parameter no_hidden | without the sheets that are hidden
+    "! @parameter result    | the names, the hidden sheets among them unless no_hidden is set; empty for a workbook without a sheet
     METHODS get_sheet_names
       IMPORTING
         no_hidden     TYPE abap_bool OPTIONAL
@@ -627,11 +737,16 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE string_table.
 
     "! Every cell of a sheet that holds a value, row by row.
-    "! @parameter sheet | the name of the sheet - empty: the sheet at index
-    "! @parameter range | only the cells of this range (`B3:F200`)
-    "! @parameter max_rows | only the first rows that hold a value - 0: all
+    "! Raises for a sheet name the workbook does not have, an index
+    "! outside of its sheets, a range that is none and on a workbook
+    "! built with factory( ). The sheet name is found whatever its case.
+    "! @parameter sheet       | the name of the sheet - empty: the sheet at index
+    "! @parameter index       | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter range       | only the cells of this range (`B3:F200`)
+    "! @parameter max_rows    | only the first rows that hold a value - 0: all
     "! @parameter skip_hidden | without the hidden rows and columns
     "! @parameter fill_merged | every cell of a merged range with the value of its first
+    "! @parameter result      | one row per cell with row, col, kind (cs_kind), value and formula; empty for a sheet without a value
     METHODS get_cells
       IMPORTING
         sheet         TYPE clike     OPTIONAL
@@ -649,13 +764,22 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! column without a component is left out. Every value is converted to
     "! the type of its component; a cell that does not fit (a text in a
     "! number, a number in a date) raises with its address.
-    "! @parameter header_row | 0: no header, the n-th column goes to the n-th component
-    "! @parameter range | only the cells of this range (`B3:F200`) - the header in its first row
-    "! @parameter max_rows | only the first rows - 0: all
+    "! Raises also for a sheet, a table or a name the workbook does not
+    "! have, a range that is none and on a workbook built with factory(
+    "! ). A row without a value for any component is left out; with
+    "! t_error a row with a cell that does not fit is still added. An
+    "! empty header row gives an empty result.
+    "! @parameter sheet       | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index       | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter header_row  | 0: no header, the n-th column goes to the n-th component
+    "! @parameter t_column    | of a row only name, header and conv_exit are read: the header text of a component, its conversion exit for the internal form
+    "! @parameter range       | only the cells of this range (`B3:F200`) - the header in its first row
+    "! @parameter max_rows    | only the first rows - 0: all
     "! @parameter skip_hidden | without the hidden rows and columns
-    "! @parameter table_name | an Excel table or a defined name instead of sheet and range
-    "! @parameter date_order | of a date as text with day and month in front: DMY or MDY
-    "! @parameter t_error | given: the cells that do not fit are listed here, not raised
+    "! @parameter table_name  | an Excel table or a defined name instead of sheet and range
+    "! @parameter date_order  | of a date as text with day and month in front: DMY or MDY
+    "! @parameter result      | the table to fill, cleared first: rows of a structure - an elementary line type takes the first column with header_row 0
+    "! @parameter t_error     | given: the cells that do not fit are listed here, not raised
     METHODS get_table
       IMPORTING
         sheet       TYPE clike       OPTIONAL
@@ -674,7 +798,19 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! A sheet as a table of strings whose components are named after the
     "! header row (`Order Id` becomes ORDER_ID; a column without a header,
     "! or all of them with header_row 0, after its letters A, B, ...).
-    "! Values as get_cells( ) gives them. Unbound for a sheet without a cell
+    "! Values as get_cells( ) gives them. Unbound for a sheet without a cell.
+    "! Raises for a sheet, a table or a name the workbook does not have,
+    "! a range that is none and on a workbook built with factory( ). In a
+    "! component name every character but a letter, a digit and _ becomes
+    "! _, and a name that starts with a digit gets C_ in front.
+    "! @parameter sheet       | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index       | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter header_row  | the row of the header; 0: no header, components A, B, ...; with a range or table_name the header is its first row
+    "! @parameter range       | only the cells of this range (`B3:F200`) - its first column is the first component
+    "! @parameter max_rows    | only the first rows after the header - 0: all
+    "! @parameter skip_hidden | abap_true leaves out the hidden rows and columns
+    "! @parameter table_name  | an Excel table or a defined name instead of sheet and range, upper or lower case
+    "! @parameter result      | reference to a standard table with one string component per column; a name has at most 30 characters, a second one of a name gets _2
     METHODS get_table_ref
       IMPORTING
         sheet         TYPE clike     OPTIONAL
@@ -688,7 +824,16 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE REF TO data.
 
     "! The rows of a sheet one at a time, for a sheet that is too large
-    "! for a table: rows_open( ), then rows_next( ) until eof
+    "! for a table: rows_open( ), then rows_next( ) until eof.
+    "! Raises for a sheet the workbook does not have, an index outside of
+    "! its sheets, a range that is none and on a workbook built with
+    "! factory( ). A workbook reads one sheet at a time this way: a
+    "! second rows_open( ) starts anew.
+    "! @parameter sheet       | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index       | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter range       | only the cells of this range (`B3:F200`)
+    "! @parameter skip_hidden | abap_true leaves out the hidden rows and columns
+    "! @parameter result      | the workbook itself, to call rows_next( ) on
     METHODS rows_open
       IMPORTING
         sheet         TYPE clike     OPTIONAL
@@ -698,13 +843,23 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
       RETURNING
         VALUE(result) TYPE REF TO z2ui5_cl_utk_util_xlsx.
 
-    "! the cells of the next row that holds a value - eof when there is none
+    "! the cells of the next row that holds a value - eof when there is none.
+    "! Raises without a rows_open( ) before. Rows without a value, rows
+    "! outside of the range and, with skip_hidden, hidden rows are passed
+    "! over.
+    "! @parameter t_cell | the cells of the row, as get_cells( ) gives them; empty when eof is set
+    "! @parameter eof    | abap_true when there is no further row - it stays set for every later call
     METHODS rows_next
       EXPORTING
         t_cell TYPE ty_t_cell
         eof    TYPE abap_bool.
 
-    "! the merged ranges of a sheet (`A1:D1`)
+    "! the merged ranges of a sheet (`A1:D1`).
+    "! Raises for a sheet the workbook does not have, an index outside of
+    "! its sheets and on a workbook built with factory( ).
+    "! @parameter sheet  | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index  | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter result | one range per row, as the file holds it; empty for a sheet without merged cells
     METHODS get_merged
       IMPORTING
         sheet         TYPE clike OPTIONAL
@@ -712,7 +867,12 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
       RETURNING
         VALUE(result) TYPE string_table.
 
-    "! the links of the cells of a sheet
+    "! the links of the cells of a sheet.
+    "! Raises for a sheet the workbook does not have, an index outside of
+    "! its sheets and on a workbook built with factory( ).
+    "! @parameter sheet  | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index  | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter result | cell is the address, target the URL or `#Sheet2!A1` for a place in the workbook; empty for a sheet without links
     METHODS get_hyperlinks
       IMPORTING
         sheet         TYPE clike OPTIONAL
@@ -721,7 +881,12 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         VALUE(result) TYPE ty_t_hyperlink.
 
     "! The formats of the cells of a sheet that have one of their own - read
-    "! on their own, so that a read of the values does not pay for them
+    "! on their own, so that a read of the values does not pay for them.
+    "! Raises for a sheet the workbook does not have, an index outside of
+    "! its sheets and on a workbook built with factory( ).
+    "! @parameter sheet  | the name of the sheet, upper or lower case; empty: the sheet at index
+    "! @parameter index  | the position of the sheet in the workbook, from 1, hidden sheets counted; read only when sheet is empty
+    "! @parameter result | one row per cell that names another format than the first one of the workbook; empty when there is none
     METHODS get_cell_formats
       IMPORTING
         sheet         TYPE clike OPTIONAL
@@ -729,24 +894,39 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
       RETURNING
         VALUE(result) TYPE ty_t_cell_format.
 
-    "! the defined names of the workbook
+    "! the defined names of the workbook.
+    "! Raises on a workbook built with factory( ): the names are those of
+    "! a file that was read.
+    "! @parameter result | every name the file holds, with the sheet a local one holds on; empty for a workbook without names
     METHODS get_defined_names
       RETURNING
         VALUE(result) TYPE ty_t_defined_name.
 
-    "! the Excel tables of the workbook, sheet by sheet
+    "! the Excel tables of the workbook, sheet by sheet.
+    "! Raises on a workbook built with factory( ): the tables are those
+    "! of a file that was read.
+    "! @parameter result | one row per table with its name, sheet, range and the number of header and totals rows; empty when there is none
     METHODS get_excel_tables
       RETURNING
         VALUE(result) TYPE ty_t_excel_table.
 
-    "! 1 gives A, 27 gives AA, 16384 gives XFD
+    "! 1 gives A, 27 gives AA, 16384 gives XFD.
+    "! Never raises: a number above 16384, the last column of a sheet, is
+    "! not refused.
+    "! @parameter val    | the number of the column, from 1
+    "! @parameter result | the letters, upper case; empty for a number below 1
     CLASS-METHODS column_to_letters
       IMPORTING
         val           TYPE i
       RETURNING
         VALUE(result) TYPE string.
 
-    "! A gives 1, AA gives 27 - of a cell address (`$AB$12`) the column
+    "! A gives 1, AA gives 27 - of a cell address (`$AB$12`) the column.
+    "! Never raises: letters beyond XFD, the last column of a sheet, are
+    "! not refused, and of a word of more than six letters the number
+    "! stops growing far beyond that column.
+    "! @parameter val    | the letters of a column or a cell address, upper or lower case, with or without $
+    "! @parameter result | the number of the column, from 1; 0 when val holds no letter
     CLASS-METHODS column_to_number
       IMPORTING
         val           TYPE clike
@@ -1788,6 +1968,7 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
     DATA lt_field TYPE ty_t_field.
     DATA lv_xml   TYPE string.
     DATA lv_cat   TYPE string.
+    DATA lv_elementary TYPE abap_bool.
 
     sheet_check( ).
     cell_check( row = row
@@ -1816,9 +1997,12 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
       lv_xml = |<c r="{ lv_ref }"{ lv_style }><f>{ lv_formula }</f></c>|.
       mv_formulas = abap_true.
     ELSEIF val IS SUPPLIED.
-      fields_get( EXPORTING row    = val
-                  IMPORTING result = lt_field ).
-      IF lt_field IS INITIAL.
+      fields_get( EXPORTING row        = val
+                  IMPORTING elementary = lv_elementary
+                            result     = lt_field ).
+      " a structure has fields too - it went into the cell as a whole,
+      " under the type of its first component
+      IF lt_field IS INITIAL OR lv_elementary = abap_false.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = |XLSX_CELL_VALUE - the value for { lv_ref } is no elementary value|.
@@ -2494,7 +2678,6 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
     CLEAR ms_cur.
     ms_cur-name = sheet_name_get( name ).
     ms_cur-layout = layout.
-    mv_open = abap_true.
 
     bounds_check( val  = layout-zoom
                   low  = 0
@@ -2519,6 +2702,17 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
                   name = `margin` ).
     IF layout-tab_color IS NOT INITIAL.
       color_get( layout-tab_color ).
+    ENDIF.
+    " what the sheet is closed with is checked here as well: raised at the
+    " close, the next add_sheet( ) or get_xlsx( ) lost the whole sheet
+    IF layout-print_area IS NOT INITIAL.
+      area_parse( layout-print_area ).
+    ENDIF.
+    IF layout-protect = abap_true AND strlen( layout-password ) > 15.
+      " as protect_workbook( ): the hash of a longer password is none Excel takes
+      RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+        EXPORTING
+          val = `XLSX_PASSWORD - Excel's legacy protection takes a password of 15 characters at most`.
     ENDIF.
 
     " frozen rows and columns: what lies above and left of the cell
@@ -2545,6 +2739,10 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
         ms_cur-pane = |<pane{ lv_split } topLeftCell="{ lv_cell }" activePane="{ lv_pane }" state="frozen"/>|.
       ENDIF.
     ENDIF.
+
+    " open only now that the layout is checked: a sheet whose layout
+    " raised stayed open and went into the workbook with that layout
+    mv_open = abap_true.
 
   ENDMETHOD.
 
@@ -2578,7 +2776,14 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
     IF layout-start_cell IS NOT INITIAL.
       DATA(lv_start_row) = digits_only( layout-start_cell ).
       lv_col0 = column_to_number( layout-start_cell ) - 1.
-      IF lv_col0 < 0 OR lv_start_row IS INITIAL OR strlen( lv_start_row ) > 7.
+      " one cell, as freeze_cell takes it: of a range (`B3:C4`) the digits
+      " were read as one row, and the table stood in row 34
+      DATA(lv_start) = replace( val  = to_upper( z2ui5_cl_utk_util_context=>c_trim( layout-start_cell ) )
+                                sub  = `$`
+                                with = ``
+                                occ  = 0 ).
+      IF lv_col0 < 0 OR lv_start_row IS INITIAL OR strlen( lv_start_row ) > 7
+          OR lv_start <> |{ column_to_letters( lv_col0 + 1 ) }{ lv_start_row }|.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = |XLSX_START_CELL - { layout-start_cell } is no cell of a sheet|.
@@ -4460,6 +4665,24 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
       result = substring( val = result
                           len = 31 ).
     ENDIF.
+    " nor an apostrophe in front or at the end, where it reads as the
+    " quote of the name in a reference - looked at after the cut
+    IF substring( val = result
+                  len = 1 ) = `'`.
+      result = replace( val  = result
+                        off  = 0
+                        len  = 1
+                        with = `_` ).
+    ENDIF.
+    lv_len = strlen( result ).
+    IF substring( val = result
+                  off = lv_len - 1
+                  len = 1 ) = `'`.
+      result = replace( val  = result
+                        off  = lv_len - 1
+                        len  = 1
+                        with = `_` ).
+    ENDIF.
 
     " a name the workbook has, whatever its case
     DATA(lv_base) = result.
@@ -4967,6 +5190,11 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
         ENDIF.
         CONTINUE.
       ENDIF.
+      IF result > 80000000.
+        " a word of seven letters and more (a defined name, a sheet name in
+        " front of a range) is no column: one more letter overflows an integer
+        RETURN.
+      ENDIF.
       result = result * 26 + lv_found + 1.
     ENDWHILE.
 
@@ -5305,7 +5533,9 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
             EXIT.
           ENDIF.
           lv_pos = lv_end + 1.
-        WHEN `\\` OR `_` OR `*`.
+        WHEN `\` OR `_` OR `*`.
+          " one backslash: a literal in backticks has no escape, two of
+          " them were never equal to the one character compared
           lv_pos = lv_pos + 1.
         WHEN `[`.
           lv_end = find( val = lv_code
@@ -6054,6 +6284,7 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
     DATA lv_abs_row TYPE abap_bool.
     DATA lv_pos     TYPE i.
     DATA lv_quote   TYPE abap_bool.
+    DATA lv_open    TYPE string.
     DATA lv_bracket TYPE i.
 
     " the parts of a formula that are no reference: a text in quotes, a
@@ -6061,8 +6292,11 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
     DATA(lv_end) = strlen( val ).
     WHILE lv_pos < lv_end.
       DATA(lv_char) = val+lv_pos(1).
-      IF lv_char = `"` OR lv_char = `'`.
+      " only the character that opened it closes it: the apostrophe in a
+      " text ("it's") left every reference behind it unmoved
+      IF ( lv_char = `"` OR lv_char = `'` ) AND ( lv_quote = abap_false OR lv_char = lv_open ).
         lv_quote = xsdbool( lv_quote = abap_false ).
+        lv_open = lv_char.
       ELSEIF lv_quote = abap_false AND lv_char = `[`.
         lv_bracket = lv_bracket + 1.
       ELSEIF lv_quote = abap_false AND lv_char = `]`.
@@ -6924,14 +7158,11 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
                 ENDIF.
                 lv_number = lv_number && two_digits( CONV i( lv_time_part ) ).
               ENDLOOP.
-              IF strlen( lv_number ) = 4.
-                lv_number = lv_number && `00`.
-              ENDIF.
             ELSE.
               lv_number = digits_only( lv_value ).
-              IF strlen( lv_number ) = 4.
-                lv_number = lv_number && `00`.
-              ENDIF.
+            ENDIF.
+            IF strlen( lv_number ) = 4.
+              lv_number = lv_number && `00`.
             ENDIF.
         ENDCASE.
         IF strlen( lv_number ) <> 6 OR lv_number CN cv_digits.
