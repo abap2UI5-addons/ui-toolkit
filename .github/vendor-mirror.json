@@ -14,11 +14,11 @@
         "zabaputil_if_util_ajs_filter": "z2ui5_if_utk_ajs_filter",
         "zabaputil_if_util_ajs_map": "z2ui5_if_utk_ajs_map",
         "zabaputil_if_util_ajs_rinit": "z2ui5_if_utk_ajs_rinit",
-        "zabaputil_cx_util_ajs_error": "z2ui5_cx_utk_ajs_error"
+        "zabaputil_cx_util_ajs_error": "z2ui5_cx_utk_ajs_error",
+        "zabaputil_cl_util_ajs_map": "z2ui5_cl_utk_ajs_map"
       },
       "dropped": [
         "zabaputil_cl_util_ajs_rilib",
-        "zabaputil_cl_util_ajs_map",
         "zabaputil_cl_util_ajs_flib",
         "zabaputil_cl_util_ajs_utils",
         "zabaputil_if_util_ajs_iter"
