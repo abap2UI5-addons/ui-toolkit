@@ -70,8 +70,8 @@ CLASS z2ui5_cl_utk_msg_strip DEFINITION PUBLIC FINAL CREATE PUBLIC.
         val TYPE any.
 
     "! shows texts joined by a blank, all of one type of cs_type - with a
-    "! link to them one by one when there is more than one; no text hides
-    "! the strip
+    "! link to them one by one when there is more than one; empty rows are
+    "! left out, no text hides the strip
     "! @parameter val | a table of texts (string or character-like rows)
     METHODS set_texts
       IMPORTING
@@ -189,8 +189,13 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
     DATA ls_row  TYPE z2ui5_cl_utk_pop_messages=>ty_s_msg.
     FIELD-SYMBOLS <line> TYPE any.
 
+    " an empty row is no message - it would add a blank to the text, and
+    " rows that are all empty would show the strip without a text
     LOOP AT val ASSIGNING <line>.
       lv_line = <line>.
+      IF lv_line IS INITIAL.
+        CONTINUE.
+      ENDIF.
       INSERT lv_line INTO TABLE lt_text.
     ENDLOOP.
     lv_text = concat_lines_of( table = lt_text
@@ -199,9 +204,6 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
          type = type ).
 
     LOOP AT lt_text INTO lv_line.
-      IF lv_line IS INITIAL.
-        CONTINUE.
-      ENDIF.
       CLEAR ls_row.
       ls_row-type  = mv_type.
       ls_row-title = lv_line.
