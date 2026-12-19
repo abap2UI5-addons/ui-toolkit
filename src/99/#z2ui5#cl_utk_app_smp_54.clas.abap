@@ -96,7 +96,7 @@ CLASS /z2ui5/cl_utk_app_smp_54 IMPLEMENTATION.
 
     lt_arg = client->get( )-t_event_arg.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `RANGE`.
         client->nav_app_call( /z2ui5/cl_utk_pop_range=>factory( s_connid ) ).
       WHEN `SAVE`.

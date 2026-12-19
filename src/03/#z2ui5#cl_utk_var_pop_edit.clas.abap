@@ -215,7 +215,7 @@ CLASS /z2ui5/cl_utk_var_pop_edit IMPLEMENTATION.
     DATA ls_variant TYPE /z2ui5/cl_utk_var_store=>ty_s_variant.
     DATA lx         TYPE REF TO /z2ui5/cx_utk_util_error.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `ADD`.
         ls_line-sign   = `I`.

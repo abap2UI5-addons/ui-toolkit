@@ -41,7 +41,7 @@ CLASS /z2ui5/cl_utk_app_smp_37 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         client->nav_app_call( /z2ui5/cl_utk_pop_values=>factory(
                                   i_fields = VALUE #( ( name = `CARRID` text = `Airline` required = abap_true )
