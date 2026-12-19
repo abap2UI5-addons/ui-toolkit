@@ -356,7 +356,6 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     DATA dialog TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA content TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA tab TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA temp3 TYPE z2ui5_if_client=>ty_s_event_control.
     DATA list TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA cells TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
@@ -400,9 +399,9 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                     )->a( n = `items` v = client->_bind( mt_layout ) ).
 
 
-    CLEAR temp3.
-    temp3-check_queue_last = abap_true.
-    temp3-check_no_busy = abap_true.
+    " the search runs on every keystroke: the last firing is kept (a
+    " roundtrip in flight drops the events behind it), without the busy
+    " overlay
     tab->ele( `headerToolbar`
         )->ele( `OverflowToolbar`
         )->tag( `ToolbarSpacer`
@@ -413,7 +412,8 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                                          z2ui5_cl_utk_util_context=>rtti_get_data_element_texts( 'NAME_FELD' )-long }|
         )->a( n = `liveChange` v = client->_event( val    = 'BUTTON_SEARCH'
                                                       arg    = `${$source>/value}`
-                                                      s_ctrl = temp3 ) ).
+                                                      s_ctrl = VALUE #( check_queue_last = abap_true
+                                                                        check_no_busy    = abap_true ) ) ).
 
 
     " the rows dragged to their place - the drop names the dragged row and
