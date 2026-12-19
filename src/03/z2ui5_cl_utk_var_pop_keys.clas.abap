@@ -111,6 +111,7 @@ CLASS z2ui5_cl_utk_var_pop_keys IMPLEMENTATION.
   METHOD on_event.
 
     DATA ls_line TYPE ty_s_line.
+        DATA temp1 LIKE sy-subrc.
 
     CASE client->get( )-event.
 
@@ -136,7 +137,9 @@ CLASS z2ui5_cl_utk_var_pop_keys IMPLEMENTATION.
         on_variants( ).
 
       WHEN `TRANSPORT`.
-        IF NOT line_exists( mt_line[ selkz = abap_true ] ).
+        READ TABLE mt_line WITH KEY selkz = abap_true TRANSPORTING NO FIELDS.
+        temp1 = sy-subrc.
+        IF NOT temp1 = 0.
           client->message_toast_display( `Select the keys to transport` ).
           RETURN.
         ENDIF.
@@ -185,7 +188,10 @@ CLASS z2ui5_cl_utk_var_pop_keys IMPLEMENTATION.
     FIELD-SYMBOLS <line> TYPE ty_s_line.
     DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
 
-    IF NOT line_exists( mt_line[ selkz = abap_true ] ).
+    DATA temp2 LIKE sy-subrc.
+    READ TABLE mt_line WITH KEY selkz = abap_true TRANSPORTING NO FIELDS.
+    temp2 = sy-subrc.
+    IF NOT temp2 = 0.
       client->message_toast_display( `Select the keys to test` ).
       RETURN.
     ENDIF.
@@ -231,13 +237,21 @@ CLASS z2ui5_cl_utk_var_pop_keys IMPLEMENTATION.
 
     DATA lo_prev TYPE REF TO object.
     DATA lo_tr   TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+    DATA temp3 TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+    DATA temp4 TYPE abap_bool.
 
     TRY.
         lo_prev = client->get_app_prev( ).
       CATCH cx_root.
         RETURN.
     ENDTRY.
-    IF lo_prev IS INSTANCE OF z2ui5_cl_utk_pop_show_tr.
+    TRY.
+        temp3 ?= lo_prev.
+        temp4 = boolc( temp3 IS BOUND ).
+      CATCH cx_sy_move_cast_error.
+        temp4 = abap_false.
+    ENDTRY.
+    IF temp4 = abap_true.
       lo_tr ?= lo_prev.
       on_transport_back( lo_tr ).
     ENDIF.

@@ -22,7 +22,7 @@ CLASS z2ui5_cl_utk_app_smp_38 DEFINITION PUBLIC.
         delivery TYPE d,
         active   TYPE abap_bool,
       END OF ty_s_order.
-    TYPES ty_t_order TYPE STANDARD TABLE OF ty_s_order WITH EMPTY KEY.
+    TYPES ty_t_order TYPE STANDARD TABLE OF ty_s_order WITH DEFAULT KEY.
 
     DATA mt_order   TYPE ty_t_order.
     DATA mt_message TYPE z2ui5_if_utk_pop_import=>ty_t_message.
@@ -79,18 +79,44 @@ CLASS z2ui5_cl_utk_app_smp_38 IMPLEMENTATION.
   METHOD on_event.
 
     DATA lt_field TYPE z2ui5_cl_utk_pop_import=>ty_t_field.
+        DATA temp1 TYPE z2ui5_cl_utk_pop_import=>ty_t_field.
+        DATA temp2 LIKE LINE OF temp1.
+        DATA temp3 TYPE string_table.
+        DATA temp4 LIKE LINE OF temp3.
 
     CASE client->get( )-event.
 
       WHEN `IMPORT`.
         " the fields with the headers a file may have for them - without
         " i_fields every component is imported under its own name
-        lt_field = VALUE #( ( name = `ID`       label = `Id`            mandatory = abap_true )
-                            ( name = `PRODUCT`  label = `Product`       mandatory = abap_true )
-                            ( name = `QUANTITY` label = `Quantity` )
-                            ( name = `PRICE`    label = `Price` )
-                            ( name = `DELIVERY` label = `Delivery date` )
-                            ( name = `ACTIVE`   label = `Active` ) ).
+        CLEAR temp1.
+        CLEAR temp2.
+        temp2-name = `ID`.
+        temp2-label = `Id`.
+        temp2-mandatory = abap_true.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `PRODUCT`.
+        temp2-label = `Product`.
+        temp2-mandatory = abap_true.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `QUANTITY`.
+        temp2-label = `Quantity`.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `PRICE`.
+        temp2-label = `Price`.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `DELIVERY`.
+        temp2-label = `Delivery date`.
+        INSERT temp2 INTO TABLE temp1.
+        CLEAR temp2.
+        temp2-name = `ACTIVE`.
+        temp2-label = `Active`.
+        INSERT temp2 INTO TABLE temp1.
+        lt_field = temp1.
         " this class checks the rows: z2ui5_if_utk_pop_import~check_row
         client->nav_app_call( z2ui5_cl_utk_pop_import=>factory(
                                   i_tab            = mt_order
@@ -103,11 +129,14 @@ CLASS z2ui5_cl_utk_app_smp_38 IMPLEMENTATION.
                                   i_title          = `Import Orders` ) ).
 
       WHEN `SAMPLE`.
+        CLEAR temp3.
+        temp4 = `data:text/csv;base64,` && z2ui5_cl_utk_util_context=>conv_encode_x_base64(
+z2ui5_cl_utk_util_context=>conv_get_xstring_by_string( sample_file( ) ) ).
+        INSERT temp4 INTO TABLE temp3.
+        INSERT `orders.csv` INTO TABLE temp3.
         client->follow_up_action(
             val   = z2ui5_if_client=>cs_event-download_b64_file
-            t_arg = VALUE #( ( `data:text/csv;base64,` && z2ui5_cl_utk_util_context=>conv_encode_x_base64(
-                                   z2ui5_cl_utk_util_context=>conv_get_xstring_by_string( sample_file( ) ) ) )
-                             ( `orders.csv` ) ) ).
+            t_arg = temp3 ).
 
     ENDCASE.
 
@@ -140,17 +169,23 @@ CLASS z2ui5_cl_utk_app_smp_38 IMPLEMENTATION.
   METHOD z2ui5_if_utk_pop_import~check_row.
 
     DATA ls_order TYPE ty_s_order.
+      DATA temp5 TYPE z2ui5_if_utk_pop_import=>ty_s_message.
+      DATA temp6 TYPE z2ui5_if_utk_pop_import=>ty_s_message.
 
     ls_order = row.
     IF ls_order-quantity <= 0.
-      INSERT VALUE #( field = `QUANTITY`
-                      type  = `E`
-                      text  = |Order { ls_order-id }: the quantity has to be more than 0| ) INTO TABLE result.
+      CLEAR temp5.
+      temp5-field = `QUANTITY`.
+      temp5-type = `E`.
+      temp5-text = |Order { ls_order-id }: the quantity has to be more than 0|.
+      INSERT temp5 INTO TABLE result.
     ENDIF.
     IF ls_order-price = 0.
-      INSERT VALUE #( field = `PRICE`
-                      type  = `W`
-                      text  = |Order { ls_order-id } has no price| ) INTO TABLE result.
+      CLEAR temp6.
+      temp6-field = `PRICE`.
+      temp6-type = `W`.
+      temp6-text = |Order { ls_order-id } has no price|.
+      INSERT temp6 INTO TABLE result.
     ENDIF.
 
   ENDMETHOD.

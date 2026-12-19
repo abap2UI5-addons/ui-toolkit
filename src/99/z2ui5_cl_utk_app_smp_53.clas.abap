@@ -44,10 +44,26 @@ CLASS z2ui5_cl_utk_app_smp_53 IMPLEMENTATION.
 
   METHOD z2ui5_if_utk_var_source~fields.
 
-    result = VALUE #(
-      ( name = `CARRID` text = `Airline`     kind = z2ui5_cl_utk_var_store=>cs_kind-select_option )
-      ( name = `CONNID` text = `Connection`  kind = z2ui5_cl_utk_var_store=>cs_kind-select_option )
-      ( name = `FLDATE` text = `Flight date` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option is_date = abap_true ) ).
+    DATA temp1 TYPE z2ui5_if_utk_var_source=>ty_t_field.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    CLEAR temp2.
+    temp2-name = `CARRID`.
+    temp2-text = `Airline`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-name = `CONNID`.
+    temp2-text = `Connection`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-name = `FLDATE`.
+    temp2-text = `Flight date`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    temp2-is_date = abap_true.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
 
   ENDMETHOD.
 
@@ -76,14 +92,23 @@ CLASS z2ui5_cl_utk_app_smp_53 IMPLEMENTATION.
 
     DATA lv_day TYPE d.
     DATA lv_i   TYPE i.
+      DATA temp3 TYPE z2ui5_cl_utk_app_smp_53=>ty_s_flight.
+      DATA temp1 TYPE z2ui5_cl_utk_app_smp_53=>ty_s_flight-carrid.
 
     DO 10 TIMES.
       lv_i = sy-index.
       lv_day = sy-datum - 5 + lv_i.
-      INSERT VALUE #( carrid = COND #( WHEN lv_i MOD 2 = 0 THEN `LH` ELSE `AA` )
-                      connid = |{ 400 + lv_i }|
-                      fldate = |{ lv_day }|
-                      seats  = 100 + lv_i ) INTO TABLE result.
+      CLEAR temp3.
+      IF lv_i MOD 2 = 0.
+        temp1 = `LH`.
+      ELSE.
+        temp1 = `AA`.
+      ENDIF.
+      temp3-carrid = temp1.
+      temp3-connid = |{ 400 + lv_i }|.
+      temp3-fldate = |{ lv_day }|.
+      temp3-seats = 100 + lv_i.
+      INSERT temp3 INTO TABLE result.
     ENDDO.
 
   ENDMETHOD.
