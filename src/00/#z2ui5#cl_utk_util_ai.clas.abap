@@ -580,6 +580,7 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
     " ABAP Cloud) leaves the decision to the SDK
     DATA lv_class  TYPE c LENGTH 30.
     DATA lo_descr  TYPE REF TO cl_abap_objectdescr.
+    DATA lo_type   TYPE REF TO cl_abap_datadescr.
     DATA lr_arg    TYPE REF TO data.
     DATA lt_param  TYPE abap_parmbind_tab.
     DATA lo_api    TYPE REF TO object.
@@ -588,12 +589,22 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
     lv_class = `CL_ISLM_GENAI_INTEGRATION_API`.
     TRY.
         lo_descr ?= /z2ui5/cl_utk_util_context=>rtti_describe_by_name( lv_class ).
-        DATA(lo_type) = lo_descr->get_method_parameter_type( p_method_name    = `CONSTRUCTOR`
-                                                             p_parameter_name = `IV_SCENARIO_NAME` ).
-        CREATE DATA lr_arg TYPE HANDLE lo_type.
       CATCH cx_root.
         RETURN.
     ENDTRY.
+    " PARAMETER_NOT_FOUND and METHOD_NOT_FOUND are classic exceptions: called
+    " functionally, a constructor without the parameter ended the program -
+    " the CATCH above never saw it
+    lo_descr->get_method_parameter_type( EXPORTING  p_method_name       = `CONSTRUCTOR`
+                                                    p_parameter_name    = `IV_SCENARIO_NAME`
+                                         RECEIVING  p_descr_ref         = lo_type
+                                         EXCEPTIONS parameter_not_found = 1
+                                                    method_not_found    = 2
+                                                    OTHERS              = 3 ).
+    IF sy-subrc <> 0 OR lo_type IS NOT BOUND.
+      RETURN.
+    ENDIF.
+    CREATE DATA lr_arg TYPE HANDLE lo_type.
     ASSIGN lr_arg->* TO <arg>.
     <arg> = scenario.
     INSERT VALUE #( name  = `IV_SCENARIO_NAME`
@@ -615,12 +626,22 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
 
   METHOD dyn_obj.
 
+    DATA lr_value TYPE REF TO data.
     FIELD-SYMBOLS <obj> TYPE any.
 
-    DATA(lr_value) = dyn( obj        = obj
-                          class_name = class_name
-                          name       = name
-                          arg        = arg ).
+    " arg handed on only when it was given: passed on unconditionally it is
+    " always supplied in dyn( ), which then fills the first importing
+    " parameter of GET, GET_PARAMETER_SETTER, ... with an initial value
+    IF arg IS SUPPLIED.
+      lr_value = dyn( obj        = obj
+                      class_name = class_name
+                      name       = name
+                      arg        = arg ).
+    ELSE.
+      lr_value = dyn( obj        = obj
+                      class_name = class_name
+                      name       = name ).
+    ENDIF.
     IF lr_value IS NOT BOUND.
       RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
         EXPORTING
