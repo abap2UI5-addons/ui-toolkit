@@ -18,7 +18,7 @@ CLASS z2ui5_cl_utk_app_smp_56 DEFINITION PUBLIC.
         name  TYPE string,
         value TYPE string,
       END OF ty_s_dynamic.
-    TYPES ty_t_dynamic TYPE STANDARD TABLE OF ty_s_dynamic WITH EMPTY KEY.
+    TYPES ty_t_dynamic TYPE STANDARD TABLE OF ty_s_dynamic WITH DEFAULT KEY.
 
     TYPES:
       "! a value of the variant as it is kept, and resolved
@@ -31,7 +31,7 @@ CLASS z2ui5_cl_utk_app_smp_56 DEFINITION PUBLIC.
         low_now  TYPE string,
         high_now TYPE string,
       END OF ty_s_value.
-    TYPES ty_t_value TYPE STANDARD TABLE OF ty_s_value WITH EMPTY KEY.
+    TYPES ty_t_value TYPE STANDARD TABLE OF ty_s_value WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_key,
@@ -42,7 +42,7 @@ CLASS z2ui5_cl_utk_app_smp_56 DEFINITION PUBLIC.
         "! the key of this sample - the only one it deletes and transports
         own     TYPE abap_bool,
       END OF ty_s_key.
-    TYPES ty_t_key TYPE STANDARD TABLE OF ty_s_key WITH EMPTY KEY.
+    TYPES ty_t_key TYPE STANDARD TABLE OF ty_s_key WITH DEFAULT KEY.
 
     DATA mt_dynamic TYPE ty_t_dynamic.
     DATA mt_value   TYPE ty_t_value.
@@ -96,19 +96,19 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       dynamics_show( ).
       values_show( ).
       keys_read( ).
       view_display( ).
-    ELSEIF client->check_on_nav_back( ).
+    ELSEIF client->check_on_nav_back( ) IS NOT INITIAL.
       " the way back from a popup - before check_on_navigated( ), which is
       " true then too
       view_display( ).
       on_navigation( ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       view_display( ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 
@@ -119,15 +119,33 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
     " a line per range line. FLDATE has no dates but two dynamic ones - the
     " current month, whenever the variant is read; CONNID is in block 1, a
     " further filter next to the main one
-    result = VALUE #(
-        ( name = `CARRID` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option
-          sign = `I` option = `EQ` low = `LH` )
-        ( name = `FLDATE` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option
-          sign = `I` option = `BT`
-          dynamic      = z2ui5_cl_utk_var_store=>cs_dynamic-month_start
-          dynamic_high = z2ui5_cl_utk_var_store=>cs_dynamic-month_end )
-        ( name = `CONNID` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option
-          sign = `I` option = `GE` low = `0400` block = 1 ) ).
+    DATA temp1 TYPE z2ui5_cl_utk_var_store=>ty_t_value.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    CLEAR temp2.
+    temp2-name = `CARRID`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    temp2-sign = `I`.
+    temp2-option = `EQ`.
+    temp2-low = `LH`.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-name = `FLDATE`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    temp2-sign = `I`.
+    temp2-option = `BT`.
+    temp2-dynamic = z2ui5_cl_utk_var_store=>cs_dynamic-month_start.
+    temp2-dynamic_high = z2ui5_cl_utk_var_store=>cs_dynamic-month_end.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-name = `CONNID`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    temp2-sign = `I`.
+    temp2-option = `GE`.
+    temp2-low = `0400`.
+    temp2-block = 1.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
 
   ENDMETHOD.
 
@@ -135,42 +153,77 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
 
     " the names a value of a variant may carry in DYNAMIC / DYNAMIC_HIGH -
     " TODAY and YEAR also with an offset
-    DATA(lt_name) = VALUE string_table( ( z2ui5_cl_utk_var_store=>cs_dynamic-today )
-                                        ( `TODAY-7` )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-month_start )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-month_end )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-prev_month_start )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-prev_month_end )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-year_start )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-year_end )
-                                        ( z2ui5_cl_utk_var_store=>cs_dynamic-year )
-                                        ( `YEAR-1` ) ).
+    DATA temp3 TYPE string_table.
+    DATA lt_name LIKE temp3.
+    DATA lv_name LIKE LINE OF lt_name.
+      DATA temp5 TYPE z2ui5_cl_utk_app_smp_56=>ty_s_dynamic.
+    CLEAR temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-today INTO TABLE temp3.
+    INSERT `TODAY-7` INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-month_start INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-month_end INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-prev_month_start INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-prev_month_end INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-year_start INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-year_end INTO TABLE temp3.
+    INSERT z2ui5_cl_utk_var_store=>cs_dynamic-year INTO TABLE temp3.
+    INSERT `YEAR-1` INTO TABLE temp3.
+    lt_name = temp3.
 
     CLEAR mt_dynamic.
-    LOOP AT lt_name INTO DATA(lv_name).
+    LOOP AT lt_name INTO lv_name.
       " on today - a second parameter takes another day, for a test
-      INSERT VALUE #( name  = lv_name
-                      value = z2ui5_cl_utk_var_store=>dynamic_value( lv_name ) ) INTO TABLE mt_dynamic.
+      CLEAR temp5.
+      temp5-name = lv_name.
+      temp5-value = z2ui5_cl_utk_var_store=>dynamic_value( lv_name ).
+      INSERT temp5 INTO TABLE mt_dynamic.
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD values_show.
 
-    DATA(lt_kept) = variant_values( ).
+    DATA lt_kept TYPE z2ui5_cl_utk_var_store=>ty_t_value.
+    DATA lt_now TYPE z2ui5_cl_utk_var_store=>ty_t_value.
+    DATA ls_kept LIKE LINE OF lt_kept.
+      DATA ls_now LIKE LINE OF lt_now.
+      FIELD-SYMBOLS <temp1> LIKE LINE OF lt_now.
+      DATA temp2 LIKE sy-tabix.
+      DATA temp6 TYPE z2ui5_cl_utk_app_smp_56=>ty_s_value.
+      DATA temp3 TYPE z2ui5_cl_utk_app_smp_56=>ty_s_value-low.
+      DATA temp4 TYPE z2ui5_cl_utk_app_smp_56=>ty_s_value-high.
+    lt_kept = variant_values( ).
     " resolve( ): the same lines, the dynamic dates written into low and high
-    DATA(lt_now)  = z2ui5_cl_utk_var_store=>resolve( lt_kept ).
+    lt_now  = z2ui5_cl_utk_var_store=>resolve( lt_kept ).
 
     CLEAR mt_value.
-    LOOP AT lt_kept INTO DATA(ls_kept).
-      DATA(ls_now) = lt_now[ sy-tabix ].
-      INSERT VALUE #( name     = ls_kept-name
-                      block    = ls_kept-block
-                      option   = ls_kept-option
-                      low      = COND #( WHEN ls_kept-dynamic IS NOT INITIAL THEN ls_kept-dynamic ELSE ls_kept-low )
-                      high     = COND #( WHEN ls_kept-dynamic_high IS NOT INITIAL THEN ls_kept-dynamic_high ELSE ls_kept-high )
-                      low_now  = ls_now-low
-                      high_now = ls_now-high ) INTO TABLE mt_value.
+    LOOP AT lt_kept INTO ls_kept.
+      temp2 = sy-tabix.
+      READ TABLE lt_now INDEX sy-tabix ASSIGNING <temp1>.
+      sy-tabix = temp2.
+      IF sy-subrc <> 0.
+        ASSERT 1 = 0.
+      ENDIF.
+      ls_now = <temp1>.
+      CLEAR temp6.
+      temp6-name = ls_kept-name.
+      temp6-block = ls_kept-block.
+      temp6-option = ls_kept-option.
+      IF ls_kept-dynamic IS NOT INITIAL.
+        temp3 = ls_kept-dynamic.
+      ELSE.
+        temp3 = ls_kept-low.
+      ENDIF.
+      temp6-low = temp3.
+      IF ls_kept-dynamic_high IS NOT INITIAL.
+        temp4 = ls_kept-dynamic_high.
+      ELSE.
+        temp4 = ls_kept-high.
+      ENDIF.
+      temp6-high = temp4.
+      temp6-low_now = ls_now-low.
+      temp6-high_now = ls_now-high.
+      INSERT temp6 INTO TABLE mt_value.
     ENDLOOP.
 
     " filter_of_values( ): one block of the values as a filter - an entry per
@@ -185,18 +238,27 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD keys_read.
+        DATA temp7 TYPE z2ui5_cl_utk_var_sel=>ty_t_key.
+        DATA ls_key LIKE LINE OF temp7.
+          DATA temp8 TYPE z2ui5_cl_utk_app_smp_56=>ty_s_key.
+          DATA temp1 TYPE xsdboolean.
+        DATA lx_error TYPE REF TO cx_root.
 
     CLEAR mt_key.
     TRY.
         " keys( ): every selection key, by key
-        LOOP AT z2ui5_cl_utk_var_sel=>keys( ) INTO DATA(ls_key).
-          INSERT VALUE #( key     = ls_key-key
-                          source  = ls_key-source
-                          variant = ls_key-variant
-                          text    = ls_key-text
-                          own     = xsdbool( ls_key-key = cv_key ) ) INTO TABLE mt_key.
+        temp7 = z2ui5_cl_utk_var_sel=>keys( ).
+        LOOP AT temp7 INTO ls_key.
+          CLEAR temp8.
+          temp8-key = ls_key-key.
+          temp8-source = ls_key-source.
+          temp8-variant = ls_key-variant.
+          temp8-text = ls_key-text.
+          temp1 = boolc( ls_key-key = cv_key ).
+          temp8-own = temp1.
+          INSERT temp8 INTO TABLE mt_key.
         ENDLOOP.
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         " a system the keys cannot be read on: the text instead of a dump
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).
@@ -207,7 +269,9 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
   METHOD source_name.
 
     " sample 53 is a data source - its variants are kept under its class
-    result = z2ui5_cl_utk_var_sel=>app_of_source( NEW z2ui5_cl_utk_app_smp_53( ) ).
+    DATA temp9 TYPE REF TO z2ui5_cl_utk_app_smp_53.
+    CREATE OBJECT temp9 TYPE z2ui5_cl_utk_app_smp_53.
+    result = z2ui5_cl_utk_var_sel=>app_of_source( temp9 ).
 
   ENDMETHOD.
 
@@ -247,10 +311,15 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
 
   METHOD on_navigation.
 
-    DATA(lo_prev) = client->get_app_prev( ).
+    DATA lo_prev TYPE REF TO z2ui5_if_app.
+        DATA temp10 TYPE REF TO z2ui5_cl_utk_pop_confirm.
+        DATA temp11 TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+        DATA lo_transport LIKE temp11.
+    lo_prev = client->get_app_prev( ).
 
     TRY.
-        IF CAST z2ui5_cl_utk_pop_confirm( lo_prev )->check_confirmed( ) = abap_true.
+        temp10 ?= lo_prev.
+        IF temp10->check_confirmed( ) = abap_true.
           key_delete( ).
         ENDIF.
         RETURN.
@@ -258,7 +327,8 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
     ENDTRY.
 
     TRY.
-        DATA(lo_transport) = CAST z2ui5_cl_utk_pop_show_tr( lo_prev ).
+        temp11 ?= lo_prev.
+        lo_transport = temp11.
         IF lo_transport->check_confirmed( ) = abap_false OR lo_transport->value_string( ) IS INITIAL.
           client->message_toast_display( `No transport request - nothing recorded` ).
         ELSE.
@@ -270,20 +340,27 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD key_create.
+        DATA temp12 TYPE z2ui5_cl_utk_var_store=>ty_s_variant.
+        DATA temp13 TYPE z2ui5_cl_utk_var_sel=>ty_s_key.
+        DATA lx_error TYPE REF TO cx_root.
 
     TRY.
         " the variant - a shared one would be a central variant - and the
         " key that names the source and the variant
+        CLEAR temp12.
+        temp12-name = cv_key.
+        temp12-text = `Lufthansa, this month`.
+        temp12-values = variant_values( ).
         z2ui5_cl_utk_var_store=>factory( )->save( app     = source_name( )
-                                                  variant = VALUE #( name   = cv_key
-                                                                     text   = `Lufthansa, this month`
-                                                                     values = variant_values( ) ) ).
-        z2ui5_cl_utk_var_sel=>save( VALUE #( key     = cv_key
-                                             source  = source_name( )
-                                             variant = cv_key
-                                             text    = `Sample 56 - Lufthansa, this month` ) ).
+                                                  variant = temp12 ).
+        CLEAR temp13.
+        temp13-key = cv_key.
+        temp13-source = source_name( ).
+        temp13-variant = cv_key.
+        temp13-text = `Sample 56 - Lufthansa, this month`.
+        z2ui5_cl_utk_var_sel=>save( temp13 ).
         client->message_toast_display( |Key { cv_key } saved - sample 53 runs it| ).
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).
     ENDTRY.
@@ -292,6 +369,7 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD key_delete.
+        DATA lx_error TYPE REF TO cx_root.
 
     TRY.
         " delete( ) removes the key only - its variant is the store's
@@ -299,7 +377,7 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
         z2ui5_cl_utk_var_store=>factory( )->delete( app  = source_name( )
                                                     name = cv_key ).
         client->message_toast_display( |Key { cv_key } and its variant deleted| ).
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).
     ENDTRY.
@@ -308,6 +386,7 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD key_transport.
+        DATA lx_error TYPE REF TO cx_root.
 
     TRY.
         " the key and the variant are two rows: each goes with its own
@@ -322,7 +401,7 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
                                                        iv_commit = abap_false ).
         COMMIT WORK AND WAIT.
         client->message_toast_display( |Key { cv_key } and its variant recorded on { transport-transport }| ).
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         " no key yet, or the request refuses the entries
         ROLLBACK WORK.
         client->message_box_display( text = lx_error->get_text( )
@@ -333,14 +412,16 @@ CLASS z2ui5_cl_utk_app_smp_56 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Variants and Selection Keys by Code`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )

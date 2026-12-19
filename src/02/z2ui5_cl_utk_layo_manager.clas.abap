@@ -1040,20 +1040,62 @@ GET REFERENCE OF <temp88> INTO lr_slot.        "#EC CI_SORTSEQ
     DATA temp1 TYPE xsdboolean.
     DATA temp101 LIKE LINE OF result.
     DATA line LIKE REF TO temp101.
+      DATA temp2 TYPE z2ui5_cl_utk_layo_db=>ty_r_guid.
+      DATA temp3 LIKE LINE OF temp2.
+      DATA temp4 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+      DATA temp5 LIKE LINE OF temp4.
+      DATA temp6 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+      DATA temp7 LIKE LINE OF temp6.
+      DATA temp8 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+      DATA temp9 LIKE LINE OF temp8.
+      DATA temp10 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+      DATA temp11 LIKE LINE OF temp10.
+      DATA temp12 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+      DATA temp13 LIKE LINE OF temp12.
 
     IF layout_guid IS NOT INITIAL.
 
+      CLEAR temp2.
+      temp3-sign = `I`.
+      temp3-option = `EQ`.
+      temp3-low = layout_guid.
+      INSERT temp3 INTO TABLE temp2.
       result = z2ui5_cl_utk_layo_db=>select(
-                   guid = VALUE #( ( sign = `I` option = `EQ` low = layout_guid ) ) ).
+                   guid = temp2 ).
 
     ELSE.
 
+      CLEAR temp4.
+      temp5-sign = `I`.
+      temp5-option = `EQ`.
+      temp5-low = control.
+      INSERT temp5 INTO TABLE temp4.
+      CLEAR temp6.
+      temp7-sign = `I`.
+      temp7-option = `EQ`.
+      temp7-low = handle01.
+      INSERT temp7 INTO TABLE temp6.
+      CLEAR temp8.
+      temp9-sign = `I`.
+      temp9-option = `EQ`.
+      temp9-low = handle02.
+      INSERT temp9 INTO TABLE temp8.
+      CLEAR temp10.
+      temp11-sign = `I`.
+      temp11-option = `EQ`.
+      temp11-low = handle03.
+      INSERT temp11 INTO TABLE temp10.
+      CLEAR temp12.
+      temp13-sign = `I`.
+      temp13-option = `EQ`.
+      temp13-low = handle04.
+      INSERT temp13 INTO TABLE temp12.
       result = z2ui5_cl_utk_layo_db=>select(
-                   control  = VALUE #( ( sign = `I` option = `EQ` low = control ) )
-                   handle01 = VALUE #( ( sign = `I` option = `EQ` low = handle01 ) )
-                   handle02 = VALUE #( ( sign = `I` option = `EQ` low = handle02 ) )
-                   handle03 = VALUE #( ( sign = `I` option = `EQ` low = handle03 ) )
-                   handle04 = VALUE #( ( sign = `I` option = `EQ` low = handle04 ) ) ).
+                   control  = temp4
+                   handle01 = temp6
+                   handle02 = temp8
+                   handle03 = temp10
+                   handle04 = temp12 ).
       " the user's own layouts and the shared ones (no user) - never
       " another user's personal layout
       DELETE result WHERE uname IS NOT INITIAL AND uname <> sy-uname.
@@ -2210,13 +2252,19 @@ GET REFERENCE OF <temp134> INTO column.
     DATA x            TYPE REF TO z2ui5_cx_utk_util_error.
     DATA positions    TYPE z2ui5_cl_utk_layo_db=>ty_t_position.
     DATA position     TYPE REF TO z2ui5_cl_utk_layo_db=>ty_s_position.
+      DATA temp6 LIKE LINE OF source_guids.
+      DATA temp7 LIKE LINE OF new_guids.
 
     IF t_copy IS INITIAL.
       RETURN.
     ENDIF.
 
     LOOP AT t_copy INTO copy.
-      INSERT VALUE #( sign = `I` option = `EQ` low = copy-guid ) INTO TABLE source_guids.
+      CLEAR temp6.
+      temp6-sign = `I`.
+      temp6-option = `EQ`.
+      temp6-low = copy-guid.
+      INSERT temp6 INTO TABLE source_guids.
     ENDLOOP.
     sources = z2ui5_cl_utk_layo_db=>select( guid = source_guids ).
 
@@ -2258,7 +2306,11 @@ GET REFERENCE OF <temp134> INTO column.
       ENDIF.
 
       INSERT head INTO TABLE result.
-      INSERT VALUE #( sign = `I` option = `EQ` low = head-guid ) INTO TABLE new_guids.
+      CLEAR temp7.
+      temp7-sign = `I`.
+      temp7-option = `EQ`.
+      temp7-low = head-guid.
+      INSERT temp7 INTO TABLE new_guids.
 
     ENDLOOP.
 

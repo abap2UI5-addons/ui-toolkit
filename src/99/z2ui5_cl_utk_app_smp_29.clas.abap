@@ -40,12 +40,17 @@ CLASS z2ui5_cl_utk_app_smp_29 IMPLEMENTATION.
 
 
   METHOD on_event.
+        DATA temp1 TYPE string_table.
 
     CASE client->get( )-event.
       WHEN `POPUP`.
+        CLEAR temp1.
+        INSERT `Mail` INTO TABLE temp1.
+        INSERT `Print` INTO TABLE temp1.
+        INSERT `Archive only` INTO TABLE temp1.
         client->nav_app_call( z2ui5_cl_utk_pop_decide=>factory(
                                   i_question_text = `How should the document be sent?`
-                                  i_options       = VALUE #( ( `Mail` ) ( `Print` ) ( `Archive only` ) ) ) ).
+                                  i_options       = temp1 ) ).
     ENDCASE.
 
   ENDMETHOD.
