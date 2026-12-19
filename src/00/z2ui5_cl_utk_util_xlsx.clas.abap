@@ -235,7 +235,7 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
         "! and the amount is written as WRITE ... CURRENCY shows it
         currency TYPE string,
         "! the component that holds the unit of a quantity: the cell shows
-        "! the decimals of the unit
+        "! the decimals of the unit; not read when currency is set
         unit     TYPE string,
       END OF ty_s_column.
     TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH EMPTY KEY.
@@ -625,7 +625,7 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     "! (add_sheet( ) first). A name is taken once per scope, upper and
     "! lower case alike: the same name can hold on the workbook and on a
     "! sheet. A = in front of ref is cut.
-    "! @parameter name   | a letter or _ in front, no blanks or operator characters, at most 255 characters; no cell address (A1), not R or C
+    "! @parameter name   | a letter, _ or \ in front, no blanks or operator characters, at most 255 characters; no cell address (A1), not R or C
     "! @parameter ref    | what the name stands for, as Excel writes it
     "! @parameter local  | the name holds on the sheet added last only
     "! @parameter result | the workbook itself, to chain the next call
@@ -1236,7 +1236,6 @@ CLASS z2ui5_cl_utk_util_xlsx DEFINITION
     TYPES:
       BEGIN OF ty_s_read,
         reader    TYPE REF TO object,
-        sheet     TYPE string,
         row       TYPE i,
         area      TYPE ty_s_area,
         skip      TYPE abap_bool,
@@ -4091,8 +4090,8 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
         AND type_kind <> z2ui5_cl_utk_util_context=>cv_typedescr_typekind_oref
         AND type_kind <> z2ui5_cl_utk_util_context=>cv_typedescr_typekind_struct1
         AND type_kind <> z2ui5_cl_utk_util_context=>cv_typedescr_typekind_struct2.
-      " an elementary type a later release added (utclong) - written the
-      " way a string template shows it
+      " an elementary type a later release added (utclong is caught
+      " above) - written the way a string template shows it
       result = cs_cat-text.
     ENDIF.
 
@@ -4239,7 +4238,11 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
       IF ( lr_column->currency IS NOT INITIAL OR lr_column->unit IS NOT INITIAL ) AND ls_col-cat = cs_cat-number.
         ls_col-currency = z2ui5_cl_utk_util_context=>c_trim_upper( lr_column->currency ).
         ls_col-unit = z2ui5_cl_utk_util_context=>c_trim_upper( lr_column->unit ).
-        DATA(lv_key_field) = ls_col-currency && ls_col-unit.
+        " the currency wins over the unit, as table_write( ) reads them - both
+        " joined named a component no row has
+        DATA(lv_key_field) = COND string( WHEN ls_col-currency IS NOT INITIAL
+                                          THEN ls_col-currency
+                                          ELSE ls_col-unit ).
         IF field_find( t_field = t_field
                        name    = lv_key_field ) IS INITIAL.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -5645,7 +5648,6 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
   METHOD read_start.
 
     result-reader = z2ui5_cl_utk_util_context=>xml_reader_create( sheet_xml( sheet ) ).
-    result-sheet = sheet-name.
     result-skip = skip_hidden.
     IF range IS NOT INITIAL.
       result-area = area_parse( range ).
@@ -7066,13 +7068,16 @@ CLASS z2ui5_cl_utk_util_xlsx IMPLEMENTATION.
         field = digits_only( lv_value ).
 
       WHEN cs_cat-hex.
-        TRY.
-            field = lv_value.
-          CATCH cx_root.
-            RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
-              EXPORTING
-                val = |XLSX_CELL_TYPE - cell { lv_address }: { lv_value } is no hex value|.
-        ENDTRY.
+        " the move raises nothing for a character that is no hex digit - it
+        " stops there and leaves bytes of its own making - so it is checked
+        " in front
+        DATA(lv_hex) = to_upper( condense( lv_value ) ).
+        IF lv_hex CN cv_hex.
+          RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+            EXPORTING
+              val = |XLSX_CELL_TYPE - cell { lv_address }: { lv_value } is no hex value|.
+        ENDIF.
+        field = lv_hex.
 
       WHEN cs_cat-boolean.
         DATA(lv_flag) = to_upper( condense( lv_value ) ).

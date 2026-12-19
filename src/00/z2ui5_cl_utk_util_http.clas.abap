@@ -1099,8 +1099,9 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
     IF mo_response_onprem IS NOT BOUND.
       FIELD-SYMBOLS <any> TYPE any.
       " Both halves of this guard changed together, and both matter on the
-      " path every single request takes (get_cdata / get_method /
-      " get_header_field all come through here):
+      " path every single request takes (set_cdata / set_status /
+      " set_header_field come through here, get_cdata / get_method /
+      " get_header_field through get_request_onprem, which shares it):
       "
       " IS ASSIGNED, not sy-subrc - a successful dynamic ASSIGN does not
       " reset sy-subrc on every release (#1937,
@@ -1109,9 +1110,8 @@ CLASS z2ui5_cl_utk_util_http IMPLEMENTATION.
       " statement of the handler that cannot fail.
       "
       " ...and a RAISE rather than an ASSERT, because of what the failure
-      " then costs: ASSERTION_FAILED is a short dump no TRY can take (the
-      " reasoning is written out at z2ui5_cl_ui5_view_builder=>a), so it
-      " bypassed the outer TRY of z2ui5_cl_ui5_http_handler=>main and the
+      " then costs: ASSERTION_FAILED is a short dump no TRY can take, so it
+      " bypassed the outer TRY of the consumer's HTTP handler and the
       " request was answered with no body, no status code and none of the
       " security headers - the exact state that TRY was added to prevent.
       " The framework exception travels into it and comes back as a 500

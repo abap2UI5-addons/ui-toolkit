@@ -17870,8 +17870,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA(lv_low) = conv_to_text( <low> ).
     DATA(lv_high) = conv_to_text( <high> ).
+    " sign and option in any case, as range_check( ) and
+    " filter_get_sql_where( ) read them
+    DATA(lv_option) = to_upper( CONV string( <option> ) ).
 
-    CASE <option>.
+    CASE lv_option.
       WHEN `EQ` OR ``.
         result = lv_low.
       WHEN `BT`.
@@ -17881,10 +17884,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       WHEN `CP`.
         result = lv_low.
       WHEN OTHERS.
-        result = |{ <option> } { lv_low }|.
+        result = |{ lv_option } { lv_low }|.
     ENDCASE.
 
-    IF <sign> = `E`.
+    IF to_upper( CONV string( <sign> ) ) = `E`.
       result = |!{ result }|.
     ENDIF.
 
