@@ -184,7 +184,7 @@ CLASS /z2ui5/cl_utk_pop_file_dl IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       " abap2ui5lint-disable-next-line handler-without-event -- raised by the start_timer follow-up action of download( )
       WHEN `CALLBACK_DOWNLOAD`.

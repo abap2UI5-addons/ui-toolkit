@@ -263,9 +263,9 @@ CLASS /z2ui5/cl_utk_pop_textedit IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-improve OR cs_event-shorten OR cs_event-translate OR cs_event-undo.
-        on_ai( client->get( )-event ).
+        on_ai( client->get_event( ) ).
         display( ).
 
       WHEN `BUTTON_TEXTAREA_CONFIRM`.

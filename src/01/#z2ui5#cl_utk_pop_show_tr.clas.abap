@@ -222,7 +222,7 @@ CLASS /z2ui5/cl_utk_pop_show_tr IMPLEMENTATION.
     DATA lv_index TYPE i.
     FIELD-SYMBOLS <line> TYPE /z2ui5/cl_utk_util_context=>ty_s_transport.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `CLOSE`.
 

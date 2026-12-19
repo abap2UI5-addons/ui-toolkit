@@ -35,7 +35,7 @@ CLASS /z2ui5/cl_utk_app_smp_07 IMPLEMENTATION.
         DATA lo_app TYPE REF TO /z2ui5/cl_utk_pop_select.
         DATA temp4 TYPE abap_bool.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP`.
 

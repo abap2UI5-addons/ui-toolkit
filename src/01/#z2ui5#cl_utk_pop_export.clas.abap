@@ -435,7 +435,7 @@ CLASS /z2ui5/cl_utk_pop_export IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       " raised by the start_timer follow-up action of on_confirm( )
       WHEN `CALLBACK_DOWNLOAD`.

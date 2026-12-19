@@ -145,7 +145,7 @@ CLASS /z2ui5/cl_utk_app_smp_48 IMPLEMENTATION.
 
     lt_arg = client->get( )-t_event_arg.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `APPLY`.
         list_arrange( ).
         view_display( ).

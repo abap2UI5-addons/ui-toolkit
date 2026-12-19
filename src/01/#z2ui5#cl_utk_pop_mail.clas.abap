@@ -153,7 +153,7 @@ CLASS /z2ui5/cl_utk_pop_mail IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-send.
         on_send( ).
         IF mv_sent = abap_true.

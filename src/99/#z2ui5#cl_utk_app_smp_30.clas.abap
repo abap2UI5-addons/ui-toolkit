@@ -72,7 +72,7 @@ CLASS /z2ui5/cl_utk_app_smp_30 IMPLEMENTATION.
     DATA lt_arg   TYPE string_table.
     DATA lt_param TYPE /z2ui5/cl_utk_util_context=>ty_t_job_param.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP`.
         " i_params: a parameter or select-option of the job template with its

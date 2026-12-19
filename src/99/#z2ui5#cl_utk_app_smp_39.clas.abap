@@ -86,7 +86,7 @@ CLASS /z2ui5/cl_utk_app_smp_39 IMPLEMENTATION.
     DATA lx_error TYPE REF TO /z2ui5/cx_utk_util_error.
 
     TRY.
-        CASE client->get( )-event.
+        CASE client->get_event( ).
 
           WHEN `EXPORT`.
             " without i_fields every component is offered under the text of

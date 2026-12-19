@@ -571,7 +571,7 @@ CLASS /z2ui5/cl_utk_pop_select IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-search.
         on_search( client->get_event_arg( ) ).
       WHEN cs_event-confirm.
