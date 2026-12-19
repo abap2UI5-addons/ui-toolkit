@@ -49,13 +49,13 @@ CLASS ltcl_test IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_factory_w_cx.
-        DATA lv_val TYPE i.
+        DATA lv_val TYPE i ##NEEDED.
         DATA lx TYPE REF TO cx_root.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_messages.
 
     TRY.
 
-        lv_val = 1 / 0 ##NEEDED.
+        lv_val = 1 / 0.
 
       CATCH cx_root INTO lx.
     ENDTRY.
