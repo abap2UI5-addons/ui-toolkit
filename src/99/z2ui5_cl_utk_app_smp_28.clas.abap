@@ -27,13 +27,29 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_app_smp_28 IMPLEMENTATION.
 
   METHOD z2ui5_if_app~main.
+      DATA temp1 LIKE mt_flight.
+      DATA temp2 LIKE LINE OF temp1.
 
     me->client = client.
 
     IF client->check_on_init( ) IS NOT INITIAL.
-      mt_flight = VALUE #( ( carrid = `LH` connid = `0400` city_from = `Frankfurt` city_to = `New York` )
-                           ( carrid = `AA` connid = `0017` city_from = `New York`  city_to = `San Francisco` )
-                           ( carrid = `SQ` connid = `0026` city_from = `Frankfurt` city_to = `Singapore` ) ).
+      CLEAR temp1.
+      temp2-carrid = `LH`.
+      temp2-connid = `0400`.
+      temp2-city_from = `Frankfurt`.
+      temp2-city_to = `New York`.
+      INSERT temp2 INTO TABLE temp1.
+      temp2-carrid = `AA`.
+      temp2-connid = `0017`.
+      temp2-city_from = `New York`.
+      temp2-city_to = `San Francisco`.
+      INSERT temp2 INTO TABLE temp1.
+      temp2-carrid = `SQ`.
+      temp2-connid = `0026`.
+      temp2-city_from = `Frankfurt`.
+      temp2-city_to = `Singapore`.
+      INSERT temp2 INTO TABLE temp1.
+      mt_flight = temp1.
       view_display( ).
       RETURN.
     ELSEIF client->check_on_navigated( ) IS NOT INITIAL.

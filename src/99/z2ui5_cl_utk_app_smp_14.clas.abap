@@ -61,13 +61,13 @@ CLASS z2ui5_cl_utk_app_smp_14 IMPLEMENTATION.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       mv_block = cs_block-log.
       block_create( ).
       view_display( abap_true ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       view_display( abap_true ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       IF client->get_event( ) = `BLOCK`.
         block_create( ).
         view_display( abap_true ).
@@ -81,28 +81,41 @@ CLASS z2ui5_cl_utk_app_smp_14 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD block_create.
+        DATA temp1 TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+        DATA temp2 LIKE LINE OF temp1.
+        DATA temp3 TYPE REF TO z2ui5_cl_utk_app_smp_19.
 
     CLEAR: mo_log, mo_chat, mo_attach, mo_dtel, mo_msg.
 
     " the key comes from the browser - only a block of the list is created
     CASE mv_block.
       WHEN cs_block-log.
-        mo_log = z2ui5_cl_utk_pop_log=>factory_by_msg( VALUE #(
-            ( type = `E` text = `Material 4711 is locked by user MILLER` )
-            ( type = `W` text = `Price is older than 30 days` )
-            ( type = `S` text = `12 items checked` )
-            ( type = `I` text = `Delivery date moved to next Monday` ) ) ).
+        CLEAR temp1.
+        temp2-type = `E`.
+        temp2-text = `Material 4711 is locked by user MILLER`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `W`.
+        temp2-text = `Price is older than 30 days`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `S`.
+        temp2-text = `12 items checked`.
+        INSERT temp2 INTO TABLE temp1.
+        temp2-type = `I`.
+        temp2-text = `Delivery date moved to next Monday`.
+        INSERT temp2 INTO TABLE temp1.
+        mo_log = z2ui5_cl_utk_pop_log=>factory_by_msg( temp1 ).
       WHEN cs_block-chat.
         mo_chat = z2ui5_cl_utk_pop_chat=>factory(
             i_answer_class = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( me )
             i_greeting     = `Hello - I repeat what you write.` ).
       WHEN cs_block-attach.
         " the store of sample 19: the key/value store instead of GOS
+        CREATE OBJECT temp3 TYPE z2ui5_cl_utk_app_smp_19.
         mo_attach = z2ui5_cl_utk_pop_attach=>factory(
             i_object_type = `UTK_SAMPLE`
             i_object_key  = `4711`
             i_max_size    = 1048576
-            i_store_class = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( NEW z2ui5_cl_utk_app_smp_19( ) ) ).
+            i_store_class = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( temp3 ) ).
       WHEN cs_block-dtel.
         mo_dtel = z2ui5_cl_utk_pop_dtelsrch=>factory( ).
       WHEN cs_block-msg.
@@ -147,16 +160,27 @@ CLASS z2ui5_cl_utk_app_smp_14 IMPLEMENTATION.
   METHOD z2ui5_if_utk_pop_chat~answer.
 
     " the last message is the user's
-    DATA(lv_count) = lines( messages ).
+    DATA lv_count TYPE i.
+      FIELD-SYMBOLS <temp4> LIKE LINE OF messages.
+      DATA temp5 LIKE sy-tabix.
+    lv_count = lines( messages ).
     IF lv_count > 0.
-      result = |You wrote: { messages[ lv_count ]-content }|.
+      temp5 = sy-tabix.
+      READ TABLE messages INDEX lv_count ASSIGNING <temp4>.
+      sy-tabix = temp5.
+      IF sy-subrc <> 0.
+        ASSERT 1 = 0.
+      ENDIF.
+      result = |You wrote: { <temp4>-content }|.
     ENDIF.
 
   ENDMETHOD.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
@@ -167,7 +191,7 @@ CLASS z2ui5_cl_utk_app_smp_14 IMPLEMENTATION.
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Popups embedded in a Page`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
