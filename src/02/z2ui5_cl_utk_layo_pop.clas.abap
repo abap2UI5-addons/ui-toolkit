@@ -1309,8 +1309,7 @@ DATA END OF head_db.
     LOOP AT mo_layout->ms_layout-t_layout REFERENCE INTO r_layout.
       r_layout->guid = head-guid.
 
-      position = position.
-MOVE-CORRESPONDING r_layout->* TO position.
+      MOVE-CORRESPONDING r_layout->* TO position.
       " the generic mode keeps the width as typed (a CSS size), like edit_okay( )
       IF mo_layout->ms_layout-s_head-control <> z2ui5_cl_utk_layo_manager=>generic.
         position-width = check_width_unit( position-width ).
