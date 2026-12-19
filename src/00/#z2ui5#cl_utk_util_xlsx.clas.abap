@@ -235,7 +235,7 @@ CLASS /z2ui5/cl_utk_util_xlsx DEFINITION
         "! and the amount is written as WRITE ... CURRENCY shows it
         currency TYPE string,
         "! the component that holds the unit of a quantity: the cell shows
-        "! the decimals of the unit
+        "! the decimals of the unit; not read when currency is set
         unit     TYPE string,
       END OF ty_s_column.
     TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH DEFAULT KEY.
@@ -625,7 +625,7 @@ CLASS /z2ui5/cl_utk_util_xlsx DEFINITION
     "! (add_sheet( ) first). A name is taken once per scope, upper and
     "! lower case alike: the same name can hold on the workbook and on a
     "! sheet. A = in front of ref is cut.
-    "! @parameter name   | a letter or _ in front, no blanks or operator characters, at most 255 characters; no cell address (A1), not R or C
+    "! @parameter name   | a letter, _ or \ in front, no blanks or operator characters, at most 255 characters; no cell address (A1), not R or C
     "! @parameter ref    | what the name stands for, as Excel writes it
     "! @parameter local  | the name holds on the sheet added last only
     "! @parameter result | the workbook itself, to chain the next call
@@ -1236,7 +1236,6 @@ CLASS /z2ui5/cl_utk_util_xlsx DEFINITION
     TYPES:
       BEGIN OF ty_s_read,
         reader    TYPE REF TO object,
-        sheet     TYPE string,
         row       TYPE i,
         area      TYPE ty_s_area,
         skip      TYPE abap_bool,
@@ -4495,8 +4494,8 @@ AND val IS NOT INITIAL ).
         AND type_kind <> /z2ui5/cl_utk_util_context=>cv_typedescr_typekind_oref
         AND type_kind <> /z2ui5/cl_utk_util_context=>cv_typedescr_typekind_struct1
         AND type_kind <> /z2ui5/cl_utk_util_context=>cv_typedescr_typekind_struct2.
-      " an elementary type a later release added (utclong) - written the
-      " way a string template shows it
+      " an elementary type a later release added (utclong is caught
+      " above) - written the way a string template shows it
       result = cs_cat-text.
     ENDIF.
 
@@ -4524,12 +4523,13 @@ AND val IS NOT INITIAL ).
         DATA lv_link TYPE string.
         DATA ls_link_field TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_field.
         DATA ls_link_style LIKE lr_column->style.
-        DATA lv_key_field TYPE string.
+        DATA temp350 TYPE string.
+        DATA lv_key_field LIKE temp350.
             DATA lt_fix TYPE /z2ui5/cl_utk_util_context=>ty_t_fix_val.
             FIELD-SYMBOLS <fix> LIKE LINE OF lt_fix.
               FIELD-SYMBOLS <low> TYPE any.
               FIELD-SYMBOLS <text> TYPE any.
-              DATA temp350 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_fix.
+              DATA temp351 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_fix.
     lt_column = layout-t_column.
     IF lt_column IS INITIAL.
       LOOP AT t_field INTO ls_field.
@@ -4668,7 +4668,14 @@ AND val IS NOT INITIAL ).
       IF ( lr_column->currency IS NOT INITIAL OR lr_column->unit IS NOT INITIAL ) AND ls_col-cat = cs_cat-number.
         ls_col-currency = /z2ui5/cl_utk_util_context=>c_trim_upper( lr_column->currency ).
         ls_col-unit = /z2ui5/cl_utk_util_context=>c_trim_upper( lr_column->unit ).
-        lv_key_field = ls_col-currency && ls_col-unit.
+        " the currency wins over the unit, as table_write( ) reads them - both
+        " joined named a component no row has
+        IF ls_col-currency IS NOT INITIAL.
+          temp350 = ls_col-currency.
+        ELSE.
+          temp350 = ls_col-unit.
+        ENDIF.
+        lv_key_field = temp350.
         IF field_find( t_field = t_field
                        name    = lv_key_field ) IS INITIAL.
           RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
@@ -4688,10 +4695,10 @@ AND val IS NOT INITIAL ).
             LOOP AT lt_fix ASSIGNING <fix>.
               ASSIGN COMPONENT 1 OF STRUCTURE <fix> TO <low>.
               ASSIGN COMPONENT 3 OF STRUCTURE <fix> TO <text>.
-              CLEAR temp350.
-              temp350-low = <low>.
-              temp350-text = <text>.
-              INSERT temp350 INTO TABLE ls_col-t_fix.
+              CLEAR temp351.
+              temp351-low = <low>.
+              temp351-text = <text>.
+              INSERT temp351 INTO TABLE ls_col-t_fix.
             ENDLOOP.
           CATCH cx_root ##NO_HANDLER.
             " no fixed values to be had - the values as they are
@@ -4801,7 +4808,7 @@ AND val IS NOT INITIAL ).
     DATA lv_base LIKE result.
     DATA lv_suffix TYPE i.
       DATA lv_upper TYPE string.
-      DATA temp351 LIKE sy-subrc.
+      DATA temp352 LIKE sy-subrc.
     lv_len = strlen( val ).
     WHILE lv_pos < lv_len.
       lv_char = substring( val = val
@@ -4844,8 +4851,8 @@ AND val IS NOT INITIAL ).
     DO.
       lv_upper = to_upper( result ).
       READ TABLE mt_table_name WITH KEY table_line = lv_upper TRANSPORTING NO FIELDS.
-      temp351 = sy-subrc.
-      IF NOT temp351 = 0.
+      temp352 = sy-subrc.
+      IF NOT temp352 = 0.
         EXIT.
       ENDIF.
       lv_suffix = lv_suffix + 1.
@@ -4860,14 +4867,14 @@ AND val IS NOT INITIAL ).
     DATA ls_xf     TYPE ty_s_xf.
     DATA ls_font   TYPE ty_s_font.
     DATA ls_border TYPE ty_s_border.
-      DATA temp352 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_font.
       DATA temp353 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_font.
-      DATA temp354 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_border.
+      DATA temp354 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_font.
+      DATA temp355 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_border.
       DATA lv_index TYPE i.
       DATA temp74 LIKE sy-subrc.
       DATA temp75 LIKE sy-tabix.
-    DATA temp355 LIKE LINE OF mt_xf.
-    DATA lr_xf LIKE REF TO temp355.
+    DATA temp356 LIKE LINE OF mt_xf.
+    DATA lr_xf LIKE REF TO temp356.
 
     " index 0, the format of every cell that names none - and the font,
     " the fills and the border Excel expects to find first
@@ -4875,17 +4882,17 @@ AND val IS NOT INITIAL ).
       INSERT ls_xf INTO TABLE mt_xf.
     ENDIF.
     IF mt_font IS INITIAL.
-      CLEAR temp352.
-      temp352-size = 11.
-      temp352-name = `Calibri`.
-      INSERT temp352 INTO TABLE mt_font.
       CLEAR temp353.
-      temp353-bold = abap_true.
       temp353-size = 11.
       temp353-name = `Calibri`.
       INSERT temp353 INTO TABLE mt_font.
       CLEAR temp354.
-      INSERT temp354 INTO TABLE mt_border.
+      temp354-bold = abap_true.
+      temp354-size = 11.
+      temp354-name = `Calibri`.
+      INSERT temp354 INTO TABLE mt_font.
+      CLEAR temp355.
+      INSERT temp355 INTO TABLE mt_border.
     ENDIF.
 
     ls_xf-numfmt = id.
@@ -5034,8 +5041,8 @@ AND val IS NOT INITIAL ).
 
   METHOD font_get.
 
-    DATA temp356 LIKE LINE OF mt_font.
-    DATA lr_font LIKE REF TO temp356.
+    DATA temp357 LIKE LINE OF mt_font.
+    DATA lr_font LIKE REF TO temp357.
     LOOP AT mt_font REFERENCE INTO lr_font.
       IF lr_font->* = val.
         result = sy-tabix - 1.
@@ -5064,8 +5071,8 @@ AND val IS NOT INITIAL ).
 
   METHOD border_get.
 
-    DATA temp357 LIKE LINE OF mt_border.
-    DATA lr_border LIKE REF TO temp357.
+    DATA temp358 LIKE LINE OF mt_border.
+    DATA lr_border LIKE REF TO temp358.
     LOOP AT mt_border REFERENCE INTO lr_border.
       IF lr_border->* = val.
         result = sy-tabix - 1.
@@ -5120,8 +5127,8 @@ AND val IS NOT INITIAL ).
     DATA lv_base LIKE result.
     DATA lv_suffix TYPE i.
       DATA lv_taken LIKE abap_false.
-      DATA temp358 LIKE LINE OF mt_out_sheet.
-      DATA lr_sheet LIKE REF TO temp358.
+      DATA temp359 LIKE LINE OF mt_out_sheet.
+      DATA lr_sheet LIKE REF TO temp359.
       DATA lv_tail TYPE string.
       DATA lv_keep TYPE i.
     lv_name = /z2ui5/cl_utk_util_context=>c_trim( val ).
@@ -5191,7 +5198,7 @@ AND val IS NOT INITIAL ).
   METHOD cell_text.
     DATA lv_text TYPE string.
       FIELD-SYMBOLS <sst> TYPE ty_s_sst.
-        DATA temp359 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sst.
+        DATA temp360 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sst.
 
     IF val IS INITIAL.
       RETURN.
@@ -5214,10 +5221,10 @@ AND val IS NOT INITIAL ).
       READ TABLE mt_sst_index WITH KEY text = lv_text ASSIGNING <sst>.
       IF <sst> IS NOT ASSIGNED.
         INSERT lv_text INTO TABLE mt_sst.
-        CLEAR temp359.
-        temp359-text = lv_text.
-        temp359-index = lines( mt_sst ) - 1.
-        INSERT temp359 INTO TABLE mt_sst_index ASSIGNING <sst>.
+        CLEAR temp360.
+        temp360-text = lv_text.
+        temp360-index = lines( mt_sst ) - 1.
+        INSERT temp360 INTO TABLE mt_sst_index ASSIGNING <sst>.
       ENDIF.
       result = |<c r="{ address }"{ style } t="s"><v>{ <sst>-index }</v></c>|.
       RETURN.
@@ -5248,34 +5255,34 @@ AND val IS NOT INITIAL ).
     DATA lt_xml TYPE string_table.
 
     DATA lv_totals TYPE string.
-    DATA temp360 LIKE LINE OF lt_xml.
-      DATA temp361 LIKE LINE OF lt_xml.
-    DATA temp362 LIKE LINE OF lt_xml.
-    DATA temp363 LIKE LINE OF t_col.
-    DATA lr_col LIKE REF TO temp363.
+    DATA temp361 LIKE LINE OF lt_xml.
+      DATA temp362 LIKE LINE OF lt_xml.
+    DATA temp363 LIKE LINE OF lt_xml.
+    DATA temp364 LIKE LINE OF t_col.
+    DATA lr_col LIKE REF TO temp364.
       DATA lv_total TYPE string.
       DATA lv_column TYPE string.
-        DATA temp364 LIKE LINE OF lt_xml.
+        DATA temp365 LIKE LINE OF lt_xml.
       DATA lv_formula TYPE string.
-      DATA temp365 LIKE LINE OF lt_xml.
       DATA temp366 LIKE LINE OF lt_xml.
+      DATA temp367 LIKE LINE OF lt_xml.
     DATA lv_rows TYPE string.
     DATA lv_columns TYPE string.
     DATA lv_style TYPE string.
-    DATA temp367 LIKE LINE OF lt_xml.
+    DATA temp368 LIKE LINE OF lt_xml.
     lv_totals = ` totalsRowShown="0"`.
     IF totals = abap_true.
       lv_totals = ` totalsRowCount="1"`.
     ENDIF.
-    temp360 = |{ cv_xml_head }<table xmlns="{ cs_ns-main }" id="{ id }" name="{ name }" displayName="{ name }"|
+    temp361 = |{ cv_xml_head }<table xmlns="{ cs_ns-main }" id="{ id }" name="{ name }" displayName="{ name }"|
 && | ref="{ range }"{ lv_totals }>|.
-    INSERT temp360 INTO TABLE lt_xml.
+    INSERT temp361 INTO TABLE lt_xml.
     IF filter IS NOT INITIAL.
-      temp361 = |<autoFilter ref="{ filter }"/>|.
-      INSERT temp361 INTO TABLE lt_xml.
+      temp362 = |<autoFilter ref="{ filter }"/>|.
+      INSERT temp362 INTO TABLE lt_xml.
     ENDIF.
-    temp362 = |<tableColumns count="{ lines( t_col ) }">|.
-    INSERT temp362 INTO TABLE lt_xml.
+    temp363 = |<tableColumns count="{ lines( t_col ) }">|.
+    INSERT temp363 INTO TABLE lt_xml.
     LOOP AT t_col REFERENCE INTO lr_col.
       lv_total = ``.
       IF lr_col->total_fn IS NOT INITIAL.
@@ -5285,8 +5292,8 @@ AND val IS NOT INITIAL ).
       ENDIF.
       lv_column = /z2ui5/cl_utk_util_context=>c_escape_xml( lr_col->header ).
       IF lr_col->formula IS INITIAL.
-        temp364 = |<tableColumn id="{ sy-tabix }" name="{ lv_column }"{ lv_total }/>|.
-        INSERT temp364 INTO TABLE lt_xml.
+        temp365 = |<tableColumn id="{ sy-tabix }" name="{ lv_column }"{ lv_total }/>|.
+        INSERT temp365 INTO TABLE lt_xml.
         CONTINUE.
       ENDIF.
       " a formula column: Excel fills a row added to the table with it -
@@ -5296,10 +5303,10 @@ AND val IS NOT INITIAL ).
                                   with = |{ first_row }|
                                   occ  = 0 ).
       lv_formula = /z2ui5/cl_utk_util_context=>c_escape_xml( lv_formula ).
-      temp365 = |<tableColumn id="{ sy-tabix }" name="{ lv_column }"{ lv_total }>|.
-      INSERT temp365 INTO TABLE lt_xml.
-      temp366 = |<calculatedColumnFormula>{ lv_formula }</calculatedColumnFormula></tableColumn>|.
+      temp366 = |<tableColumn id="{ sy-tabix }" name="{ lv_column }"{ lv_total }>|.
       INSERT temp366 INTO TABLE lt_xml.
+      temp367 = |<calculatedColumnFormula>{ lv_formula }</calculatedColumnFormula></tableColumn>|.
+      INSERT temp367 INTO TABLE lt_xml.
     ENDLOOP.
     lv_rows = `1`.
     IF layout-no_row_stripes = abap_true.
@@ -5310,9 +5317,9 @@ AND val IS NOT INITIAL ).
       lv_columns = `1`.
     ENDIF.
     lv_style = /z2ui5/cl_utk_util_context=>c_escape_xml( layout-table_style ).
-    temp367 = |</tableColumns><tableStyleInfo name="{ lv_style }" showFirstColumn="0" showLastColumn="0"|
+    temp368 = |</tableColumns><tableStyleInfo name="{ lv_style }" showFirstColumn="0" showLastColumn="0"|
 && | showRowStripes="{ lv_rows }" showColumnStripes="{ lv_columns }"/></table>|.
-    INSERT temp367 INTO TABLE lt_xml.
+    INSERT temp368 INTO TABLE lt_xml.
     result = concat_lines_of( lt_xml ).
 
   ENDMETHOD.
@@ -5320,58 +5327,58 @@ AND val IS NOT INITIAL ).
   METHOD styles_xml.
 
     DATA lt_xml TYPE string_table.
-    DATA temp368 LIKE LINE OF lt_xml.
-      DATA temp369 LIKE LINE OF lt_xml.
+    DATA temp369 LIKE LINE OF lt_xml.
+      DATA temp370 LIKE LINE OF lt_xml.
       DATA lv_code LIKE LINE OF mt_numfmt.
         DATA lv_id TYPE i.
-        DATA temp370 LIKE LINE OF lt_xml.
-    DATA temp371 LIKE LINE OF lt_xml.
-    DATA temp372 LIKE LINE OF mt_font.
-    DATA lr_font LIKE REF TO temp372.
+        DATA temp371 LIKE LINE OF lt_xml.
+    DATA temp372 LIKE LINE OF lt_xml.
+    DATA temp373 LIKE LINE OF mt_font.
+    DATA lr_font LIKE REF TO temp373.
       DATA lv_font TYPE string.
       DATA lv_name TYPE string.
-      DATA temp373 LIKE LINE OF lt_xml.
-    DATA temp374 LIKE LINE OF lt_xml.
+      DATA temp374 LIKE LINE OF lt_xml.
+    DATA temp375 LIKE LINE OF lt_xml.
     DATA lv_fill LIKE LINE OF mt_fill.
-      DATA temp375 LIKE LINE OF lt_xml.
-    DATA temp376 LIKE LINE OF lt_xml.
-    DATA temp377 LIKE LINE OF mt_border.
-    DATA lr_border LIKE REF TO temp377.
+      DATA temp376 LIKE LINE OF lt_xml.
+    DATA temp377 LIKE LINE OF lt_xml.
+    DATA temp378 LIKE LINE OF mt_border.
+    DATA lr_border LIKE REF TO temp378.
       DATA lv_color TYPE string.
       DATA lv_border TYPE string.
-      DATA temp378 LIKE LINE OF lt_xml.
-    DATA temp379 LIKE LINE OF lt_xml.
-    DATA temp380 LIKE LINE OF mt_xf.
-    DATA lr_xf LIKE REF TO temp380.
+      DATA temp379 LIKE LINE OF lt_xml.
+    DATA temp380 LIKE LINE OF lt_xml.
+    DATA temp381 LIKE LINE OF mt_xf.
+    DATA lr_xf LIKE REF TO temp381.
       DATA lv_apply TYPE string.
       DATA lv_align TYPE string.
       DATA lv_xf TYPE string.
       DATA lv_inner TYPE string.
-        DATA temp381 LIKE LINE OF lt_xml.
         DATA temp382 LIKE LINE OF lt_xml.
-      DATA temp383 LIKE LINE OF lt_xml.
+        DATA temp383 LIKE LINE OF lt_xml.
+      DATA temp384 LIKE LINE OF lt_xml.
 
     IF mt_xf IS INITIAL.
       style_get( ).
     ENDIF.
 
-    temp368 = |{ cv_xml_head }<styleSheet xmlns="{ cs_ns-main }">|.
-    INSERT temp368 INTO TABLE lt_xml.
+    temp369 = |{ cv_xml_head }<styleSheet xmlns="{ cs_ns-main }">|.
+    INSERT temp369 INTO TABLE lt_xml.
     IF mt_numfmt IS NOT INITIAL.
-      temp369 = |<numFmts count="{ lines( mt_numfmt ) }">|.
-      INSERT temp369 INTO TABLE lt_xml.
+      temp370 = |<numFmts count="{ lines( mt_numfmt ) }">|.
+      INSERT temp370 INTO TABLE lt_xml.
       LOOP AT mt_numfmt INTO lv_code.
         lv_id = cs_numfmt-custom + sy-tabix - 1.
-        temp370 = |<numFmt numFmtId="{ lv_id }" formatCode="{ /z2ui5/cl_utk_util_context=>c_escape_xml( lv_code ) }"/>|.
-        INSERT temp370
+        temp371 = |<numFmt numFmtId="{ lv_id }" formatCode="{ /z2ui5/cl_utk_util_context=>c_escape_xml( lv_code ) }"/>|.
+        INSERT temp371
                INTO TABLE lt_xml.
       ENDLOOP.
       INSERT `</numFmts>` INTO TABLE lt_xml.
     ENDIF.
 
     " font 0 the default, font 1 the bold one of a header row
-    temp371 = |<fonts count="{ lines( mt_font ) }">|.
-    INSERT temp371 INTO TABLE lt_xml.
+    temp372 = |<fonts count="{ lines( mt_font ) }">|.
+    INSERT temp372 INTO TABLE lt_xml.
     LOOP AT mt_font REFERENCE INTO lr_font.
       lv_font = `<font>`.
       IF lr_font->bold = abap_true.
@@ -5391,25 +5398,25 @@ AND val IS NOT INITIAL ).
         lv_font = |{ lv_font }<color rgb="{ lr_font->color }"/>|.
       ENDIF.
       lv_name = /z2ui5/cl_utk_util_context=>c_escape_xml( lr_font->name ).
-      temp373 = |{ lv_font }<name val="{ lv_name }"/><family val="2"/></font>|.
-      INSERT temp373 INTO TABLE lt_xml.
+      temp374 = |{ lv_font }<name val="{ lv_name }"/><family val="2"/></font>|.
+      INSERT temp374 INTO TABLE lt_xml.
     ENDLOOP.
     INSERT `</fonts>` INTO TABLE lt_xml.
 
     " the two fills Excel expects to find, then the colours of the cells
-    temp374 = |<fills count="{ lines( mt_fill ) + 2 }"><fill><patternFill patternType="none"/></fill>|.
-    INSERT temp374
+    temp375 = |<fills count="{ lines( mt_fill ) + 2 }"><fill><patternFill patternType="none"/></fill>|.
+    INSERT temp375
            INTO TABLE lt_xml.
     INSERT `<fill><patternFill patternType="gray125"/></fill>` INTO TABLE lt_xml.
     LOOP AT mt_fill INTO lv_fill.
-      temp375 = |<fill><patternFill patternType="solid"><fgColor rgb="{ lv_fill }"/>|.
-      INSERT temp375 INTO TABLE lt_xml.
+      temp376 = |<fill><patternFill patternType="solid"><fgColor rgb="{ lv_fill }"/>|.
+      INSERT temp376 INTO TABLE lt_xml.
       INSERT `<bgColor indexed="64"/></patternFill></fill>` INTO TABLE lt_xml.
     ENDLOOP.
     INSERT `</fills>` INTO TABLE lt_xml.
 
-    temp376 = |<borders count="{ lines( mt_border ) }">|.
-    INSERT temp376 INTO TABLE lt_xml.
+    temp377 = |<borders count="{ lines( mt_border ) }">|.
+    INSERT temp377 INTO TABLE lt_xml.
     LOOP AT mt_border REFERENCE INTO lr_border.
       lv_color = ``.
       IF lr_border->color IS NOT INITIAL.
@@ -5436,15 +5443,15 @@ AND val IS NOT INITIAL ).
       ELSE.
         lv_border = |{ lv_border }<bottom style="{ lr_border->bottom }">{ lv_color }</bottom>|.
       ENDIF.
-      temp378 = |{ lv_border }<diagonal/></border>|.
-      INSERT temp378 INTO TABLE lt_xml.
+      temp379 = |{ lv_border }<diagonal/></border>|.
+      INSERT temp379 INTO TABLE lt_xml.
     ENDLOOP.
     INSERT `</borders>` INTO TABLE lt_xml.
 
     INSERT `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
            INTO TABLE lt_xml.
-    temp379 = |<cellXfs count="{ lines( mt_xf ) }">|.
-    INSERT temp379 INTO TABLE lt_xml.
+    temp380 = |<cellXfs count="{ lines( mt_xf ) }">|.
+    INSERT temp380 INTO TABLE lt_xml.
     LOOP AT mt_xf REFERENCE INTO lr_xf.
       lv_apply = ``.
       IF lr_xf->font <> 0.
@@ -5487,19 +5494,19 @@ AND val IS NOT INITIAL ).
         lv_inner = |{ lv_inner }<protection locked="0"/>|.
       ENDIF.
       IF lv_inner IS INITIAL.
-        temp381 = |{ lv_xf }/>|.
-        INSERT temp381 INTO TABLE lt_xml.
-      ELSE.
-        temp382 = |{ lv_xf }>{ lv_inner }</xf>|.
+        temp382 = |{ lv_xf }/>|.
         INSERT temp382 INTO TABLE lt_xml.
+      ELSE.
+        temp383 = |{ lv_xf }>{ lv_inner }</xf>|.
+        INSERT temp383 INTO TABLE lt_xml.
       ENDIF.
     ENDLOOP.
     INSERT `</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>`
            INTO TABLE lt_xml.
     " the formats of conditional formatting
     IF mt_dxf IS NOT INITIAL.
-      temp383 = |<dxfs count="{ lines( mt_dxf ) }">|.
-      INSERT temp383 INTO TABLE lt_xml.
+      temp384 = |<dxfs count="{ lines( mt_dxf ) }">|.
+      INSERT temp384 INTO TABLE lt_xml.
       INSERT LINES OF mt_dxf INTO TABLE lt_xml.
       INSERT `</dxfs>` INTO TABLE lt_xml.
     ENDIF.
@@ -5520,63 +5527,63 @@ AND val IS NOT INITIAL ).
     DATA lv_vml   TYPE abap_bool.
     DATA lv_png   TYPE abap_bool.
     DATA lv_jpeg  TYPE abap_bool.
-      DATA temp384 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_out_sheet.
+      DATA temp385 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_out_sheet.
     DATA lv_active TYPE i.
-    DATA temp385 LIKE LINE OF mt_out_sheet.
-    DATA lr_sheet LIKE REF TO temp385.
-    DATA temp386 LIKE LINE OF lt_types.
+    DATA temp386 LIKE LINE OF mt_out_sheet.
+    DATA lr_sheet LIKE REF TO temp386.
     DATA temp387 LIKE LINE OF lt_types.
     DATA temp388 LIKE LINE OF lt_types.
-    DATA temp389 LIKE LINE OF lt_book.
+    DATA temp389 LIKE LINE OF lt_types.
+    DATA temp390 LIKE LINE OF lt_book.
       DATA lv_lock TYPE string.
-      DATA temp390 LIKE LINE OF lt_book.
       DATA temp391 LIKE LINE OF lt_book.
-    DATA temp392 LIKE LINE OF lt_rels.
+      DATA temp392 LIKE LINE OF lt_book.
+    DATA temp393 LIKE LINE OF lt_rels.
       DATA lv_index LIKE sy-tabix.
-      DATA temp393 LIKE LINE OF lt_types.
+      DATA temp394 LIKE LINE OF lt_types.
       DATA lv_name TYPE string.
       DATA lv_state TYPE string.
-      DATA temp394 LIKE LINE OF lt_book.
-      DATA temp395 LIKE LINE OF lt_rels.
+      DATA temp395 LIKE LINE OF lt_book.
       DATA temp396 LIKE LINE OF lt_rels.
-      DATA temp397 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
-      DATA temp398 LIKE LINE OF lr_sheet->t_table.
-      DATA lr_table LIKE REF TO temp398.
-        DATA temp399 LIKE LINE OF lt_types.
-        DATA temp400 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp397 LIKE LINE OF lt_rels.
+      DATA temp398 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp399 LIKE LINE OF lr_sheet->t_table.
+      DATA lr_table LIKE REF TO temp399.
+        DATA temp400 LIKE LINE OF lt_types.
         DATA temp401 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
-      DATA temp402 LIKE LINE OF lr_sheet->t_file.
-      DATA lr_file LIKE REF TO temp402.
-        DATA temp403 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
-          DATA temp404 LIKE LINE OF lt_types.
-      DATA temp405 TYPE string_table.
-      DATA temp76 LIKE LINE OF temp405.
-      DATA lt_sst LIKE temp405.
-      DATA temp407 LIKE LINE OF lt_sst.
+        DATA temp402 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp403 LIKE LINE OF lr_sheet->t_file.
+      DATA lr_file LIKE REF TO temp403.
+        DATA temp404 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+          DATA temp405 LIKE LINE OF lt_types.
+      DATA temp406 TYPE string_table.
+      DATA temp76 LIKE LINE OF temp406.
+      DATA lt_sst LIKE temp406.
+      DATA temp408 LIKE LINE OF lt_sst.
       DATA lv_sst LIKE LINE OF mt_sst.
-        DATA temp408 LIKE LINE OF lt_sst.
-      DATA temp409 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
-      DATA temp410 LIKE LINE OF lt_types.
-      DATA temp411 LIKE LINE OF lt_rels.
+        DATA temp409 LIKE LINE OF lt_sst.
+      DATA temp410 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp411 LIKE LINE OF lt_types.
       DATA temp412 LIKE LINE OF lt_rels.
-      DATA temp413 LIKE LINE OF mt_name.
-      DATA lr_name LIKE REF TO temp413.
+      DATA temp413 LIKE LINE OF lt_rels.
+      DATA temp414 LIKE LINE OF mt_name.
+      DATA lr_name LIKE REF TO temp414.
         DATA lv_local TYPE string.
         DATA lv_ref TYPE string.
-        DATA temp414 LIKE LINE OF lt_book.
-    DATA temp415 LIKE LINE OF lt_rels.
-    DATA temp416 LIKE LINE OF lt_root.
+        DATA temp415 LIKE LINE OF lt_book.
+    DATA temp416 LIKE LINE OF lt_rels.
     DATA temp417 LIKE LINE OF lt_root.
-      DATA temp418 LIKE LINE OF lt_root.
+    DATA temp418 LIKE LINE OF lt_root.
       DATA temp419 LIKE LINE OF lt_root.
-      DATA temp420 LIKE LINE OF lt_types.
-      DATA temp421 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp420 LIKE LINE OF lt_root.
+      DATA temp421 LIKE LINE OF lt_types.
       DATA temp422 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
-    DATA temp423 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+      DATA temp423 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
     DATA temp424 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
     DATA temp425 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
     DATA temp426 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
     DATA temp427 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
+    DATA temp428 TYPE /z2ui5/cl_utk_util_context=>ty_s_zip_file.
 
     IF mv_loaded = abap_true.
       RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
@@ -5586,10 +5593,10 @@ AND val IS NOT INITIAL ).
     sheet_close( ).
     " a workbook without a sheet is none Excel opens
     IF mt_out_sheet IS INITIAL.
-      CLEAR temp384.
-      temp384-name = `Sheet1`.
-      temp384-xml = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( |{ cv_xml_head }<worksheet xmlns="{ cs_ns-main }"><sheetData/></worksheet>| ).
-      INSERT temp384
+      CLEAR temp385.
+      temp385-name = `Sheet1`.
+      temp385-xml = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( |{ cv_xml_head }<worksheet xmlns="{ cs_ns-main }"><sheetData/></worksheet>| ).
+      INSERT temp385
              INTO TABLE mt_out_sheet.
     ENDIF.
     " nor one that hides every sheet - the first one Excel shows
@@ -5604,82 +5611,82 @@ AND val IS NOT INITIAL ).
           val = `XLSX_ALL_HIDDEN - a workbook shows one sheet at least, every sheet is hidden`.
     ENDIF.
 
-    temp386 = |{ cv_xml_head }<Types xmlns="{ cs_ns-types }">|.
-    INSERT temp386 INTO TABLE lt_types.
+    temp387 = |{ cv_xml_head }<Types xmlns="{ cs_ns-types }">|.
+    INSERT temp387 INTO TABLE lt_types.
     INSERT `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`
            INTO TABLE lt_types.
     INSERT `<Default Extension="xml" ContentType="application/xml"/>` INTO TABLE lt_types.
-    temp387 = |<Override PartName="/xl/workbook.xml" ContentType="{ cs_ns-ct }.sheet.main+xml"/>|.
-    INSERT temp387
-           INTO TABLE lt_types.
-    temp388 = |<Override PartName="/xl/styles.xml" ContentType="{ cs_ns-ct }.styles+xml"/>|.
+    temp388 = |<Override PartName="/xl/workbook.xml" ContentType="{ cs_ns-ct }.sheet.main+xml"/>|.
     INSERT temp388
            INTO TABLE lt_types.
-    temp389 = |{ cv_xml_head }<workbook xmlns="{ cs_ns-main }" xmlns:r="{ cs_ns-rel }">|.
-    INSERT temp389 INTO TABLE lt_book.
+    temp389 = |<Override PartName="/xl/styles.xml" ContentType="{ cs_ns-ct }.styles+xml"/>|.
+    INSERT temp389
+           INTO TABLE lt_types.
+    temp390 = |{ cv_xml_head }<workbook xmlns="{ cs_ns-main }" xmlns:r="{ cs_ns-rel }">|.
+    INSERT temp390 INTO TABLE lt_book.
     IF mv_book_lock = abap_true.
       lv_lock = `<workbookProtection lockStructure="1"`.
       IF mv_book_hash IS NOT INITIAL.
         lv_lock = |{ lv_lock } workbookPassword="{ mv_book_hash }"|.
       ENDIF.
-      temp390 = |{ lv_lock }/>|.
-      INSERT temp390 INTO TABLE lt_book.
+      temp391 = |{ lv_lock }/>|.
+      INSERT temp391 INTO TABLE lt_book.
     ENDIF.
     IF lv_active = 0.
       INSERT `<bookViews><workbookView/></bookViews><sheets>` INTO TABLE lt_book.
     ELSE.
-      temp391 = |<bookViews><workbookView activeTab="{ lv_active }"/></bookViews><sheets>|.
-      INSERT temp391 INTO TABLE lt_book.
+      temp392 = |<bookViews><workbookView activeTab="{ lv_active }"/></bookViews><sheets>|.
+      INSERT temp392 INTO TABLE lt_book.
     ENDIF.
-    temp392 = |{ cv_xml_head }<Relationships xmlns="{ cs_ns-pkg_rel }">|.
-    INSERT temp392 INTO TABLE lt_rels.
+    temp393 = |{ cv_xml_head }<Relationships xmlns="{ cs_ns-pkg_rel }">|.
+    INSERT temp393 INTO TABLE lt_rels.
 
     LOOP AT mt_out_sheet REFERENCE INTO lr_sheet.
       lv_index = sy-tabix.
-      temp393 = |<Override PartName="/xl/worksheets/sheet{ lv_index }.xml" ContentType="{ cs_ns-ct }.worksheet+xml"/>|.
-      INSERT temp393
+      temp394 = |<Override PartName="/xl/worksheets/sheet{ lv_index }.xml" ContentType="{ cs_ns-ct }.worksheet+xml"/>|.
+      INSERT temp394
              INTO TABLE lt_types.
       lv_name = /z2ui5/cl_utk_util_context=>c_escape_xml( lr_sheet->name ).
       lv_state = ``.
       IF lr_sheet->hidden = abap_true.
         lv_state = ` state="hidden"`.
       ENDIF.
-      temp394 = |<sheet name="{ lv_name }" sheetId="{ lv_index }"{ lv_state } r:id="rId{ lv_index }"/>|.
-      INSERT temp394 INTO TABLE lt_book.
-      temp395 = |<Relationship Id="rId{ lv_index }" Type="{ cs_ns-rel }/worksheet"|.
-      INSERT temp395 INTO TABLE lt_rels.
-      temp396 = | Target="worksheets/sheet{ lv_index }.xml"/>|.
+      temp395 = |<sheet name="{ lv_name }" sheetId="{ lv_index }"{ lv_state } r:id="rId{ lv_index }"/>|.
+      INSERT temp395 INTO TABLE lt_book.
+      temp396 = |<Relationship Id="rId{ lv_index }" Type="{ cs_ns-rel }/worksheet"|.
       INSERT temp396 INTO TABLE lt_rels.
-      CLEAR temp397.
-      temp397-name = |xl/worksheets/sheet{ lv_index }.xml|.
-      temp397-content = lr_sheet->xml.
-      INSERT temp397 INTO TABLE lt_file.
+      temp397 = | Target="worksheets/sheet{ lv_index }.xml"/>|.
+      INSERT temp397 INTO TABLE lt_rels.
+      CLEAR temp398.
+      temp398-name = |xl/worksheets/sheet{ lv_index }.xml|.
+      temp398-content = lr_sheet->xml.
+      INSERT temp398 INTO TABLE lt_file.
 
       LOOP AT lr_sheet->t_table REFERENCE INTO lr_table.
-        temp399 = |<Override PartName="/xl/tables/table{ lr_table->id }.xml" ContentType="{ cs_ns-ct }.table+xml"/>|.
-        INSERT temp399
+        temp400 = |<Override PartName="/xl/tables/table{ lr_table->id }.xml" ContentType="{ cs_ns-ct }.table+xml"/>|.
+        INSERT temp400
                INTO TABLE lt_types.
-        CLEAR temp400.
-        temp400-name = |xl/tables/table{ lr_table->id }.xml|.
-        temp400-content = lr_table->xml.
-        INSERT temp400 INTO TABLE lt_file.
+        CLEAR temp401.
+        temp401-name = |xl/tables/table{ lr_table->id }.xml|.
+        temp401-content = lr_table->xml.
+        INSERT temp401 INTO TABLE lt_file.
       ENDLOOP.
       IF lr_sheet->rels IS NOT INITIAL.
-        CLEAR temp401.
-        temp401-name = |xl/worksheets/_rels/sheet{ lv_index }.xml.rels|.
-        temp401-content = lr_sheet->rels.
-        INSERT temp401 INTO TABLE lt_file.
+        CLEAR temp402.
+        temp402-name = |xl/worksheets/_rels/sheet{ lv_index }.xml.rels|.
+        temp402-content = lr_sheet->rels.
+        INSERT temp402 INTO TABLE lt_file.
       ENDIF.
       " comments, drawings, pictures - a part of a kind of its own named
       " by its content type, the others by their extension
       LOOP AT lr_sheet->t_file REFERENCE INTO lr_file.
-        CLEAR temp403.
-        temp403-name = lr_file->name.
-        temp403-content = lr_file->xml.
-        INSERT temp403 INTO TABLE lt_file.
+        CLEAR temp404.
+        temp404-name = lr_file->name.
+        temp404-content = lr_file->xml.
+        INSERT temp404 INTO TABLE lt_file.
         IF lr_file->ctype IS NOT INITIAL.
-          temp404 = |<Override PartName="/{ lr_file->name }" ContentType="{ lr_file->ctype }"/>|.
-          INSERT temp404 INTO TABLE lt_types.
+          temp405 = |<Override PartName="/{ lr_file->name }" ContentType="{ lr_file->ctype }"/>|.
+          INSERT temp405 INTO TABLE lt_types.
         ELSEIF /z2ui5/cl_utk_util_context=>c_ends_with( val    = lr_file->name
                                                        suffix = `.vml` ) = abap_true.
           lv_vml = abap_true.
@@ -5705,29 +5712,29 @@ AND val IS NOT INITIAL ).
 
     " the texts of the cells, each once
     IF mv_sst = abap_true.
-      CLEAR temp405.
+      CLEAR temp406.
       temp76 = |{ cv_xml_head }<sst xmlns="{ cs_ns-main }"|.
-      INSERT temp76 INTO TABLE temp405.
-      lt_sst = temp405.
-      temp407 = | count="{ lines( mt_sst ) }" uniqueCount="{ lines( mt_sst ) }">|.
-      INSERT temp407 INTO TABLE lt_sst.
+      INSERT temp76 INTO TABLE temp406.
+      lt_sst = temp406.
+      temp408 = | count="{ lines( mt_sst ) }" uniqueCount="{ lines( mt_sst ) }">|.
+      INSERT temp408 INTO TABLE lt_sst.
       LOOP AT mt_sst INTO lv_sst.
-        temp408 = |<si><t xml:space="preserve">{ lv_sst }</t></si>|.
-        INSERT temp408 INTO TABLE lt_sst.
+        temp409 = |<si><t xml:space="preserve">{ lv_sst }</t></si>|.
+        INSERT temp409 INTO TABLE lt_sst.
       ENDLOOP.
       INSERT `</sst>` INTO TABLE lt_sst.
-      CLEAR temp409.
-      temp409-name = `xl/sharedStrings.xml`.
-      temp409-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_sst ) ).
-      INSERT temp409
-             INTO TABLE lt_file.
-      temp410 = |<Override PartName="/xl/sharedStrings.xml" ContentType="{ cs_ns-ct }.sharedStrings+xml"/>|.
+      CLEAR temp410.
+      temp410-name = `xl/sharedStrings.xml`.
+      temp410-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_sst ) ).
       INSERT temp410
+             INTO TABLE lt_file.
+      temp411 = |<Override PartName="/xl/sharedStrings.xml" ContentType="{ cs_ns-ct }.sharedStrings+xml"/>|.
+      INSERT temp411
              INTO TABLE lt_types.
-      temp411 = |<Relationship Id="rId{ lines( mt_out_sheet ) + 2 }" Type="{ cs_ns-rel }/sharedStrings"|.
-      INSERT temp411 INTO TABLE lt_rels.
-      temp412 = | Target="sharedStrings.xml"/>|.
+      temp412 = |<Relationship Id="rId{ lines( mt_out_sheet ) + 2 }" Type="{ cs_ns-rel }/sharedStrings"|.
       INSERT temp412 INTO TABLE lt_rels.
+      temp413 = | Target="sharedStrings.xml"/>|.
+      INSERT temp413 INTO TABLE lt_rels.
     ENDIF.
 
     INSERT `</sheets>` INTO TABLE lt_book.
@@ -5739,8 +5746,8 @@ AND val IS NOT INITIAL ).
           lv_local = | localSheetId="{ lr_name->sheet - 1 }"|.
         ENDIF.
         lv_ref = /z2ui5/cl_utk_util_context=>c_escape_xml( lr_name->ref ).
-        temp414 = |<definedName name="{ lr_name->name }"{ lv_local }>{ lv_ref }</definedName>|.
-        INSERT temp414 INTO TABLE lt_book.
+        temp415 = |<definedName name="{ lr_name->name }"{ lv_local }>{ lv_ref }</definedName>|.
+        INSERT temp415 INTO TABLE lt_book.
       ENDLOOP.
       INSERT `</definedNames>` INTO TABLE lt_book.
     ENDIF.
@@ -5750,68 +5757,68 @@ AND val IS NOT INITIAL ).
       INSERT `<calcPr fullCalcOnLoad="1"/>` INTO TABLE lt_book.
     ENDIF.
     INSERT `</workbook>` INTO TABLE lt_book.
-    temp415 = |<Relationship Id="rId{ lines( mt_out_sheet ) + 1 }" Type="{ cs_ns-rel }/styles" Target="styles.xml"/>|.
-    INSERT temp415
+    temp416 = |<Relationship Id="rId{ lines( mt_out_sheet ) + 1 }" Type="{ cs_ns-rel }/styles" Target="styles.xml"/>|.
+    INSERT temp416
            INTO TABLE lt_rels.
     INSERT `</Relationships>` INTO TABLE lt_rels.
 
     " the relationships of the package: the workbook, and the document
     " properties where they are set
-    temp416 = |{ cv_xml_head }<Relationships xmlns="{ cs_ns-pkg_rel }">|.
-    INSERT temp416 INTO TABLE lt_root.
-    temp417 = |<Relationship Id="rId1" Type="{ cs_ns-rel }/officeDocument" Target="xl/workbook.xml"/>|.
+    temp417 = |{ cv_xml_head }<Relationships xmlns="{ cs_ns-pkg_rel }">|.
     INSERT temp417 INTO TABLE lt_root.
+    temp418 = |<Relationship Id="rId1" Type="{ cs_ns-rel }/officeDocument" Target="xl/workbook.xml"/>|.
+    INSERT temp418 INTO TABLE lt_root.
     IF mv_props = abap_true.
       props_xml( IMPORTING core = lv_core
                            app  = lv_app ).
       INSERT `<Relationship Id="rId2" Target="docProps/core.xml"` INTO TABLE lt_root.
-      temp418 = | Type="{ cs_ns-pkg_rel }/metadata/core-properties"/>|.
-      INSERT temp418 INTO TABLE lt_root.
-      temp419 = |<Relationship Id="rId3" Type="{ cs_ns-rel }/extended-properties" Target="docProps/app.xml"/>|.
-      INSERT temp419
+      temp419 = | Type="{ cs_ns-pkg_rel }/metadata/core-properties"/>|.
+      INSERT temp419 INTO TABLE lt_root.
+      temp420 = |<Relationship Id="rId3" Type="{ cs_ns-rel }/extended-properties" Target="docProps/app.xml"/>|.
+      INSERT temp420
              INTO TABLE lt_root.
       INSERT `<Override PartName="/docProps/core.xml"` INTO TABLE lt_types.
       INSERT ` ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>` INTO TABLE lt_types.
       INSERT `<Override PartName="/docProps/app.xml"` INTO TABLE lt_types.
-      temp420 = | ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>|.
-      INSERT temp420
+      temp421 = | ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>|.
+      INSERT temp421
              INTO TABLE lt_types.
-      CLEAR temp421.
-      temp421-name = `docProps/core.xml`.
-      temp421-content = lv_core.
-      INSERT temp421 INTO TABLE lt_file.
       CLEAR temp422.
-      temp422-name = `docProps/app.xml`.
-      temp422-content = lv_app.
+      temp422-name = `docProps/core.xml`.
+      temp422-content = lv_core.
       INSERT temp422 INTO TABLE lt_file.
+      CLEAR temp423.
+      temp423-name = `docProps/app.xml`.
+      temp423-content = lv_app.
+      INSERT temp423 INTO TABLE lt_file.
     ENDIF.
     INSERT `</Relationships>` INTO TABLE lt_root.
     INSERT `</Types>` INTO TABLE lt_types.
 
-    CLEAR temp423.
-    temp423-name = `[Content_Types].xml`.
-    temp423-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_types ) ).
-    INSERT temp423
-           INTO lt_file INDEX 1.
     CLEAR temp424.
-    temp424-name = `_rels/.rels`.
-    temp424-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_root ) ).
+    temp424-name = `[Content_Types].xml`.
+    temp424-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_types ) ).
     INSERT temp424
-           INTO lt_file INDEX 2.
+           INTO lt_file INDEX 1.
     CLEAR temp425.
-    temp425-name = `xl/workbook.xml`.
-    temp425-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_book ) ).
+    temp425-name = `_rels/.rels`.
+    temp425-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_root ) ).
     INSERT temp425
-           INTO lt_file INDEX 3.
+           INTO lt_file INDEX 2.
     CLEAR temp426.
-    temp426-name = `xl/_rels/workbook.xml.rels`.
-    temp426-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_rels ) ).
+    temp426-name = `xl/workbook.xml`.
+    temp426-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_book ) ).
     INSERT temp426
-           INTO lt_file INDEX 4.
+           INTO lt_file INDEX 3.
     CLEAR temp427.
-    temp427-name = `xl/styles.xml`.
-    temp427-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( styles_xml( ) ).
+    temp427-name = `xl/_rels/workbook.xml.rels`.
+    temp427-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( concat_lines_of( lt_rels ) ).
     INSERT temp427
+           INTO lt_file INDEX 4.
+    CLEAR temp428.
+    temp428-name = `xl/styles.xml`.
+    temp428-content = /z2ui5/cl_utk_util_context=>conv_get_xstring_by_string( styles_xml( ) ).
+    INSERT temp428
            INTO lt_file INDEX 5.
 
     result = /z2ui5/cl_utk_util_context=>zip_pack( lt_file ).
@@ -5880,24 +5887,24 @@ AND val IS NOT INITIAL ).
     CONSTANTS lc_ole TYPE x LENGTH 4 VALUE 'D0CF11E0'.
         DATA x TYPE REF TO cx_root.
     DATA lv_book TYPE string.
-    DATA temp428 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_rel.
-    DATA temp77 LIKE LINE OF temp428.
+    DATA temp429 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_rel.
+    DATA temp77 LIKE LINE OF temp429.
     DATA lr_rel LIKE REF TO temp77.
     DATA lv_content TYPE xstring.
     DATA lv_folder TYPE string.
     DATA lt_rel TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_rel.
     DATA lo_reader TYPE REF TO object.
           DATA lv_local TYPE string.
-            DATA temp429 TYPE i.
+            DATA temp430 TYPE i.
             DATA lv_local_index TYPE i.
             DATA lv_sheet_count TYPE i.
-              FIELD-SYMBOLS <temp430> LIKE LINE OF mt_sheet.
-              DATA temp431 LIKE sy-tabix.
+              FIELD-SYMBOLS <temp431> LIKE LINE OF mt_sheet.
+              DATA temp432 LIKE sy-tabix.
           DATA lv_1904 TYPE string.
           DATA temp19 TYPE xsdboolean.
           DATA lv_id TYPE string.
           DATA lv_state TYPE string.
-              DATA temp432 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sheet.
+              DATA temp433 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sheet.
               DATA temp20 TYPE xsdboolean.
       DATA lv_path TYPE string.
 
@@ -5925,8 +5932,8 @@ AND val IS NOT INITIAL ).
 
     " the workbook part is the one the package names as its document
     lv_book = `xl/workbook.xml`.
-    temp428 = rels_read( `_rels/.rels` ).
-    LOOP AT temp428 REFERENCE INTO lr_rel.
+    temp429 = rels_read( `_rels/.rels` ).
+    LOOP AT temp429 REFERENCE INTO lr_rel.
       IF /z2ui5/cl_utk_util_context=>c_ends_with( val    = lr_rel->type
                                                  suffix = `/officeDocument` ) = abap_true.
         lv_book = path_resolve( base   = ``
@@ -5976,17 +5983,17 @@ AND val IS NOT INITIAL ).
           lv_local = attr( t_attribute = lt_attr
                                  name        = `localSheetId` ).
           IF lv_local IS NOT INITIAL AND lv_local CO cv_digits.
-            temp429 = lv_local.
-            lv_local_index = temp429 + 1.
+            temp430 = lv_local.
+            lv_local_index = temp430 + 1.
             lv_sheet_count = lines( mt_sheet ).
             IF lv_local_index <= lv_sheet_count.
-              temp431 = sy-tabix.
-              READ TABLE mt_sheet INDEX lv_local_index ASSIGNING <temp430>.
-              sy-tabix = temp431.
+              temp432 = sy-tabix.
+              READ TABLE mt_sheet INDEX lv_local_index ASSIGNING <temp431>.
+              sy-tabix = temp432.
               IF sy-subrc <> 0.
                 ASSERT 1 = 0.
               ENDIF.
-              ls_defname-sheet = <temp430>-name.
+              ls_defname-sheet = <temp431>-name.
             ENDIF.
           ENDIF.
         WHEN `workbookPr`.
@@ -6002,12 +6009,12 @@ AND val IS NOT INITIAL ).
                                  name        = `state` ).
           LOOP AT lt_rel REFERENCE INTO lr_rel.
             IF lr_rel->id = lv_id.
-              CLEAR temp432.
-              temp432-name = attr( t_attribute = lt_attr name = `name` ).
-              temp432-path = path_resolve( base = lv_book target = lr_rel->target ).
+              CLEAR temp433.
+              temp433-name = attr( t_attribute = lt_attr name = `name` ).
+              temp433-path = path_resolve( base = lv_book target = lr_rel->target ).
               temp20 = boolc( lv_state = `hidden` OR lv_state = `veryHidden` ).
-              temp432-hidden = temp20.
-              INSERT temp432 INTO TABLE mt_sheet.
+              temp433-hidden = temp20.
+              INSERT temp433 INTO TABLE mt_sheet.
               EXIT.
             ENDIF.
           ENDLOOP.
@@ -6055,7 +6062,7 @@ AND val IS NOT INITIAL ).
 
     DATA lv_content TYPE xstring.
     DATA lo_reader TYPE REF TO object.
-        DATA temp433 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_rel.
+        DATA temp434 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_rel.
     lv_content = part_get( val ).
     IF lv_content IS INITIAL.
       RETURN.
@@ -6071,11 +6078,11 @@ AND val IS NOT INITIAL ).
         EXIT.
       ENDIF.
       IF lv_kind = /z2ui5/cl_utk_util_context=>cs_xml_node-open AND lv_name = `Relationship`.
-        CLEAR temp433.
-        temp433-id = attr( t_attribute = lt_attr name = `Id` ).
-        temp433-type = attr( t_attribute = lt_attr name = `Type` ).
-        temp433-target = attr( t_attribute = lt_attr name = `Target` ).
-        INSERT temp433 INTO TABLE result.
+        CLEAR temp434.
+        temp434-id = attr( t_attribute = lt_attr name = `Id` ).
+        temp434-type = attr( t_attribute = lt_attr name = `Type` ).
+        temp434-target = attr( t_attribute = lt_attr name = `Target` ).
+        INSERT temp434 INTO TABLE result.
       ENDIF.
     ENDDO.
 
@@ -6150,10 +6157,10 @@ DATA lt_fmt  TYPE temp16.
     DATA lv_cell TYPE abap_bool.
     DATA lv_id   TYPE i.
     DATA lo_reader TYPE REF TO object.
-              DATA temp434 TYPE ty_s_fmt.
+              DATA temp435 TYPE ty_s_fmt.
               DATA lv_code TYPE string.
-              DATA temp435 LIKE LINE OF lt_fmt.
-              DATA lr_fmt LIKE REF TO temp435.
+              DATA temp436 LIKE LINE OF lt_fmt.
+              DATA lr_fmt LIKE REF TO temp436.
 
     IF val IS INITIAL.
       RETURN.
@@ -6171,10 +6178,10 @@ DATA lt_fmt  TYPE temp16.
             WHEN `numFmt`.
               lv_id = hex_to_int( attr( t_attribute = lt_attr
                                         name        = `numFmtId` ) ).
-              CLEAR temp434.
-              temp434-id = lv_id.
-              temp434-code = attr( t_attribute = lt_attr name = `formatCode` ).
-              INSERT temp434 INTO TABLE lt_fmt.
+              CLEAR temp435.
+              temp435-id = lv_id.
+              temp435-code = attr( t_attribute = lt_attr name = `formatCode` ).
+              INSERT temp435 INTO TABLE lt_fmt.
             WHEN `cellXfs`.
               " the formats a cell names - cellStyleXfs holds xf elements too
               lv_cell = abap_true.
@@ -6299,10 +6306,10 @@ DATA lt_fmt  TYPE temp16.
   ENDMETHOD.
 
   METHOD get_sheet_names.
-      DATA temp436 LIKE LINE OF mt_sheet.
-      DATA lr_sheet LIKE REF TO temp436.
-      DATA temp437 LIKE LINE OF mt_out_sheet.
-      DATA lr_out LIKE REF TO temp437.
+      DATA temp437 LIKE LINE OF mt_sheet.
+      DATA lr_sheet LIKE REF TO temp437.
+      DATA temp438 LIKE LINE OF mt_out_sheet.
+      DATA lr_out LIKE REF TO temp438.
 
     IF mv_loaded = abap_true.
       LOOP AT mt_sheet REFERENCE INTO lr_sheet.
@@ -6328,12 +6335,12 @@ DATA lt_fmt  TYPE temp16.
 
   METHOD sheet_get.
       DATA lv_name TYPE string.
-      DATA temp438 LIKE LINE OF mt_sheet.
-      DATA lr_sheet LIKE REF TO temp438.
+      DATA temp439 LIKE LINE OF mt_sheet.
+      DATA lr_sheet LIKE REF TO temp439.
         DATA lv_other TYPE string.
     DATA lv_sheets TYPE i.
-    FIELD-SYMBOLS <temp439> LIKE LINE OF mt_sheet.
-    DATA temp440 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp440> LIKE LINE OF mt_sheet.
+    DATA temp441 LIKE sy-tabix.
 
     IF mv_loaded = abap_false.
       RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
@@ -6361,13 +6368,13 @@ DATA lt_fmt  TYPE temp16.
         EXPORTING
           val = |XLSX_SHEET_UNKNOWN - the workbook has { lv_sheets } sheets, none at { index }|.
     ENDIF.
-    temp440 = sy-tabix.
-    READ TABLE mt_sheet INDEX index ASSIGNING <temp439>.
-    sy-tabix = temp440.
+    temp441 = sy-tabix.
+    READ TABLE mt_sheet INDEX index ASSIGNING <temp440>.
+    sy-tabix = temp441.
     IF sy-subrc <> 0.
       ASSERT 1 = 0.
     ENDIF.
-    result = <temp439>.
+    result = <temp440>.
 
   ENDMETHOD.
 
@@ -6385,7 +6392,6 @@ DATA lt_fmt  TYPE temp16.
   METHOD read_start.
 
     result-reader = /z2ui5/cl_utk_util_context=>xml_reader_create( sheet_xml( sheet ) ).
-    result-sheet = sheet-name.
     result-skip = skip_hidden.
     IF range IS NOT INITIAL.
       result-area = area_parse( range ).
@@ -6396,8 +6402,8 @@ DATA lt_fmt  TYPE temp16.
   METHOD read_next.
 
     DATA lv_hidden TYPE abap_bool.
-        DATA temp441 LIKE LINE OF state-t_hidden.
-        DATA lr_hidden LIKE REF TO temp441.
+        DATA temp442 LIKE LINE OF state-t_hidden.
+        DATA lr_hidden LIKE REF TO temp442.
 
     CLEAR t_cell.
     eof = state-eof.
@@ -6453,10 +6459,10 @@ DATA lt_fmt  TYPE temp16.
     DATA ls_cell   TYPE ty_s_cell.
               DATA temp24 TYPE xsdboolean.
               DATA temp25 TYPE xsdboolean.
-                DATA temp442 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_area.
-                DATA temp443 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_formula.
-                DATA temp444 LIKE LINE OF state-t_formula.
-                DATA lr_formula LIKE REF TO temp444.
+                DATA temp443 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_area.
+                DATA temp444 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_formula.
+                DATA temp445 LIKE LINE OF state-t_formula.
+                DATA lr_formula LIKE REF TO temp445.
 
     CLEAR t_cell.
     CLEAR eof.
@@ -6521,10 +6527,10 @@ DATA lt_fmt  TYPE temp16.
               lv_ref = attr( t_attribute = lt_attr
                              name        = `hidden` ).
               IF lv_ref = `1` OR lv_ref = `true`.
-                CLEAR temp442.
-                temp442-col1 = attr( t_attribute = lt_attr name = `min` ).
-                temp442-col2 = attr( t_attribute = lt_attr name = `max` ).
-                INSERT temp442 INTO TABLE state-t_hidden.
+                CLEAR temp443.
+                temp443-col1 = attr( t_attribute = lt_attr name = `min` ).
+                temp443-col2 = attr( t_attribute = lt_attr name = `max` ).
+                INSERT temp443 INTO TABLE state-t_hidden.
               ENDIF.
           ENDCASE.
 
@@ -6554,12 +6560,12 @@ DATA lt_fmt  TYPE temp16.
                                    value     = ls_cell-value ).
               " a shared formula: the first cell holds it, the others move it
               IF lv_f_type = `shared` AND lv_formula IS NOT INITIAL.
-                CLEAR temp443.
-                temp443-si = lv_f_si.
-                temp443-formula = lv_formula.
-                temp443-row = state-row.
-                temp443-col = lv_col.
-                INSERT temp443 INTO TABLE state-t_formula.
+                CLEAR temp444.
+                temp444-si = lv_f_si.
+                temp444-formula = lv_formula.
+                temp444-row = state-row.
+                temp444-col = lv_col.
+                INSERT temp444 INTO TABLE state-t_formula.
               ELSEIF lv_f_type = `shared`.
                 LOOP AT state-t_formula REFERENCE INTO lr_formula WHERE si = lv_f_si.
                   lv_formula = formula_shift( val  = lr_formula->formula
@@ -6618,13 +6624,13 @@ DATA lt_fmt  TYPE temp16.
     DATA lv_header TYPE i.
     DATA lv_totals TYPE i.
     DATA lv_name TYPE string.
-    DATA temp445 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_excel_table.
-    DATA temp78 LIKE LINE OF temp445.
+    DATA temp446 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_excel_table.
+    DATA temp78 LIKE LINE OF temp446.
     DATA lr_table LIKE REF TO temp78.
       DATA lv_table TYPE string.
       DATA temp26 TYPE xsdboolean.
-    DATA temp446 LIKE LINE OF mt_defname.
-    DATA lr_name LIKE REF TO temp446.
+    DATA temp447 LIKE LINE OF mt_defname.
+    DATA lr_name LIKE REF TO temp447.
       DATA lv_other TYPE string.
 
     CLEAR sheet.
@@ -6633,8 +6639,8 @@ DATA lt_fmt  TYPE temp16.
     lv_name = to_upper( /z2ui5/cl_utk_util_context=>c_trim( name ) ).
 
     " an Excel table: its range without the totals row, with its header
-    temp445 = get_excel_tables( ).
-    LOOP AT temp445 REFERENCE INTO lr_table.
+    temp446 = get_excel_tables( ).
+    LOOP AT temp446 REFERENCE INTO lr_table.
       lv_table = to_upper( lr_table->name ).
       IF lv_table <> lv_name.
         CONTINUE.
@@ -6715,8 +6721,8 @@ DATA lt_fmt  TYPE temp16.
     DATA lo_reader TYPE REF TO object.
           DATA lv_location TYPE string.
           DATA lv_id TYPE string.
-            DATA temp447 LIKE LINE OF lt_rel.
-            DATA lr_rel LIKE REF TO temp447.
+            DATA temp448 LIKE LINE OF lt_rel.
+            DATA lr_rel LIKE REF TO temp448.
 
     CLEAR t_merge.
     CLEAR t_link.
@@ -6805,19 +6811,19 @@ DATA lt_code   TYPE temp17.
     FIELD-SYMBOLS <xf>   TYPE ty_s_cell_format.
 
     DATA ls_sheet TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sheet.
-    DATA temp448 LIKE lt_code.
-    DATA temp449 LIKE LINE OF temp448.
+    DATA temp449 LIKE lt_code.
+    DATA temp450 LIKE LINE OF temp449.
     DATA lv_styles TYPE string.
     DATA lv_path LIKE LINE OF mt_part.
       DATA lo_reader TYPE REF TO object.
         DATA lv_rgb TYPE string.
-            DATA temp450 TYPE ty_s_code.
-            DATA temp451 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_cell_format.
-              FIELD-SYMBOLS <temp452> LIKE LINE OF lt_fill.
-              DATA temp453 LIKE sy-tabix.
+            DATA temp451 TYPE ty_s_code.
+            DATA temp452 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_cell_format.
+              FIELD-SYMBOLS <temp453> LIKE LINE OF lt_fill.
+              DATA temp454 LIKE sy-tabix.
             DATA lv_id TYPE i.
-            DATA temp454 LIKE LINE OF lt_code.
-            DATA lr_code LIKE REF TO temp454.
+            DATA temp455 LIKE LINE OF lt_code.
+            DATA lr_code LIKE REF TO temp455.
             DATA lv_number TYPE string.
             DATA lv_font TYPE i.
             DATA lv_fonts TYPE i.
@@ -6826,65 +6832,65 @@ DATA lt_code   TYPE temp17.
               DATA temp80 LIKE sy-tabix.
             DATA lv_fill TYPE i.
             DATA lv_fills TYPE i.
-              FIELD-SYMBOLS <temp455> LIKE LINE OF lt_fill.
-              DATA temp456 LIKE sy-tabix.
+              FIELD-SYMBOLS <temp456> LIKE LINE OF lt_fill.
+              DATA temp457 LIKE sy-tabix.
               DATA lv_wrap TYPE string.
               DATA temp27 TYPE xsdboolean.
       DATA lv_ref TYPE string.
       DATA lv_style TYPE string.
-      DATA temp457 TYPE i.
+      DATA temp458 TYPE i.
       DATA lv_xf TYPE i.
       DATA lv_xfs TYPE i.
-      FIELD-SYMBOLS <temp458> LIKE LINE OF lt_xf.
-      DATA temp459 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp459> LIKE LINE OF lt_xf.
+      DATA temp460 LIKE sy-tabix.
     ls_sheet = sheet_get( sheet = sheet
                                 index = index ).
 
     " the built-in formats a file names by number only
-    CLEAR temp448.
-    temp449-id = 0.
-    temp449-code = `General`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 1.
-    temp449-code = `0`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 2.
-    temp449-code = `0.00`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 3.
-    temp449-code = `#,##0`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 4.
-    temp449-code = `#,##0.00`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 9.
-    temp449-code = `0%`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 10.
-    temp449-code = `0.00%`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 11.
-    temp449-code = `0.00E+00`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 14.
-    temp449-code = `mm-dd-yy`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 18.
-    temp449-code = `h:mm AM/PM`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 20.
-    temp449-code = `h:mm`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 21.
-    temp449-code = `h:mm:ss`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 22.
-    temp449-code = `m/d/yy h:mm`.
-    INSERT temp449 INTO TABLE temp448.
-    temp449-id = 49.
-    temp449-code = `@`.
-    INSERT temp449 INTO TABLE temp448.
-    lt_code = temp448.
+    CLEAR temp449.
+    temp450-id = 0.
+    temp450-code = `General`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 1.
+    temp450-code = `0`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 2.
+    temp450-code = `0.00`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 3.
+    temp450-code = `#,##0`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 4.
+    temp450-code = `#,##0.00`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 9.
+    temp450-code = `0%`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 10.
+    temp450-code = `0.00%`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 11.
+    temp450-code = `0.00E+00`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 14.
+    temp450-code = `mm-dd-yy`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 18.
+    temp450-code = `h:mm AM/PM`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 20.
+    temp450-code = `h:mm`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 21.
+    temp450-code = `h:mm:ss`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 22.
+    temp450-code = `m/d/yy h:mm`.
+    INSERT temp450 INTO TABLE temp449.
+    temp450-id = 49.
+    temp450-code = `@`.
+    INSERT temp450 INTO TABLE temp449.
+    lt_code = temp449.
 
     " styles.xml: the formats, the fonts, the fills, and the cell formats
     " made of them
@@ -6922,13 +6928,13 @@ DATA lt_code   TYPE temp17.
           WHEN `fonts` OR `fills` OR `cellXfs` OR `cellStyleXfs`.
             lv_part = lv_name.
           WHEN `numFmt`.
-            CLEAR temp450.
-            temp450-id = hex_to_int( attr( t_attribute = lt_attr name = `numFmtId` ) ).
-            temp450-code = attr( t_attribute = lt_attr name = `formatCode` ).
-            INSERT temp450 INTO TABLE lt_code.
-          WHEN `font`.
             CLEAR temp451.
-            INSERT temp451 INTO TABLE lt_font ASSIGNING <font>.
+            temp451-id = hex_to_int( attr( t_attribute = lt_attr name = `numFmtId` ) ).
+            temp451-code = attr( t_attribute = lt_attr name = `formatCode` ).
+            INSERT temp451 INTO TABLE lt_code.
+          WHEN `font`.
+            CLEAR temp452.
+            INSERT temp452 INTO TABLE lt_font ASSIGNING <font>.
           WHEN `b` OR `i` OR `u` OR `color`.
             IF lv_part = `fonts` AND <font> IS ASSIGNED.
               CASE lv_name.
@@ -6946,13 +6952,13 @@ DATA lt_code   TYPE temp17.
             INSERT `` INTO TABLE lt_fill.
           WHEN `fgColor`.
             IF lv_part = `fills` AND lt_fill IS NOT INITIAL.
-              temp453 = sy-tabix.
-              READ TABLE lt_fill INDEX lines( lt_fill ) ASSIGNING <temp452>.
-              sy-tabix = temp453.
+              temp454 = sy-tabix.
+              READ TABLE lt_fill INDEX lines( lt_fill ) ASSIGNING <temp453>.
+              sy-tabix = temp454.
               IF sy-subrc <> 0.
                 ASSERT 1 = 0.
               ENDIF.
-              <temp452> = lv_rgb.
+              <temp453> = lv_rgb.
             ENDIF.
           WHEN `xf`.
             IF lv_part <> `cellXfs`.
@@ -6992,13 +6998,13 @@ DATA lt_code   TYPE temp17.
             ENDIF.
             lv_fills = lines( lt_fill ).
             IF lv_fill <= lv_fills.
-              temp456 = sy-tabix.
-              READ TABLE lt_fill INDEX lv_fill ASSIGNING <temp455>.
-              sy-tabix = temp456.
+              temp457 = sy-tabix.
+              READ TABLE lt_fill INDEX lv_fill ASSIGNING <temp456>.
+              sy-tabix = temp457.
               IF sy-subrc <> 0.
                 ASSERT 1 = 0.
               ENDIF.
-              ls_format-fill = <temp455>.
+              ls_format-fill = <temp456>.
             ENDIF.
             INSERT ls_format INTO TABLE lt_xf ASSIGNING <xf>.
           WHEN `alignment`.
@@ -7047,19 +7053,19 @@ DATA lt_code   TYPE temp17.
       IF lv_style IS INITIAL OR lv_style CN cv_digits.
         CONTINUE.
       ENDIF.
-      temp457 = lv_style.
-      lv_xf = temp457 + 1.
+      temp458 = lv_style.
+      lv_xf = temp458 + 1.
       lv_xfs = lines( lt_xf ).
       IF lv_xf <= 1 OR lv_xf > lv_xfs.
         CONTINUE.
       ENDIF.
-      temp459 = sy-tabix.
-      READ TABLE lt_xf INDEX lv_xf ASSIGNING <temp458>.
-      sy-tabix = temp459.
+      temp460 = sy-tabix.
+      READ TABLE lt_xf INDEX lv_xf ASSIGNING <temp459>.
+      sy-tabix = temp460.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      ls_format = <temp458>.
+      ls_format = <temp459>.
       ls_format-row = lv_row.
       ls_format-col = column_to_number( lv_ref ).
       INSERT ls_format INTO TABLE result.
@@ -7084,12 +7090,12 @@ DATA lt_code   TYPE temp17.
     DATA lv_name TYPE string.
     DATA lt_attr TYPE /z2ui5/cl_utk_util_context=>ty_t_xml_attribute.
     DATA ls_table TYPE ty_s_excel_table.
-    DATA temp460 LIKE LINE OF mt_sheet.
-    DATA lr_sheet LIKE REF TO temp460.
+    DATA temp461 LIKE LINE OF mt_sheet.
+    DATA lr_sheet LIKE REF TO temp461.
       DATA lv_folder TYPE string.
       DATA lv_file TYPE string.
-      DATA temp461 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_rel.
-      DATA temp81 LIKE LINE OF temp461.
+      DATA temp462 TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_rel.
+      DATA temp81 LIKE LINE OF temp462.
       DATA lr_rel LIKE REF TO temp81.
         DATA lv_part TYPE xstring.
         DATA lo_reader TYPE REF TO object.
@@ -7105,8 +7111,8 @@ DATA lt_code   TYPE temp17.
       lv_folder = path_folder( lr_sheet->path ).
       lv_file = substring( val = lr_sheet->path
                                  off = strlen( lv_folder ) ).
-      temp461 = rels_read( |{ lv_folder }_rels/{ lv_file }.rels| ).
-      LOOP AT temp461 REFERENCE INTO lr_rel.
+      temp462 = rels_read( |{ lv_folder }_rels/{ lv_file }.rels| ).
+      LOOP AT temp462 REFERENCE INTO lr_rel.
         IF /z2ui5/cl_utk_util_context=>c_ends_with( val    = lr_rel->type
                                                    suffix = `/table` ) = abap_false.
           CONTINUE.
@@ -7302,27 +7308,27 @@ DATA lt_code   TYPE temp17.
     " the date in front of a time
     DATA lv_text TYPE string.
     DATA lv_part LIKE LINE OF lt_part.
-    FIELD-SYMBOLS <temp462> LIKE LINE OF lt_part.
-    DATA temp463 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp464> LIKE LINE OF lt_part.
-      DATA temp465 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp466> LIKE LINE OF lt_part.
-      DATA temp467 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp468> LIKE LINE OF lt_part.
-      DATA temp469 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp470> LIKE LINE OF lt_part.
-      DATA temp471 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp472> LIKE LINE OF lt_part.
-      DATA temp473 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp474> LIKE LINE OF lt_part.
-      DATA temp475 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp476> LIKE LINE OF lt_part.
-      DATA temp477 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp478> LIKE LINE OF lt_part.
-      DATA temp479 LIKE sy-tabix.
-      FIELD-SYMBOLS <temp480> LIKE LINE OF lt_part.
-      DATA temp481 LIKE sy-tabix.
-    DATA temp482 TYPE i.
+    FIELD-SYMBOLS <temp463> LIKE LINE OF lt_part.
+    DATA temp464 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp465> LIKE LINE OF lt_part.
+      DATA temp466 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp467> LIKE LINE OF lt_part.
+      DATA temp468 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp469> LIKE LINE OF lt_part.
+      DATA temp470 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp471> LIKE LINE OF lt_part.
+      DATA temp472 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp473> LIKE LINE OF lt_part.
+      DATA temp474 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp475> LIKE LINE OF lt_part.
+      DATA temp476 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp477> LIKE LINE OF lt_part.
+      DATA temp478 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp479> LIKE LINE OF lt_part.
+      DATA temp480 LIKE sy-tabix.
+      FIELD-SYMBOLS <temp481> LIKE LINE OF lt_part.
+      DATA temp482 LIKE sy-tabix.
+    DATA temp483 TYPE i.
     DATA temp82 TYPE i.
     lv_text = condense( val ).
     IF lv_text CS ` `.
@@ -7342,78 +7348,78 @@ DATA lt_code   TYPE temp17.
       ENDIF.
     ENDLOOP.
 
-    temp463 = sy-tabix.
-    READ TABLE lt_part INDEX 1 ASSIGNING <temp462>.
-    sy-tabix = temp463.
+    temp464 = sy-tabix.
+    READ TABLE lt_part INDEX 1 ASSIGNING <temp463>.
+    sy-tabix = temp464.
     IF sy-subrc <> 0.
       ASSERT 1 = 0.
     ENDIF.
-    IF strlen( <temp462> ) = 4.
-      temp465 = sy-tabix.
-      READ TABLE lt_part INDEX 1 ASSIGNING <temp464>.
-      sy-tabix = temp465.
+    IF strlen( <temp463> ) = 4.
+      temp466 = sy-tabix.
+      READ TABLE lt_part INDEX 1 ASSIGNING <temp465>.
+      sy-tabix = temp466.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_year = <temp464>.
-      temp467 = sy-tabix.
-      READ TABLE lt_part INDEX 2 ASSIGNING <temp466>.
-      sy-tabix = temp467.
+      lv_year = <temp465>.
+      temp468 = sy-tabix.
+      READ TABLE lt_part INDEX 2 ASSIGNING <temp467>.
+      sy-tabix = temp468.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_month = <temp466>.
-      temp469 = sy-tabix.
-      READ TABLE lt_part INDEX 3 ASSIGNING <temp468>.
-      sy-tabix = temp469.
+      lv_month = <temp467>.
+      temp470 = sy-tabix.
+      READ TABLE lt_part INDEX 3 ASSIGNING <temp469>.
+      sy-tabix = temp470.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_day = <temp468>.
+      lv_day = <temp469>.
     ELSEIF date_order = `MDY`.
-      temp471 = sy-tabix.
-      READ TABLE lt_part INDEX 1 ASSIGNING <temp470>.
-      sy-tabix = temp471.
+      temp472 = sy-tabix.
+      READ TABLE lt_part INDEX 1 ASSIGNING <temp471>.
+      sy-tabix = temp472.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_month = <temp470>.
-      temp473 = sy-tabix.
-      READ TABLE lt_part INDEX 2 ASSIGNING <temp472>.
-      sy-tabix = temp473.
+      lv_month = <temp471>.
+      temp474 = sy-tabix.
+      READ TABLE lt_part INDEX 2 ASSIGNING <temp473>.
+      sy-tabix = temp474.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_day = <temp472>.
-      temp475 = sy-tabix.
-      READ TABLE lt_part INDEX 3 ASSIGNING <temp474>.
-      sy-tabix = temp475.
+      lv_day = <temp473>.
+      temp476 = sy-tabix.
+      READ TABLE lt_part INDEX 3 ASSIGNING <temp475>.
+      sy-tabix = temp476.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_year = <temp474>.
+      lv_year = <temp475>.
     ELSE.
-      temp477 = sy-tabix.
-      READ TABLE lt_part INDEX 1 ASSIGNING <temp476>.
-      sy-tabix = temp477.
+      temp478 = sy-tabix.
+      READ TABLE lt_part INDEX 1 ASSIGNING <temp477>.
+      sy-tabix = temp478.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_day = <temp476>.
-      temp479 = sy-tabix.
-      READ TABLE lt_part INDEX 2 ASSIGNING <temp478>.
-      sy-tabix = temp479.
+      lv_day = <temp477>.
+      temp480 = sy-tabix.
+      READ TABLE lt_part INDEX 2 ASSIGNING <temp479>.
+      sy-tabix = temp480.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_month = <temp478>.
-      temp481 = sy-tabix.
-      READ TABLE lt_part INDEX 3 ASSIGNING <temp480>.
-      sy-tabix = temp481.
+      lv_month = <temp479>.
+      temp482 = sy-tabix.
+      READ TABLE lt_part INDEX 3 ASSIGNING <temp481>.
+      sy-tabix = temp482.
       IF sy-subrc <> 0.
         ASSERT 1 = 0.
       ENDIF.
-      lv_year = <temp480>.
+      lv_year = <temp481>.
     ENDIF.
     " a year of two digits as Excel reads it: up to 29 this century
     IF strlen( lv_year ) = 2.
@@ -7426,9 +7432,9 @@ DATA lt_code   TYPE temp17.
     IF strlen( lv_year ) <> 4 OR strlen( lv_month ) > 2 OR strlen( lv_day ) > 2.
       RETURN.
     ENDIF.
-    temp482 = lv_month.
+    temp483 = lv_month.
     temp82 = lv_day.
-    result = |{ lv_year }{ two_digits( temp482 ) }{ two_digits( temp82 ) }|.
+    result = |{ lv_year }{ two_digits( temp483 ) }{ two_digits( temp82 ) }|.
 
   ENDMETHOD.
 
@@ -7443,8 +7449,8 @@ DATA lt_code   TYPE temp17.
         DATA temp29 TYPE xsdboolean.
     DATA lv_number TYPE string.
           DATA lv_parsed TYPE decfloat34.
-    DATA temp483 TYPE decfloat34.
-    DATA lv_value LIKE temp483.
+    DATA temp484 TYPE decfloat34.
+    DATA lv_value LIKE temp484.
     lv_text = condense( val ).
     " a sign behind the number, as SAP writes it
     lv_len = strlen( lv_text ).
@@ -7505,8 +7511,8 @@ DATA lt_code   TYPE temp17.
     IF lv_number IS INITIAL.
       RETURN.
     ENDIF.
-    temp483 = lv_number.
-    lv_value = temp483.
+    temp484 = lv_number.
+    lv_value = temp484.
     IF lv_percent = abap_true.
       lv_value = lv_value / 100.
     ENDIF.
@@ -7518,11 +7524,11 @@ DATA lt_code   TYPE temp17.
   ENDMETHOD.
 
   METHOD cell_read.
-          DATA temp484 TYPE i.
+          DATA temp485 TYPE i.
           DATA lv_index TYPE i.
           DATA lv_texts TYPE i.
-            FIELD-SYMBOLS <temp485> LIKE LINE OF mt_shared.
-            DATA temp486 LIKE sy-tabix.
+            FIELD-SYMBOLS <temp486> LIKE LINE OF mt_shared.
+            DATA temp487 LIKE sy-tabix.
 
     CLEAR kind.
     CLEAR value.
@@ -7532,17 +7538,17 @@ DATA lt_code   TYPE temp17.
         " the index of the text in the shared strings, from 0
         kind = cs_kind-text.
         IF text IS NOT INITIAL AND text CO cv_digits.
-          temp484 = text.
-          lv_index = temp484 + 1.
+          temp485 = text.
+          lv_index = temp485 + 1.
           lv_texts = lines( mt_shared ).
           IF lv_index <= lv_texts.
-            temp486 = sy-tabix.
-            READ TABLE mt_shared INDEX lv_index ASSIGNING <temp485>.
-            sy-tabix = temp486.
+            temp487 = sy-tabix.
+            READ TABLE mt_shared INDEX lv_index ASSIGNING <temp486>.
+            sy-tabix = temp487.
             IF sy-subrc <> 0.
               ASSERT 1 = 0.
             ENDIF.
-            value = <temp485>.
+            value = <temp486>.
           ENDIF.
         ENDIF.
       WHEN `inlineStr` OR `str`.
@@ -7586,11 +7592,11 @@ DATA lt_code   TYPE temp17.
     DATA lv_days     TYPE i.
     DATA lv_number TYPE string.
     DATA lv_format TYPE string.
-      DATA temp487 TYPE i.
+      DATA temp488 TYPE i.
       DATA lv_index TYPE i.
       DATA lv_styles TYPE i.
-        FIELD-SYMBOLS <temp488> LIKE LINE OF mt_style_kind.
-        DATA temp489 LIKE sy-tabix.
+        FIELD-SYMBOLS <temp489> LIKE LINE OF mt_style_kind.
+        DATA temp490 LIKE sy-tabix.
     DATA lv_whole LIKE lv_number.
     DATA lv_part TYPE string.
     DATA lv_time TYPE string.
@@ -7612,17 +7618,17 @@ DATA lt_code   TYPE temp17.
     " the format the cell is shown in says whether the number is a date
     lv_format = ``.
     IF style IS NOT INITIAL AND style CO cv_digits.
-      temp487 = style.
-      lv_index = temp487 + 1.
+      temp488 = style.
+      lv_index = temp488 + 1.
       lv_styles = lines( mt_style_kind ).
       IF lv_index <= lv_styles.
-        temp489 = sy-tabix.
-        READ TABLE mt_style_kind INDEX lv_index ASSIGNING <temp488>.
-        sy-tabix = temp489.
+        temp490 = sy-tabix.
+        READ TABLE mt_style_kind INDEX lv_index ASSIGNING <temp489>.
+        sy-tabix = temp490.
         IF sy-subrc <> 0.
           ASSERT 1 = 0.
         ENDIF.
-        lv_format = <temp488>.
+        lv_format = <temp489>.
       ENDIF.
     ENDIF.
     IF lv_format IS INITIAL OR lv_number(1) = `-`.
@@ -7912,20 +7918,20 @@ DATA lt_map     TYPE temp18.
     DATA temp30 TYPE xsdboolean.
     DATA lv_order TYPE string.
     DATA lv_header_row LIKE header_row.
-        DATA temp490 TYPE ty_s_map.
-      DATA temp491 LIKE LINE OF lt_field.
-      DATA lr_field LIKE REF TO temp491.
-        DATA temp492 TYPE ty_s_map.
+        DATA temp491 TYPE ty_s_map.
+      DATA temp492 LIKE LINE OF lt_field.
+      DATA lr_field LIKE REF TO temp492.
+        DATA temp493 TYPE ty_s_map.
           DATA lv_header TYPE string.
           DATA lv_name LIKE lv_header.
-          DATA temp493 LIKE LINE OF t_column.
-          DATA lr_column LIKE REF TO temp493.
+          DATA temp494 LIKE LINE OF t_column.
+          DATA lr_column LIKE REF TO temp494.
           DATA ls_field TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_field.
-            DATA temp494 TYPE ty_s_map.
+            DATA temp495 TYPE ty_s_map.
             DATA lv_conv_name TYPE string.
       DATA lv_columns TYPE i.
             DATA x TYPE REF TO /z2ui5/cx_utk_util_error.
-            DATA temp495 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_error.
+            DATA temp496 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_error.
 
     CLEAR result.
     CLEAR t_error.
@@ -7969,14 +7975,14 @@ DATA lt_map     TYPE temp18.
     IF lv_header_row <= 0.
       " no header: the n-th column (of the range) is the n-th component
       DO ls_read-area-col1 - 1 TIMES.
-        CLEAR temp490.
-        INSERT temp490 INTO TABLE lt_map.
+        CLEAR temp491.
+        INSERT temp491 INTO TABLE lt_map.
       ENDDO.
       LOOP AT lt_field REFERENCE INTO lr_field.
-        CLEAR temp492.
-        temp492-name = lr_field->name.
-        temp492-cat = lr_field->cat.
-        INSERT temp492 INTO TABLE lt_map.
+        CLEAR temp493.
+        temp493-name = lr_field->name.
+        temp493-cat = lr_field->cat.
+        INSERT temp493 INTO TABLE lt_map.
       ENDLOOP.
       lv_mapped = abap_true.
     ENDIF.
@@ -8023,8 +8029,8 @@ DATA lt_map     TYPE temp18.
             CONTINUE.
           ENDIF.
           WHILE lines( lt_map ) < <cell>-col.
-            CLEAR temp494.
-            INSERT temp494 INTO TABLE lt_map.
+            CLEAR temp495.
+            INSERT temp495 INTO TABLE lt_map.
           ENDWHILE.
           READ TABLE lt_map INDEX <cell>-col ASSIGNING <map>.
           <map>-name = ls_field-name.
@@ -8078,15 +8084,15 @@ DATA lt_map     TYPE temp18.
               RAISE EXCEPTION x.
             ENDIF.
             " the cell is listed, the row read on
-            CLEAR temp495.
-            temp495-sheet = ls_sheet-name.
-            temp495-cell = |{ column_to_letters( <cell>-col ) }{ <cell>-row }|.
-            temp495-row = <cell>-row.
-            temp495-col = <cell>-col.
-            temp495-value = <cell>-value.
-            temp495-component = <map>-name.
-            temp495-message = x->get_text( ).
-            INSERT temp495 INTO TABLE t_error.
+            CLEAR temp496.
+            temp496-sheet = ls_sheet-name.
+            temp496-cell = |{ column_to_letters( <cell>-col ) }{ <cell>-row }|.
+            temp496-row = <cell>-row.
+            temp496-col = <cell>-col.
+            temp496-value = <cell>-value.
+            temp496-component = <map>-name.
+            temp496-message = x->get_text( ).
+            INSERT temp496 INTO TABLE t_error.
         ENDTRY.
         lv_any = abap_true.
       ENDLOOP.
@@ -8109,12 +8115,13 @@ DATA lt_map     TYPE temp18.
 
     DATA lv_value LIKE cell-value.
     DATA lv_address TYPE string.
+        DATA lv_hex TYPE string.
         DATA lv_flag TYPE string.
         DATA temp31 TYPE xsdboolean.
               TYPES temp19 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
 DATA lt_time_part TYPE temp19.
               DATA lv_time_part LIKE LINE OF lt_time_part.
-                DATA temp496 TYPE i.
+                DATA temp497 TYPE i.
             DATA x TYPE REF TO cx_root.
     lv_value = cell-value.
     lv_address = |{ column_to_letters( cell-col ) }{ cell-row }|.
@@ -8135,13 +8142,16 @@ DATA lt_time_part TYPE temp19.
         field = digits_only( lv_value ).
 
       WHEN cs_cat-hex.
-        TRY.
-            field = lv_value.
-          CATCH cx_root.
-            RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
-              EXPORTING
-                val = |XLSX_CELL_TYPE - cell { lv_address }: { lv_value } is no hex value|.
-        ENDTRY.
+        " the move raises nothing for a character that is no hex digit - it
+        " stops there and leaves bytes of its own making - so it is checked
+        " in front
+        lv_hex = to_upper( condense( lv_value ) ).
+        IF lv_hex CN cv_hex.
+          RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
+            EXPORTING
+              val = |XLSX_CELL_TYPE - cell { lv_address }: { lv_value } is no hex value|.
+        ENDIF.
+        field = lv_hex.
 
       WHEN cs_cat-boolean.
         lv_flag = to_upper( condense( lv_value ) ).
@@ -8226,8 +8236,8 @@ DATA lt_time_part TYPE temp19.
                   CLEAR lv_number.
                   EXIT.
                 ENDIF.
-                temp496 = lv_time_part.
-                lv_number = lv_number && two_digits( temp496 ).
+                temp497 = lv_time_part.
+                lv_number = lv_number && two_digits( temp497 ).
               ENDLOOP.
             ELSE.
               lv_number = digits_only( lv_value ).
@@ -8303,8 +8313,8 @@ DATA lt_time_part TYPE temp19.
     " a sheet, a range of it, or a table or a name - the header in the
     " first row of a range unless the caller says otherwise
     DATA lv_header_row LIKE header_row.
-    DATA temp497 TYPE string.
-    DATA lv_range LIKE temp497.
+    DATA temp498 TYPE string.
+    DATA lv_range LIKE temp498.
       DATA lv_cut TYPE i.
       DATA lv_tabix LIKE sy-tabix.
       DATA lv_base LIKE <name>.
@@ -8313,8 +8323,8 @@ DATA lt_time_part TYPE temp19.
         DATA lv_other LIKE LINE OF lt_name.
         DATA lv_tail TYPE string.
     lv_header_row = header_row.
-    temp497 = range.
-    lv_range = temp497.
+    temp498 = range.
+    lv_range = temp498.
     IF table_name IS NOT INITIAL.
       source_get( EXPORTING name   = table_name
                   IMPORTING sheet  = ls_sheet
@@ -8490,43 +8500,43 @@ DATA lt_time_part TYPE temp19.
   ENDMETHOD.
 
   METHOD date_is_valid.
-    DATA temp498 TYPE i.
-    DATA lv_year LIKE temp498.
     DATA temp499 TYPE i.
-    DATA lv_month LIKE temp499.
+    DATA lv_year LIKE temp499.
     DATA temp500 TYPE i.
-    DATA lv_day LIKE temp500.
+    DATA lv_month LIKE temp500.
     DATA temp501 TYPE i.
+    DATA lv_day LIKE temp501.
+    DATA temp502 TYPE i.
         DATA temp83 TYPE i.
-    DATA lv_max LIKE temp501.
+    DATA lv_max LIKE temp502.
     DATA temp32 TYPE xsdboolean.
 
     IF strlen( val ) <> 8 OR val CN cv_digits.
       RETURN.
     ENDIF.
-    temp498 = val(4).
-    lv_year = temp498.
-    temp499 = val+4(2).
-    lv_month = temp499.
-    temp500 = val+6(2).
-    lv_day = temp500.
+    temp499 = val(4).
+    lv_year = temp499.
+    temp500 = val+4(2).
+    lv_month = temp500.
+    temp501 = val+6(2).
+    lv_day = temp501.
     IF lv_year < 1 OR lv_month < 1 OR lv_month > 12 OR lv_day < 1.
       RETURN.
     ENDIF.
     CASE lv_month.
       WHEN 4 OR 6 OR 9 OR 11.
-        temp501 = 30.
+        temp502 = 30.
       WHEN 2.
         IF ( lv_year MOD 4 = 0 AND lv_year MOD 100 <> 0 ) OR lv_year MOD 400 = 0.
           temp83 = 29.
         ELSE.
           temp83 = 28.
         ENDIF.
-        temp501 = temp83.
+        temp502 = temp83.
       WHEN OTHERS.
-        temp501 = 31.
+        temp502 = 31.
     ENDCASE.
-    lv_max = temp501.
+    lv_max = temp502.
     temp32 = boolc( lv_day <= lv_max ).
     result = temp32.
 
@@ -8543,8 +8553,8 @@ DATA lt_time_part TYPE temp19.
 
   METHOD attr.
 
-    DATA temp502 LIKE LINE OF t_attribute.
-    DATA lr_attr LIKE REF TO temp502.
+    DATA temp503 LIKE LINE OF t_attribute.
+    DATA lr_attr LIKE REF TO temp503.
     LOOP AT t_attribute REFERENCE INTO lr_attr.
       IF lr_attr->name = name.
         result = lr_attr->value.
@@ -8686,7 +8696,7 @@ DATA lt_step TYPE temp20.
   METHOD char_by_code.
 
     DATA lv_hex TYPE string.
-            DATA temp503 TYPE xstring.
+            DATA temp504 TYPE xstring.
 
     CASE val.
       WHEN 9.
@@ -8711,8 +8721,8 @@ DATA lt_step TYPE temp20.
                 && byte_to_hex( 128 + val MOD 64 ).
         ENDIF.
         TRY.
-            temp503 = lv_hex.
-            result = /z2ui5/cl_utk_util_context=>conv_get_string_by_xstring( temp503 ).
+            temp504 = lv_hex.
+            result = /z2ui5/cl_utk_util_context=>conv_get_string_by_xstring( temp504 ).
           CATCH cx_root ##NO_HANDLER.
             " no converter - the text without that character
         ENDTRY.
