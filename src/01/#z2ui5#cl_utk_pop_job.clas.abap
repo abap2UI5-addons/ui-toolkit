@@ -582,7 +582,7 @@ CLASS /z2ui5/cl_utk_pop_job IMPLEMENTATION.
     DATA lv_months TYPE i.
 
     DATA lt_period TYPE ty_t_item.
-        DATA temp1 TYPE xsdboolean.
+        DATA temp12 TYPE xsdboolean.
 
     check_platform( ).
     IF mv_info IS NOT INITIAL.
@@ -623,11 +623,11 @@ CLASS /z2ui5/cl_utk_pop_job IMPLEMENTATION.
     ENDCASE.
 
     TRY.
-        temp1 = boolc( mv_start = cs_start-now ).
+        temp12 = boolc( mv_start = cs_start-now ).
         ms_job = /z2ui5/cl_utk_util_context=>job_submit( report          = report
                                                         variant         = variant
                                                         job_name        = mv_job_name
-                                                        start_immediate = temp1
+                                                        start_immediate = temp12
                                                         start_date      = lv_date
                                                         start_time      = lv_time
                                                         period_hours    = lv_hours
@@ -697,11 +697,11 @@ CLASS /z2ui5/cl_utk_pop_job IMPLEMENTATION.
     DATA lv_can    TYPE abap_bool.
 
     " nothing to schedule: no template on ABAP Cloud, no report elsewhere
-    DATA temp2 TYPE xsdboolean.
+    DATA temp13 TYPE xsdboolean.
       DATA temp1 TYPE string.
-    temp2 = boolc( ( mv_cloud = abap_true AND template IS NOT INITIAL )
+    temp13 = boolc( ( mv_cloud = abap_true AND template IS NOT INITIAL )
 OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
-    lv_can = temp2.
+    lv_can = temp13.
 
     popup = /z2ui5/cl_ui5_view_builder=>factory(
         )->ele( n = `FragmentDefinition` ns = `core`
@@ -804,9 +804,9 @@ OR ( mv_cloud = abap_false AND report IS NOT INITIAL ) ).
 
   METHOD check_confirmed.
 
-    DATA temp3 TYPE xsdboolean.
-    temp3 = boolc( ms_job-jobcount IS NOT INITIAL ).
-    result = temp3.
+    DATA temp14 TYPE xsdboolean.
+    temp14 = boolc( ms_job-jobcount IS NOT INITIAL ).
+    result = temp14.
 
   ENDMETHOD.
 

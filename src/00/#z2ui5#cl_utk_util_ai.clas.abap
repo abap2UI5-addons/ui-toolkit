@@ -505,8 +505,8 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
             DATA lv_member LIKE sy-index.
               DATA lv_text TYPE string.
               DATA temp34 TYPE /z2ui5/cl_utk_util_ai=>ty_s_answer-text.
-          DATA temp1 TYPE xsdboolean.
-          DATA temp2 TYPE xsdboolean.
+          DATA temp3 TYPE xsdboolean.
+          DATA temp4 TYPE xsdboolean.
         DATA x TYPE REF TO cx_root.
 
     result-raw = body.
@@ -533,15 +533,15 @@ CLASS /z2ui5/cl_utk_util_ai IMPLEMENTATION.
             ENDIF.
           ENDDO.
           result-stop_reason   = li_json->get_string( `/stop_reason` ).
-          temp1 = boolc( result-stop_reason = `refusal` ).
-          result-refused       = temp1.
+          temp3 = boolc( result-stop_reason = `refusal` ).
+          result-refused       = temp3.
           result-input_tokens  = li_json->get_integer( `/usage/input_tokens` ).
           result-output_tokens = li_json->get_integer( `/usage/output_tokens` ).
         ELSE.
           result-text          = li_json->get_string( `/choices/1/message/content` ).
           result-stop_reason   = li_json->get_string( `/choices/1/finish_reason` ).
-          temp2 = boolc( result-stop_reason = `content_filter` ).
-          result-refused       = temp2.
+          temp4 = boolc( result-stop_reason = `content_filter` ).
+          result-refused       = temp4.
           result-input_tokens  = li_json->get_integer( `/usage/prompt_tokens` ).
           result-output_tokens = li_json->get_integer( `/usage/completion_tokens` ).
         ENDIF.

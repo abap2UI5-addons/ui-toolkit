@@ -1254,46 +1254,46 @@ CLASS /z2ui5/cl_utk_util_xlsx DEFINITION
     TYPES ty_t_rel TYPE STANDARD TABLE OF ty_s_rel WITH DEFAULT KEY.
 
     " writing
-    TYPES temp1_a9f845b27b TYPE STANDARD TABLE OF ty_s_out_sheet WITH DEFAULT KEY.
-DATA mt_out_sheet TYPE temp1_a9f845b27b.
-    TYPES temp2_a9f845b27b TYPE STANDARD TABLE OF ty_s_xf WITH DEFAULT KEY.
-DATA mt_xf        TYPE temp2_a9f845b27b.
-    TYPES temp3_a9f845b27b TYPE STANDARD TABLE OF ty_s_font WITH DEFAULT KEY.
-DATA mt_font      TYPE temp3_a9f845b27b.
+    TYPES temp7_a9f845b27b TYPE STANDARD TABLE OF ty_s_out_sheet WITH DEFAULT KEY.
+DATA mt_out_sheet TYPE temp7_a9f845b27b.
+    TYPES temp8_a9f845b27b TYPE STANDARD TABLE OF ty_s_xf WITH DEFAULT KEY.
+DATA mt_xf        TYPE temp8_a9f845b27b.
+    TYPES temp9_a9f845b27b TYPE STANDARD TABLE OF ty_s_font WITH DEFAULT KEY.
+DATA mt_font      TYPE temp9_a9f845b27b.
     DATA mt_fill      TYPE string_table.
-    TYPES temp4_a9f845b27b TYPE STANDARD TABLE OF ty_s_border WITH DEFAULT KEY.
-DATA mt_border    TYPE temp4_a9f845b27b.
+    TYPES temp10_a9f845b27b TYPE STANDARD TABLE OF ty_s_border WITH DEFAULT KEY.
+DATA mt_border    TYPE temp10_a9f845b27b.
     DATA mt_numfmt    TYPE string_table.
     DATA mv_tables    TYPE i.
     DATA mt_table_name TYPE string_table.
     DATA mv_formulas  TYPE abap_bool.
     DATA mv_open      TYPE abap_bool.
     DATA ms_cur       TYPE ty_s_cur.
-    TYPES temp5_a9f845b27b TYPE STANDARD TABLE OF ty_s_def WITH DEFAULT KEY.
-DATA mt_name      TYPE temp5_a9f845b27b.
+    TYPES temp11_a9f845b27b TYPE STANDARD TABLE OF ty_s_def WITH DEFAULT KEY.
+DATA mt_name      TYPE temp11_a9f845b27b.
     DATA mv_props     TYPE abap_bool.
     DATA ms_props     TYPE ty_s_properties.
     DATA mt_dxf       TYPE string_table.
     DATA mv_sst       TYPE abap_bool.
     DATA mt_sst       TYPE string_table.
-    TYPES temp6_a9f845b27b TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
-DATA mt_sst_index TYPE temp6_a9f845b27b.
+    TYPES temp12_a9f845b27b TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
+DATA mt_sst_index TYPE temp12_a9f845b27b.
     DATA mv_book_lock TYPE abap_bool.
     DATA mv_book_hash TYPE string.
     DATA mv_comments  TYPE i.
     DATA mv_drawings  TYPE i.
     DATA mv_images    TYPE i.
     " the decimals of the currencies and units read so far: C or U and the key
-    TYPES temp7_a9f845b27b TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
-DATA mt_decimals  TYPE temp7_a9f845b27b.
+    TYPES temp13_a9f845b27b TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
+DATA mt_decimals  TYPE temp13_a9f845b27b.
 
     " reading
     DATA mv_loaded     TYPE abap_bool.
     " the archive, opened: a part is unpacked when it is read
     DATA mo_zip        TYPE REF TO object.
     DATA mt_part       TYPE string_table.
-    TYPES temp8_a9f845b27b TYPE STANDARD TABLE OF ty_s_sheet WITH DEFAULT KEY.
-DATA mt_sheet      TYPE temp8_a9f845b27b.
+    TYPES temp14_a9f845b27b TYPE STANDARD TABLE OF ty_s_sheet WITH DEFAULT KEY.
+DATA mt_sheet      TYPE temp14_a9f845b27b.
     DATA mt_shared     TYPE string_table.
     DATA mt_style_kind TYPE string_table.
     DATA mv_date1904   TYPE abap_bool.
@@ -2916,14 +2916,14 @@ CLASS /z2ui5/cl_utk_util_xlsx IMPLEMENTATION.
     FIELD-SYMBOLS <col>  TYPE ty_s_out_col.
     FIELD-SYMBOLS <sst>  TYPE ty_s_sst.
     " the style of an amount by the decimals of its currency, per column
-    TYPES temp9 TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
-DATA lt_dec_style TYPE temp9.
+    TYPES temp15 TYPE HASHED TABLE OF ty_s_sst WITH UNIQUE KEY text.
+DATA lt_dec_style TYPE temp15.
       DATA lv_start_row TYPE string.
       DATA lv_start TYPE string.
     DATA lt_col TYPE /z2ui5/cl_utk_util_xlsx=>ty_t_out_col.
     DATA lv_table TYPE abap_bool.
-    DATA temp1 TYPE xsdboolean.
-        DATA temp2 TYPE xsdboolean.
+    DATA temp16 TYPE xsdboolean.
+        DATA temp17 TYPE xsdboolean.
     DATA ls_head LIKE layout-header_style.
     DATA lv_head_style TYPE string.
     DATA temp271 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_line.
@@ -2995,17 +2995,17 @@ DATA lt_dec_style TYPE temp9.
       RETURN.
     ENDIF.
 
-    temp1 = boolc( layout-table_style IS NOT INITIAL AND layout-no_header = abap_false
+    temp16 = boolc( layout-table_style IS NOT INITIAL AND layout-no_header = abap_false
 AND val IS NOT INITIAL ).
-    lv_table = temp1.
+    lv_table = temp16.
     IF lv_table = abap_true.
       lv_table_name = table_name_get( layout-table_name ).
     ENDIF.
     LOOP AT lt_col ASSIGNING <col>.
       IF <col>-total_fn IS NOT INITIAL OR <col>-total_label IS NOT INITIAL.
         " a totals row under no rows adds up nothing
-        temp2 = boolc( val IS NOT INITIAL ).
-        lv_totals = temp2.
+        temp17 = boolc( val IS NOT INITIAL ).
+        lv_totals = temp17.
       ENDIF.
     ENDLOOP.
 
@@ -4258,7 +4258,7 @@ AND val IS NOT INITIAL ).
     DATA lv_upper TYPE string.
     DATA lv_first TYPE string.
     DATA lv_ok TYPE abap_bool.
-    DATA temp3 TYPE xsdboolean.
+    DATA temp18 TYPE xsdboolean.
       DATA lv_digits TYPE string.
       DATA lv_col TYPE i.
       DATA lv_cell TYPE string.
@@ -4275,8 +4275,8 @@ AND val IS NOT INITIAL ).
     " digits, underscores and periods
     lv_upper = to_upper( name ).
     lv_first = lv_upper(1).
-    temp3 = boolc( lv_first CA `ABCDEFGHIJKLMNOPQRSTUVWXYZ_\` ).
-    lv_ok = temp3.
+    temp18 = boolc( lv_first CA `ABCDEFGHIJKLMNOPQRSTUVWXYZ_\` ).
+    lv_ok = temp18.
     IF lv_ok = abap_true AND lv_upper NA ` !"#$%&'()*+,-/:;<=>?@[]^{|}~`.
       " a name that reads as a cell or as R and C of the R1C1 style is none
       lv_digits = digits_only( lv_upper ).
@@ -5894,11 +5894,11 @@ AND val IS NOT INITIAL ).
               FIELD-SYMBOLS <temp430> LIKE LINE OF mt_sheet.
               DATA temp431 LIKE sy-tabix.
           DATA lv_1904 TYPE string.
-          DATA temp4 TYPE xsdboolean.
+          DATA temp19 TYPE xsdboolean.
           DATA lv_id TYPE string.
           DATA lv_state TYPE string.
               DATA temp432 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_sheet.
-              DATA temp5 TYPE xsdboolean.
+              DATA temp20 TYPE xsdboolean.
       DATA lv_path TYPE string.
 
     mv_loaded = abap_true.
@@ -5993,8 +5993,8 @@ AND val IS NOT INITIAL ).
           " the date system of Excel for Mac up to 2008: day 0 is 1904-01-01
           lv_1904 = attr( t_attribute = lt_attr
                                 name        = `date1904` ).
-          temp4 = boolc( lv_1904 = `1` OR lv_1904 = `true` ).
-          mv_date1904 = temp4.
+          temp19 = boolc( lv_1904 = `1` OR lv_1904 = `true` ).
+          mv_date1904 = temp19.
         WHEN `sheet`.
           lv_id = attr( t_attribute = lt_attr
                               name        = `id` ).
@@ -6005,8 +6005,8 @@ AND val IS NOT INITIAL ).
               CLEAR temp432.
               temp432-name = attr( t_attribute = lt_attr name = `name` ).
               temp432-path = path_resolve( base = lv_book target = lr_rel->target ).
-              temp5 = boolc( lv_state = `hidden` OR lv_state = `veryHidden` ).
-              temp432-hidden = temp5.
+              temp20 = boolc( lv_state = `hidden` OR lv_state = `veryHidden` ).
+              temp432-hidden = temp20.
               INSERT temp432 INTO TABLE mt_sheet.
               EXIT.
             ENDIF.
@@ -6090,7 +6090,7 @@ AND val IS NOT INITIAL ).
     DATA lv_take  TYPE abap_bool.
     DATA lv_ruby  TYPE abap_bool.
     DATA lo_reader TYPE REF TO object.
-              DATA temp6 TYPE xsdboolean.
+              DATA temp21 TYPE xsdboolean.
 
     IF val IS INITIAL.
       RETURN.
@@ -6112,8 +6112,8 @@ AND val IS NOT INITIAL ).
               lv_ruby = abap_true.
             WHEN `t`.
               " one t, or one per run of a text formatted in parts
-              temp6 = boolc( lv_ruby = abap_false ).
-              lv_take = temp6.
+              temp21 = boolc( lv_ruby = abap_false ).
+              lv_take = temp21.
           ENDCASE.
         WHEN /z2ui5/cl_utk_util_context=>cs_xml_node-value.
           IF lv_take = abap_true.
@@ -6142,8 +6142,8 @@ AND val IS NOT INITIAL ).
         id   TYPE i,
         code TYPE string,
       END OF ty_s_fmt.
-    TYPES temp10 TYPE STANDARD TABLE OF ty_s_fmt WITH DEFAULT KEY.
-DATA lt_fmt  TYPE temp10.
+    TYPES temp16 TYPE STANDARD TABLE OF ty_s_fmt WITH DEFAULT KEY.
+DATA lt_fmt  TYPE temp16.
     DATA lv_kind TYPE string.
     DATA lv_name TYPE string.
     DATA lt_attr TYPE /z2ui5/cl_utk_util_context=>ty_t_xml_attribute.
@@ -6216,9 +6216,9 @@ DATA lt_fmt  TYPE temp10.
           DATA lv_end TYPE i.
           DATA lv_section TYPE string.
     DATA lv_date TYPE abap_bool.
-    DATA temp7 TYPE xsdboolean.
+    DATA temp22 TYPE xsdboolean.
     DATA lv_time TYPE abap_bool.
-    DATA temp8 TYPE xsdboolean.
+    DATA temp23 TYPE xsdboolean.
 
     IF code IS INITIAL.
       " a built-in format: the ids of the dates and times of every locale
@@ -6277,10 +6277,10 @@ DATA lt_fmt  TYPE temp10.
       ENDCASE.
     ENDWHILE.
 
-    temp7 = boolc( lv_bare CA `dy` ).
-    lv_date = temp7.
-    temp8 = boolc( lv_elapsed = abap_true OR lv_bare CA `hs` ).
-    lv_time = temp8.
+    temp22 = boolc( lv_bare CA `dy` ).
+    lv_date = temp22.
+    temp23 = boolc( lv_elapsed = abap_true OR lv_bare CA `hs` ).
+    lv_time = temp23.
     IF lv_date = abap_false AND lv_time = abap_false AND lv_bare CA `m`.
       " months only (`mmmm`) - no number format has an m of its own
       lv_date = abap_true.
@@ -6451,8 +6451,8 @@ DATA lt_fmt  TYPE temp10.
     DATA lv_f_type TYPE string.
     DATA lv_f_si   TYPE string.
     DATA ls_cell   TYPE ty_s_cell.
-              DATA temp9 TYPE xsdboolean.
-              DATA temp10 TYPE xsdboolean.
+              DATA temp24 TYPE xsdboolean.
+              DATA temp25 TYPE xsdboolean.
                 DATA temp442 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_area.
                 DATA temp443 TYPE /z2ui5/cl_utk_util_xlsx=>ty_s_formula.
                 DATA temp444 LIKE LINE OF state-t_formula.
@@ -6484,8 +6484,8 @@ DATA lt_fmt  TYPE temp10.
               lv_col = 0.
               lv_ref = attr( t_attribute = lt_attr
                              name        = `hidden` ).
-              temp9 = boolc( lv_ref = `1` OR lv_ref = `true` ).
-              hidden = temp9.
+              temp24 = boolc( lv_ref = `1` OR lv_ref = `true` ).
+              hidden = temp24.
             WHEN `c`.
               lv_ref = attr( t_attribute = lt_attr
                              name        = `r` ).
@@ -6512,8 +6512,8 @@ DATA lt_fmt  TYPE temp10.
                               name        = `si` ).
             WHEN `t`.
               " the text of an inline string, in one piece or in runs
-              temp10 = boolc( lv_ruby = abap_false ).
-              lv_take = temp10.
+              temp25 = boolc( lv_ruby = abap_false ).
+              lv_take = temp25.
             WHEN `rPh`.
               lv_ruby = abap_true.
             WHEN `col`.
@@ -6622,7 +6622,7 @@ DATA lt_fmt  TYPE temp10.
     DATA temp78 LIKE LINE OF temp445.
     DATA lr_table LIKE REF TO temp78.
       DATA lv_table TYPE string.
-      DATA temp11 TYPE xsdboolean.
+      DATA temp26 TYPE xsdboolean.
     DATA temp446 LIKE LINE OF mt_defname.
     DATA lr_name LIKE REF TO temp446.
       DATA lv_other TYPE string.
@@ -6645,8 +6645,8 @@ DATA lt_fmt  TYPE temp10.
       lv_header = lr_table->header_rows.
       lv_totals = lr_table->totals_rows.
       area-row2 = area-row2 - lv_totals.
-      temp11 = boolc( lv_header > 0 ).
-      header = temp11.
+      temp26 = boolc( lv_header > 0 ).
+      header = temp26.
       RETURN.
     ENDLOOP.
 
@@ -6790,8 +6790,8 @@ DATA lt_fmt  TYPE temp10.
         id   TYPE i,
         code TYPE string,
       END OF ty_s_code.
-    TYPES temp11 TYPE STANDARD TABLE OF ty_s_code WITH DEFAULT KEY.
-DATA lt_code   TYPE temp11.
+    TYPES temp17 TYPE STANDARD TABLE OF ty_s_code WITH DEFAULT KEY.
+DATA lt_code   TYPE temp17.
     DATA lt_font   TYPE ty_t_cell_format.
     DATA lt_fill   TYPE string_table.
     DATA lt_xf     TYPE ty_t_cell_format.
@@ -6829,7 +6829,7 @@ DATA lt_code   TYPE temp11.
               FIELD-SYMBOLS <temp455> LIKE LINE OF lt_fill.
               DATA temp456 LIKE sy-tabix.
               DATA lv_wrap TYPE string.
-              DATA temp12 TYPE xsdboolean.
+              DATA temp27 TYPE xsdboolean.
       DATA lv_ref TYPE string.
       DATA lv_style TYPE string.
       DATA temp457 TYPE i.
@@ -7007,8 +7007,8 @@ DATA lt_code   TYPE temp11.
                                   name        = `horizontal` ).
               lv_wrap = attr( t_attribute = lt_attr
                                     name        = `wrapText` ).
-              temp12 = boolc( lv_wrap = `1` OR lv_wrap = `true` ).
-              <xf>-wrap = temp12.
+              temp27 = boolc( lv_wrap = `1` OR lv_wrap = `true` ).
+              <xf>-wrap = temp27.
             ENDIF.
         ENDCASE.
       ENDDO.
@@ -7175,7 +7175,7 @@ DATA lt_code   TYPE temp11.
     " sheet name in apostrophes, a structured reference in brackets, a name
     DATA lv_end TYPE i.
       DATA lv_char TYPE string.
-        DATA temp13 TYPE xsdboolean.
+        DATA temp28 TYPE xsdboolean.
           DATA lv_mark_col TYPE string.
           DATA lv_mark_row TYPE string.
     lv_end = strlen( val ).
@@ -7184,8 +7184,8 @@ DATA lt_code   TYPE temp11.
       " only the character that opened it closes it: the apostrophe in a
       " text ("it's") left every reference behind it unmoved
       IF ( lv_char = `"` OR lv_char = `'` ) AND ( lv_quote = abap_false OR lv_char = lv_open ).
-        temp13 = boolc( lv_quote = abap_false ).
-        lv_quote = temp13.
+        temp28 = boolc( lv_quote = abap_false ).
+        lv_quote = temp28.
         lv_open = lv_char.
       ELSEIF lv_quote = abap_false AND lv_char = `[`.
         lv_bracket = lv_bracket + 1.
@@ -7440,7 +7440,7 @@ DATA lt_code   TYPE temp11.
     DATA lv_text TYPE string.
     DATA lv_len TYPE i.
     DATA lv_sign TYPE string.
-        DATA temp14 TYPE xsdboolean.
+        DATA temp29 TYPE xsdboolean.
     DATA lv_number TYPE string.
           DATA lv_parsed TYPE decfloat34.
     DATA temp483 TYPE decfloat34.
@@ -7481,8 +7481,8 @@ DATA lt_code   TYPE temp11.
     lv_sign = lv_text(1).
     CASE lv_sign.
       WHEN `-`.
-        temp14 = boolc( lv_minus = abap_false ).
-        lv_minus = temp14.
+        temp29 = boolc( lv_minus = abap_false ).
+        lv_minus = temp29.
         lv_text = substring( val = lv_text
                              off = 1 ).
       WHEN `+`.
@@ -7890,8 +7890,8 @@ DATA lt_code   TYPE temp11.
         cat  TYPE string,
         conv TYPE string,
       END OF ty_s_map.
-    TYPES temp12 TYPE STANDARD TABLE OF ty_s_map WITH DEFAULT KEY.
-DATA lt_map     TYPE temp12.
+    TYPES temp18 TYPE STANDARD TABLE OF ty_s_map WITH DEFAULT KEY.
+DATA lt_map     TYPE temp18.
     DATA lr_line    TYPE REF TO data.
     DATA lt_field   TYPE ty_t_field.
     DATA lt_row     TYPE ty_t_cell.
@@ -7909,7 +7909,7 @@ DATA lt_map     TYPE temp12.
     FIELD-SYMBOLS <cell>  TYPE ty_s_cell.
     FIELD-SYMBOLS <map>   TYPE ty_s_map.
     DATA lv_collect TYPE abap_bool.
-    DATA temp15 TYPE xsdboolean.
+    DATA temp30 TYPE xsdboolean.
     DATA lv_order TYPE string.
     DATA lv_header_row LIKE header_row.
         DATA temp490 TYPE ty_s_map.
@@ -7929,8 +7929,8 @@ DATA lt_map     TYPE temp12.
 
     CLEAR result.
     CLEAR t_error.
-    temp15 = boolc( t_error IS SUPPLIED ).
-    lv_collect = temp15.
+    temp30 = boolc( t_error IS SUPPLIED ).
+    lv_collect = temp30.
     lv_order = to_upper( date_order ).
 
     " where the rows are: a sheet, a range of it, or a table or name - the
@@ -8110,9 +8110,9 @@ DATA lt_map     TYPE temp12.
     DATA lv_value LIKE cell-value.
     DATA lv_address TYPE string.
         DATA lv_flag TYPE string.
-        DATA temp16 TYPE xsdboolean.
-              TYPES temp13 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_time_part TYPE temp13.
+        DATA temp31 TYPE xsdboolean.
+              TYPES temp19 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_time_part TYPE temp19.
               DATA lv_time_part LIKE LINE OF lt_time_part.
                 DATA temp496 TYPE i.
             DATA x TYPE REF TO cx_root.
@@ -8145,8 +8145,8 @@ DATA lt_time_part TYPE temp13.
 
       WHEN cs_cat-boolean.
         lv_flag = to_upper( condense( lv_value ) ).
-        temp16 = boolc( lv_flag = `X` OR lv_flag = `TRUE` OR lv_flag = `1` ).
-        field = temp16.
+        temp31 = boolc( lv_flag = `X` OR lv_flag = `TRUE` OR lv_flag = `1` ).
+        field = temp31.
 
       WHEN cs_cat-date.
         CASE cell-kind.
@@ -8499,7 +8499,7 @@ DATA lt_time_part TYPE temp13.
     DATA temp501 TYPE i.
         DATA temp83 TYPE i.
     DATA lv_max LIKE temp501.
-    DATA temp17 TYPE xsdboolean.
+    DATA temp32 TYPE xsdboolean.
 
     IF strlen( val ) <> 8 OR val CN cv_digits.
       RETURN.
@@ -8527,8 +8527,8 @@ DATA lt_time_part TYPE temp13.
         temp501 = 31.
     ENDCASE.
     lv_max = temp501.
-    temp17 = boolc( lv_day <= lv_max ).
-    result = temp17.
+    temp32 = boolc( lv_day <= lv_max ).
+    result = temp32.
 
   ENDMETHOD.
 
@@ -8574,8 +8574,8 @@ DATA lt_time_part TYPE temp13.
     " from the root of the package when it starts with a slash, from the
     " folder of the part that names it else
     DATA lv_path LIKE target.
-    TYPES temp14 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_step TYPE temp14.
+    TYPES temp20 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_step TYPE temp20.
     DATA lv_step LIKE LINE OF lt_step.
     lv_path = target.
     IF lv_path IS NOT INITIAL AND lv_path(1) = `/`.
