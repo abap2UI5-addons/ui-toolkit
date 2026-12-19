@@ -86,19 +86,12 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_var_pop_save IMPLEMENTATION.
 
   METHOD factory.
-    DATA temp1 TYPE z2ui5_cl_utk_var_pop_save=>ty_s_variant-uname.
 
     CREATE OBJECT r_result.
     r_result->s_variant = val.
 
-    CLEAR r_result->ms_variant.
-
-    IF var_check_user = abap_true.
-      temp1 = sy-uname.
-    ELSE.
-      CLEAR temp1.
-    ENDIF.
-    r_result->ms_variant-uname = temp1.
+    " the user of the variant is decided on Save, by the switch "User
+    " specific" (get_db_info( ))
     r_result->ms_variant-handle1 = var_handle1.
     r_result->ms_variant-handle2 = var_handle2.
     r_result->ms_variant-handle3 = var_handle3.
