@@ -2046,7 +2046,7 @@ CLASS z2ui5_cl_utk_pop_import IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    lv_event = client->get( )-event.
+    lv_event = client->get_event( ).
     TRY.
         CASE lv_event.
 

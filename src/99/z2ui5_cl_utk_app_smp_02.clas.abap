@@ -25,7 +25,7 @@ CLASS z2ui5_cl_utk_app_smp_02 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'BACK'.
         client->nav_app_leave( ).

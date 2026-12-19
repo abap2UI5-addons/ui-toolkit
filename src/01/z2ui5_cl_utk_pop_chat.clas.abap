@@ -222,7 +222,7 @@ CLASS z2ui5_cl_utk_pop_chat IMPLEMENTATION.
     DATA lv_event TYPE string.
 
     me->client = client.
-    lv_event = client->get( )-event.
+    lv_event = client->get_event( ).
 
     IF mo_parent_view IS BOUND.
       CASE lv_event.

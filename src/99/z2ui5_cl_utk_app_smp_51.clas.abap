@@ -33,7 +33,7 @@ CLASS z2ui5_cl_utk_app_smp_51 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `BUTTON_START`.
         IF mo_multiselect IS BOUND.
@@ -203,7 +203,7 @@ CLASS z2ui5_cl_utk_app_smp_51 IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    IF client->get( )-event IS NOT INITIAL.
+    IF client->get_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 

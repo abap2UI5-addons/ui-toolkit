@@ -408,7 +408,7 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data             = mr_out
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `ROW_SELECT`.
         " get_event_arg( ) is empty without an argument - t_arg[ 1 ] dumped

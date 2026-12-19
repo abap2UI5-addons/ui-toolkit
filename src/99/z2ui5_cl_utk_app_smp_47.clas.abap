@@ -130,7 +130,7 @@ CLASS z2ui5_cl_utk_app_smp_47 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP`.
         " no handles: the layouts are saved per popup class and line type

@@ -60,7 +60,7 @@ CLASS z2ui5_cl_utk_app_smp_61 IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `SUCCESS`.
         mo_strip->set( val  = `The order was saved.`

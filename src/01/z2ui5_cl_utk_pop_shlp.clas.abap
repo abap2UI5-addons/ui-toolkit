@@ -296,7 +296,7 @@ CLASS z2ui5_cl_utk_pop_shlp IMPLEMENTATION.
     DATA lv_value TYPE string.
     DATA lv_found TYPE abap_bool.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `SHLP_CLOSE`.
 

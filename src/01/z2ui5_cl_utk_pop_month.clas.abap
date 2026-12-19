@@ -104,7 +104,7 @@ CLASS z2ui5_cl_utk_pop_month IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-confirm.
         " only what the lists offer: a month of the twelve, a year of four digits
         IF mv_year < 1000 OR mv_year > 9999 OR NOT line_exists( mt_month[ key = mv_month ] ).

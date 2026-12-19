@@ -34,7 +34,7 @@ CLASS z2ui5_cl_utk_app_smp_52 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `BUTTON_START`.
         set_data( ).
       WHEN `PREVIEW_FILTER`.
@@ -206,7 +206,7 @@ CLASS z2ui5_cl_utk_app_smp_52 IMPLEMENTATION.
       " a restored draft or a return from another app - the view is shown again
       view_display( ).
 
-    ELSEIF client->get( )-event IS NOT INITIAL.
+    ELSEIF client->get_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 

@@ -193,7 +193,7 @@ CLASS z2ui5_cl_utk_pop_attach IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    IF client->get( )-event = cs_event-close.
+    IF client->get_event( ) = cs_event-close.
       client->popup_destroy( ).
       client->nav_app_leave( ).
       RETURN.
@@ -231,7 +231,7 @@ CLASS z2ui5_cl_utk_pop_attach IMPLEMENTATION.
   METHOD on_event.
 
     result = abap_true.
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN cs_event-upload.
         CLEAR mv_delete_index.

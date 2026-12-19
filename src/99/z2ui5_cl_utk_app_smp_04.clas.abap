@@ -50,7 +50,7 @@ CLASS z2ui5_cl_utk_app_smp_04 IMPLEMENTATION.
   METHOD on_event.
       DATA lo_app TYPE REF TO z2ui5_cl_utk_pop_html.
 
-    IF client->get( )-event = `POPUP`.
+    IF client->get_event( ) = `POPUP`.
 
       lo_app = z2ui5_cl_utk_pop_html=>factory( `<h2>HTML Links</h2>` && |\n| &&
                                                    `<p>HTML links are defined with the a tag:</p>` && |\n| &&

@@ -102,7 +102,7 @@ CLASS z2ui5_cl_utk_pop_img_edit IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `SAVE`.
 
         mv_confirmed = abap_true.
