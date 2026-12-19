@@ -68,7 +68,7 @@ CLASS /z2ui5/cl_utk_app_smp_31 IMPLEMENTATION.
         DATA temp2 LIKE LINE OF temp1.
         DATA temp3 LIKE sy-subrc.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         client->nav_app_call( /z2ui5/cl_utk_pop_log=>factory( i_object    = mv_object
                                                              i_subobject = mv_subobject ) ).

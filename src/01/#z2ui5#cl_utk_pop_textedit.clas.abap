@@ -269,9 +269,9 @@ AND ( i_ai_config-provider IS NOT INITIAL OR i_answer_class IS NOT INITIAL ) ).
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-improve OR cs_event-shorten OR cs_event-translate OR cs_event-undo.
-        on_ai( client->get( )-event ).
+        on_ai( client->get_event( ) ).
         display( ).
 
       WHEN `BUTTON_TEXTAREA_CONFIRM`.

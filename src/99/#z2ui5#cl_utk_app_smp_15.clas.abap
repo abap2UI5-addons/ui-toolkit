@@ -177,7 +177,7 @@ CLASS /z2ui5/cl_utk_app_smp_15 IMPLEMENTATION.
       " a restored draft - the view is shown again
       view_display( ).
 
-    ELSEIF client->get( )-event IS NOT INITIAL.
+    ELSEIF client->get_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 

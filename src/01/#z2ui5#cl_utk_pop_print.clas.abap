@@ -160,7 +160,7 @@ CLASS /z2ui5/cl_utk_pop_print IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-confirm.
         on_confirm( ).
       WHEN cs_event-cancel.

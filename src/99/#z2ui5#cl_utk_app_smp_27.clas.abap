@@ -42,7 +42,7 @@ CLASS /z2ui5/cl_utk_app_smp_27 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         " no model needed: this sample answers itself (z2ui5_if_utk_pop_chat~answer);
         " pass i_config instead to ask a language model through z2ui5_cl_utk_util_ai

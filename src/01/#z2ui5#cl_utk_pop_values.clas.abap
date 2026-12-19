@@ -467,7 +467,7 @@ CLASS /z2ui5/cl_utk_pop_values IMPLEMENTATION.
 
     CLEAR mv_error.
     restore_field_definitions( ).
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `BUTTON_CONFIRM`.
         IF check_required( ) = abap_false.
           view_display( ).

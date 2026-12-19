@@ -132,7 +132,7 @@ CLASS /z2ui5/cl_utk_app_smp_53 IMPLEMENTATION.
     DATA ls_key TYPE /z2ui5/cl_utk_var_sel=>ty_s_key.
 
     TRY.
-        CASE client->get( )-event.
+        CASE client->get_event( ).
 
           WHEN `VARIANTS`.
             client->nav_app_call( /z2ui5/cl_utk_var_pop_edit=>factory( source  = me

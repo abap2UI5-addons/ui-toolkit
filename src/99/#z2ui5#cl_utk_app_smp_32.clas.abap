@@ -41,7 +41,7 @@ CLASS /z2ui5/cl_utk_app_smp_32 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         client->nav_app_call( /z2ui5/cl_utk_pop_mail=>factory( i_subject = `Invoice 4711`
                                                               i_body    = `Please find the invoice attached.` ) ).

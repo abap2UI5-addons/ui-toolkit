@@ -43,7 +43,7 @@ CLASS /z2ui5/cl_utk_app_smp_37 IMPLEMENTATION.
         DATA temp1 TYPE /z2ui5/cl_utk_pop_values=>ty_t_field.
         DATA temp2 LIKE LINE OF temp1.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         CLEAR temp1.
         CLEAR temp2.

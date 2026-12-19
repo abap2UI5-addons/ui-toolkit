@@ -1337,8 +1337,7 @@ DATA END OF head.
         ENDIF.
 
         pos = temp107.
-        layout->* = layout->*.
-MOVE-CORRESPONDING pos TO layout->*.
+        MOVE-CORRESPONDING pos TO layout->*.
 
       ELSE.
 

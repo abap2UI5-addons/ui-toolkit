@@ -169,7 +169,7 @@ CLASS /z2ui5/cl_utk_pop_table IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `BUTTON_CONFIRM`.
         ms_result-check_confirmed = abap_true.

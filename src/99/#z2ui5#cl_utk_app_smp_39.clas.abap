@@ -141,7 +141,7 @@ CLASS /z2ui5/cl_utk_app_smp_39 IMPLEMENTATION.
             DATA temp1 LIKE LINE OF temp5.
 
     TRY.
-        CASE client->get( )-event.
+        CASE client->get_event( ).
 
           WHEN `EXPORT`.
             " without i_fields every component is offered under the text of

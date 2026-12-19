@@ -12,6 +12,7 @@ CLASS ltcl_strip DEFINITION FINAL FOR TESTING
     METHODS one_text_no_link FOR TESTING.
     METHODS bapiret_keeps_messages FOR TESTING.
     METHODS set_forgets_messages FOR TESTING.
+    METHODS empty_texts_left_out FOR TESTING.
 
 ENDCLASS.
 
@@ -228,6 +229,32 @@ CLASS ltcl_strip IMPLEMENTATION.
     cl_abap_unit_assert=>assert_initial( lo_strip->mt_msg ).
     cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_link_visible
                                         exp = abap_false ).
+
+  ENDMETHOD.
+
+  METHOD empty_texts_left_out.
+
+    DATA lo_strip TYPE REF TO /z2ui5/cl_utk_msg_strip.
+    DATA lt_text  TYPE string_table.
+
+    INSERT `One` INTO TABLE lt_text.
+    INSERT `` INTO TABLE lt_text.
+    INSERT `Two` INTO TABLE lt_text.
+
+    lo_strip = /z2ui5/cl_utk_msg_strip=>factory( ).
+    lo_strip->set_texts( lt_text ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_text
+                                        exp = `One Two` ).
+    cl_abap_unit_assert=>assert_equals( act = lines( lo_strip->mt_msg )
+                                        exp = 2 ).
+
+    CLEAR lt_text.
+    INSERT `` INTO TABLE lt_text.
+    INSERT `` INTO TABLE lt_text.
+    lo_strip->set_texts( lt_text ).
+    cl_abap_unit_assert=>assert_equals( act = lo_strip->mv_visible
+                                        exp = abap_false ).
+    cl_abap_unit_assert=>assert_initial( lo_strip->mt_msg ).
 
   ENDMETHOD.
 

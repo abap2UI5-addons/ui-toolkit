@@ -105,7 +105,7 @@ CLASS /z2ui5/cl_utk_pop_month IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-confirm.
         " only what the lists offer: a month of the twelve, a year of four digits
         IF NOT ( mv_year < 1000 ) AND NOT ( mv_year > 9999 ).

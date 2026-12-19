@@ -84,7 +84,7 @@ CLASS /z2ui5/cl_utk_app_smp_38 IMPLEMENTATION.
         DATA temp3 TYPE string_table.
         DATA temp4 LIKE LINE OF temp3.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `IMPORT`.
         " the fields with the headers a file may have for them - without

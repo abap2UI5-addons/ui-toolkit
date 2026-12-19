@@ -150,7 +150,7 @@ CLASS /z2ui5/cl_utk_app_smp_41 IMPLEMENTATION.
         DATA temp4 TYPE string_table.
         DATA temp6 LIKE REF TO mt_table.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'ROW_SELECT'.
         IF mv_opt_press = abap_true.
@@ -181,7 +181,7 @@ mo_layout->set_selkz( t_event_arg = client->get( )-t_event_arg
 
       WHEN `ROW_COPY` OR `ROW_REMOVE`.
         " a button of the cell Actions: its own PRESS and PRESS_VALUE
-        IF client->get( )-event = `ROW_COPY`.
+        IF client->get_event( ) = `ROW_COPY`.
           temp2 = `Copy`.
         ELSE.
           temp2 = `Remove`.

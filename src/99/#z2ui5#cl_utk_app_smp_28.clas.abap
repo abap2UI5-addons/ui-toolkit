@@ -69,7 +69,7 @@ CLASS /z2ui5/cl_utk_app_smp_28 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         client->nav_app_call( /z2ui5/cl_utk_pop_data=>factory( val   = mt_flight
                                                               title = `Flights` ) ).

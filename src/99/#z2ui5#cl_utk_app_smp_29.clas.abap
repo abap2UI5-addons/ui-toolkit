@@ -42,7 +42,7 @@ CLASS /z2ui5/cl_utk_app_smp_29 IMPLEMENTATION.
   METHOD on_event.
         DATA temp1 TYPE string_table.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         CLEAR temp1.
         INSERT `Mail` INTO TABLE temp1.

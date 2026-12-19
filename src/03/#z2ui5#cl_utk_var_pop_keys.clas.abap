@@ -113,7 +113,7 @@ CLASS /z2ui5/cl_utk_var_pop_keys IMPLEMENTATION.
     DATA ls_line TYPE ty_s_line.
         DATA temp1 LIKE sy-subrc.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `ADD`.
         INSERT ls_line INTO TABLE mt_line.

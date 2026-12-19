@@ -70,7 +70,7 @@ CLASS /z2ui5/cl_utk_app_smp_35 IMPLEMENTATION.
         DATA temp5 TYPE string.
             DATA lx_error TYPE REF TO cx_sy_conversion_error.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP`.
         client->nav_app_call( /z2ui5/cl_utk_pop_range=>factory( mt_range ) ).

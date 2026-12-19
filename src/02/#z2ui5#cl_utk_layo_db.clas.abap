@@ -362,11 +362,23 @@ CLASS /z2ui5/cl_utk_layo_db IMPLEMENTATION.
 
   METHOD save.
 
+    DATA lv_kind TYPE string.
+
     MODIFY /z2ui5/utk1 FROM head.
     IF sy-subrc <> 0.
+      " the table keeps selection variants and keys as well - the text names
+      " what the row is
+      CASE head-control.
+        WHEN cv_control_variant.
+          lv_kind = `Variant`.
+        WHEN cv_control_selection.
+          lv_kind = `Selection key`.
+        WHEN OTHERS.
+          lv_kind = `Layout`.
+      ENDCASE.
       RAISE EXCEPTION TYPE /z2ui5/cx_utk_util_error
         EXPORTING
-          val = |Layout { head-layout } could not be saved|.
+          val = |{ lv_kind } { head-layout } could not be saved|.
     ENDIF.
 
   ENDMETHOD.

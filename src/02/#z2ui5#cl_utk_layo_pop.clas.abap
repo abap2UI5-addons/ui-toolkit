@@ -356,7 +356,6 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
     DATA dialog TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA content TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA tab TYPE REF TO /z2ui5/cl_ui5_view_builder.
-    DATA temp3 TYPE /z2ui5/if_client=>ty_s_event_control.
     DATA list TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA cells TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA columns TYPE REF TO /z2ui5/cl_ui5_view_builder.
@@ -373,7 +372,8 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
       DATA temp6 LIKE sy-subrc.
       FIELD-SYMBOLS <temp7> LIKE LINE OF lt_comp.
       DATA temp8 LIKE sy-tabix.
-      DATA temp1 TYPE string_table.
+    DATA temp1 TYPE /z2ui5/if_client=>ty_s_event_control.
+      DATA temp3 TYPE string_table.
     popup = /z2ui5/cl_ui5_view_builder=>factory(
                       )->ele( n = `FragmentDefinition` ns = `core`
                       )->a( n = `xmlns` v = `sap.m`
@@ -401,9 +401,12 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
                     )->a( n = `items` v = client->_bind( mt_layout ) ).
 
 
-    CLEAR temp3.
-    temp3-check_queue_last = abap_true.
-    temp3-check_no_busy = abap_true.
+    " the search runs on every keystroke: the last firing is kept (a
+    " roundtrip in flight drops the events behind it), without the busy
+    " overlay
+    CLEAR temp1.
+    temp1-check_queue_last = abap_true.
+    temp1-check_no_busy = abap_true.
     tab->ele( `headerToolbar`
         )->ele( `OverflowToolbar`
         )->tag( `ToolbarSpacer`
@@ -414,16 +417,16 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
                                          /z2ui5/cl_utk_util_context=>rtti_get_data_element_texts( 'NAME_FELD' )-long }|
         )->a( n = `liveChange` v = client->_event( val    = 'BUTTON_SEARCH'
                                                       arg    = `${$source>/value}`
-                                                      s_ctrl = temp3 ) ).
+                                                      s_ctrl = temp1 ) ).
 
 
     " the rows dragged to their place - the drop names the dragged row and
     " the row it was dropped on by their binding paths
     IF mo_layout->ms_popup-move = abap_true.
-      CLEAR temp1.
-      INSERT `${$parameters>/draggedControl}.getBindingContext().getPath()` INTO TABLE temp1.
-      INSERT `${$parameters>/droppedControl}.getBindingContext().getPath()` INTO TABLE temp1.
-      INSERT `${$parameters>/dropPosition}` INTO TABLE temp1.
+      CLEAR temp3.
+      INSERT `${$parameters>/draggedControl}.getBindingContext().getPath()` INTO TABLE temp3.
+      INSERT `${$parameters>/droppedControl}.getBindingContext().getPath()` INTO TABLE temp3.
+      INSERT `${$parameters>/dropPosition}` INTO TABLE temp3.
       tab->ele( `dragDropConfig`
           )->ele( n = `DragDropInfo` ns = `dnd`
           )->a( n = `sourceAggregation` v = `items`
@@ -431,7 +434,7 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
           )->a( n = `dropPosition` v = `Between`
           )->a( n = `drop` v = client->_event(
                                    val   = 'COLUMN_DROP'
-                                   t_arg = temp1 ) ).
+                                   t_arg = temp3 ) ).
     ENDIF.
 
     list = tab->ele( `ColumnListItem` ).
@@ -710,7 +713,7 @@ CLASS /z2ui5/cl_utk_layo_pop IMPLEMENTATION.
         DATA selected TYPE /z2ui5/cl_utk_layo_pop=>ty_s_layo.
           DATA temp9 LIKE sy-subrc.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'TAB_SELECT'.
 
@@ -1312,8 +1315,7 @@ DATA END OF head_db.
     LOOP AT mo_layout->ms_layout-t_layout REFERENCE INTO r_layout.
       r_layout->guid = head-guid.
 
-      position = position.
-MOVE-CORRESPONDING r_layout->* TO position.
+      MOVE-CORRESPONDING r_layout->* TO position.
       " the generic mode keeps the width as typed (a CSS size), like edit_okay( )
       IF mo_layout->ms_layout-s_head-control <> /z2ui5/cl_utk_layo_manager=>generic.
         position-width = check_width_unit( position-width ).
@@ -1709,7 +1711,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
       RETURN.
     ENDIF.
 
-    IF client->get( )-event = layout->ms_layout-s_head-guid.
+    IF client->get_event( ) = layout->ms_layout-s_head-guid.
       client->nav_app_call( factory( layout = layout ) ).
     ENDIF.
 
@@ -2110,7 +2112,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
     DATA lt_moved  TYPE /z2ui5/cl_utk_layo_manager=>ty_t_positions.
     DATA lr_free   TYPE REF TO /z2ui5/cl_utk_layo_manager=>ty_s_positions.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'COLUMN_UP' OR 'COLUMN_DOWN'.
 
@@ -2122,7 +2124,7 @@ MOVE-CORRESPONDING r_layout->* TO position.
           RETURN.
         ENDIF.
         lv_index = sy-tabix.
-        IF client->get( )-event = 'COLUMN_UP'.
+        IF client->get_event( ) = 'COLUMN_UP'.
           lv_index = lv_index - 1.
         ELSE.
           lv_index = lv_index + 1.
@@ -2251,7 +2253,7 @@ DATA layout LIKE REF TO <temp23>.
         DATA sub_col_key TYPE string.
         DATA temp28 TYPE /z2ui5/cl_utk_layo_manager=>ty_t_sub_columns.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'CALL_SUBCOLUMN'.
 
@@ -2443,7 +2445,7 @@ DATA layout LIKE REF TO <temp33>.
           DATA temp34 LIKE sy-subrc.
           FIELD-SYMBOLS <temp35> TYPE /z2ui5/cl_utk_layo_manager=>ty_s_positions.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'CALL_GRIDLAYOUT'.
 

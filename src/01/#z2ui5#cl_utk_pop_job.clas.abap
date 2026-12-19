@@ -668,7 +668,7 @@ CLASS /z2ui5/cl_utk_pop_job IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-change.
         display( ).
       WHEN cs_event-schedule.
