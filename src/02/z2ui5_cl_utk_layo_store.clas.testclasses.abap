@@ -60,7 +60,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
 
     " head and columns are one row of Z2UI5_UTK1
-    DELETE FROM z2ui5_utk1 WHERE handle01 = @lv_app.
+    DELETE FROM z2ui5_utk1 WHERE handle01 = lv_app.
     " the store commits its writes, so the cleanup commits too
     COMMIT WORK.
 
@@ -329,8 +329,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lv_private = temp21.
 
-    SELECT SINGLE owner FROM z2ui5_utk1 INTO @lv_owner
-      WHERE handle01 = @lv_app AND layout = @lv_private
+    SELECT SINGLE owner FROM z2ui5_utk1 INTO lv_owner
+      WHERE handle01 = lv_app AND layout = lv_private
       .
     cl_abap_unit_assert=>assert_subrc( exp = 0 ).
     cl_abap_unit_assert=>assert_equals( act = lv_owner
@@ -345,6 +345,8 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA ls_range  LIKE LINE OF ls_filter-t_range.
     DATA lt_saved  TYPE z2ui5_cl_utk_layo_store=>ty_t_saved.
     DATA ls_saved  LIKE LINE OF lt_saved.
+    FIELD-SYMBOLS <temp1> LIKE LINE OF ls_filter-t_range.
+    DATA temp2 LIKE sy-tabix.
 
     ls_layout-name   = `FILTERED`.
     ls_layout-layout = layout( ).
@@ -370,8 +372,14 @@ CLASS ltcl_test IMPLEMENTATION.
     READ TABLE ls_saved-filter INTO ls_filter INDEX 1.
     cl_abap_unit_assert=>assert_equals( exp = `CARRID`
                                         act = ls_filter-name ).
+    temp2 = sy-tabix.
+    READ TABLE ls_filter-t_range INDEX 1 ASSIGNING <temp1>.
+    sy-tabix = temp2.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `LH`
-                                        act = ls_filter-t_range[ 1 ]-low ).
+                                        act = <temp1>-low ).
 
   ENDMETHOD.
 
