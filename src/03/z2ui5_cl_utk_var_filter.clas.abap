@@ -649,7 +649,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
       ENDIF.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `LIST_OPEN`.
         " the name comes from the client - an unknown one is ignored instead

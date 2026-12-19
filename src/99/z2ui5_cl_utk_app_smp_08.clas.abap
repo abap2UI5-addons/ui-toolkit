@@ -49,7 +49,7 @@ CLASS z2ui5_cl_utk_app_smp_08 IMPLEMENTATION.
             DATA lx TYPE REF TO cx_root.
         DATA lo_app TYPE REF TO z2ui5_cl_utk_pop_error.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP_BAPIRET`.
 

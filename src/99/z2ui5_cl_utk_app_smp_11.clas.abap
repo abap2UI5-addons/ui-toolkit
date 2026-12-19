@@ -58,7 +58,7 @@ CLASS z2ui5_cl_utk_app_smp_11 IMPLEMENTATION.
   METHOD on_event.
       DATA lo_app TYPE REF TO z2ui5_cl_utk_pop_file_ul.
 
-    IF client->get( )-event = `POPUP`.
+    IF client->get_event( ) = `POPUP`.
 
       lo_app = z2ui5_cl_utk_pop_file_ul=>factory( ).
       client->nav_app_call( lo_app ).

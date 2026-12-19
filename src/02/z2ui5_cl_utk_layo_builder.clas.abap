@@ -1198,7 +1198,7 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    IF client->get( )-event <> cv_event_column_sort.
+    IF client->get_event( ) <> cv_event_column_sort.
       RETURN.
     ENDIF.
 

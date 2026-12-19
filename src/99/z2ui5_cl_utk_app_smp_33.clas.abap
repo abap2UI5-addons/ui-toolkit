@@ -41,7 +41,7 @@ CLASS z2ui5_cl_utk_app_smp_33 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         client->nav_app_call( z2ui5_cl_utk_pop_month=>factory( ) ).
     ENDCASE.

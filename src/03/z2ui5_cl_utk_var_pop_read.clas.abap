@@ -235,7 +235,7 @@ CLASS z2ui5_cl_utk_var_pop_read IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `CANCEL`.
         client->popup_destroy( ).

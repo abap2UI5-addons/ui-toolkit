@@ -80,7 +80,7 @@ CLASS z2ui5_cl_utk_app_smp_38 IMPLEMENTATION.
 
     DATA lt_field TYPE z2ui5_cl_utk_pop_import=>ty_t_field.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `IMPORT`.
         " the fields with the headers a file may have for them - without

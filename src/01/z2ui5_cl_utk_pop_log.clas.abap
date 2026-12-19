@@ -74,7 +74,8 @@ CLASS z2ui5_cl_utk_pop_log DEFINITION PUBLIC.
       RETURNING
         VALUE(r_result) TYPE REF TO z2ui5_cl_utk_pop_log.
 
-    "! the type the list shows: empty all, E (with A and X), W, I, S
+    "! the kind of message the list shows, the key of the filter button:
+    "! empty all, Error (types E, A and X), Warning, Information, Success
     DATA mv_filter TYPE string.
     "! the rows shown
     DATA mt_row    TYPE ty_t_row.
@@ -243,7 +244,7 @@ CLASS z2ui5_cl_utk_pop_log IMPLEMENTATION.
         embed_initialized = abap_true.
         on_init( ).
         mv_view_display = abap_true.
-      ELSEIF client->get( )-event = cs_event-filter.
+      ELSEIF client->get_event( ) = cs_event-filter.
         rows_build( ).
         mv_view_display = abap_true.
       ENDIF.
@@ -260,7 +261,7 @@ CLASS z2ui5_cl_utk_pop_log IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-filter.
         rows_build( ).
         display( ).

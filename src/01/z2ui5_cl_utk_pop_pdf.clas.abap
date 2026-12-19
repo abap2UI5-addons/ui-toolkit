@@ -134,7 +134,7 @@ CLASS z2ui5_cl_utk_pop_pdf IMPLEMENTATION.
     ENDIF.
 
 
-    lv_event = client->get( )-event.
+    lv_event = client->get_event( ).
     CASE lv_event.
 
       WHEN `BUTTON_CONFIRM` OR `BUTTON_CANCEL`.

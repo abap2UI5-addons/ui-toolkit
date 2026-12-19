@@ -19,7 +19,7 @@ CLASS z2ui5_cl_utk_app_smp_09 IMPLEMENTATION.
   METHOD on_event.
       DATA lo_app TYPE REF TO z2ui5_cl_utk_pop_textedit.
 
-    IF client->get( )-event = `POPUP`.
+    IF client->get_event( ) = `POPUP`.
 
       lo_app = z2ui5_cl_utk_pop_textedit=>factory( `this is a text` ).
       client->nav_app_call( lo_app ).

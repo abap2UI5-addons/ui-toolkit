@@ -66,10 +66,10 @@ CLASS z2ui5_cl_utk_app_smp_25 IMPLEMENTATION.
         DATA temp3 TYPE bapirettab.
         DATA temp4 LIKE LINE OF temp3.
         DATA temp5 TYPE string_table.
-            DATA lv_dummy TYPE i.
+            DATA lv_dummy TYPE i ##NEEDED.
             DATA lx TYPE REF TO cx_root.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPOVER_BAPIRET`.
 
@@ -113,7 +113,7 @@ CLASS z2ui5_cl_utk_app_smp_25 IMPLEMENTATION.
       WHEN `POPOVER_EXCEPTION`.
         TRY.
 
-            lv_dummy = 1 / 0 ##NEEDED.
+            lv_dummy = 1 / 0.
 
           CATCH cx_root INTO lx ##NO_HANDLER.
         ENDTRY.

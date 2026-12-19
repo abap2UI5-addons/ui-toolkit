@@ -63,7 +63,7 @@ CLASS z2ui5_cl_utk_app_smp_36 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN `POPUP`.
         " the user's modifiable transport requests - empty on a system without any
         client->nav_app_call( z2ui5_cl_utk_pop_show_tr=>factory( ) ).

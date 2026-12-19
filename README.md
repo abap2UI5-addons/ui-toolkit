@@ -806,7 +806,7 @@ mo_layout->ms_popup-texts = z2ui5_cl_utk_layo_pop=>texts_by_language( sy-langu )
 
   `PRESS` / `CHANGE` hold the **name of the event** of the row and
   `PRESS_VALUE` / `CHANGE_VALUE` its argument - the click sends
-  `get( )-event = <PRESS>` and `get_event_arg( ) = <PRESS_VALUE>`. A
+  `get_event( ) = <PRESS>` and `get_event_arg( ) = <PRESS_VALUE>`. A
   button `TYPE` such as `Critical` or `Success` needs UI5 1.73; on 1.71 the
   value is rejected and the view fails to render. An empty `TYPE` renders
   `Default`. An `Input` cell is bound to the row, so what
