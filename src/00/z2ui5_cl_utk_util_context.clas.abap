@@ -4822,6 +4822,24 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
       RETURNING
         VALUE(result) TYPE REF TO cl_abap_datadescr.
 
+    " PCRE wherever CL_ABAP_REGEX=>CREATE_PCRE exists (7.55 and ABAP
+    " Cloud), POSIX only below - one pattern means the same everywhere
+    CLASS-METHODS regex_create_matcher
+      IMPORTING
+        val           TYPE clike
+        regex         TYPE clike
+      RETURNING
+        VALUE(result) TYPE REF TO object.
+
+    " every non-empty match of regex in val, as offset and length - the
+    " loop regex_find_all and regex_replace_all share
+    CLASS-METHODS regex_get_matches
+      IMPORTING
+        val           TYPE string
+        regex         TYPE clike
+      RETURNING
+        VALUE(result) TYPE ty_t_regex_match.
+
 ENDCLASS.
 
 CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
@@ -16461,17 +16479,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD db_get_table_name.
 
-    DATA lv_name TYPE string.
     DATA lo_type TYPE REF TO cl_abap_typedescr.
-    lv_name = to_upper( condense( val ) ).
+
+    DATA(lv_name) = to_upper( condense( val ) ).
     " letters, digits, underscore and the namespace slash only - no blank,
     " so nothing after the name reaches the statement
     IF lv_name IS INITIAL OR lv_name CN `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/`.
       RETURN.
     ENDIF.
 
-    " type_not_found is a classic exception - see rtti_create_tab_by_name
-
+    " type_not_found is a classic exception
     cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = lv_name
                                          RECEIVING  p_descr_ref    = lo_type
                                          EXCEPTIONS type_not_found = 1
@@ -16493,71 +16510,46 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " ABAP class namespace (http://www.sap.com/abapxml/classes/global, or
     " .../class-pool/<pool> for a local class). Every such element must name
     " an S-RTTI class. Read in upper case and stricter than XML where unsure
-    " - a refused document is a lost history entry, an accepted one would
-    " create objects of the writer's choice
+    " - a refused document is a lost entry, an accepted one would create
+    " objects of the writer's choice
     CONSTANTS lc_class_ns TYPE string VALUE `HTTP://WWW.SAP.COM/ABAPXML/CLASSES/`.
-    DATA lt_decl     TYPE match_result_tab.
-    DATA lt_tag      TYPE match_result_tab.
-    DATA lt_prefix   TYPE string_table.
-    DATA ls_sub_pfx  TYPE submatch_result.
-    DATA ls_sub_val  TYPE submatch_result.
-    DATA lv_value    TYPE string.
-    DATA lv_prefix   TYPE string.
-    DATA lv_allowed  TYPE string.
-    DATA lv_offset   TYPE i.
-    DATA lv_ok       TYPE abap_bool.
+    DATA lt_prefix TYPE string_table.
+    DATA lt_decl   TYPE ty_t_regex_match.
+    DATA lo_srtti  TYPE REF TO z2ui5_cl_utk_srt_type.
 
-    DATA lv_xml TYPE string.
-    DATA lv_len TYPE i.
-    DATA lo_srtti TYPE REF TO z2ui5_cl_utk_srt_type.
-    DATA temp140 TYPE REF TO cl_abap_refdescr.
-    DATA lo_srtti_ref LIKE temp140.
-    DATA lv_core_class TYPE string.
-    DATA temp141 TYPE string_table.
-    DATA temp1 TYPE string.
-    DATA lt_allowed LIKE temp141.
-    DATA ls_decl LIKE LINE OF lt_decl.
-      DATA temp2 TYPE string.
-      DATA ls_tag LIKE LINE OF lt_tag.
-    lv_xml = to_upper( val ).
-
-    lv_len = strlen( lv_xml ).
+    DATA(lv_xml) = to_upper( val ).
+    DATA(lv_len) = strlen( lv_xml ).
 
     " a DTD can declare namespaces and entities the scan below does not see
     IF lv_xml CS `<!DOCTYPE` OR lv_xml CS `<!ENTITY`.
       RETURN.
     ENDIF.
 
-    " the class name prefixes S-RTTI writes: this repository's own copy
-    " (src/abap/00, z2ui5_cl_utk_srt_type, ..., vendored from
-    " abap-util/mirror-srtti) - by type, so a namespace rename carries it,
-    " and the name without TYPE is the prefix - and the original project
-
-    temp140 ?= cl_abap_typedescr=>describe_by_data( lo_srtti ).
-
-    lo_srtti_ref = temp140.
-
-    lv_core_class = lo_srtti_ref->get_referenced_type( )->get_relative_name( ).
-
-    CLEAR temp141.
-
-    temp1 = substring( val = lv_core_class len = strlen( lv_core_class ) - strlen( `TYPE` ) ).
-    INSERT temp1 INTO TABLE temp141.
-    INSERT `ZCL_SRTTI_` INTO TABLE temp141.
-
-    lt_allowed = temp141.
+    " the class name prefixes S-RTTI writes: the copy in this repository -
+    " taken by type, so a rename carries it, and its name without TYPE is
+    " the prefix - and the original project (xml_srtti_descr uses it where
+    " it is installed)
+    DATA(lo_srtti_ref) = CAST cl_abap_refdescr( cl_abap_typedescr=>describe_by_data( lo_srtti ) ).
+    DATA(lv_own_class) = lo_srtti_ref->get_referenced_type( )->get_relative_name( ).
+    DATA(lt_allowed) = VALUE string_table(
+        ( substring( val = lv_own_class len = strlen( lv_own_class ) - strlen( `TYPE` ) ) )
+        ( `ZCL_SRTTI_` ) ).
 
     " every namespace declaration, xmlns="..." or xmlns:p="..."
-    FIND ALL OCCURRENCES OF REGEX `XMLNS(:[^\s=/>]*)?\s*=\s*("[^"]*"|'[^']*')`
-         IN lv_xml RESULTS lt_decl ##REGEX_POSIX.
+    TRY.
+        lt_decl = regex_get_matches( val   = lv_xml
+                                     regex = `XMLNS(:[^\s=/>]*)?\s*=\s*("[^"]*"|'[^']*')` ).
+      CATCH z2ui5_cx_utk_util_error.
+        RETURN.
+    ENDTRY.
 
-    LOOP AT lt_decl INTO ls_decl.
-      CLEAR: ls_sub_pfx, ls_sub_val.
-      READ TABLE ls_decl-submatches INDEX 1 INTO ls_sub_pfx.
-      READ TABLE ls_decl-submatches INDEX 2 INTO ls_sub_val.
-      lv_value = condense( substring( val = lv_xml
-                                      off = ls_sub_val-offset + 1
-                                      len = ls_sub_val-length - 2 ) ).
+    LOOP AT lt_decl INTO DATA(ls_decl).
+      " XMLNS[:P] = "value" - the part before the first = holds no =
+      DATA(lv_decl) = substring( val = lv_xml off = ls_decl-off len = ls_decl-len ).
+      SPLIT lv_decl AT `=` INTO DATA(lv_name) DATA(lv_quoted).
+      lv_name = condense( lv_name ).
+      lv_quoted = condense( lv_quoted ).
+      DATA(lv_value) = condense( substring( val = lv_quoted off = 1 len = strlen( lv_quoted ) - 2 ) ).
       " a character reference could spell a class namespace unseen
       IF lv_value CS `&`.
         RETURN.
@@ -16566,23 +16558,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
       " S-RTTI never makes a class namespace the default one
-      IF ls_sub_pfx-offset < 0 OR ls_sub_pfx-length <= 1.
+      IF strlen( lv_name ) <= strlen( `XMLNS:` ).
         RETURN.
       ENDIF.
-
-      temp2 = substring( val = lv_xml off = ls_sub_pfx-offset + 1 len = ls_sub_pfx-length - 1 ).
-      INSERT temp2 INTO TABLE lt_prefix.
+      INSERT substring( val = lv_name off = strlen( `XMLNS:` ) ) INTO TABLE lt_prefix.
     ENDLOOP.
 
     " every element in one of those namespaces names an S-RTTI class
-    LOOP AT lt_prefix INTO lv_prefix.
-      CLEAR lt_tag.
-      FIND ALL OCCURRENCES OF |<{ lv_prefix }:| IN lv_xml RESULTS lt_tag.
-
-      LOOP AT lt_tag INTO ls_tag.
-        lv_offset = ls_tag-offset + ls_tag-length.
-        lv_ok = abap_false.
-        LOOP AT lt_allowed INTO lv_allowed.
+    LOOP AT lt_prefix INTO DATA(lv_prefix).
+      DATA(lv_tag) = |<{ lv_prefix }:|.
+      DATA(lv_at) = find( val = lv_xml sub = lv_tag ).
+      WHILE lv_at >= 0.
+        DATA(lv_offset) = lv_at + strlen( lv_tag ).
+        DATA(lv_ok) = abap_false.
+        LOOP AT lt_allowed INTO DATA(lv_allowed).
           IF lv_offset + strlen( lv_allowed ) <= lv_len
               AND substring( val = lv_xml off = lv_offset len = strlen( lv_allowed ) ) = lv_allowed.
             lv_ok = abap_true.
@@ -16592,7 +16581,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF lv_ok = abap_false.
           RETURN.
         ENDIF.
-      ENDLOOP.
+        lv_at = COND #( WHEN lv_offset < lv_len
+                        THEN find( val = lv_xml sub = lv_tag off = lv_offset )
+                        ELSE -1 ).
+      ENDWHILE.
     ENDLOOP.
 
     result = abap_true.
@@ -20426,6 +20418,115 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXPORTING
             val = |JSON: name_case { name_case } is none of CAMEL and PASCAL|.
     ENDCASE.
+
+  ENDMETHOD.
+
+  METHOD regex_create_matcher.
+
+    DATA lo_regex TYPE REF TO object.
+    DATA lv_class TYPE string.
+    DATA lx_error TYPE REF TO cx_root.
+
+    " PCRE first, by name: CREATE_PCRE exists from 7.55 on and on ABAP
+    " Cloud. On-premise used to take POSIX even where PCRE was there, so a
+    " pattern (\d, lazy quantifiers, lookaheads) behaved differently on the
+    " two targets. An invalid pattern is raised, not retried as POSIX
+    TRY.
+        lv_class = `CL_ABAP_REGEX`.
+        CALL METHOD (lv_class)=>create_pcre
+          EXPORTING
+            pattern = regex
+          RECEIVING
+            regex   = lo_regex.
+
+        CALL METHOD lo_regex->(`CREATE_MATCHER`)
+          EXPORTING
+            text    = val
+          RECEIVING
+            matcher = result.
+        RETURN.
+
+      CATCH cx_sy_dyn_call_illegal_method cx_sy_dyn_call_illegal_class.
+        IF check_abap_cloud( ) = abap_true.
+          RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+            EXPORTING
+              val = `REGEX_PCRE_NOT_AVAILABLE`.
+        ENDIF.
+      CATCH cx_root INTO lx_error.
+        " an invalid pattern (CX_SY_REGEX): this method declares nothing,
+        " so it left as CX_SY_NO_HANDLER - nothing a caller catches
+        RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+          EXPORTING
+            val      = |Regular expression { regex }: { lx_error->get_text( ) }|
+            previous = lx_error.
+    ENDTRY.
+
+    " below 7.55: POSIX
+    TRY.
+        lv_class = `CL_ABAP_MATCHER`.
+        CALL METHOD (lv_class)=>create
+          EXPORTING
+            pattern = regex
+            text    = val
+          RECEIVING
+            matcher = result.
+      CATCH cx_root INTO lx_error.
+        RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+          EXPORTING
+            val      = |Regular expression { regex }: { lx_error->get_text( ) }|
+            previous = lx_error.
+    ENDTRY.
+
+  ENDMETHOD.
+
+  METHOD regex_get_matches.
+
+    DATA lv_success   TYPE abap_bool.
+    DATA lv_empty_off TYPE i VALUE -1.
+    DATA lv_off       TYPE i.
+    DATA lv_len       TYPE i.
+
+    DATA(lo_matcher) = regex_create_matcher( val   = val
+                                             regex = regex ).
+
+    DO.
+      " as regex_match: a valid pattern can fail while it is matched
+      " (CX_SY_REGEX_TOO_COMPLEX) - raised as the error of the pattern
+      TRY.
+          CALL METHOD lo_matcher->(`FIND_NEXT`)
+            RECEIVING
+              success = lv_success.
+          IF lv_success = abap_false.
+            EXIT.
+          ENDIF.
+
+          CALL METHOD lo_matcher->(`GET_OFFSET`)
+            RECEIVING
+              offset = lv_off.
+          CALL METHOD lo_matcher->(`GET_LENGTH`)
+            RECEIVING
+              length = lv_len.
+        CATCH cx_root INTO DATA(lx_error).
+          RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+            EXPORTING
+              val      = |Regular expression { regex }: { lx_error->get_text( ) }|
+              previous = lx_error.
+      ENDTRY.
+
+      " a match of length zero is skipped, not the end: `a*` on `baaa`
+      " matches nothing at offset 0 and `aaa` after it. Two empty matches
+      " at the same offset mean the matcher does not move on - stop then
+      IF lv_len = 0.
+        IF lv_off = lv_empty_off.
+          EXIT.
+        ENDIF.
+        lv_empty_off = lv_off.
+        CONTINUE.
+      ENDIF.
+
+      INSERT VALUE #( off = lv_off
+                      len = lv_len ) INTO TABLE result.
+    ENDDO.
 
   ENDMETHOD.
 

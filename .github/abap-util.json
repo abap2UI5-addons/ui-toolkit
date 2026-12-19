@@ -1,6 +1,6 @@
 {
   "master": "abap-util/technical-api",
-  "commit": "0c3d62293acdf75a03a1faa4b9b8dddca2147574",
+  "commit": "52bd4ddf1e160a72ea75168183860baef6fd0074",
   "rename": [
     [
       "z2ui5_cl_utk_util_context",
@@ -113,11 +113,7 @@
       "master": "src/zabaputil_cl_util_util_context.clas.abap",
       "trimmed": true,
       "settled": {
-        "xml_srtti_parse_pair": "refuses a document that names a class other than the S-RTTI ones (xml_srtti_check_classes) before deserializing it, and a document without a type description - the history documents of app-sql-console come back from the database; to be synced back"
-      },
-      "own": {
-        "xml_srtti_check_classes": "the class allow-list behind xml_srtti_parse_pair; not in the master yet - to be synced back",
-        "db_get_table_name": "checks a bound table name before it reaches a dynamic FROM (a plain DDIC structure name, nothing else); not in the master yet - to be synced back"
+        "xml_srtti_parse_pair": "calls xml_srtti_check_classes before it deserializes, and refuses a document without a type description - the history documents of app-sql-console come back from the database. The master keeps the check opt-in (its AGENTS.md, decided 2026-12): abap2UI5 restores its drafts through xml_srtti_parse_pair"
       }
     },
     {
