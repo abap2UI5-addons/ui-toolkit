@@ -95,7 +95,7 @@ CLASS z2ui5_cl_utk_app_smp_13 IMPLEMENTATION.
       DATA lv_pdf TYPE string.
       DATA lo_app TYPE REF TO z2ui5_cl_utk_pop_pdf.
 
-    IF client->get( )-event = `POPUP`.
+    IF client->get_event( ) = `POPUP`.
 
       lv_pdf = get_example_pdf( ).
 

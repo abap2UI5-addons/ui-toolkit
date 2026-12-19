@@ -142,7 +142,7 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'ROW_SELECT'.
         IF mv_opt_press = abap_true.
@@ -172,7 +172,7 @@ CLASS z2ui5_cl_utk_app_smp_41 IMPLEMENTATION.
 
       WHEN `ROW_COPY` OR `ROW_REMOVE`.
         " a button of the cell Actions: its own PRESS and PRESS_VALUE
-        client->message_toast_display( |{ COND #( WHEN client->get( )-event = `ROW_COPY` THEN `Copy` ELSE `Remove` ) } { client->get_event_arg( ) }| ).
+        client->message_toast_display( |{ COND #( WHEN client->get_event( ) = `ROW_COPY` THEN `Copy` ELSE `Remove` ) } { client->get_event_arg( ) }| ).
 
       WHEN 'ROW_LINK'.
         " the link and the title of the object identifier: PRESS and

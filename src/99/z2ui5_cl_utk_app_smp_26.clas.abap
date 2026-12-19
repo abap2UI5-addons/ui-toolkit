@@ -81,7 +81,7 @@ CLASS z2ui5_cl_utk_app_smp_26 IMPLEMENTATION.
 
   METHOD on_event.
 
-    IF client->get( )-event = `POPUP`.
+    IF client->get_event( ) = `POPUP`.
       " the GOS attachments of the object - the ones SAP GUI shows in the
       " Services for Object menu; at most 10 MB per file
       client->nav_app_call( z2ui5_cl_utk_pop_attach=>factory( i_object_type = mv_object_type

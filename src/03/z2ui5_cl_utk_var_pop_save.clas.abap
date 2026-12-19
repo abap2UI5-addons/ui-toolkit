@@ -200,7 +200,7 @@ CLASS z2ui5_cl_utk_var_pop_save IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `DB_SAVE_CLOSE`.
         client->popup_destroy( ).

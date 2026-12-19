@@ -229,7 +229,7 @@ CLASS z2ui5_cl_utk_msg_strip IMPLEMENTATION.
     DATA lo_popup TYPE REF TO z2ui5_cl_utk_pop_messages.
     DATA lt_none  TYPE string_table.
 
-    IF client->get( )-event <> cv_event_details OR client->get_event_arg( ) <> mv_id.
+    IF client->get_event( ) <> cv_event_details OR client->get_event_arg( ) <> mv_id.
       RETURN.
     ENDIF.
     result = abap_true.

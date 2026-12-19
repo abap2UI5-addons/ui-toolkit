@@ -244,7 +244,7 @@ CLASS z2ui5_cl_utk_pop_log IMPLEMENTATION.
         embed_initialized = abap_true.
         on_init( ).
         mv_view_display = abap_true.
-      ELSEIF client->get( )-event = cs_event-filter.
+      ELSEIF client->get_event( ) = cs_event-filter.
         rows_build( ).
         mv_view_display = abap_true.
       ENDIF.
@@ -261,7 +261,7 @@ CLASS z2ui5_cl_utk_pop_log IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
       WHEN cs_event-filter.
         rows_build( ).
         display( ).

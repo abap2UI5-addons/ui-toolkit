@@ -278,7 +278,7 @@ CLASS z2ui5_cl_utk_pop_msg_srch IMPLEMENTATION.
       embed_initialized = abap_true.
       on_init( ).
       mv_view_display = abap_true.
-    ELSEIF client->get( )-event = `SEARCH`.
+    ELSEIF client->get_event( ) = `SEARCH`.
       " the only event of its own - OK and Cancel do not exist here, every
       " other event belongs to the host
       search( ).
@@ -331,7 +331,7 @@ CLASS z2ui5_cl_utk_pop_msg_srch IMPLEMENTATION.
 
   METHOD on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `SEARCH`.
         search( ).

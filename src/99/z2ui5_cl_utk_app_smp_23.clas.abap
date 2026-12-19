@@ -41,7 +41,7 @@ CLASS z2ui5_cl_utk_app_smp_23 IMPLEMENTATION.
 
   METHOD on_event.
 
-    IF client->get( )-event = `SEARCH`.
+    IF client->get_event( ) = `SEARCH`.
       client->nav_app_call( z2ui5_cl_utk_pop_dtelsrch=>factory( mv_value ) ).
     ENDIF.
 

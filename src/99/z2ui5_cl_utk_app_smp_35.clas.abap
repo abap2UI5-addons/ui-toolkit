@@ -65,7 +65,7 @@ CLASS z2ui5_cl_utk_app_smp_35 IMPLEMENTATION.
 
     DATA lv_error TYPE string.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPUP`.
         client->nav_app_call( z2ui5_cl_utk_pop_range=>factory( mt_range ) ).

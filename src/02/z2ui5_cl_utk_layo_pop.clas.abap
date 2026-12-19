@@ -707,7 +707,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
         DATA selected TYPE z2ui5_cl_utk_layo_pop=>ty_s_layo.
           DATA temp9 LIKE sy-subrc.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'TAB_SELECT'.
 
@@ -1705,7 +1705,7 @@ DATA END OF head_db.
       RETURN.
     ENDIF.
 
-    IF client->get( )-event = layout->ms_layout-s_head-guid.
+    IF client->get_event( ) = layout->ms_layout-s_head-guid.
       client->nav_app_call( factory( layout = layout ) ).
     ENDIF.
 
@@ -2106,7 +2106,7 @@ DATA END OF head_db.
     DATA lt_moved  TYPE z2ui5_cl_utk_layo_manager=>ty_t_positions.
     DATA lr_free   TYPE REF TO z2ui5_cl_utk_layo_manager=>ty_s_positions.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'COLUMN_UP' OR 'COLUMN_DOWN'.
 
@@ -2118,7 +2118,7 @@ DATA END OF head_db.
           RETURN.
         ENDIF.
         lv_index = sy-tabix.
-        IF client->get( )-event = 'COLUMN_UP'.
+        IF client->get_event( ) = 'COLUMN_UP'.
           lv_index = lv_index - 1.
         ELSE.
           lv_index = lv_index + 1.
@@ -2247,7 +2247,7 @@ DATA layout LIKE REF TO <temp23>.
         DATA sub_col_key TYPE string.
         DATA temp28 TYPE z2ui5_cl_utk_layo_manager=>ty_t_sub_columns.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'CALL_SUBCOLUMN'.
 
@@ -2439,7 +2439,7 @@ DATA layout LIKE REF TO <temp33>.
           DATA temp34 LIKE sy-subrc.
           FIELD-SYMBOLS <temp35> TYPE z2ui5_cl_utk_layo_manager=>ty_s_positions.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN 'CALL_GRIDLAYOUT'.
 

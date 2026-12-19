@@ -339,7 +339,7 @@ CLASS z2ui5_cl_utk_pop_val_help IMPLEMENTATION.
     DATA lv_found TYPE abap_bool.
         DATA result TYPE string.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `F4_CLOSE`.
 

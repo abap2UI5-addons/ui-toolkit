@@ -69,7 +69,7 @@ CLASS z2ui5_cl_utk_app_smp_25 IMPLEMENTATION.
             DATA lv_dummy TYPE i.
             DATA lx TYPE REF TO cx_root.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `POPOVER_BAPIRET`.
 
