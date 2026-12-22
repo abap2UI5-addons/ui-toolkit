@@ -2916,6 +2916,33 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
       END OF ty_s_job_info.
     TYPES ty_t_job_info TYPE STANDARD TABLE OF ty_s_job_info WITH EMPTY KEY.
 
+    TYPES:
+      BEGIN OF ty_s_job_step,
+        jobname   TYPE c LENGTH 32,
+        jobcount  TYPE c LENGTH 8,
+        stepcount TYPE i,
+        progname  TYPE c LENGTH 40,
+        variant   TYPE c LENGTH 14,
+      END OF ty_s_job_step.
+    TYPES ty_t_job_step TYPE SORTED TABLE OF ty_s_job_step WITH UNIQUE KEY jobname jobcount stepcount.
+
+    "! Report steps of the given background jobs (TBTCP). Standard ABAP only.
+    "! The caller checks permission to inspect the jobs and their variants.
+    "! @parameter jobs   | jobs returned by job_search, matched by name and count
+    "! @parameter result | steps ordered by job and step number, empty for an empty request
+    CLASS-METHODS job_steps
+      IMPORTING
+        jobs          TYPE ty_t_job_info
+      RETURNING
+        VALUE(result) TYPE ty_t_job_step.
+    CLASS-METHODS variant_read
+      IMPORTING
+        report        TYPE clike
+        variant       TYPE clike
+      RETURNING
+        VALUE(result) TYPE ty_t_variant_value.
+
+
     "! Background jobs (TBTCO), newest first - the list SM37 shows. The
     "! ranges select by job name, user and status as select-options do;
     "! date_from / date_to limit the start date (a job not started yet by
@@ -16256,6 +16283,106 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         EXPORTING
           val = |job_event_raise: { lv_eventid } could not be raised (sy-subrc { lv_subrc })|.
     ENDIF.
+
+  ENDMETHOD.
+
+  METHOD job_steps.
+
+    TYPES:
+      BEGIN OF ty_s_job_key,
+        jobname  TYPE c LENGTH 32,
+        jobcount TYPE c LENGTH 8,
+      END OF ty_s_job_key.
+    DATA lt_keys TYPE SORTED TABLE OF ty_s_job_key WITH UNIQUE KEY jobname jobcount.
+
+    LOOP AT jobs INTO DATA(ls_job).
+      IF ls_job-jobname IS NOT INITIAL AND ls_job-jobcount IS NOT INITIAL
+        AND strlen( ls_job-jobname ) <= 32 AND strlen( ls_job-jobcount ) <= 8.
+        INSERT VALUE #( jobname = ls_job-jobname jobcount = ls_job-jobcount ) INTO TABLE lt_keys.
+      ENDIF.
+    ENDLOOP.
+    IF lt_keys IS INITIAL.
+      RETURN.
+    ENDIF.
+
+    x_raise_on_cloud( `job_steps` ).
+    TRY.
+        DATA(lv_tab) = `TBTCP`.
+        SELECT jobname, jobcount, stepcount, progname, variant
+          FROM (lv_tab)
+          FOR ALL ENTRIES IN @lt_keys
+          WHERE jobname = @lt_keys-jobname AND jobcount = @lt_keys-jobcount
+          INTO CORRESPONDING FIELDS OF TABLE @result.
+      CATCH cx_root INTO DATA(x).
+        RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+          EXPORTING
+            val = x.
+    ENDTRY.
+
+  ENDMETHOD.
+
+  METHOD variant_read.
+
+    DATA lv_report  TYPE c LENGTH 40.
+    DATA lv_variant TYPE c LENGTH 14.
+    DATA lr_values  TYPE REF TO data.
+    FIELD-SYMBOLS <values> TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <value>  TYPE any.
+    FIELD-SYMBOLS <field>  TYPE any.
+
+    x_raise_on_cloud( `variant_read` ).
+
+    lv_report  = c_trim_upper( report ).
+    lv_variant = c_trim_upper( variant ).
+
+    TRY.
+        CREATE DATA lr_values TYPE STANDARD TABLE OF (`RSPARAMS`).
+        ASSIGN lr_values->* TO <values>.
+
+        DATA(lv_fm) = `RS_VARIANT_CONTENTS`.
+        CALL FUNCTION lv_fm
+          EXPORTING
+            report               = lv_report
+            variant              = lv_variant
+          TABLES
+            valutab              = <values>
+          EXCEPTIONS
+            variant_non_existent = 1
+            variant_obsolete     = 2
+            error_message        = 3
+            OTHERS               = 3.
+        IF sy-subrc <> 0.
+          RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+            EXPORTING
+              val = |variant_read: variant { lv_variant } of { lv_report } { COND string( WHEN sy-subrc = 1 THEN `does not exist`
+                                                                                          WHEN sy-subrc = 2 THEN `is obsolete`
+                                                                                          ELSE `could not be read` ) }|.
+        ENDIF.
+
+        LOOP AT <values> ASSIGNING <value>.
+          DATA(ls_result) = VALUE ty_s_variant_value( ).
+          ASSIGN COMPONENT `SELNAME` OF STRUCTURE <value> TO <field>.
+          ls_result-selname = c_trim( CONV string( <field> ) ).
+          ASSIGN COMPONENT `KIND` OF STRUCTURE <value> TO <field>.
+          ls_result-kind = <field>.
+          ASSIGN COMPONENT `SIGN` OF STRUCTURE <value> TO <field>.
+          ls_result-sign = <field>.
+          ASSIGN COMPONENT `OPTION` OF STRUCTURE <value> TO <field>.
+          ls_result-option = c_trim( CONV string( <field> ) ).
+          ASSIGN COMPONENT `LOW` OF STRUCTURE <value> TO <field>.
+          ls_result-low = c_trim( CONV string( <field> ) ).
+          ASSIGN COMPONENT `HIGH` OF STRUCTURE <value> TO <field>.
+          ls_result-high = c_trim( CONV string( <field> ) ).
+          INSERT ls_result INTO TABLE result.
+        ENDLOOP.
+
+      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+        RAISE EXCEPTION lx.
+      CATCH cx_root INTO DATA(x).
+        RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
+          EXPORTING
+            val = x.
+    ENDTRY.
 
   ENDMETHOD.
 

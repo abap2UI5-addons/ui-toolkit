@@ -1,6 +1,6 @@
 {
   "master": "abap-util/technical-api",
-  "commit": "a11538112e15bffc2e66574707ffe54e92ccdc85",
+  "commit": "dc296ddb96b826eae293bf6153453fa39e57b11c",
   "rename": [
     [
       "z2ui5_cl_utk_util_context",
