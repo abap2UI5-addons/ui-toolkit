@@ -28,7 +28,12 @@ installs next to them and an app switches when it is ready - see
 
 [Run the demo locally](web/README.md) or start `?app_start=z2ui5_cl_utk_app_smp_62`
 in SAP. Create a customer, select its row, edit the name and save. Select the row
-again to delete it. The example stores only session data.
+again to delete it. The sample uses `z2ui5_cl_utk_crud_db` with scope `UTK_SAMPLE_62`.
+Rows in `Z2UI5_UTK5` belong to the current client, user and scope. IDs are
+limited to 32 characters. The database checks the change token on every
+update and delete. Select the row again after a conflict. The caller owns
+the commit. In the browser demo the database is temporary and resets when
+the page reloads. Use synthetic data only.
 
 `z2ui5_cl_utk_crud` in package 05 manages keyed text records. Call `add`,
 `list` and `get`, then pass the returned row with its revision to `change` or

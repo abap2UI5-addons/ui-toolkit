@@ -27,12 +27,15 @@ try {
   await visible("this is a question");
   await page.goto(url, {waitUntil: "domcontentloaded"});
   await page.getByText("Customer directory", {exact:true}).first().click();
-  await visible("Northwind Workshop");
+  await visible("Create");
   const id = page.getByPlaceholder("Customer ID");
   const name = page.getByPlaceholder("Name", {exact:true});
   await id.fill("2000");
   await name.fill("Test workshop");
   await click("Create");
+  await visible("Test workshop");
+  await page.getByRole("button", {name:/back/i}).first().click();
+  await page.getByText("Customer directory", {exact:true}).first().click();
   await page.getByText("Test workshop", {exact:true}).first().click();
   await page.waitForFunction(() => document.querySelector('input[placeholder="Customer ID"]')?.value === "2000");
   await name.fill("Updated workshop");
@@ -41,7 +44,7 @@ try {
   await page.waitForFunction(() => document.querySelector('input[placeholder="Customer ID"]')?.value === "2000");
   await click("Delete");
   await page.getByText("Updated workshop", {exact:true}).waitFor({state:"detached"});
-  await visible("Northwind Workshop");
+  await visible("Create");
   assert.deepEqual(failures, []);
   console.log(url, "browser demo passed");
 } catch (error) {
