@@ -258,7 +258,7 @@ CLASS /z2ui5/cl_utk_app_smp_00 IMPLEMENTATION.
       INSERT temp2 INTO TABLE temp1.
       temp2-key = `62`.
       temp2-text = `Customer directory`.
-      temp2-info = `crud: create, edit and delete session records`.
+      temp2-info = `crud_db: create, edit and delete personal records`.
       INSERT temp2 INTO TABLE temp1.
       temp2-key = `61`.
       temp2-text = `Message strip`.

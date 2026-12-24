@@ -1,13 +1,13 @@
-"! A customer directory for one browser session.
+"! A customer directory for the current user.
 CLASS /z2ui5/cl_utk_app_smp_62 DEFINITION PUBLIC CREATE PUBLIC.
   PUBLIC SECTION.
     INTERFACES /z2ui5/if_app.
     DATA customer_id TYPE string.
     DATA customer_name TYPE string.
-    DATA customers TYPE STANDARD TABLE OF /z2ui5/cl_utk_crud=>ty_s_row WITH DEFAULT KEY.
+    DATA customers TYPE STANDARD TABLE OF /z2ui5/cl_utk_crud_db=>ty_s_row WITH DEFAULT KEY.
   PROTECTED SECTION.
-    DATA mo_store TYPE REF TO /z2ui5/cl_utk_crud.
-    DATA ms_selected TYPE /z2ui5/cl_utk_crud=>ty_s_row.
+    DATA mo_store TYPE REF TO /z2ui5/cl_utk_crud_db.
+    DATA ms_selected TYPE /z2ui5/cl_utk_crud_db=>ty_s_row.
 ENDCLASS.
 
 CLASS /z2ui5/cl_utk_app_smp_62 IMPLEMENTATION.
@@ -19,13 +19,13 @@ CLASS /z2ui5/cl_utk_app_smp_62 IMPLEMENTATION.
     DATA lo_view TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA lo_page TYPE REF TO /z2ui5/cl_ui5_view_builder.
     IF mo_store IS NOT BOUND.
-      CREATE OBJECT mo_store.
-      mo_store->add( id = `1000` content = `Northwind Workshop` ).
+      CREATE OBJECT mo_store EXPORTING SCOPE = `UTK_SAMPLE_62`.
     ENDIF.
     TRY.
         CASE client->get_event( ).
           WHEN `ADD`.
             mo_store->add( id = customer_id content = customer_name ).
+            COMMIT WORK AND WAIT.
             CLEAR: customer_id, customer_name, ms_selected.
           WHEN `LOAD`.
             lt_arg = client->get( )-t_event_arg.
@@ -48,6 +48,7 @@ CLASS /z2ui5/cl_utk_app_smp_62 IMPLEMENTATION.
               ELSE.
                 mo_store->remove( ms_selected ).
               ENDIF.
+              COMMIT WORK AND WAIT.
               CLEAR: customer_id, customer_name, ms_selected.
             ENDIF.
         ENDCASE.
@@ -65,7 +66,7 @@ CLASS /z2ui5/cl_utk_app_smp_62 IMPLEMENTATION.
         )->a( n = `showNavButton` b = client->check_app_prev_stack( )
         )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
         )->a( n = `class` v = `sapUiContentPadding` ).
-    lo_page->tag( `Text` )->a( n = `text` v = `Session data only. Select a customer to edit or delete it.` ).
+    lo_page->tag( `Text` )->a( n = `text` v = `Personal sample records. Select a customer to edit or delete it.` ).
     lo_page->tag( `Input` )->a( n = `placeholder` v = `Customer ID` )->a( n = `value` v = client->_bind( customer_id ) ).
     lo_page->tag( `Input` )->a( n = `placeholder` v = `Name` )->a( n = `value` v = client->_bind( customer_name ) ).
     lo_page->tag( `Button` )->a( n = `text` v = `Create` )->a( n = `press` v = client->_event( `ADD` ) ).
