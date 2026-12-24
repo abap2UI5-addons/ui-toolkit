@@ -64,12 +64,16 @@ CLASS z2ui5_cl_utk_crud_db IMPLEMENTATION.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Record no longer available`.
     ENDIF.
+    result-id = lv_id.
   ENDMETHOD.
 
   METHOD list.
     SELECT id, content, token FROM z2ui5_utk5
       WHERE uname = @sy-uname AND scope_id = @scope_id
       ORDER BY id INTO CORRESPONDING FIELDS OF TABLE @result.
+    LOOP AT result ASSIGNING FIELD-SYMBOL(<row>).
+      <row>-id = condense( <row>-id ).
+    ENDLOOP.
   ENDMETHOD.
 
   METHOD change.

@@ -13,6 +13,9 @@ CLASS ltcl_persistent IMPLEMENTATION.
     DATA(lo_next) = NEW z2ui5_cl_utk_crud_db( lv_scope ).
     DATA(ls_row) = lo_next->get( `1` ).
     cl_abap_unit_assert=>assert_equals( act = ls_row-content exp = `First` ).
+    cl_abap_unit_assert=>assert_equals( act = strlen( ls_row-id ) exp = 1 ).
+    DATA(lt_rows) = lo_next->list( ).
+    cl_abap_unit_assert=>assert_equals( act = strlen( lt_rows[ 1 ]-id ) exp = 1 ).
     DATA(lo_other) = NEW z2ui5_cl_utk_crud_db( z2ui5_cl_utk_util_context=>uuid_get_c32( ) ).
     cl_abap_unit_assert=>assert_initial( lo_other->list( ) ).
     lo_next->remove( ls_row ).
