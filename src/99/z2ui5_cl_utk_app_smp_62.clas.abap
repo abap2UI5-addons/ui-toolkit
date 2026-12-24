@@ -4,7 +4,7 @@ CLASS z2ui5_cl_utk_app_smp_62 DEFINITION PUBLIC CREATE PUBLIC.
     INTERFACES z2ui5_if_app.
     DATA customer_id TYPE string.
     DATA customer_name TYPE string.
-    DATA customers TYPE STANDARD TABLE OF z2ui5_cl_utk_crud=>ty_s_row WITH EMPTY KEY.
+    DATA customers TYPE STANDARD TABLE OF z2ui5_cl_utk_crud=>ty_s_row WITH DEFAULT KEY.
   PROTECTED SECTION.
     DATA mo_store TYPE REF TO z2ui5_cl_utk_crud.
     DATA ms_selected TYPE z2ui5_cl_utk_crud=>ty_s_row.
@@ -13,8 +13,13 @@ ENDCLASS.
 CLASS z2ui5_cl_utk_app_smp_62 IMPLEMENTATION.
   METHOD z2ui5_if_app~main.
     DATA lt_arg TYPE string_table.
+            FIELD-SYMBOLS <temp1> LIKE LINE OF lt_arg.
+            DATA temp2 LIKE sy-tabix.
+        DATA lx_error TYPE REF TO cx_root.
+    DATA lo_view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA lo_page TYPE REF TO z2ui5_cl_ui5_view_builder.
     IF mo_store IS NOT BOUND.
-      mo_store = NEW #( ).
+      CREATE OBJECT mo_store.
       mo_store->add( id = `1000` content = `Northwind Workshop` ).
     ENDIF.
     TRY.
@@ -24,7 +29,13 @@ CLASS z2ui5_cl_utk_app_smp_62 IMPLEMENTATION.
             CLEAR: customer_id, customer_name, ms_selected.
           WHEN `LOAD`.
             lt_arg = client->get( )-t_event_arg.
-            ms_selected = mo_store->get( lt_arg[ 1 ] ).
+            temp2 = sy-tabix.
+            READ TABLE lt_arg INDEX 1 ASSIGNING <temp1>.
+            sy-tabix = temp2.
+            IF sy-subrc <> 0.
+              ASSERT 1 = 0.
+            ENDIF.
+            ms_selected = mo_store->get( <temp1> ).
             customer_id = ms_selected-id.
             customer_name = ms_selected-content.
           WHEN `SAVE` OR `DELETE`.
@@ -40,16 +51,16 @@ CLASS z2ui5_cl_utk_app_smp_62 IMPLEMENTATION.
               CLEAR: customer_id, customer_name, ms_selected.
             ENDIF.
         ENDCASE.
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         client->message_toast_display( lx_error->get_text( ) ).
     ENDTRY.
     customers = mo_store->list( ).
-    DATA(lo_view) = z2ui5_cl_ui5_view_builder=>factory(
+    lo_view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
         )->a( n = `xmlns` v = `sap.m`
         )->a( n = `xmlns:mvc` v = `sap.ui.core.mvc`
         )->a( n = `height` v = `100%` ).
-    DATA(lo_page) = lo_view->ele( `Page`
+    lo_page = lo_view->ele( `Page`
         )->a( n = `title` v = `Customer directory`
         )->a( n = `showNavButton` b = client->check_app_prev_stack( )
         )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
