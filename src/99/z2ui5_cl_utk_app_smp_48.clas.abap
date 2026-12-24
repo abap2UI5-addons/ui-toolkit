@@ -118,21 +118,72 @@ CLASS z2ui5_cl_utk_app_smp_48 IMPLEMENTATION.
 
   METHOD model_init.
 
-    mt_flight = VALUE #(
-        ( carrid = `LH` connid = `0400` cityfrom = `Frankfurt` cityto = `New York`      distance = 6162 )
-        ( carrid = `LH` connid = `2402` cityfrom = `Frankfurt` cityto = `Berlin`        distance = 555 )
-        ( carrid = `AA` connid = `0017` cityfrom = `New York`  cityto = `San Francisco` distance = 4139 )
-        ( carrid = `UA` connid = `0941` cityfrom = `Frankfurt` cityto = `San Francisco` distance = 9100 )
-        ( carrid = `AZ` connid = `0555` cityfrom = `Rome`      cityto = `Frankfurt`     distance = 965 ) ).
+    DATA temp1 TYPE z2ui5_cl_utk_app_smp_48=>ty_t_flight.
+    DATA temp2 LIKE LINE OF temp1.
+    DATA temp3 TYPE z2ui5_cl_utk_layo_store=>ty_t_column.
+    DATA temp4 LIKE LINE OF temp3.
+    CLEAR temp1.
+    temp2-carrid = `LH`.
+    temp2-connid = `0400`.
+    temp2-cityfrom = `Frankfurt`.
+    temp2-cityto = `New York`.
+    temp2-distance = 6162.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-carrid = `LH`.
+    temp2-connid = `2402`.
+    temp2-cityfrom = `Frankfurt`.
+    temp2-cityto = `Berlin`.
+    temp2-distance = 555.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-carrid = `AA`.
+    temp2-connid = `0017`.
+    temp2-cityfrom = `New York`.
+    temp2-cityto = `San Francisco`.
+    temp2-distance = 4139.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-carrid = `UA`.
+    temp2-connid = `0941`.
+    temp2-cityfrom = `Frankfurt`.
+    temp2-cityto = `San Francisco`.
+    temp2-distance = 9100.
+    INSERT temp2 INTO TABLE temp1.
+    temp2-carrid = `AZ`.
+    temp2-connid = `0555`.
+    temp2-cityfrom = `Rome`.
+    temp2-cityto = `Frankfurt`.
+    temp2-distance = 965.
+    INSERT temp2 INTO TABLE temp1.
+    mt_flight = temp1.
 
     " the columns of the list - text and numeric describe them and are not
     " kept with a layout
-    mt_column = VALUE #(
-        ( name = `CARRID`   text = `Airline`    position = 1 numeric = abap_false )
-        ( name = `CONNID`   text = `Connection` position = 2 numeric = abap_false )
-        ( name = `CITYFROM` text = `From`       position = 3 numeric = abap_false )
-        ( name = `CITYTO`   text = `To`         position = 4 numeric = abap_false )
-        ( name = `DISTANCE` text = `Distance`   position = 5 numeric = abap_true ) ).
+    CLEAR temp3.
+    temp4-name = `CARRID`.
+    temp4-text = `Airline`.
+    temp4-position = 1.
+    temp4-numeric = abap_false.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `CONNID`.
+    temp4-text = `Connection`.
+    temp4-position = 2.
+    temp4-numeric = abap_false.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `CITYFROM`.
+    temp4-text = `From`.
+    temp4-position = 3.
+    temp4-numeric = abap_false.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `CITYTO`.
+    temp4-text = `To`.
+    temp4-position = 4.
+    temp4-numeric = abap_false.
+    INSERT temp4 INTO TABLE temp3.
+    temp4-name = `DISTANCE`.
+    temp4-text = `Distance`.
+    temp4-position = 5.
+    temp4-numeric = abap_true.
+    INSERT temp4 INTO TABLE temp3.
+    mt_column = temp3.
 
   ENDMETHOD.
 
@@ -142,6 +193,12 @@ CLASS z2ui5_cl_utk_app_smp_48 IMPLEMENTATION.
     DATA lt_arg   TYPE string_table.
     DATA lt_saved TYPE z2ui5_cl_utk_layo_store=>ty_t_saved.
     DATA ls_saved TYPE z2ui5_cl_utk_layo_store=>ty_s_saved.
+        FIELD-SYMBOLS <temp5> LIKE LINE OF lt_arg.
+        DATA temp6 LIKE sy-tabix.
+          FIELD-SYMBOLS <temp7> LIKE LINE OF lt_arg.
+          DATA temp8 LIKE sy-tabix.
+          FIELD-SYMBOLS <temp9> LIKE LINE OF lt_arg.
+          DATA temp10 LIKE sy-tabix.
 
     lt_arg = client->get( )-t_event_arg.
 
@@ -160,7 +217,13 @@ CLASS z2ui5_cl_utk_app_smp_48 IMPLEMENTATION.
           RETURN.
         ENDIF.
         lt_saved = layouts_load( ).
-        READ TABLE lt_saved INTO ls_saved WITH KEY name = lt_arg[ 1 ].
+        temp6 = sy-tabix.
+        READ TABLE lt_arg INDEX 1 ASSIGNING <temp5>.
+        sy-tabix = temp6.
+        IF sy-subrc <> 0.
+          ASSERT 1 = 0.
+        ENDIF.
+        READ TABLE lt_saved INTO ls_saved WITH KEY name = <temp5>.
         IF sy-subrc <> 0.
           RETURN.
         ENDIF.
@@ -170,11 +233,23 @@ CLASS z2ui5_cl_utk_app_smp_48 IMPLEMENTATION.
         client->message_toast_display( |Layout { ls_saved-name } loaded| ).
       WHEN `DELETE`.
         IF lt_arg IS NOT INITIAL.
-          layout_delete( lt_arg[ 1 ] ).
+          temp8 = sy-tabix.
+          READ TABLE lt_arg INDEX 1 ASSIGNING <temp7>.
+          sy-tabix = temp8.
+          IF sy-subrc <> 0.
+            ASSERT 1 = 0.
+          ENDIF.
+          layout_delete( <temp7> ).
         ENDIF.
       WHEN `TRANSPORT`.
         IF lt_arg IS NOT INITIAL.
-          layout_transport_ask( lt_arg[ 1 ] ).
+          temp10 = sy-tabix.
+          READ TABLE lt_arg INDEX 1 ASSIGNING <temp9>.
+          sy-tabix = temp10.
+          IF sy-subrc <> 0.
+            ASSERT 1 = 0.
+          ENDIF.
+          layout_transport_ask( <temp9> ).
         ENDIF.
     ENDCASE.
 

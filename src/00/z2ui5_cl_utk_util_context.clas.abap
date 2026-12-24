@@ -66,7 +66,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         n TYPE string,
         v TYPE string,
       END OF ty_s_name_value.
-    TYPES ty_t_name_value TYPE STANDARD TABLE OF ty_s_name_value WITH EMPTY KEY.
+    TYPES ty_t_name_value TYPE STANDARD TABLE OF ty_s_name_value WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_token,
@@ -76,7 +76,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         selkz    TYPE abap_bool,
         editable TYPE abap_bool,
       END OF ty_s_token.
-    TYPES ty_t_token TYPE STANDARD TABLE OF ty_s_token WITH EMPTY KEY.
+    TYPES ty_t_token TYPE STANDARD TABLE OF ty_s_token WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_range,
@@ -85,7 +85,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         low    TYPE string,
         high   TYPE string,
       END OF ty_s_range.
-    TYPES ty_t_range TYPE STANDARD TABLE OF ty_s_range WITH EMPTY KEY.
+    TYPES ty_t_range TYPE STANDARD TABLE OF ty_s_range WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_filter_multi,
@@ -95,7 +95,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         t_token_added   TYPE ty_t_token,
         t_token_removed TYPE ty_t_token,
       END OF ty_s_filter_multi.
-    TYPES ty_t_filter_multi TYPE STANDARD TABLE OF ty_s_filter_multi WITH EMPTY KEY.
+    TYPES ty_t_filter_multi TYPE STANDARD TABLE OF ty_s_filter_multi WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_sql,
@@ -122,7 +122,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         timestampl TYPE timestampl,
         t_meta     TYPE ty_t_name_value,
       END OF ty_s_msg,
-      ty_t_msg TYPE STANDARD TABLE OF ty_s_msg WITH EMPTY KEY.
+      ty_t_msg TYPE STANDARD TABLE OF ty_s_msg WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_msg_box,
@@ -272,7 +272,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name      TYPE string,
         json_kind TYPE c LENGTH 1,
       END OF ty_s_flat_comp.
-    TYPES ty_t_flat_comp TYPE STANDARD TABLE OF ty_s_flat_comp WITH EMPTY KEY.
+    TYPES ty_t_flat_comp TYPE STANDARD TABLE OF ty_s_flat_comp WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_sel_tab_type,
@@ -772,7 +772,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the field may be missing or empty
         optional TYPE abap_bool,
       END OF ty_s_barcode_field.
-    TYPES ty_t_barcode_field TYPE STANDARD TABLE OF ty_s_barcode_field WITH EMPTY KEY.
+    TYPES ty_t_barcode_field TYPE STANDARD TABLE OF ty_s_barcode_field WITH DEFAULT KEY.
 
     TYPES:
       "! one field of a split barcode
@@ -780,7 +780,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name  TYPE string,
         value TYPE string,
       END OF ty_s_barcode_value.
-    TYPES ty_t_barcode_value TYPE STANDARD TABLE OF ty_s_barcode_value WITH EMPTY KEY.
+    TYPES ty_t_barcode_value TYPE STANDARD TABLE OF ty_s_barcode_value WITH DEFAULT KEY.
 
     " ========== Binary tables ==========
 
@@ -796,7 +796,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
 
     " ========== Parallel Processing ==========
 
-    TYPES ty_t_object TYPE STANDARD TABLE OF REF TO object WITH EMPTY KEY.
+    TYPES ty_t_object TYPE STANDARD TABLE OF REF TO object WITH DEFAULT KEY.
     TYPES:
       BEGIN OF ty_s_parallel,
         "! position of the task in t_task
@@ -807,7 +807,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! error text if the task failed, initial otherwise
         message TYPE string,
       END OF ty_s_parallel.
-    TYPES ty_t_parallel TYPE STANDARD TABLE OF ty_s_parallel WITH EMPTY KEY.
+    TYPES ty_t_parallel TYPE STANDARD TABLE OF ty_s_parallel WITH DEFAULT KEY.
 
     " ========== Long Texts (SAPscript) ==========
 
@@ -818,7 +818,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         format TYPE string,
         line   TYPE string,
       END OF ty_s_longtext_line.
-    TYPES ty_t_longtext_line TYPE STANDARD TABLE OF ty_s_longtext_line WITH EMPTY KEY.
+    TYPES ty_t_longtext_line TYPE STANDARD TABLE OF ty_s_longtext_line WITH DEFAULT KEY.
 
     " ========== RFC ==========
 
@@ -835,7 +835,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         qdeep   TYPE i,
         errmess TYPE string,
       END OF ty_s_qrfc_queue.
-    TYPES ty_t_qrfc_queue TYPE STANDARD TABLE OF ty_s_qrfc_queue WITH EMPTY KEY.
+    TYPES ty_t_qrfc_queue TYPE STANDARD TABLE OF ty_s_qrfc_queue WITH DEFAULT KEY.
 
     "! The qRFC inbound queues with their status and number of entries
     "! (TRFC_QIN_OVERVIEW, the list of SMQ2). Standard ABAP only.
@@ -885,7 +885,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the host the call was made on
         host       TYPE string,
       END OF ty_s_trfc.
-    TYPES ty_t_trfc TYPE STANDARD TABLE OF ty_s_trfc WITH EMPTY KEY.
+    TYPES ty_t_trfc TYPE STANDARD TABLE OF ty_s_trfc WITH DEFAULT KEY.
 
     "! The transactional RFC calls that are not through (table ARFCSSTATE,
     "! the list of SM58), newest first: a row is a function call of an LUW
@@ -930,7 +930,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         changed_date     TYPE d,
         changed_time     TYPE t,
       END OF ty_s_idoc.
-    TYPES ty_t_idoc TYPE STANDARD TABLE OF ty_s_idoc WITH EMPTY KEY.
+    TYPES ty_t_idoc TYPE STANDARD TABLE OF ty_s_idoc WITH DEFAULT KEY.
 
     "! IDoc control records (table EDIDC, the list of WE02 / WE05), newest
     "! first. The ranges select as select-options do: t_docnum takes a
@@ -974,7 +974,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the field of that segment
         field       TYPE string,
       END OF ty_s_idoc_status.
-    TYPES ty_t_idoc_status TYPE STANDARD TABLE OF ty_s_idoc_status WITH EMPTY KEY.
+    TYPES ty_t_idoc_status TYPE STANDARD TABLE OF ty_s_idoc_status WITH DEFAULT KEY.
 
     "! The status records of an IDoc (table EDIDS), oldest first, each with
     "! the description of its status (TEDS2) and its message as a text: the
@@ -1004,7 +1004,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the program that was running
         program       TYPE string,
       END OF ty_s_dump.
-    TYPES ty_t_dump TYPE STANDARD TABLE OF ty_s_dump WITH EMPTY KEY.
+    TYPES ty_t_dump TYPE STANDARD TABLE OF ty_s_dump WITH DEFAULT KEY.
 
     "! Short dumps, newest first - what the list of ST22 shows. It relies
     "! on the table SNAP, read without a function module (none has the
@@ -1059,7 +1059,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! alternatives, wf_decide completes it
         is_decision  TYPE abap_bool,
       END OF ty_s_wf_item.
-    TYPES ty_t_wf_item TYPE STANDARD TABLE OF ty_s_wf_item WITH EMPTY KEY.
+    TYPES ty_t_wf_item TYPE STANDARD TABLE OF ty_s_wf_item WITH DEFAULT KEY.
 
     "! The work items in the inbox of a user (SAP_WAPI_CREATE_WORKLIST),
     "! newest first. user: initial is the current user. t_task selects by
@@ -1086,7 +1086,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the key of the object
         key      TYPE string,
       END OF ty_s_wf_object.
-    TYPES ty_t_wf_object TYPE STANDARD TABLE OF ty_s_wf_object WITH EMPTY KEY.
+    TYPES ty_t_wf_object TYPE STANDARD TABLE OF ty_s_wf_object WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_wf_alternative,
@@ -1094,7 +1094,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         key  TYPE string,
         text TYPE string,
       END OF ty_s_wf_alternative.
-    TYPES ty_t_wf_alternative TYPE STANDARD TABLE OF ty_s_wf_alternative WITH EMPTY KEY.
+    TYPES ty_t_wf_alternative TYPE STANDARD TABLE OF ty_s_wf_alternative WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_wf_detail,
@@ -1200,7 +1200,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the comment maintained in SPAD
         message     TYPE string,
       END OF ty_s_printer.
-    TYPES ty_t_printer TYPE STANDARD TABLE OF ty_s_printer WITH EMPTY KEY.
+    TYPES ty_t_printer TYPE STANDARD TABLE OF ty_s_printer WITH DEFAULT KEY.
 
     "! The output devices of the system (TSP03D) that are not locked in SPAD,
     "! sorted by long name - the list behind the printer field of the SAP GUI
@@ -1228,7 +1228,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         variant TYPE string,
         text    TYPE string,
       END OF ty_s_variant.
-    TYPES ty_t_variant TYPE STANDARD TABLE OF ty_s_variant WITH EMPTY KEY.
+    TYPES ty_t_variant TYPE STANDARD TABLE OF ty_s_variant WITH DEFAULT KEY.
     TYPES:
       BEGIN OF ty_s_variant_value,
         "! name of the parameter or select-option
@@ -1240,7 +1240,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         low     TYPE string,
         high    TYPE string,
       END OF ty_s_variant_value.
-    TYPES ty_t_variant_value TYPE STANDARD TABLE OF ty_s_variant_value WITH EMPTY KEY.
+    TYPES ty_t_variant_value TYPE STANDARD TABLE OF ty_s_variant_value WITH DEFAULT KEY.
 
     " ========== ABAP Messaging Channels ==========
 
@@ -1256,7 +1256,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         created_by  TYPE string,
         created_on  TYPE d,
       END OF ty_s_gos.
-    TYPES ty_t_gos TYPE STANDARD TABLE OF ty_s_gos WITH EMPTY KEY.
+    TYPES ty_t_gos TYPE STANDARD TABLE OF ty_s_gos WITH DEFAULT KEY.
 
     "! Attaches a file to a business object (GOS attachment list), e.g.
     "! object_type `BUS2012` with a purchase order number. Commits the
@@ -1321,7 +1321,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         changed_by  TYPE string,
         changed_at  TYPE string,
       END OF ty_s_bds.
-    TYPES ty_t_bds TYPE STANDARD TABLE OF ty_s_bds WITH EMPTY KEY.
+    TYPES ty_t_bds TYPE STANDARD TABLE OF ty_s_bds WITH DEFAULT KEY.
 
     " A class registered for BDS (table BDS_LOCL) with the table that links
     " its objects to their documents.
@@ -1331,7 +1331,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         classtype  TYPE string,
         link_table TYPE string,
       END OF ty_s_bds_class.
-    TYPES ty_t_bds_class TYPE STANDARD TABLE OF ty_s_bds_class WITH EMPTY KEY.
+    TYPES ty_t_bds_class TYPE STANDARD TABLE OF ty_s_bds_class WITH DEFAULT KEY.
 
     "! The documents of a BDS object (CL_BDS_DOCUMENT_SET=>GET_INFO) - what
     "! transaction OAOR shows for classname / classtype / object_key. No
@@ -1431,7 +1431,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         old_value TYPE string,
         new_value TYPE string,
       END OF ty_s_field_diff.
-    TYPES ty_t_field_diff TYPE STANDARD TABLE OF ty_s_field_diff WITH EMPTY KEY.
+    TYPES ty_t_field_diff TYPE STANDARD TABLE OF ty_s_field_diff WITH DEFAULT KEY.
 
     " ========== Stopwatch ==========
 
@@ -1906,7 +1906,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         locl              TYPE abap_bool,
       END OF ty_s_transport.
 
-    TYPES ty_t_data TYPE STANDARD TABLE OF ty_s_transport WITH EMPTY KEY.
+    TYPES ty_t_data TYPE STANDARD TABLE OF ty_s_transport WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_dfies_2,
@@ -1960,7 +1960,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         nohistory   TYPE c LENGTH 1,   " Input History Deactivated
         ampmformat  TYPE c LENGTH 1,   " AM/PM Time Format Indicator
       END OF ty_s_dfies_2.
-    TYPES ty_t_dfies_2 TYPE STANDARD TABLE OF ty_s_dfies_2 WITH EMPTY KEY.
+    TYPES ty_t_dfies_2 TYPE STANDARD TABLE OF ty_s_dfies_2 WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_shlp_intdescr,
@@ -2037,10 +2037,10 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         shlpname   TYPE c LENGTH 30,       " Name of a Search Help
         shlptype   TYPE c LENGTH 2,        " Type of an input help (fixed values)
         intdescr   TYPE ty_shlp_intdescr,  " Placeholder for Internal Info of Search Help
-        interface  TYPE STANDARD TABLE OF ty_ddshiface WITH EMPTY KEY,                      " Placeholder for Interface of Search Help
-        fielddescr TYPE STANDARD TABLE OF ty_s_dfies_2 WITH EMPTY KEY,
-        fieldprop  TYPE STANDARD TABLE OF ty_ddshfprop WITH EMPTY KEY,
-        selopt     TYPE STANDARD TABLE OF ty_ddshselopt WITH EMPTY KEY,
+        interface  TYPE STANDARD TABLE OF ty_ddshiface WITH DEFAULT KEY,                      " Placeholder for Interface of Search Help
+        fielddescr TYPE STANDARD TABLE OF ty_s_dfies_2 WITH DEFAULT KEY,
+        fieldprop  TYPE STANDARD TABLE OF ty_ddshfprop WITH DEFAULT KEY,
+        selopt     TYPE STANDARD TABLE OF ty_ddshselopt WITH DEFAULT KEY,
         textsearch TYPE ty_ddshtextsearch,
       END OF ty_shlp_descr.
 
@@ -2094,7 +2094,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! where the search reads the headers only
         msg_count   TYPE i,
       END OF ty_s_bal_header.
-    TYPES ty_t_bal_header TYPE STANDARD TABLE OF ty_s_bal_header WITH EMPTY KEY.
+    TYPES ty_t_bal_header TYPE STANDARD TABLE OF ty_s_bal_header WITH DEFAULT KEY.
 
     CLASS-METHODS bal_search
       IMPORTING
@@ -2157,7 +2157,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         object   TYPE string,
         obj_name TYPE string,
       END OF ty_s_tr_object.
-    TYPES ty_t_tr_object TYPE STANDARD TABLE OF ty_s_tr_object WITH EMPTY KEY.
+    TYPES ty_t_tr_object TYPE STANDARD TABLE OF ty_s_tr_object WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_tr_request,
@@ -2167,7 +2167,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         status      TYPE string,
         type        TYPE string,
       END OF ty_s_tr_request.
-    TYPES ty_t_tr_request TYPE STANDARD TABLE OF ty_s_tr_request WITH EMPTY KEY.
+    TYPES ty_t_tr_request TYPE STANDARD TABLE OF ty_s_tr_request WITH DEFAULT KEY.
 
     CLASS-METHODS tr_get_user_requests
       IMPORTING
@@ -2259,7 +2259,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         date        TYPE d,
         time        TYPE t,
       END OF ty_s_tr_header.
-    TYPES ty_t_tr_header TYPE STANDARD TABLE OF ty_s_tr_header WITH EMPTY KEY.
+    TYPES ty_t_tr_header TYPE STANDARD TABLE OF ty_s_tr_header WITH DEFAULT KEY.
 
     "! Requests (and tasks) from E070 with their text from E07T - the logon
     "! language, another one where it has none -, newest first. The ranges
@@ -2341,7 +2341,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name    TYPE string,
         tabname TYPE string,
       END OF ty_s_lock_object.
-    TYPES ty_t_lock_object TYPE STANDARD TABLE OF ty_s_lock_object WITH EMPTY KEY.
+    TYPES ty_t_lock_object TYPE STANDARD TABLE OF ty_s_lock_object WITH DEFAULT KEY.
 
     "! The active lock objects with their tables (DD25L, DD26S), one row per
     "! table, sorted by name. t_name selects the lock objects as a
@@ -2402,7 +2402,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         tabname   TYPE string,
         chngind   TYPE string,
       END OF ty_s_changdoc.
-    TYPES ty_t_changdoc TYPE STANDARD TABLE OF ty_s_changdoc WITH EMPTY KEY.
+    TYPES ty_t_changdoc TYPE STANDARD TABLE OF ty_s_changdoc WITH DEFAULT KEY.
 
     "! AUTHORITY-CHECK of one field and the activity. activity initial
     "! checks the field alone - for an object without ACTVT (S_ADMI_FCD,
@@ -2465,7 +2465,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         mime_type TYPE string,
         content   TYPE xstring,
       END OF ty_s_mail_attachment,
-      ty_t_mail_attachment TYPE STANDARD TABLE OF ty_s_mail_attachment WITH EMPTY KEY.
+      ty_t_mail_attachment TYPE STANDARD TABLE OF ty_s_mail_attachment WITH DEFAULT KEY.
 
     "! Sends a mail. to: the recipient - several separated by `;` or `,`.
     "! cc, bcc: copy and blind copy recipients, the same way. attachments:
@@ -2505,7 +2505,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! is I EQ, a value has 255 characters at most
         t_range TYPE ty_t_range,
       END OF ty_s_job_param.
-    TYPES ty_t_job_param TYPE STANDARD TABLE OF ty_s_job_param WITH EMPTY KEY.
+    TYPES ty_t_job_param TYPE STANDARD TABLE OF ty_s_job_param WITH DEFAULT KEY.
 
     "! Starts a background job and returns its name and count, the key
     "! job_get_status, job_cancel and job_get_log take.
@@ -2628,7 +2628,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! numbers are given by the caller, not by the interval
         external    TYPE abap_bool,
       END OF ty_s_numrange_interval.
-    TYPES ty_t_numrange_interval TYPE STANDARD TABLE OF ty_s_numrange_interval WITH EMPTY KEY.
+    TYPES ty_t_numrange_interval TYPE STANDARD TABLE OF ty_s_numrange_interval WITH DEFAULT KEY.
 
     "! The intervals of number range objects with their current numbers
     "! (NRIV) - what SNRO / SNUM show. t_object selects the objects as a
@@ -2660,7 +2660,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name    TYPE string,
         content TYPE xstring,
       END OF ty_s_zip_file.
-    TYPES ty_t_zip_file TYPE STANDARD TABLE OF ty_s_zip_file WITH EMPTY KEY.
+    TYPES ty_t_zip_file TYPE STANDARD TABLE OF ty_s_zip_file WITH DEFAULT KEY.
 
     CLASS-METHODS zip_pack
       IMPORTING
@@ -2706,7 +2706,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name  TYPE string,
         value TYPE string,
       END OF ty_s_xml_attribute.
-    TYPES ty_t_xml_attribute TYPE STANDARD TABLE OF ty_s_xml_attribute WITH EMPTY KEY.
+    TYPES ty_t_xml_attribute TYPE STANDARD TABLE OF ty_s_xml_attribute WITH DEFAULT KEY.
 
     CONSTANTS:
       "! the kinds of node xml_reader_next( ) hands out - `end` (initial) when
@@ -2744,7 +2744,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         value       TYPE string
         t_attribute TYPE ty_t_xml_attribute.
 
-    TYPES ty_t_codepoint TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    TYPES ty_t_codepoint TYPE STANDARD TABLE OF i WITH DEFAULT KEY.
 
     "! The Unicode code points of a text, one row per character. A
     "! character outside the Basic Multilingual Plane, which a string
@@ -2914,7 +2914,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         end_date   TYPE d,
         end_time   TYPE t,
       END OF ty_s_job_info.
-    TYPES ty_t_job_info TYPE STANDARD TABLE OF ty_s_job_info WITH EMPTY KEY.
+    TYPES ty_t_job_info TYPE STANDARD TABLE OF ty_s_job_info WITH DEFAULT KEY.
 
     "! Background jobs (TBTCO), newest first - the list SM37 shows. The
     "! ranges select by job name, user and status as select-options do;
@@ -2939,7 +2939,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         client TYPE string,
         text   TYPE string,
       END OF ty_s_client.
-    TYPES ty_t_client TYPE STANDARD TABLE OF ty_s_client WITH EMPTY KEY.
+    TYPES ty_t_client TYPE STANDARD TABLE OF ty_s_client WITH DEFAULT KEY.
 
     "! The clients of the system (T000) with their names. ABAP Cloud has one
     "! client to a tenant: the current one, without a name.
@@ -2952,7 +2952,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         name      TYPE string,
         full_name TYPE string,
       END OF ty_s_user.
-    TYPES ty_t_user TYPE STANDARD TABLE OF ty_s_user WITH EMPTY KEY.
+    TYPES ty_t_user TYPE STANDARD TABLE OF ty_s_user WITH DEFAULT KEY.
 
     "! Users of the client (USR02) with their full names (USER_ADDR), sorted
     "! by name. t_name selects them as a select-option; only_valid leaves out
@@ -2982,7 +2982,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         msgno   TYPE string,
         text    TYPE string,
       END OF ty_s_job_log.
-    TYPES ty_t_job_log TYPE STANDARD TABLE OF ty_s_job_log WITH EMPTY KEY.
+    TYPES ty_t_job_log TYPE STANDARD TABLE OF ty_s_job_log WITH DEFAULT KEY.
 
     "! The job log of a background job (BP_JOBLOG_READ), oldest entry first.
     "! A job without a log, a job that does not exist and a log the user may
@@ -3068,7 +3068,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         boolean   TYPE abap_bool,
       END OF ty_s_comp.
 
-    TYPES ty_t_comp TYPE STANDARD TABLE OF ty_s_comp WITH EMPTY KEY.
+    TYPES ty_t_comp TYPE STANDARD TABLE OF ty_s_comp WITH DEFAULT KEY.
 
     TYPES:
       BEGIN OF ty_s_fix_value,
@@ -3077,7 +3077,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         text TYPE string,
       END OF ty_s_fix_value.
 
-    TYPES ty_t_fix_value TYPE STANDARD TABLE OF ty_s_fix_value WITH EMPTY KEY.
+    TYPES ty_t_fix_value TYPE STANDARD TABLE OF ty_s_fix_value WITH DEFAULT KEY.
 
     TYPES:
       "! the value table of a domain: the table, its key field with the
@@ -3317,7 +3317,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
       RETURNING
         VALUE(result) TYPE string.
 
-    TYPES ty_t_csv_cells TYPE STANDARD TABLE OF string_table WITH EMPTY KEY.
+    TYPES ty_t_csv_cells TYPE STANDARD TABLE OF string_table WITH DEFAULT KEY.
 
     "! A CSV text as a grid of cell texts, one string_table per row, read by
     "! RFC 4180 and nothing converted: the first row is the header as the
@@ -3353,7 +3353,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
       CHANGING
         tab   TYPE STANDARD TABLE.
 
-    TYPES ty_t_index TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    TYPES ty_t_index TYPE STANDARD TABLE OF i WITH DEFAULT KEY.
 
     "! The row numbers in index, brought into the order of the sort fields:
     "! a stable merge sort over the components order names, each ascending or
@@ -3486,7 +3486,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         cnt_i      TYPE i,
         cnt_s      TYPE i,
       END OF ty_s_bal_header_count.
-    TYPES ty_t_bal_header_count TYPE STANDARD TABLE OF ty_s_bal_header_count WITH EMPTY KEY.
+    TYPES ty_t_bal_header_count TYPE STANDARD TABLE OF ty_s_bal_header_count WITH DEFAULT KEY.
 
     "! The header fields of logs a search does not return (BALHDR by handle):
     "! transaction, program, log mode, problem class and the message counts
@@ -3513,7 +3513,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         "! the key of the entries (E071K-TABKEY), generic with `*`
         tabkey  TYPE string,
       END OF ty_s_tr_table_key.
-    TYPES ty_t_tr_table_key TYPE STANDARD TABLE OF ty_s_tr_table_key WITH EMPTY KEY.
+    TYPES ty_t_tr_table_key TYPE STANDARD TABLE OF ty_s_tr_table_key WITH DEFAULT KEY.
 
     "! Records table entries on a task: per row the table as R3TR TABU with
     "! object function K (E071) and its key (E071K), through
@@ -3964,7 +3964,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         intlength  TYPE i,
         decimals   TYPE i,
       END OF ty_s_fm_param.
-    TYPES ty_t_fm_param TYPE STANDARD TABLE OF ty_s_fm_param WITH EMPTY KEY.
+    TYPES ty_t_fm_param TYPE STANDARD TABLE OF ty_s_fm_param WITH DEFAULT KEY.
 
     " what CL_APJ_RT_API=>SCHEDULE_JOB takes, in the component names of its
     " types (ty_start_info, ty_scheduling_info), so that dyn_call fills its
@@ -4280,7 +4280,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
         off TYPE i,
         len TYPE i,
       END OF ty_s_regex_match.
-    TYPES ty_t_regex_match TYPE STANDARD TABLE OF ty_s_regex_match WITH EMPTY KEY.
+    TYPES ty_t_regex_match TYPE STANDARD TABLE OF ty_s_regex_match WITH DEFAULT KEY.
 
     CLASS-METHODS rtti_get_classes_intf_cloud
       IMPORTING
@@ -4617,7 +4617,7 @@ CLASS z2ui5_cl_utk_util_context DEFINITION
     " Splits CSV text into rows of cells, RFC 4180: a cell may be wrapped in
     " double quotes and then carry the separator, a line break and a doubled
     " quote. Rows end with CRLF, LF or CR. Empty rows are left out.
-    TYPES ty_t_csv_rows TYPE STANDARD TABLE OF string_table WITH EMPTY KEY.
+    TYPES ty_t_csv_rows TYPE STANDARD TABLE OF string_table WITH DEFAULT KEY.
 
     CLASS-METHODS csv_split_rows
       IMPORTING
@@ -4874,9 +4874,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD boolean_abap_2_json.
+      DATA temp10 TYPE string.
 
-    IF boolean_check_by_data( val ).
-      result = COND #( WHEN val = abap_true THEN `true` ELSE `false` ).
+    IF boolean_check_by_data( val ) IS NOT INITIAL.
+      IF val = abap_true.
+        temp10 = `true`.
+      ELSE.
+        temp10 = `false`.
+      ENDIF.
+      result = temp10.
     ELSE.
       result = val.
     ENDIF.
@@ -4884,9 +4890,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD boolean_check_by_data.
+        DATA lo_descr TYPE REF TO cl_abap_typedescr.
+        FIELD-SYMBOLS <ls_bool_cache> TYPE z2ui5_cl_utk_util_context=>ty_s_bool_cache.
+        DATA temp11 TYPE z2ui5_cl_utk_util_context=>ty_s_bool_cache.
 
     TRY.
-        DATA(lo_descr) = cl_abap_elemdescr=>describe_by_data( val ).
+        lo_descr = cl_abap_elemdescr=>describe_by_data( val ).
 
         " all supported boolean types are character-like flags, this check
         " filters out every other type before the cache lookup
@@ -4896,7 +4905,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         " type descriptors are singletons, so the reference identifies the
         " type without converting/hashing the absolute name on every call
-        ASSIGN mt_bool_cache[ typedescr = lo_descr ] TO FIELD-SYMBOL(<ls_bool_cache>).
+        READ TABLE mt_bool_cache WITH KEY typedescr = lo_descr ASSIGNING <ls_bool_cache>.
         IF <ls_bool_cache> IS ASSIGNED.
           result = <ls_bool_cache>-is_bool.
           RETURN.
@@ -4904,7 +4913,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         result = boolean_check_by_name( lo_descr->get_relative_name( ) ).
 
-        INSERT VALUE #( typedescr = lo_descr is_bool = result ) INTO TABLE mt_bool_cache.
+        CLEAR temp11.
+        temp11-typedescr = lo_descr.
+        temp11-is_bool = result.
+        INSERT temp11 INTO TABLE mt_bool_cache.
 
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
@@ -4933,7 +4945,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <from>   TYPE data.
     FIELD-SYMBOLS <result> TYPE data.
 
-    IF rtti_check_ref_data( from ).
+    IF rtti_check_ref_data( from ) IS NOT INITIAL.
       ASSIGN from->* TO <from>.
       IF <from> IS NOT ASSIGNED.
         " unbound data reference - nothing to copy, return an initial reference
@@ -4960,7 +4972,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_header TYPE string.
     DATA lv_data   TYPE string.
 
-    DATA(lv_val) = CONV string( val ).
+    DATA temp12 TYPE string.
+    DATA lv_val LIKE temp12.
+    DATA lv_base64 LIKE abap_true.
+      TYPES temp1 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_part TYPE temp1.
+      DATA temp13 LIKE LINE OF lt_part.
+      DATA lr_part LIKE REF TO temp13.
+        DATA lv_part TYPE string.
+    temp12 = val.
+    lv_val = temp12.
     IF lv_val NS `,`.
       " a bare base64 payload, without the `data:...;base64,` prefix - the
       " SPLIT put the whole value into the metadata half and the payload
@@ -4973,13 +4994,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " data:[<mime type>][;charset=...][;base64] - the payload used to be
     " base64-decoded whatever the header said, so a percent-encoded one
     " (`data:text/plain,a%20b`) came out as garbage
-    DATA(lv_base64) = abap_true.
+    lv_base64 = abap_true.
     IF strlen( lv_header ) >= 5 AND to_lower( lv_header(5) ) = `data:`.
       lv_base64 = abap_false.
       SPLIT substring( val = lv_header
-                       off = 5 ) AT `;` INTO TABLE DATA(lt_part).
-      LOOP AT lt_part REFERENCE INTO DATA(lr_part).
-        DATA(lv_part) = to_lower( c_trim( lr_part->* ) ).
+                       off = 5 ) AT `;` INTO TABLE lt_part.
+      LOOP AT lt_part REFERENCE INTO lr_part.
+        lv_part = to_lower( c_trim( lr_part->* ) ).
         IF sy-tabix = 1.
           result-mime_type = lv_part.
         ELSEIF lv_part = `base64`.
@@ -5009,13 +5030,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_run TYPE string.
     DATA lv_x   TYPE x LENGTH 1.
 
-    DATA(lv_len) = strlen( val ).
-    DATA(lv_pos) = 0.
+    DATA lv_len TYPE i.
+    DATA lv_pos TYPE i.
+      DATA lv_char TYPE string.
+      DATA lv_code TYPE string.
+          DATA lv_run_x TYPE xstring.
+    lv_len = strlen( val ).
+    lv_pos = 0.
     WHILE lv_pos < lv_len.
-      DATA(lv_char) = substring( val = val
+      lv_char = substring( val = val
                                  off = lv_pos
                                  len = 1 ).
-      DATA(lv_code) = ``.
+      lv_code = ``.
       IF lv_char = `%` AND lv_pos + 2 < lv_len.
         lv_code = to_upper( substring( val = val
                                        off = lv_pos + 1
@@ -5023,7 +5049,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
       IF lv_code IS NOT INITIAL AND lv_code CO `0123456789ABCDEF`.
         IF lv_run IS NOT INITIAL.
-          DATA(lv_run_x) = conv_get_xstring_by_string( lv_run ).
+          lv_run_x = conv_get_xstring_by_string( lv_run ).
           lv_hex = |{ lv_hex }{ lv_run_x }|.
           CLEAR lv_run.
         ENDIF.
@@ -5045,6 +5071,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD c_trim.
+      DATA lv_before LIKE result.
 
     result = val.
     " spaces and tabs alternate at either end (`\t \tx`) - one pass of each
@@ -5053,7 +5080,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " standing. Every pass that changes something shortens the string, so
     " the loop ends
     DO.
-      DATA(lv_before) = result.
+      lv_before = result.
       result = shift_left( shift_right( result ) ).
       result = shift_right( val = result
                             sub = cv_char_util_horizontal_tab ).
@@ -5089,39 +5116,85 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD filter_get_multi_by_data.
 
-    LOOP AT rtti_get_t_attri_by_any( val ) REFERENCE INTO DATA(lr_comp).
-      INSERT VALUE #( name = lr_comp->name ) INTO TABLE result.
+    DATA temp14 TYPE abap_component_tab.
+    DATA temp1 LIKE LINE OF temp14.
+    DATA lr_comp LIKE REF TO temp1.
+      DATA temp15 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    temp14 = rtti_get_t_attri_by_any( val ).
+    LOOP AT temp14 REFERENCE INTO lr_comp.
+      CLEAR temp15.
+      temp15-name = lr_comp->name.
+      INSERT temp15 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD filter_get_token_range_mapping.
 
-    result = VALUE #( (   n = `EQ`      v = `={LOW}` )
-                      (   n = `LT`      v = `<{LOW}` )
-                      (   n = `LE`      v = `<={LOW}` )
-                      (   n = `GT`      v = `>{LOW}` )
-                      (   n = `GE`      v = `>={LOW}` )
-                      (   n = `CP`      v = `*{LOW}*` )
-                      (   n = `BT`      v = `{LOW}...{HIGH}` )
-                      (   n = `NB`      v = `!({LOW}...{HIGH})` )
-                      (   n = `NE`      v = `!(={LOW})` )
-                      (   n = `NP`      v = `!(*{LOW}*)` )
-                      " no options of a range: the empty value (EQ an empty
-                      " LOW) and the non-empty one (NE an empty LOW). The
-                      " popups' range dialog offers them in its option list
-                      " and maps them itself; filter_get_range_by_token
-                      " reads the token `<leer>` as EQ ``
-                      (   n = `!<leer>` v = `!(<leer>)` )
-                      (   n = `<leer>`  v = `<leer>` ) ).
+    DATA temp16 TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
+    DATA temp17 LIKE LINE OF temp16.
+    CLEAR temp16.
+    temp17-n = `EQ`.
+    temp17-v = `={LOW}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `LT`.
+    temp17-v = `<{LOW}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `LE`.
+    temp17-v = `<={LOW}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `GT`.
+    temp17-v = `>{LOW}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `GE`.
+    temp17-v = `>={LOW}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `CP`.
+    temp17-v = `*{LOW}*`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `BT`.
+    temp17-v = `{LOW}...{HIGH}`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `NB`.
+    temp17-v = `!({LOW}...{HIGH})`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `NE`.
+    temp17-v = `!(={LOW})`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `NP`.
+    temp17-v = `!(*{LOW}*)`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `!<leer>`.
+    temp17-v = `!(<leer>)`.
+    INSERT temp17 INTO TABLE temp16.
+    temp17-n = `<leer>`.
+    temp17-v = `<leer>`.
+    INSERT temp17 INTO TABLE temp16.
+    result = temp16.
 
   ENDMETHOD.
 
   METHOD filter_get_token_t_by_range_t.
 
-    DATA(lt_mapping) = filter_get_token_range_mapping( ).
-
+    DATA lt_mapping TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
     DATA lt_tab TYPE ty_t_range.
+    FIELD-SYMBOLS <lt_source> TYPE ANY TABLE.
+    FIELD-SYMBOLS <ls_range> TYPE ty_s_range.
+    FIELD-SYMBOLS <lv_part> TYPE any.
+      DATA lv_index TYPE i.
+      FIELD-SYMBOLS <ls_source> TYPE ANY.
+    DATA temp18 LIKE LINE OF lt_tab.
+    DATA lr_row LIKE REF TO temp18.
+      DATA lv_option TYPE string.
+      DATA lv_value TYPE string.
+      DATA temp19 TYPE string.
+      DATA temp20 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+        FIELD-SYMBOLS <temp21> LIKE LINE OF lt_mapping.
+        DATA temp22 LIKE sy-tabix.
+        DATA temp23 TYPE string.
+      DATA temp24 TYPE z2ui5_cl_utk_util_context=>ty_s_token.
+    lt_mapping = filter_get_token_range_mapping( ).
+
 
     itab_corresponding( EXPORTING val = val
                         CHANGING  tab = lt_tab ).
@@ -5131,16 +5204,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " - sign behind it and padded (`5- `), so a select-option on an integer
     " field showed `=42 ` and `5-...10 `
     " UNASSIGN + IS ASSIGNED, not sy-subrc, in the loop (#1937)
-    FIELD-SYMBOLS <lt_source> TYPE ANY TABLE.
-    FIELD-SYMBOLS <ls_range>  TYPE ty_s_range.
-    FIELD-SYMBOLS <lv_part>   TYPE any.
     ASSIGN val TO <lt_source>.
     IF <lt_source> IS ASSIGNED.
-      DATA(lv_index) = 0.
-      LOOP AT <lt_source> ASSIGNING FIELD-SYMBOL(<ls_source>).
+      lv_index = 0.
+      LOOP AT <lt_source> ASSIGNING <ls_source>.
         lv_index = lv_index + 1.
         UNASSIGN <ls_range>.
-        ASSIGN lt_tab[ lv_index ] TO <ls_range>.
+        READ TABLE lt_tab INDEX lv_index ASSIGNING <ls_range>.
         IF <ls_range> IS NOT ASSIGNED.
           EXIT.
         ENDIF.
@@ -5157,24 +5227,37 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDLOOP.
     ENDIF.
 
-    LOOP AT lt_tab REFERENCE INTO DATA(lr_row).
+    LOOP AT lt_tab REFERENCE INTO lr_row.
 
       " an option the mapping does not know - initial (a row appended with
       " sign and low only) or lower-case - used to raise a raw
       " CX_SY_ITAB_LINE_NOT_FOUND out of the whole call; it renders as the
       " equality token, which is what a range row without an option means
-      DATA lv_option TYPE string.
-      DATA lv_value  TYPE string.
       lv_option = to_upper( lr_row->option ).
-      lv_value = VALUE #( lt_mapping[ n = lv_option ]-v OPTIONAL ). "#EC CI_SORTSEQ
+      CLEAR temp19.
+      READ TABLE lt_mapping INTO temp20 WITH KEY n = lv_option.
+      IF sy-subrc = 0.
+        temp19 = temp20-v.
+      ENDIF.
+      lv_value = temp19. "#EC CI_SORTSEQ
       IF lv_value IS INITIAL.
-        lv_value = lt_mapping[ n = `EQ` ]-v.            "#EC CI_SORTSEQ
+        temp22 = sy-tabix.
+        READ TABLE lt_mapping WITH KEY n = `EQ` ASSIGNING <temp21>.
+        sy-tabix = temp22.
+        IF sy-subrc <> 0.
+          ASSERT 1 = 0.
+        ENDIF.
+        lv_value = <temp21>-v.            "#EC CI_SORTSEQ
       ENDIF.
       IF ( lv_option = `CP` OR lv_option = `NP` ) AND lr_row->low CA `*`.
         " LOW is a pattern already - wrapping it in the template's asterisks
         " would turn `abc*` into `*abc**`
-        lv_value = COND #( WHEN lv_option = `CP` THEN lr_row->low
-                           ELSE |!({ lr_row->low })| ).
+        IF lv_option = `CP`.
+          temp23 = lr_row->low.
+        ELSE.
+          temp23 = |!({ lr_row->low })|.
+        ENDIF.
+        lv_value = temp23.
       ELSE.
         lv_value = filter_token_fill( template = lv_value
                                       low      = lr_row->low
@@ -5187,10 +5270,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_value = |!({ lv_value })|.
       ENDIF.
 
-      INSERT VALUE #( key      = lv_value
-                      text     = lv_value
-                      visible  = abap_true
-                      editable = abap_true ) INTO TABLE result.
+      CLEAR temp24.
+      temp24-key = lv_value.
+      temp24-text = lv_value.
+      temp24-visible = abap_true.
+      temp24-editable = abap_true.
+      INSERT temp24 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -5205,14 +5290,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <kept>  TYPE STANDARD TABLE.
     " the components that hold text: by position without a field list, by
     " name with one
-    DATA lt_index TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    TYPES temp2 TYPE STANDARD TABLE OF i WITH DEFAULT KEY.
+DATA lt_index TYPE temp2.
     DATA lt_name  TYPE string_table.
     DATA lv_whole_row TYPE abap_bool.
     DATA lr_kept TYPE REF TO data.
 
-    DATA(lv_search) = COND string( WHEN ignore_case = abap_true
-                                   THEN to_upper( val )
-                                   ELSE val ).
+    DATA temp25 TYPE string.
+    DATA lv_search LIKE temp25.
+      DATA lv_index TYPE i.
+      DATA lv_known LIKE abap_false.
+      DATA temp26 LIKE LINE OF fields.
+      DATA lr_field LIKE REF TO temp26.
+        DATA lv_name TYPE string.
+      DATA lv_check_found LIKE abap_false.
+      DATA temp27 LIKE LINE OF lt_index.
+      DATA lr_index LIKE REF TO temp27.
+      DATA temp28 LIKE LINE OF lt_name.
+      DATA lr_name LIKE REF TO temp28.
+    IF ignore_case = abap_true.
+      temp25 = to_upper( val ).
+    ELSE.
+      temp25 = val.
+    ENDIF.
+    lv_search = temp25.
     " an empty search is no filter: every row stays. Said here rather than
     " left to the match below - whether find( ) or CS reports a hit for an
     " empty substring is not something to build on, and a row with nothing
@@ -5227,12 +5328,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " row - this runs on every search keystroke over the whole table. A
     " table, a deep structure or a reference cannot go into a string
     " template - such a component holds no text to match
-    ASSIGN tab[ 1 ] TO <row>.
+    READ TABLE tab INDEX 1 ASSIGNING <row>.
     IF <row> IS NOT ASSIGNED.
       RETURN.
     ENDIF.
     IF fields IS INITIAL.
-      DATA(lv_index) = 1.
+      lv_index = 1.
       DO.
         ASSIGN COMPONENT lv_index OF STRUCTURE <row> TO <field>.
         IF sy-subrc <> 0.
@@ -5249,10 +5350,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_whole_row = rtti_check_printable( <row> ).
       ENDIF.
     ELSE.
-      DATA(lv_known) = abap_false.
-      LOOP AT fields REFERENCE INTO DATA(lr_field).
+      lv_known = abap_false.
+      LOOP AT fields REFERENCE INTO lr_field.
         " a component name is upper case, whatever the caller wrote
-        DATA(lv_name) = to_upper( lr_field->* ).
+        lv_name = to_upper( lr_field->* ).
         ASSIGN COMPONENT lv_name OF STRUCTURE <row> TO <field>.
         IF sy-subrc <> 0.
           CONTINUE.
@@ -5276,13 +5377,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     LOOP AT tab ASSIGNING <row>.
 
-      DATA(lv_check_found) = abap_false.
+      lv_check_found = abap_false.
       IF lv_whole_row = abap_true.
         lv_check_found = itab_filter_check_text( text        = |{ <row> }|
                                                  search      = lv_search
                                                  ignore_case = ignore_case ).
       ENDIF.
-      LOOP AT lt_index REFERENCE INTO DATA(lr_index).
+      LOOP AT lt_index REFERENCE INTO lr_index.
         ASSIGN COMPONENT lr_index->* OF STRUCTURE <row> TO <field>.
         IF itab_filter_check_text( text        = |{ <field> }|
                                    search      = lv_search
@@ -5291,7 +5392,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXIT.
         ENDIF.
       ENDLOOP.
-      LOOP AT lt_name REFERENCE INTO DATA(lr_name).
+      LOOP AT lt_name REFERENCE INTO lr_name.
         ASSIGN COMPONENT lr_name->* OF STRUCTURE <row> TO <field>.
         IF itab_filter_check_text( text        = |{ <field> }|
                                    search      = lv_search
@@ -5321,6 +5422,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_cells TYPE string_table.
     " the component per column, empty for a column without text
     DATA lt_names TYPE string_table.
+    DATA temp29 TYPE REF TO cl_abap_tabledescr.
+    DATA tab LIKE temp29.
+    DATA temp30 TYPE REF TO cl_abap_structdescr.
+    DATA struc LIKE temp30.
+    DATA temp31 TYPE abap_component_view_tab.
+    DATA temp2 LIKE LINE OF temp31.
+    DATA lr_comp LIKE REF TO temp2.
+      DATA temp32 TYPE string.
+    DATA temp1 TYPE string.
+      DATA temp33 LIKE LINE OF lt_names.
+      DATA lr_name LIKE REF TO temp33.
+      DATA temp3 TYPE string.
 
     IF cl_abap_typedescr=>describe_by_data( val )->kind <> cl_abap_typedescr=>kind_table.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -5328,7 +5441,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = `ITAB_GET_CSV_BY_ITAB: val is no table`.
     ENDIF.
     ASSIGN val TO <tab>.
-    DATA(tab) = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( <tab> ) ).
+    temp29 ?= cl_abap_typedescr=>describe_by_data( <tab> ).
+    tab = temp29.
 
     " a table of elementary lines (string_table) has no components: one
     " column TABLE_LINE, as conv_get_xlsx_by_itab writes it - the cast to a
@@ -5352,7 +5466,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         EXPORTING
           val = `ITAB_GET_CSV_BY_ITAB: a table of tables or references has no cells`.
     ENDIF.
-    DATA(struc) = CAST cl_abap_structdescr( tab->get_table_line_type( ) ).
+    temp30 ?= tab->get_table_line_type( ).
+    struc = temp30.
 
     " the included view, not get_components( ): an include (a DDIC
     " table's .INCLUDE, an append, INCLUDE TYPE) is ONE nameless component
@@ -5362,19 +5477,24 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " not described again for every cell. A table, a structure or a
     " reference has no text - in a string template it is a runtime error,
     " so its cell stays empty
-    LOOP AT struc->get_included_view( ) REFERENCE INTO DATA(lr_comp).
+    temp31 = struc->get_included_view( ).
+    LOOP AT temp31 REFERENCE INTO lr_comp.
       INSERT csv_escape_cell( val       = lr_comp->name
                               separator = separator ) INTO TABLE lt_cells.
-      INSERT COND string( WHEN lr_comp->type->kind = cl_abap_typedescr=>kind_elem
-                          THEN lr_comp->name ) INTO TABLE lt_names.
+      IF lr_comp->type->kind = cl_abap_typedescr=>kind_elem.
+        temp32 = lr_comp->name.
+      ELSE.
+        CLEAR temp32.
+      ENDIF.
+      INSERT temp32 INTO TABLE lt_names.
     ENDLOOP.
-    INSERT concat_lines_of( table = lt_cells
-                            sep   = separator ) INTO TABLE lt_lines.
+    temp1 = concat_lines_of( table = lt_cells sep = separator ).
+    INSERT temp1 INTO TABLE lt_lines.
 
     LOOP AT <tab> ASSIGNING <row>.
 
       CLEAR lt_cells.
-      LOOP AT lt_names REFERENCE INTO DATA(lr_name).
+      LOOP AT lt_names REFERENCE INTO lr_name.
         IF lr_name->* IS INITIAL.
           INSERT `` INTO TABLE lt_cells.
           CONTINUE.
@@ -5385,8 +5505,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         INSERT csv_escape_cell( val       = |{ <field> }|
                                 separator = separator ) INTO TABLE lt_cells.
       ENDLOOP.
-      INSERT concat_lines_of( table = lt_cells
-                              sep   = separator ) INTO TABLE lt_lines.
+      temp3 = concat_lines_of( table = lt_cells sep = separator ).
+      INSERT temp3 INTO TABLE lt_lines.
     ENDLOOP.
 
     result = concat_lines_of( table = lt_lines
@@ -5400,36 +5520,83 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_names TYPE string_table.
     FIELD-SYMBOLS <field> TYPE any.
 
-    DATA(lt_rows) = csv_split_rows( val       = csv_strip_bom( val )
+    DATA lt_rows TYPE z2ui5_cl_utk_util_context=>ty_t_csv_rows.
+    DATA lt_cols LIKE LINE OF lt_rows.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF lt_rows.
+    DATA temp4 LIKE sy-tabix.
+    DATA lv_last TYPE i.
+    FIELD-SYMBOLS <temp34> LIKE LINE OF lt_cols.
+    DATA temp35 LIKE sy-tabix.
+    DATA temp36 LIKE LINE OF lt_cols.
+    DATA lr_col LIKE REF TO temp36.
+      DATA lv_tabix LIKE sy-tabix.
+      DATA lv_name TYPE string.
+      DATA temp37 LIKE sy-subrc.
+      DATA temp38 LIKE sy-tabix.
+        DATA lv_suffix TYPE i.
+          DATA temp39 LIKE sy-subrc.
+          DATA temp40 LIKE sy-tabix.
+      DATA temp41 TYPE abap_componentdescr.
+    DATA struc TYPE REF TO cl_abap_structdescr.
+    DATA temp42 TYPE REF TO cl_abap_datadescr.
+    DATA data LIKE temp42.
+    DATA o_table_desc TYPE REF TO cl_abap_tabledescr.
+    DATA temp43 LIKE LINE OF lt_rows.
+    DATA lr_rows LIKE REF TO temp43.
+      FIELD-SYMBOLS <row> TYPE data.
+      DATA lv_index TYPE i.
+    lt_rows = csv_split_rows( val       = csv_strip_bom( val )
                                     separator = separator ).
     " no row, no header to build a table from
     IF lt_rows IS INITIAL.
       RETURN.
     ENDIF.
 
-    DATA(lt_cols) = lt_rows[ 1 ].
+    temp4 = sy-tabix.
+    READ TABLE lt_rows INDEX 1 ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    lt_cols = <temp3>.
     " a header written with a separator behind the last column
-    DATA(lv_last) = lines( lt_cols ).
-    IF lv_last > 1 AND lt_cols[ lv_last ] IS INITIAL.
+    lv_last = lines( lt_cols ).
+    IF lv_last > 1.
+      temp35 = sy-tabix.
+      READ TABLE lt_cols INDEX lv_last ASSIGNING <temp34>.
+      sy-tabix = temp35.
+      IF sy-subrc <> 0.
+        ASSERT 1 = 0.
+      ENDIF.
+    ENDIF.
+    IF lv_last > 1 AND <temp34> IS INITIAL.
       DELETE lt_cols INDEX lv_last.
     ENDIF.
 
-    LOOP AT lt_cols REFERENCE INTO DATA(lr_col).
-      DATA(lv_tabix) = sy-tabix.
+    LOOP AT lt_cols REFERENCE INTO lr_col.
+      lv_tabix = sy-tabix.
 
-      DATA(lv_name) = csv_get_column_name( val   = lr_col->*
+      lv_name = csv_get_column_name( val   = lr_col->*
                                            index = lv_tabix ).
       " a name the header carries twice - and the fallback name may be
       " taken too (`A;COL3;A`), which made the structure creation below
       " raise CX_SY_STRUCT_COMP_NAME out of the method
-      IF line_exists( lt_names[ table_line = lv_name ] ).
+      temp38 = sy-tabix.
+      READ TABLE lt_names WITH KEY table_line = lv_name TRANSPORTING NO FIELDS.
+      temp37 = sy-subrc.
+      sy-tabix = temp38.
+      IF temp37 = 0.
         lv_name = |COL{ lv_tabix }|.
         " DO with an EXIT, not WHILE line_exists( ): the 7.02 downport
         " evaluates a WHILE condition with a table expression once, in
         " front of the loop, and the loop never ended
-        DATA(lv_suffix) = 1.
+        lv_suffix = 1.
         DO.
-          IF NOT line_exists( lt_names[ table_line = lv_name ] ).
+          temp40 = sy-tabix.
+          READ TABLE lt_names WITH KEY table_line = lv_name TRANSPORTING NO FIELDS.
+          temp39 = sy-subrc.
+          sy-tabix = temp40.
+          IF NOT temp39 = 0.
             EXIT.
           ENDIF.
           lv_suffix = lv_suffix + 1.
@@ -5439,25 +5606,28 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       INSERT lv_name INTO TABLE lt_names.
 
       " a string per column - a fixed length cut every longer value
-      INSERT VALUE #( name = lv_name
-                      type = cl_abap_elemdescr=>get_string( ) ) INTO TABLE lt_comp.
+      CLEAR temp41.
+      temp41-name = lv_name.
+      temp41-type = cl_abap_elemdescr=>get_string( ).
+      INSERT temp41 INTO TABLE lt_comp.
     ENDLOOP.
 
-    DATA(struc) = cl_abap_structdescr=>create( lt_comp ).
-    DATA(data) = CAST cl_abap_datadescr( struc ).
-    DATA(o_table_desc) = cl_abap_tabledescr=>create( p_line_type  = data
+    struc = cl_abap_structdescr=>create( lt_comp ).
+    temp42 ?= struc.
+    data = temp42.
+    o_table_desc = cl_abap_tabledescr=>create( p_line_type  = data
                                                      p_table_kind = cl_abap_tabledescr=>tablekind_std
                                                      p_unique     = abap_false ).
 
     CREATE DATA result TYPE HANDLE o_table_desc.
     ASSIGN result->* TO <tab>.
 
-    LOOP AT lt_rows REFERENCE INTO DATA(lr_rows) FROM 2.
+    LOOP AT lt_rows REFERENCE INTO lr_rows FROM 2.
 
       CREATE DATA lr_row TYPE HANDLE struc.
-      ASSIGN lr_row->* TO FIELD-SYMBOL(<row>).
+      ASSIGN lr_row->* TO <row>.
 
-      DATA(lv_index) = 0.
+      lv_index = 0.
       LOOP AT lr_rows->* REFERENCE INTO lr_col.
         lv_index = lv_index + 1.
         UNASSIGN <field>.
@@ -5473,14 +5643,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD json_parse.
+        DATA temp1 TYPE REF TO z2ui5_cl_utk_ajs.
+        DATA x TYPE REF TO cx_root.
     TRY.
 
-        z2ui5_cl_utk_ajs=>parse( iv_json           = val
-                                      ii_custom_mapping = json_get_mapping( name_case )
-            )->to_abap( EXPORTING iv_corresponding = abap_true
+        temp1 = z2ui5_cl_utk_ajs=>parse( iv_json = val ii_custom_mapping = json_get_mapping( name_case ) ).
+        temp1->to_abap( EXPORTING iv_corresponding = abap_true
                         IMPORTING ev_container     = data ).
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -5488,14 +5659,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD json_stringify.
+        DATA temp44 TYPE REF TO z2ui5_if_utk_ajs.
+        DATA li_ajson LIKE temp44.
+        DATA x TYPE REF TO cx_root.
     TRY.
 
-        DATA(li_ajson) = CAST z2ui5_if_utk_ajs( z2ui5_cl_utk_ajs=>create_empty(
-                                                         ii_custom_mapping = json_get_mapping( name_case ) ) ).
+        temp44 ?= z2ui5_cl_utk_ajs=>create_empty( ii_custom_mapping = json_get_mapping( name_case ) ).
+        li_ajson = temp44.
         result = li_ajson->set( iv_path = `/`
                                 iv_val  = any )->stringify( ).
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -5522,9 +5696,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " cached per name - see gt_class_exists at the declaration
     DATA lv_name TYPE string.
+    FIELD-SYMBOLS <ls_hit> TYPE z2ui5_cl_utk_util_context=>ty_s_class_exists.
+        DATA lo_type TYPE REF TO cl_abap_typedescr.
+          DATA temp1 TYPE xsdboolean.
+    DATA temp45 TYPE z2ui5_cl_utk_util_context=>ty_s_class_exists.
     lv_name = to_upper( val ).
 
-    ASSIGN gt_class_exists[ name = lv_name ] TO FIELD-SYMBOL(<ls_hit>).
+    READ TABLE gt_class_exists WITH KEY name = lv_name ASSIGNING <ls_hit>.
     IF <ls_hit> IS ASSIGNED.
       result = <ls_hit>-exists.
       RETURN.
@@ -5536,23 +5714,29 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " otherwise the first caller's spelling decides every later answer
         " describe_by_name knows every type - a DDIC table, a structure, a
         " data element of that name is no class
-        DATA lo_type TYPE REF TO cl_abap_typedescr.
         cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = lv_name
                                              RECEIVING  p_descr_ref    = lo_type
                                              EXCEPTIONS type_not_found = 1 ).
         IF sy-subrc = 0 AND lo_type IS BOUND.
-          result = xsdbool( lo_type->kind = cl_abap_typedescr=>kind_class ).
+          temp1 = boolc( lo_type->kind = cl_abap_typedescr=>kind_class ).
+          result = temp1.
         ENDIF.
 
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
-    INSERT VALUE #( name   = lv_name
-                    exists = result ) INTO TABLE gt_class_exists.
+    CLEAR temp45.
+    temp45-name = lv_name.
+    temp45-exists = result.
+    INSERT temp45 INTO TABLE gt_class_exists.
 
   ENDMETHOD.
 
   METHOD rtti_check_ref_data.
+        DATA lo_typdescr TYPE REF TO cl_abap_typedescr.
+        DATA temp46 TYPE REF TO cl_abap_refdescr.
+        DATA lo_referenced TYPE REF TO cl_abap_typedescr.
+        DATA temp2 TYPE xsdboolean.
 
     TRY.
         " a kind comparison, not a CAST probe: the cast raised
@@ -5562,7 +5746,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " exception is orders of magnitude more expensive than comparing.
         " cl_abap_refdescr covers data and object references alike, and so
         " does kind_ref
-        DATA(lo_typdescr) = cl_abap_typedescr=>describe_by_data( val ).
+        lo_typdescr = cl_abap_typedescr=>describe_by_data( val ).
         IF lo_typdescr->kind <> cl_abap_typedescr=>kind_ref.
           RETURN.
         ENDIF.
@@ -5570,9 +5754,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " dereferences on a true answer (conv_copy_ref_data: `from->*`)
         " cannot do that to an object reference. Only a reference to DATA
         " answers true
-        DATA(lo_referenced) = CAST cl_abap_refdescr( lo_typdescr )->get_referenced_type( ).
-        result = xsdbool( lo_referenced->kind <> cl_abap_typedescr=>kind_class
-                      AND lo_referenced->kind <> cl_abap_typedescr=>kind_intf ).
+        temp46 ?= lo_typdescr.
+        lo_referenced = temp46->get_referenced_type( ).
+        temp2 = boolc( lo_referenced->kind <> cl_abap_typedescr=>kind_class
+AND lo_referenced->kind <> cl_abap_typedescr=>kind_intf ).
+        result = temp2.
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
@@ -5599,10 +5785,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD rtti_get_type_name.
+        DATA lo_descr TYPE REF TO cl_abap_typedescr.
+        DATA temp47 TYPE REF TO cl_abap_elemdescr.
+        DATA lo_ele LIKE temp47.
     TRY.
 
-        DATA(lo_descr) = cl_abap_elemdescr=>describe_by_data( val ).
-        DATA(lo_ele) = CAST cl_abap_elemdescr( lo_descr ).
+        lo_descr = cl_abap_elemdescr=>describe_by_data( val ).
+        temp47 ?= lo_descr.
+        lo_ele = temp47.
         result = lo_ele->get_relative_name( ).
 
       CATCH cx_root ##NO_HANDLER.
@@ -5618,9 +5808,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " back the object already in hand - or fail for a local include type
     " whose absolute name does not resolve, where the direct cast cannot
     DATA sdescr TYPE REF TO cl_abap_structdescr.
+        DATA lx_cast TYPE REF TO cx_sy_move_cast_error.
     TRY.
         sdescr ?= type.
-      CATCH cx_sy_move_cast_error INTO DATA(lx_cast).
+      CATCH cx_sy_move_cast_error INTO lx_cast.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = |Include type '{ type->absolute_name }' is not a structure|
@@ -5632,6 +5823,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD expand_components.
+    DATA temp48 LIKE LINE OF val.
+    DATA lr_comp LIKE REF TO temp48.
+        DATA lt_include TYPE abap_component_tab.
+          DATA temp49 LIKE LINE OF lt_include.
+          DATA lr_include LIKE REF TO temp49.
 
     " see the declaration: bounded so a cyclic include chain surfaces as a
     " readable error instead of a stack-overflow dump. 16 nested include
@@ -5642,16 +5838,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = `RTTI_INCLUDE_RECURSION - include expansion exceeded 16 levels (cyclic include?)`.
     ENDIF.
 
-    LOOP AT val REFERENCE INTO DATA(lr_comp).
+    LOOP AT val REFERENCE INTO lr_comp.
       IF lr_comp->as_include = abap_true.
         " INCLUDE ... RENAMING WITH SUFFIX: the structure's components are
         " named <component><suffix>, and every nested level adds its own -
         " the bare include names do not exist on the structure, so a
         " binding path or ASSIGN COMPONENT built from them fails
-        DATA(lt_include) = rtti_get_t_attri_by_include( type  = lr_comp->type
+        lt_include = rtti_get_t_attri_by_include( type  = lr_comp->type
                                                         depth = depth + 1 ).
         IF lr_comp->suffix IS NOT INITIAL.
-          LOOP AT lt_include REFERENCE INTO DATA(lr_include).
+          LOOP AT lt_include REFERENCE INTO lr_include.
             lr_include->name = lr_include->name && lr_comp->suffix.
           ENDLOOP.
         ENDIF.
@@ -5666,6 +5862,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD rtti_get_t_attri_by_oref.
 
     DATA lo_descr TYPE REF TO cl_abap_typedescr.
+    DATA temp50 TYPE REF TO cl_abap_classdescr.
 
     " describe_by_object_ref raises the classic exception REFERENCE_IS_INITIAL
     " for an initial reference - called functionally that is a runtime error no
@@ -5679,7 +5876,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         EXPORTING
           val = `RTTI_REFERENCE_IS_INITIAL`.
     ENDIF.
-    result = CAST cl_abap_classdescr( lo_descr )->attributes.
+    temp50 ?= lo_descr.
+    result = temp50->attributes.
 
   ENDMETHOD.
 
@@ -5689,6 +5887,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lo_type          TYPE REF TO cl_abap_typedescr.
     " declared, not CONV string( ) - see error_get_attributes
     DATA lv_absolute_name TYPE string.
+            DATA temp51 TYPE REF TO cl_abap_structdescr.
+            DATA temp52 TYPE REF TO cl_abap_structdescr.
+            DATA temp5 TYPE REF TO cl_abap_tabledescr.
+        DATA lx_cast TYPE REF TO cx_sy_move_cast_error.
+    FIELD-SYMBOLS <ls_attri_cache> TYPE z2ui5_cl_utk_util_context=>ty_s_attri_cache.
+      DATA temp53 TYPE z2ui5_cl_utk_util_context=>ty_s_attri_cache.
 
     " describe_by_data never fails for a data object, and the reference case
     " is the one branch. The fallback chain that used to sit here - a second
@@ -5715,13 +5919,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     TRY.
         CASE lo_type->kind.
           WHEN cl_abap_typedescr=>kind_struct.
-            lo_struct = CAST #( lo_type ).
+            temp51 ?= lo_type.
+            lo_struct = temp51.
           WHEN cl_abap_typedescr=>kind_table.
-            lo_struct = CAST #( CAST cl_abap_tabledescr( lo_type )->get_table_line_type( ) ).
+            temp5 ?= lo_type.
+            temp52 ?= temp5->get_table_line_type( ).
+            lo_struct = temp52.
           WHEN OTHERS.
             lo_struct ?= lo_type.
         ENDCASE.
-      CATCH cx_sy_move_cast_error INTO DATA(lx_cast).
+      CATCH cx_sy_move_cast_error INTO lx_cast.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = `RTTI_GET_T_ATTRI_BY_ANY: val is no structure and no table of structures`
@@ -5731,7 +5938,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " descriptor instances are singletons per type, so the identity check
     " guards against absolute names reused by other (local/anonymous) types
     lv_absolute_name = lo_struct->absolute_name.
-    ASSIGN mt_attri_cache[ absolute_name = lv_absolute_name ] TO FIELD-SYMBOL(<ls_attri_cache>).
+    READ TABLE mt_attri_cache WITH KEY absolute_name = lv_absolute_name ASSIGNING <ls_attri_cache>.
     IF <ls_attri_cache> IS ASSIGNED AND <ls_attri_cache>-o_struct = lo_struct.
       result = <ls_attri_cache>-t_attri.
       RETURN.
@@ -5743,14 +5950,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       <ls_attri_cache>-o_struct = lo_struct.
       <ls_attri_cache>-t_attri  = result.
     ELSE.
-      INSERT VALUE #( absolute_name = lv_absolute_name
-                      o_struct      = lo_struct
-                      t_attri       = result ) INTO TABLE mt_attri_cache.
+      CLEAR temp53.
+      temp53-absolute_name = lv_absolute_name.
+      temp53-o_struct = lo_struct.
+      temp53-t_attri = result.
+      INSERT temp53 INTO TABLE mt_attri_cache.
     ENDIF.
 
   ENDMETHOD.
 
   METHOD rtti_get_t_ddic_fixed_values.
+        DATA typedescr TYPE REF TO cl_abap_typedescr.
+        DATA temp54 TYPE REF TO cl_abap_elemdescr.
+        DATA elemdescr LIKE temp54.
 
     IF rollname IS INITIAL.
       RETURN.
@@ -5760,14 +5972,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         " upper case, as rtti_describe_by_name and rtti_check_class_exists ask
         cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = to_upper( rollname )
-                                             RECEIVING  p_descr_ref    = DATA(typedescr)
+                                             RECEIVING  p_descr_ref    = typedescr
                                              EXCEPTIONS type_not_found = 1
                                                         OTHERS         = 2 ).
         IF sy-subrc <> 0.
           RETURN.
         ENDIF.
 
-        DATA(elemdescr) = CAST cl_abap_elemdescr( typedescr ).
+        temp54 ?= typedescr.
+        elemdescr = temp54.
 
         result = rtti_get_t_fixvalues( elemdescr = elemdescr
                                        langu     = langu ).
@@ -5782,9 +5995,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_message TYPE string.
     DATA lx_error   TYPE REF TO cx_root.
 
-    DATA(conex) = COND string( WHEN output = abap_true
-                               THEN |CONVERSION_EXIT_{ convexit }_OUTPUT|
-                               ELSE |CONVERSION_EXIT_{ convexit }_INPUT| ).
+    DATA temp55 TYPE string.
+    DATA conex LIKE temp55.
+    IF output = abap_true.
+      temp55 = |CONVERSION_EXIT_{ convexit }_OUTPUT|.
+    ELSE.
+      temp55 = |CONVERSION_EXIT_{ convexit }_INPUT|.
+    ENDIF.
+    conex = temp55.
 
     TRY.
         " CUNIT reads the unit in a language; the others take no such parameter
@@ -5880,9 +6098,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD url_param_get.
 
-    DATA(lt_params) = url_param_get_tab( url ).
-    DATA(lv_val) = c_trim_lower( val ).
-    result = VALUE #( lt_params[ n = lv_val ]-v OPTIONAL ).
+    DATA lt_params TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
+    DATA lv_val TYPE string.
+    DATA temp56 TYPE string.
+    DATA temp57 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    lt_params = url_param_get_tab( url ).
+    lv_val = c_trim_lower( val ).
+    CLEAR temp56.
+    READ TABLE lt_params INTO temp57 WITH KEY n = lv_val.
+    IF sy-subrc = 0.
+      temp56 = temp57-v.
+    ENDIF.
+    result = temp56.
 
   ENDMETHOD.
 
@@ -5895,8 +6122,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " declared, not inline: DATA( ) from a generic CLIKE parameter is
     " "fixed type STRING used for generic type CLIKE" in the extended check
     DATA lv_search TYPE string.
+    DATA lv_has_query TYPE abap_bool.
+    DATA temp4 TYPE xsdboolean.
+      DATA lv_name_end TYPE i.
+    DATA lv_startup TYPE string.
+      DATA lv_before TYPE string.
+      DATA lv_packed TYPE string.
+      DATA lv_rest TYPE string.
+    TYPES temp3 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_param TYPE temp3.
+    DATA temp58 LIKE LINE OF lt_param.
+    DATA lr_param LIKE REF TO temp58.
+      DATA lv_name TYPE string.
+      DATA lv_value TYPE string.
+      DATA temp59 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
     lv_search = val.
-    DATA(lv_has_query) = xsdbool( lv_search CS `?` ).
+    temp4 = boolc( lv_search CS `?` ).
+    lv_has_query = temp4.
     IF lv_has_query = abap_true.
       lv_search = substring_after( val = lv_search
                                    sub = `?` ).
@@ -5914,7 +6156,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " parameter of that name, and url_param_set answered
     " `http://host/path=&a=1`
     IF lv_has_query = abap_false.
-      DATA(lv_name_end) = find_any_of( val = lv_search
+      lv_name_end = find_any_of( val = lv_search
                                        sub = `=&` ).
       IF lv_name_end < 0.
         lv_name_end = strlen( lv_search ).
@@ -5933,7 +6175,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " encoded `&` or `=` in any other value apart (`a=x%26y` became the
     " two parameters a=x and y=), and app_get_url wrote the damage back
     " into every generated link
-    DATA(lv_startup) = substring_after( val = |&{ lv_search }|
+    lv_startup = substring_after( val = |&{ lv_search }|
                                         sub = `&sap-startup-params=` ).
     IF lv_startup IS NOT INITIAL.
       " what stands BEFORE the wrapper is as much a parameter as what follows
@@ -5942,9 +6184,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " app_get_url rebuilt from this table. lv_before keeps the prepended
       " `&`, so the empty first segment it produces below is skipped like a
       " trailing one
-      DATA(lv_before) = substring_before( val = |&{ lv_search }|
+      lv_before = substring_before( val = |&{ lv_search }|
                                           sub = `&sap-startup-params=` ).
-      SPLIT lv_startup AT `&` INTO DATA(lv_packed) DATA(lv_rest).
+      SPLIT lv_startup AT `&` INTO lv_packed lv_rest.
       lv_packed = replace( val  = lv_packed
                            sub  = `%3D`
                            with = `=`
@@ -5968,10 +6210,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
     ENDIF.
 
-    SPLIT lv_search AT `&` INTO TABLE DATA(lt_param).
+    SPLIT lv_search AT `&` INTO TABLE lt_param.
 
-    LOOP AT lt_param REFERENCE INTO DATA(lr_param).
-      SPLIT lr_param->* AT `=` INTO DATA(lv_name) DATA(lv_value).
+    LOOP AT lt_param REFERENCE INTO lr_param.
+      SPLIT lr_param->* AT `=` INTO lv_name lv_value.
       " an empty segment (empty search string, trailing &) would otherwise
       " produce a phantom nameless parameter that url_param_create_url
       " writes back out as a stray `=&`
@@ -5981,13 +6223,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " normalize the name so lookups are case-insensitive on every input
       " shape (with or without a leading path/question mark) - the value
       " keeps its original case
-      INSERT VALUE #( n = c_trim_lower( lv_name )
-                      v = lv_value ) INTO TABLE result.
+      CLEAR temp59.
+      temp59-n = c_trim_lower( lv_name ).
+      temp59-v = lv_value.
+      INSERT temp59 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD xml_parse.
+        DATA x TYPE REF TO cx_transformation_error.
 
     IF xml IS INITIAL.
       CLEAR any.
@@ -6002,7 +6247,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CALL TRANSFORMATION id
              SOURCE XML xml
              RESULT data = any.
-      CATCH cx_transformation_error INTO DATA(x).
+      CATCH cx_transformation_error INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING val      = `XML_PARSE_ERROR - the XML does not fit the target`
                     previous = x.
@@ -6023,11 +6268,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD xml_srtti_stringify.
+      DATA srtti TYPE REF TO object.
+      DATA lv_classname TYPE string.
+          DATA lx_installed TYPE REF TO cx_root.
+          DATA lx_srtti TYPE REF TO cx_root.
+          DATA lv_text TYPE string.
 
     IF rtti_check_class_exists( `ZCL_SRTTI_TYPEDESCR` ) = abap_true.
 
-      DATA srtti TYPE REF TO object.
-      DATA(lv_classname) = `ZCL_SRTTI_TYPEDESCR`.
+      lv_classname = `ZCL_SRTTI_TYPEDESCR`.
       " as the branch below: an error of the dynamic call or of the
       " transformation left this method, which declares none, unwrapped
       TRY.
@@ -6037,7 +6286,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             RECEIVING
               srtti       = srtti.
           CALL TRANSFORMATION id SOURCE srtti = srtti dobj = data RESULT XML result.
-        CATCH cx_root INTO DATA(lx_installed).
+        CATCH cx_root INTO lx_installed.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val      = `UNSUPPORTED_FEATURE`
@@ -6054,11 +6303,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               srtti       = srtti.
           CALL TRANSFORMATION id SOURCE srtti = srtti dobj = data RESULT XML result.
 
-        CATCH cx_root INTO DATA(lx_srtti).
+        CATCH cx_root INTO lx_srtti.
 
           " keep the root cause - a transformation error on the caller's own
           " data must not be masked behind a bare UNSUPPORTED_FEATURE
-          DATA(lv_text) = `UNSUPPORTED_FEATURE`.
+          lv_text = `UNSUPPORTED_FEATURE`.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val      = lv_text
@@ -6083,6 +6332,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lo_obj    TYPE REF TO cl_abap_typedescr.
     DATA lo_struct TYPE REF TO cl_abap_structdescr.
     DATA lv_name   TYPE string.
+            DATA temp60 TYPE REF TO cl_abap_structdescr.
+            DATA temp61 TYPE REF TO cl_abap_structdescr.
+            DATA temp6 TYPE REF TO cl_abap_tabledescr.
 
     IF table_name IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -6108,9 +6360,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     TRY.
         CASE lo_obj->kind.
           WHEN cl_abap_typedescr=>kind_struct.
-            lo_struct = CAST #( lo_obj ).
+            temp60 ?= lo_obj.
+            lo_struct = temp60.
           WHEN cl_abap_typedescr=>kind_table.
-            lo_struct = CAST #( CAST cl_abap_tabledescr( lo_obj )->get_table_line_type( ) ).
+            temp6 ?= lo_obj.
+            temp61 ?= temp6->get_table_line_type( ).
+            lo_struct = temp61.
           WHEN OTHERS.
             RETURN.
         ENDCASE.
@@ -6137,10 +6392,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD itab_get_by_struc.
 
-    DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
-    LOOP AT lt_attri REFERENCE INTO DATA(lr_attri).
+    DATA lt_attri TYPE abap_component_tab.
+    DATA temp62 LIKE LINE OF lt_attri.
+    DATA lr_attri LIKE REF TO temp62.
+      FIELD-SYMBOLS <component> TYPE any.
+          DATA temp63 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    lt_attri = rtti_get_t_attri_by_any( val ).
+    LOOP AT lt_attri REFERENCE INTO lr_attri.
 
-      ASSIGN COMPONENT lr_attri->name OF STRUCTURE val TO FIELD-SYMBOL(<component>).
+      ASSIGN COMPONENT lr_attri->name OF STRUCTURE val TO <component>.
       IF sy-subrc <> 0.
         CONTINUE.
       ENDIF.
@@ -6159,10 +6419,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         WHEN OTHERS.
           " through data_get_string, not a plain MOVE: that writes the sign
           " BEHIND a number, so -5 read `5-` and a packed -12.50 `12.50-`
-          INSERT VALUE #(
-            n = lr_attri->name
-            v = data_get_string( <component> )
-            ) INTO TABLE result.
+          CLEAR temp63.
+          temp63-n = lr_attri->name.
+          temp63-v = data_get_string( <component> ).
+          INSERT temp63 INTO TABLE result.
       ENDCASE.
 
     ENDLOOP.
@@ -6172,10 +6432,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD itab_filter_by_t_range.
 
     DATA ref TYPE REF TO data.
+      FIELD-SYMBOLS <field> TYPE any.
+      DATA ls_filter LIKE LINE OF val.
+        DATA lv_name TYPE string.
 
     LOOP AT tab REFERENCE INTO ref.
-      FIELD-SYMBOLS <field> TYPE any.
-      LOOP AT val INTO DATA(ls_filter).
+      LOOP AT val INTO ls_filter.
 
         IF ls_filter-t_range IS INITIAL.
           CONTINUE.
@@ -6184,7 +6446,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " in upper case: filter_get_multi_by_sql_where hands the name over as
         " the statement wrote it, and a dynamic component is not found in
         " lower case - the filter was not applied and every row stayed
-        DATA(lv_name) = to_upper( ls_filter-name ).
+        lv_name = to_upper( ls_filter-name ).
         UNASSIGN <field>.
         ASSIGN ref->(lv_name) TO <field>.
         IF <field> IS NOT ASSIGNED.
@@ -6202,7 +6464,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD filter_get_sql_where.
 
-    LOOP AT val INTO DATA(ls_filter).
+    DATA ls_filter LIKE LINE OF val.
+      DATA lv_include TYPE string.
+      DATA lv_exclude TYPE string.
+      DATA ls_range LIKE LINE OF ls_filter-t_range.
+        DATA lv_cond TYPE string.
+          DATA temp64 TYPE string.
+          DATA temp65 TYPE string.
+      DATA temp66 TYPE string.
+      DATA lv_field_where LIKE temp66.
+    LOOP AT val INTO ls_filter.
 
       IF ls_filter-t_range IS INITIAL.
         CONTINUE.
@@ -6223,10 +6494,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " already negated (filter_get_sql_cond_by_range), so the includes are
       " joined with OR and the excludes with AND - OR-ing them too let
       " every row through that missed a single exclude
-      DATA(lv_include) = ``.
-      DATA(lv_exclude) = ``.
-      LOOP AT ls_filter-t_range INTO DATA(ls_range).
-        DATA(lv_cond) = filter_get_sql_cond_by_range( fieldname = ls_filter-name
+      lv_include = ``.
+      lv_exclude = ``.
+      LOOP AT ls_filter-t_range INTO ls_range.
+        lv_cond = filter_get_sql_cond_by_range( fieldname = ls_filter-name
                                                       range     = ls_range ).
         IF lv_cond IS INITIAL.
           CONTINUE.
@@ -6241,20 +6512,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           lv_cond = |( { lv_cond } OR { ls_filter-name } IS NULL )|.
         ENDIF.
         IF to_upper( ls_range-sign ) = `E`.
-          lv_exclude = COND #( WHEN lv_exclude IS INITIAL THEN lv_cond
-                               ELSE |{ lv_exclude } AND { lv_cond }| ).
+          IF lv_exclude IS INITIAL.
+            temp64 = lv_cond.
+          ELSE.
+            temp64 = |{ lv_exclude } AND { lv_cond }|.
+          ENDIF.
+          lv_exclude = temp64.
         ELSE.
-          lv_include = COND #( WHEN lv_include IS INITIAL THEN lv_cond
-                               ELSE |{ lv_include } OR { lv_cond }| ).
+          IF lv_include IS INITIAL.
+            temp65 = lv_cond.
+          ELSE.
+            temp65 = |{ lv_include } OR { lv_cond }|.
+          ENDIF.
+          lv_include = temp65.
         ENDIF.
       ENDLOOP.
 
-      DATA(lv_field_where) = COND string(
-        WHEN lv_include IS NOT INITIAL AND lv_exclude IS NOT INITIAL
-        THEN |( { lv_include } ) AND { lv_exclude }|
-        WHEN lv_include IS NOT INITIAL
-        THEN lv_include
-        ELSE lv_exclude ).
+      IF lv_include IS NOT INITIAL AND lv_exclude IS NOT INITIAL.
+        temp66 = |( { lv_include } ) AND { lv_exclude }|.
+      ELSEIF lv_include IS NOT INITIAL.
+        temp66 = lv_include.
+      ELSE.
+        temp66 = lv_exclude.
+      ENDIF.
+      lv_field_where = temp66.
 
       IF lv_field_where IS INITIAL.
         CONTINUE.
@@ -6272,18 +6553,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD filter_get_sql_cond_by_range.
 
-    DATA(lv_low) = replace( val  = range-low
+    DATA lv_low TYPE string.
+    DATA lv_high TYPE string.
+    DATA lv_option TYPE string.
+    DATA lv_like TYPE string.
+    DATA lv_pos TYPE i.
+    DATA lv_len TYPE i.
+      DATA lv_char TYPE string.
+    lv_low = replace( val  = range-low
                             sub  = `'`
                             with = `''`
                             occ  = 0 ).
-    DATA(lv_high) = replace( val  = range-high
+    lv_high = replace( val  = range-high
                              sub  = `'`
                              with = `''`
                              occ  = 0 ).
     " a row appended with sign and low only, or one with `eq`: the token
     " list and range_check read both as EQ, here the row fell out of the
     " WHERE and the SELECT answered with rows the filter does not allow
-    DATA(lv_option) = to_upper( range-option ).
+    lv_option = to_upper( range-option ).
     IF lv_option IS INITIAL.
       lv_option = `EQ`.
     ENDIF.
@@ -6295,11 +6583,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " CP: * and + are the wildcards and # makes the next character a plain
     " one (`#*` is a star), as in an IN range. A _ or % the user typed is a
     " plain character, so it is escaped for LIKE
-    DATA(lv_like) = ``.
-    DATA(lv_pos) = 0.
-    DATA(lv_len) = strlen( lv_low ).
+    lv_like = ``.
+    lv_pos = 0.
+    lv_len = strlen( lv_low ).
     WHILE lv_pos < lv_len.
-      DATA(lv_char) = substring( val = lv_low
+      lv_char = substring( val = lv_low
                                  off = lv_pos
                                  len = 1 ).
       IF lv_char = `#` AND lv_pos + 1 < lv_len.
@@ -6375,15 +6663,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD rtti_check_printable.
+    DATA lv_type_kind TYPE string.
+    DATA temp5 TYPE xsdboolean.
 
     IF rtti_check_clike( val ) = abap_true.
       result = abap_true.
       RETURN.
     ENDIF.
 
-    DATA(lv_type_kind) = rtti_get_type_kind( val ).
-    result = xsdbool( lv_type_kind = cl_abap_datadescr=>typekind_hex
-                      OR rtti_check_typekind_number( lv_type_kind ) = abap_true ).
+    lv_type_kind = rtti_get_type_kind( val ).
+    temp5 = boolc( lv_type_kind = cl_abap_datadescr=>typekind_hex
+OR rtti_check_typekind_number( lv_type_kind ) = abap_true ).
+    result = temp5.
 
   ENDMETHOD.
 
@@ -6445,18 +6736,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_name TYPE string.
 
     FIELD-SYMBOLS <comp> TYPE any.
+        DATA lt_attri TYPE abap_attrdescr_tab.
+    DATA temp67 LIKE LINE OF lt_attri.
+    DATA lr_attri LIKE REF TO temp67.
+      DATA temp68 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
 
     IF val IS NOT BOUND.
       RETURN.
     ENDIF.
 
     TRY.
-        DATA(lt_attri) = rtti_get_t_attri_by_oref( val ).
+        lt_attri = rtti_get_t_attri_by_oref( val ).
       CATCH cx_root.
         RETURN.
     ENDTRY.
 
-    LOOP AT lt_attri REFERENCE INTO DATA(lr_attri) "#EC CI_SORTSEQ
+    LOOP AT lt_attri REFERENCE INTO lr_attri "#EC CI_SORTSEQ
          WHERE visibility  = cv_objectdescr_public
            AND is_constant = abap_false
            AND is_class    = abap_false.
@@ -6484,8 +6779,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      INSERT VALUE #( n = lv_name
-                      v = c_trim( |{ <comp> }| ) ) INTO TABLE result.
+      CLEAR temp68.
+      temp68-n = lv_name.
+      temp68-v = c_trim( |{ <comp> }| ).
+      INSERT temp68 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -6496,7 +6793,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " BAPIRET2 or SYMSG row of either is an error, never an information.
     " Upper-cased and trimmed as msg_get_type_rank does: a lower case `e`
     " was an information
-    CASE to_upper( c_trim( CONV string( val ) ) ).
+    DATA temp69 TYPE string.
+    DATA temp1 TYPE string.
+    temp69 = val.
+    temp1 = to_upper( c_trim( temp69 ) ).
+    CASE temp1.
       WHEN `E` OR `A` OR `X`.
         result = cs_ui5_msg_type-e.
       WHEN `S`.
@@ -6513,10 +6814,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lt_comp TYPE abap_component_tab.
 
-    LOOP AT val INTO DATA(lv_name).
+    DATA lv_name LIKE LINE OF val.
+      DATA temp70 TYPE abap_componentdescr.
+    LOOP AT val INTO lv_name.
       " a string per column - a fixed length would cut every longer value
-      INSERT VALUE #( name = lv_name
-                      type = cl_abap_elemdescr=>get_string( ) ) INTO TABLE lt_comp.
+      CLEAR temp70.
+      temp70-name = lv_name.
+      temp70-type = cl_abap_elemdescr=>get_string( ).
+      INSERT temp70 INTO TABLE lt_comp.
     ENDLOOP.
     result = rtti_create_tab_by_comps( lt_comp ).
 
@@ -6540,6 +6845,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " name ends in a short dump no CATCH stops - so it is handled here and
     " the caller gets an unbound reference instead
     DATA lo_type TYPE REF TO cl_abap_typedescr.
+    DATA temp71 TYPE REF TO cl_abap_datadescr.
+    DATA temp72 TYPE abap_bool.
+    DATA temp73 TYPE REF TO cl_abap_datadescr.
+    DATA data_desc LIKE temp73.
+    DATA gr_dyntable_typ TYPE REF TO cl_abap_tabledescr.
     " upper case, as rtti_describe_by_name and rtti_check_class_exists ask
     cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = to_upper( val )
                                          RECEIVING  p_descr_ref    = lo_type
@@ -6549,20 +6859,35 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
     " a class or an interface of that name is no data type
-    IF lo_type IS NOT INSTANCE OF cl_abap_datadescr.
+    TRY.
+        temp71 ?= lo_type.
+        temp72 = boolc( temp71 IS BOUND ).
+      CATCH cx_sy_move_cast_error.
+        temp72 = abap_false.
+    ENDTRY.
+    IF temp72 = abap_false.
       RETURN.
     ENDIF.
-    DATA(data_desc) = CAST cl_abap_datadescr( lo_type ).
-    DATA(gr_dyntable_typ) = cl_abap_tabledescr=>create( data_desc ).
+    temp73 ?= lo_type.
+    data_desc = temp73.
+    gr_dyntable_typ = cl_abap_tabledescr=>create( data_desc ).
     CREATE DATA result TYPE HANDLE gr_dyntable_typ.
 
   ENDMETHOD.
 
   METHOD msg_get.
 
-    DATA(lt_msg) = msg_get_t( val  = val
+    DATA lt_msg TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+    DATA temp74 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
+    DATA temp75 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
+    lt_msg = msg_get_t( val  = val
                               val2 = val2 ).
-    result = VALUE #( lt_msg[ 1 ] OPTIONAL ).
+    CLEAR temp74.
+    READ TABLE lt_msg INTO temp75 INDEX 1.
+    IF sy-subrc = 0.
+      temp74 = temp75.
+    ENDIF.
+    result = temp74.
 
   ENDMETHOD.
 
@@ -6590,6 +6915,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_comp TYPE cl_abap_structdescr=>component_table.
 
     FIELD-SYMBOLS <tab> TYPE ANY TABLE.
+    DATA lo_ref_type TYPE REF TO cl_abap_typedescr.
+    DATA lo_table TYPE REF TO cl_abap_tabledescr.
+        DATA temp76 TYPE REF TO cl_abap_tabledescr.
+        DATA lx_cast TYPE REF TO cx_root.
+    DATA lo_line TYPE REF TO cl_abap_datadescr.
+        DATA temp77 TYPE REF TO cl_abap_structdescr.
+        DATA lo_struct LIKE temp77.
+        DATA temp78 TYPE REF TO cl_abap_elemdescr.
+        DATA lo_elem LIKE temp78.
+        DATA temp79 TYPE abap_componentdescr.
+    DATA temp80 LIKE sy-subrc.
+      DATA lo_type_bool TYPE REF TO cl_abap_typedescr.
+      DATA temp81 TYPE abap_componentdescr.
+      DATA temp7 TYPE REF TO cl_abap_datadescr.
+    DATA lo_line_type TYPE REF TO cl_abap_structdescr.
 
     " an unbound reference left <tab> unassigned and describe_by_data dumped
     " with GETWA_NOT_ASSIGNED; a reference to a scalar failed the cast below.
@@ -6602,7 +6942,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " asked before the ASSIGN: a reference to a structure or a value does
     " not fit the table-typed field symbol, and that ends the program
     " (ASSIGN_TYPE_CONFLICT) before the cast below can fail
-    DATA lo_ref_type TYPE REF TO cl_abap_typedescr.
     cl_abap_typedescr=>describe_by_data_ref( EXPORTING  p_data_ref           = ir_tab
                                              RECEIVING  p_descr_ref          = lo_ref_type
                                              EXCEPTIONS reference_is_initial = 1
@@ -6614,10 +6953,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     ASSIGN ir_tab->* TO <tab>.
 
-    DATA lo_table TYPE REF TO cl_abap_tabledescr.
     TRY.
-        lo_table = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( <tab> ) ).
-      CATCH cx_root INTO DATA(lx_cast).
+        temp76 ?= cl_abap_typedescr=>describe_by_data( <tab> ).
+        lo_table = temp76.
+      CATCH cx_root INTO lx_cast.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = lx_cast.
@@ -6626,76 +6965,110 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " decide the line kind by RTTI instead of by a failing cast: the CATCH
     " branch cast to cl_abap_elemdescr sat outside any TRY, so a table whose
     " line is itself a table or a reference raised CX_SY_MOVE_CAST_ERROR
-    DATA(lo_line) = lo_table->get_table_line_type( ).
+    lo_line = lo_table->get_table_line_type( ).
     CASE lo_line->kind.
       WHEN cv_typedescr_kind_struct.
-        DATA(lo_struct) = CAST cl_abap_structdescr( lo_line ).
+        temp77 ?= lo_line.
+        lo_struct = temp77.
         lt_comp = lo_struct->get_components( ).
       WHEN cv_typedescr_kind_elem.
         result-check_table_line = abap_true.
-        DATA(lo_elem) = CAST cl_abap_elemdescr( lo_line ).
-        INSERT VALUE #( name = `TAB_LINE`
-                        type = lo_elem ) INTO TABLE lt_comp.
+        temp78 ?= lo_line.
+        lo_elem = temp78.
+        CLEAR temp79.
+        temp79-name = `TAB_LINE`.
+        temp79-type = lo_elem.
+        INSERT temp79 INTO TABLE lt_comp.
       WHEN OTHERS.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = `RTTI_CREATE_SEL_TAB_TYPE: a table of tables or references has no selectable line`.
     ENDCASE.
 
+    IF add_sel_field = abap_true.
+      READ TABLE lt_comp WITH KEY name = sel_field_name TRANSPORTING NO FIELDS.
+      temp80 = sy-subrc.
+    ENDIF.
     IF add_sel_field = abap_true
-        AND NOT line_exists( lt_comp[ name = sel_field_name ] ). "#EC CI_SORTSEQ
-      DATA(lo_type_bool) = cl_abap_typedescr=>describe_by_name( `ABAP_BOOL` ).
-      INSERT VALUE #( name = sel_field_name
-                      type = CAST #( lo_type_bool ) ) INTO TABLE lt_comp.
+        AND NOT temp80 = 0. "#EC CI_SORTSEQ
+      lo_type_bool = cl_abap_typedescr=>describe_by_name( `ABAP_BOOL` ).
+      CLEAR temp81.
+      temp81-name = sel_field_name.
+      temp7 ?= lo_type_bool.
+      temp81-type = temp7.
+      INSERT temp81 INTO TABLE lt_comp.
     ENDIF.
 
-    DATA(lo_line_type) = cl_abap_structdescr=>create( lt_comp ).
+    lo_line_type = cl_abap_structdescr=>create( lt_comp ).
     result-tabledescr = cl_abap_tabledescr=>create( lo_line_type ).
 
   ENDMETHOD.
 
   METHOD msg_get_by_msg.
 
-    DATA(ls_msg) = VALUE ty_s_msg(
-      id         = id
-      no         = no
-      v1         = v1
-      v2         = v2
-      v3         = v3
-      v4         = v4 ).
+    DATA temp82 TYPE ty_s_msg.
+    DATA ls_msg LIKE temp82.
+    CLEAR temp82.
+    temp82-id = id.
+    temp82-no = no.
+    temp82-v1 = v1.
+    temp82-v2 = v2.
+    temp82-v3 = v3.
+    temp82-v4 = v4.
+    ls_msg = temp82.
     result = msg_get( ls_msg ).
 
   ENDMETHOD.
 
   METHOD c_starts_with.
 
-    DATA(lv_val) = CONV string( val ).
-    DATA(lv_prefix) = CONV string( prefix ).
-    DATA(lv_len) = strlen( lv_prefix ).
+    DATA temp83 TYPE string.
+    DATA lv_val LIKE temp83.
+    DATA temp84 TYPE string.
+    DATA lv_prefix LIKE temp84.
+    DATA lv_len TYPE i.
+    DATA temp6 TYPE xsdboolean.
+    temp83 = val.
+    lv_val = temp83.
+    temp84 = prefix.
+    lv_prefix = temp84.
+    lv_len = strlen( lv_prefix ).
 
     IF strlen( lv_val ) < lv_len.
       result = abap_false.
       RETURN.
     ENDIF.
 
-    result = xsdbool( lv_val(lv_len) = lv_prefix ).
+    temp6 = boolc( lv_val(lv_len) = lv_prefix ).
+    result = temp6.
 
   ENDMETHOD.
 
   METHOD c_ends_with.
 
-    DATA(lv_val) = CONV string( val ).
-    DATA(lv_suffix) = CONV string( suffix ).
-    DATA(lv_len_suffix) = strlen( lv_suffix ).
-    DATA(lv_len_val) = strlen( lv_val ).
+    DATA temp85 TYPE string.
+    DATA lv_val LIKE temp85.
+    DATA temp86 TYPE string.
+    DATA lv_suffix LIKE temp86.
+    DATA lv_len_suffix TYPE i.
+    DATA lv_len_val TYPE i.
+    DATA lv_off TYPE i.
+    DATA temp7 TYPE xsdboolean.
+    temp85 = val.
+    lv_val = temp85.
+    temp86 = suffix.
+    lv_suffix = temp86.
+    lv_len_suffix = strlen( lv_suffix ).
+    lv_len_val = strlen( lv_val ).
 
     IF lv_len_val < lv_len_suffix.
       result = abap_false.
       RETURN.
     ENDIF.
 
-    DATA(lv_off) = lv_len_val - lv_len_suffix.
-    result = xsdbool( lv_val+lv_off(lv_len_suffix) = lv_suffix ).
+    lv_off = lv_len_val - lv_len_suffix.
+    temp7 = boolc( lv_val+lv_off(lv_len_suffix) = lv_suffix ).
+    result = temp7.
 
   ENDMETHOD.
 
@@ -6707,15 +7080,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD rtti_check_table.
 
-    result = xsdbool( rtti_get_type_kind( val ) = cl_abap_typedescr=>typekind_table ).
+    DATA temp8 TYPE xsdboolean.
+    temp8 = boolc( rtti_get_type_kind( val ) = cl_abap_typedescr=>typekind_table ).
+    result = temp8.
 
   ENDMETHOD.
 
   METHOD rtti_check_structure.
+        DATA lo_type TYPE REF TO cl_abap_typedescr.
+        DATA temp9 TYPE xsdboolean.
 
     TRY.
-        DATA(lo_type) = cl_abap_typedescr=>describe_by_data( val ).
-        result = xsdbool( lo_type->kind = cl_abap_typedescr=>kind_struct ).
+        lo_type = cl_abap_typedescr=>describe_by_data( val ).
+        temp9 = boolc( lo_type->kind = cl_abap_typedescr=>kind_struct ).
+        result = temp9.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -6763,7 +7141,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD conv_string_to_number.
 
-    DATA(lv_val) = c_trim( CONV string( val ) ).
+    DATA temp87 TYPE string.
+    DATA lv_val TYPE string.
+    DATA lv_dot_count TYPE i.
+    DATA lv_comma_count TYPE i.
+    DATA lv_decimal TYPE string.
+    DATA lv_i TYPE i.
+    DATA lv_len TYPE i.
+    DATA lv_last TYPE i.
+    DATA lv_clean TYPE string.
+      DATA lv_c TYPE string.
+    DATA lv_point_count TYPE i.
+    temp87 = val.
+    lv_val = c_trim( temp87 ).
 
     " Which separator is the decimal one:
     " - both a dot and a comma occur: the one that occurs LAST
@@ -6774,12 +7164,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     "   `1,000` is 1 (European convention) - a single separator cannot be
     "   told apart from a thousands separator, the decimal reading wins
     " Every other separator is a thousands separator and is skipped.
-    DATA lv_dot_count   TYPE i.
-    DATA lv_comma_count TYPE i.
-    DATA lv_decimal     TYPE string.
-    DATA(lv_i) = 0.
-    DATA(lv_len) = strlen( lv_val ).
-    DATA(lv_last) = lv_len - 1.
+    lv_i = 0.
+    lv_len = strlen( lv_val ).
+    lv_last = lv_len - 1.
     WHILE lv_i < lv_len.
       CASE lv_val+lv_i(1).
         WHEN `.`.
@@ -6797,10 +7184,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Normalize: keep only digits, minus, and the decimal separator as `.`
-    DATA(lv_clean) = ``.
+    lv_clean = ``.
     lv_i = 0.
     WHILE lv_i < lv_len.
-      DATA(lv_c) = lv_val+lv_i(1).
+      lv_c = lv_val+lv_i(1).
       IF lv_c >= `0` AND lv_c <= `9`.
         lv_clean = lv_clean && lv_c.
       ELSEIF lv_c = `-` AND lv_i = 0.
@@ -6819,7 +7206,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " digit and at most one decimal point (`1,234.5.6` keeps two). Return 0
     " for invalid input - the JS transpiler converts such strings leniently
     " instead of raising
-    DATA(lv_point_count) = count( val = lv_clean
+    lv_point_count = count( val = lv_clean
                                   sub = `.` ).
     IF lv_point_count > 1 OR lv_clean NA `0123456789`.
       result = 0.
@@ -6911,7 +7298,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA classname        TYPE c LENGTH 15.
 
     " the line breaks and blanks of a wrapped encoding are no characters of it
-    DATA(lv_val) = replace( val  = replace( val  = replace( val  = val
+    DATA lv_val TYPE string.
+    lv_val = replace( val  = replace( val  = replace( val  = val
                                                              sub  = |\n|
                                                              with = ``
                                                              occ  = 0 )
@@ -7101,7 +7489,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD rtti_get_classes_impl_intf.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       result = rtti_get_classes_intf_cloud( val              = val
                                             read_description = read_description ).
     ELSE.
@@ -7122,6 +7510,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA xco_cp_abap         TYPE c LENGTH 11.
     DATA implementation_name LIKE LINE OF lt_implementation_names.
     DATA ls_class            LIKE LINE OF result.
+        DATA lx_error TYPE REF TO cx_root.
 
     ls_clskey-clsname = val.
 
@@ -7134,7 +7523,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             iv_name      = ls_clskey-clsname
           RECEIVING
             ro_interface = obj.
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = |RTTI_GET_CLASSES_IMPL_INTF: { val } cannot be read|
@@ -7204,7 +7593,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a STANDARD TABLE WITH DEFAULT KEY. WITH EMPTY KEY makes the table type
     " incompatible, so the CALL FUNCTION fails and no implementers are returned
     " (silently breaking user-exit discovery). Never change this key type.
-    DATA lt_impl TYPE STANDARD TABLE OF ty_s_impl WITH DEFAULT KEY.
+    TYPES temp4 TYPE STANDARD TABLE OF ty_s_impl WITH DEFAULT KEY.
+DATA lt_impl TYPE temp4.
     "#EC DEFAULT_KEY
     TYPES BEGIN OF ty_s_key.
     TYPES intkey TYPE c LENGTH 30.
@@ -7462,6 +7852,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_uuid      TYPE c LENGTH 32.
     DATA lv_classname TYPE string.
     DATA lv_fm        TYPE string.
+        DATA lx_uuid TYPE REF TO cx_root.
 
     TRY.
 
@@ -7493,7 +7884,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         result = lv_uuid.
 
-      CATCH cx_root INTO DATA(lx_uuid).
+      CATCH cx_root INTO lx_uuid.
         " both UUID mechanisms failed - raise the framework exception so the
         " consumer's single top-level catch can turn it into a handled error.
         " ASSERT would raise the uncatchable ASSERTION_FAILED and bypass that
@@ -7517,13 +7908,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD rtti_get_class_descr_on_cloud.
+        DATA obj TYPE REF TO object.
+        DATA content TYPE REF TO object.
+        DATA lv_classname TYPE c LENGTH 30.
+        DATA xco_cp_abap TYPE c LENGTH 11.
+        DATA lv_description TYPE c LENGTH 60.
     TRY.
 
-        DATA obj          TYPE REF TO object.
-        DATA content      TYPE REF TO object.
-        DATA lv_classname   TYPE c LENGTH 30.
-        DATA xco_cp_abap    TYPE c LENGTH 11.
-        DATA lv_description TYPE c LENGTH 60.
 
         lv_classname = classname.
 
@@ -7551,16 +7942,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD context_get_sy.
 
-    result = CORRESPONDING #( sy ).
+    MOVE-CORRESPONDING sy TO result.
 
   ENDMETHOD.
 
   METHOD msg_get_internal.
+        FIELD-SYMBOLS <tab> TYPE ANY TABLE.
+        DATA lt_attri TYPE abap_component_tab.
+        DATA temp88 TYPE ty_s_msg.
+        DATA ls_result LIKE temp88.
+        DATA temp89 LIKE LINE OF lt_attri.
+        DATA ls_attri LIKE REF TO temp89.
+          FIELD-SYMBOLS <comp> TYPE any.
+          DATA temp90 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
 
     CASE rtti_get_type_kind( val ).
 
       WHEN cl_abap_datadescr=>typekind_table.
-        FIELD-SYMBOLS <tab> TYPE ANY TABLE.
         " guarded like data_render_tab and data_get_headline - handing an
         " UNASSIGNED symbol to the method below is a GETWA_NOT_ASSIGNED
         " dump. No messages then, which is what "nothing in here is a
@@ -7582,11 +7980,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           RETURN.
         ENDIF.
 
-        DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
+        lt_attri = rtti_get_t_attri_by_any( val ).
 
-        DATA(ls_result) = VALUE ty_s_msg( ).
-        LOOP AT lt_attri REFERENCE INTO DATA(ls_attri).
-          ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO FIELD-SYMBOL(<comp>).
+        CLEAR temp88.
+        ls_result = temp88.
+        LOOP AT lt_attri REFERENCE INTO ls_attri.
+          ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO <comp>.
           IF sy-subrc <> 0.
             CONTINUE.
           ENDIF.
@@ -7631,14 +8030,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " skip an empty character value like the struct branch does -
         " otherwise msg_get_t's val2 fallback can never take over and the
         " caller renders a message box with blank text
-        IF rtti_check_clike( val ) AND val IS NOT INITIAL.
-          INSERT VALUE #( text = val ) INTO TABLE result.
+        IF rtti_check_clike( val ) IS NOT INITIAL AND val IS NOT INITIAL.
+          CLEAR temp90.
+          temp90-text = val.
+          INSERT temp90 INTO TABLE result.
         ENDIF.
     ENDCASE.
 
   ENDMETHOD.
 
   METHOD msg_get_by_oref.
+        DATA temp91 TYPE REF TO cx_root.
+        DATA lx LIKE temp91.
+        DATA temp92 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
+    DATA obj TYPE REF TO object.
+    DATA lr_tab TYPE REF TO data.
+    FIELD-SYMBOLS <tab> TYPE any.
+    DATA temp93 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
 
     " four shapes, tried in turn and each on its own level - the nested
     " TRY/CATCH pyramid this used to be carried the attribute mapping twice,
@@ -7648,18 +8056,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " 1. an exception: its text, and its public attributes over it
     TRY.
-        DATA(lx) = CAST cx_root( val ).
+        temp91 ?= val.
+        lx = temp91.
+        CLEAR temp92.
+        temp92-type = `E`.
+        temp92-text = lx->get_text( ).
         INSERT msg_get_by_oref_attri( io_obj = lx
-                                      is_msg = VALUE #( type = `E`
-                                                        text = lx->get_text( ) ) ) INTO TABLE result.
+                                      is_msg = temp92 ) INTO TABLE result.
         RETURN.
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
-    DATA obj TYPE REF TO object.
     obj = val.
-    DATA lr_tab TYPE REF TO data.
-    FIELD-SYMBOLS <tab> TYPE any.
 
     " 2. an application log (IF_BALI_LOG)
     TRY.
@@ -7686,8 +8094,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDTRY.
 
     " 4. any object: whatever public attributes carry a message part
+    CLEAR temp93.
     INSERT msg_get_by_oref_attri( io_obj = obj
-                                  is_msg = VALUE #( ) ) INTO TABLE result.
+                                  is_msg = temp93 ) INTO TABLE result.
 
   ENDMETHOD.
 
@@ -7748,9 +8157,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD check_is_rap_struct.
 
-    DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
+    DATA lt_attri TYPE abap_component_tab.
+    DATA temp94 LIKE LINE OF lt_attri.
+    DATA ls_attri LIKE REF TO temp94.
+          DATA temp95 TYPE REF TO cl_abap_tabledescr.
+          DATA lo_line TYPE REF TO cl_abap_datadescr.
+          DATA temp96 TYPE REF TO cl_abap_structdescr.
+          DATA lt_comps TYPE abap_component_tab.
+          DATA temp97 LIKE LINE OF lt_comps.
+          DATA ls_comp LIKE REF TO temp97.
+    lt_attri = rtti_get_t_attri_by_any( val ).
 
-    LOOP AT lt_attri REFERENCE INTO DATA(ls_attri).
+    LOOP AT lt_attri REFERENCE INTO ls_attri.
       CASE ls_attri->name.
         WHEN `%MSG` OR `%FAIL` OR `%OTHER`.
           result = abap_true.
@@ -7766,12 +8184,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
 
       TRY.
-          DATA(lo_line) = CAST cl_abap_tabledescr( ls_attri->type )->get_table_line_type( ).
+          temp95 ?= ls_attri->type.
+          lo_line = temp95->get_table_line_type( ).
           IF lo_line->kind <> cl_abap_typedescr=>kind_struct.
             CONTINUE.
           ENDIF.
-          DATA(lt_comps) = CAST cl_abap_structdescr( lo_line )->get_components( ).
-          LOOP AT lt_comps REFERENCE INTO DATA(ls_comp).
+          temp96 ?= lo_line.
+          lt_comps = temp96->get_components( ).
+          LOOP AT lt_comps REFERENCE INTO ls_comp.
             IF ls_comp->name = `%MSG` OR ls_comp->name = `%FAIL`.
               result = abap_true.
               RETURN.
@@ -7785,7 +8205,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD msg_get_rap.
 
-    DATA(lv_kind) = rtti_get_type_kind( val ).
+    DATA lv_kind TYPE string.
+    DATA lv_is_row TYPE abap_bool.
+    DATA lt_attri TYPE abap_component_tab.
+    DATA temp98 LIKE LINE OF lt_attri.
+    DATA ls_attri LIKE REF TO temp98.
+      FIELD-SYMBOLS <tab> TYPE any.
+      FIELD-SYMBOLS <ftab> TYPE ANY TABLE.
+      DATA temp99 TYPE REF TO cl_abap_tabledescr.
+      DATA lo_line TYPE REF TO cl_abap_datadescr.
+      FIELD-SYMBOLS <row> TYPE ANY.
+    lv_kind = rtti_get_type_kind( val ).
     IF lv_kind <> cl_abap_datadescr=>typekind_struct1
         AND lv_kind <> cl_abap_datadescr=>typekind_struct2.
       RETURN.
@@ -7794,14 +8224,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     msg_get_rap_row( EXPORTING val         = val
                                entity_name = entity_name
                      IMPORTING messages    = result
-                               is_row      = DATA(lv_is_row) ).
+                               is_row      = lv_is_row ).
     IF lv_is_row = abap_true.
       RETURN.
     ENDIF.
 
-    DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
-    LOOP AT lt_attri REFERENCE INTO DATA(ls_attri).
-      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO FIELD-SYMBOL(<tab>).
+    lt_attri = rtti_get_t_attri_by_any( val ).
+    LOOP AT lt_attri REFERENCE INTO ls_attri.
+      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO <tab>.
       IF sy-subrc <> 0.
         CONTINUE.
       ENDIF.
@@ -7813,7 +8243,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " data_get_headline - and here the symbol is LOOP-CARRIED, so an
       " ASSIGN that fails leaves it on the PREVIOUS component's table and
       " the rows below would be read out of that one
-      FIELD-SYMBOLS <ftab> TYPE ANY TABLE.
       UNASSIGN <ftab>.
       ASSIGN <tab> TO <ftab>.
       IF <ftab> IS NOT ASSIGNED.
@@ -7822,8 +8251,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
       " the row kind is a property of the table TYPE - decided once per
       " table, not asked of every row (same idea as msg_get_internal_tab)
-      DATA(lo_line) = CAST cl_abap_tabledescr( ls_attri->type )->get_table_line_type( ).
-      LOOP AT <ftab> ASSIGNING FIELD-SYMBOL(<row>).
+      temp99 ?= ls_attri->type.
+      lo_line = temp99->get_table_line_type( ).
+      LOOP AT <ftab> ASSIGNING <row>.
         IF lo_line->type_kind = cl_abap_datadescr=>typekind_oref.
           IF <row> IS NOT INITIAL.
             TRY.
@@ -7841,6 +8271,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD msg_get_rap_row.
+    DATA lv_meta_built TYPE abap_bool.
+    DATA lt_meta TYPE ty_t_name_value.
+    FIELD-SYMBOLS <msg> TYPE any.
+            DATA lt_one TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+            FIELD-SYMBOLS <m> LIKE LINE OF lt_one.
+    FIELD-SYMBOLS <fail> TYPE any.
+      FIELD-SYMBOLS <cause> TYPE any.
+        DATA lv_cause TYPE i.
+        DATA lv_text TYPE string.
+        DATA temp100 TYPE z2ui5_cl_utk_util_context=>ty_s_msg.
     CLEAR messages.
     is_row = abap_false.
 
@@ -7848,18 +8288,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " components three times over (element/action/tky scans), and the
     " common row in a RAP response table carries neither a filled %MSG nor
     " a %FAIL - building the block up front threw that work away per row
-    DATA lv_meta_built TYPE abap_bool.
-    DATA lt_meta TYPE ty_t_name_value.
 
-    ASSIGN COMPONENT `%MSG` OF STRUCTURE val TO FIELD-SYMBOL(<msg>).
+    ASSIGN COMPONENT `%MSG` OF STRUCTURE val TO <msg>.
     IF sy-subrc = 0.
       is_row = abap_true.
       IF <msg> IS NOT INITIAL.
         lt_meta = msg_get_rap_meta( val ).
         lv_meta_built = abap_true.
         TRY.
-            DATA(lt_one) = msg_get_t( <msg> ).
-            LOOP AT lt_one ASSIGNING FIELD-SYMBOL(<m>).
+            lt_one = msg_get_t( <msg> ).
+            LOOP AT lt_one ASSIGNING <m>.
               <m>-t_meta = lt_meta.
             ENDLOOP.
             INSERT LINES OF lt_one INTO TABLE messages.
@@ -7868,10 +8306,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
     ENDIF.
 
-    ASSIGN COMPONENT `%FAIL` OF STRUCTURE val TO FIELD-SYMBOL(<fail>).
+    ASSIGN COMPONENT `%FAIL` OF STRUCTURE val TO <fail>.
     IF sy-subrc = 0.
       is_row = abap_true.
-      ASSIGN COMPONENT `CAUSE` OF STRUCTURE <fail> TO FIELD-SYMBOL(<cause>).
+      ASSIGN COMPONENT `CAUSE` OF STRUCTURE <fail> TO <cause>.
       IF sy-subrc = 0.
         IF lv_meta_built = abap_false.
           lt_meta = msg_get_rap_meta( val ).
@@ -7882,19 +8320,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " its name (a string template writes the name) and mapped to the
         " base value. Type kind `k` is the enumeration (literal: the
         " constant typekind_enum does not exist on 7.02).
-        DATA lv_cause TYPE i.
         IF cl_abap_typedescr=>describe_by_data( <cause> )->type_kind = `k`.
           lv_cause = msg_get_rap_cause_value( |{ <cause> }| ).
         ELSE.
           lv_cause = <cause>.
         ENDIF.
-        DATA(lv_text) = msg_get_rap_fail_text( lv_cause ).
+        lv_text = msg_get_rap_fail_text( lv_cause ).
         IF entity_name IS NOT INITIAL.
           lv_text = |{ entity_name }: { lv_text }|.
         ENDIF.
-        INSERT VALUE #( type   = `E`
-                        text   = lv_text
-                        t_meta = lt_meta ) INTO TABLE messages.
+        CLEAR temp100.
+        temp100-type = `E`.
+        temp100-text = lv_text.
+        temp100-t_meta = lt_meta.
+        INSERT temp100 INTO TABLE messages.
       ENDIF.
     ENDIF.
   ENDMETHOD.
@@ -7910,7 +8349,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " nesting here (nothing sits between the two tests), and the second
     " operand is safe on a failed ASSIGN either way - ABAP evaluates a
     " logical expression left to right and stops once the result is decided
-    ASSIGN COMPONENT comp OF STRUCTURE val TO FIELD-SYMBOL(<comp>).
+    FIELD-SYMBOLS <comp> TYPE any.
+    ASSIGN COMPONENT comp OF STRUCTURE val TO <comp>.
     IF sy-subrc = 0 AND rtti_check_printable( <comp> ) = abap_true.
       result = <comp>.
     ENDIF.
@@ -7919,7 +8359,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD scan_flag_prefix.
 
-    DATA(lv_kind) = rtti_get_type_kind( val ).
+    DATA lv_kind TYPE string.
+    DATA temp101 TYPE string.
+    DATA lv_prefix LIKE temp101.
+    DATA lv_off TYPE i.
+      FIELD-SYMBOLS <sub> TYPE any.
+    DATA lv_len TYPE i.
+    DATA lt_attri TYPE abap_component_tab.
+    DATA temp102 LIKE LINE OF lt_attri.
+    DATA ls_attri LIKE REF TO temp102.
+      FIELD-SYMBOLS <flag> TYPE any.
+    lv_kind = rtti_get_type_kind( val ).
     IF lv_kind <> cl_abap_datadescr=>typekind_struct1
         AND lv_kind <> cl_abap_datadescr=>typekind_struct2.
       RETURN.
@@ -7931,11 +8381,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " and %OP-%ACTION. Compared against the row's own component names, the
     " two RAP prefixes never matched, and no message ever carried its
     " element or action
-    DATA(lv_prefix) = CONV string( prefix ).
-    DATA(lv_off) = find( val = lv_prefix
+    temp101 = prefix.
+    lv_prefix = temp101.
+    lv_off = find( val = lv_prefix
                          sub = `-` ).
     IF lv_off >= 0.
-      ASSIGN COMPONENT lv_prefix(lv_off) OF STRUCTURE val TO FIELD-SYMBOL(<sub>).
+      ASSIGN COMPONENT lv_prefix(lv_off) OF STRUCTURE val TO <sub>.
       IF sy-subrc <> 0.
         RETURN.
       ENDIF.
@@ -7945,16 +8396,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lv_len) = strlen( lv_prefix ).
-    DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
-    LOOP AT lt_attri REFERENCE INTO DATA(ls_attri).
+    lv_len = strlen( lv_prefix ).
+    lt_attri = rtti_get_t_attri_by_any( val ).
+    LOOP AT lt_attri REFERENCE INTO ls_attri.
       IF strlen( ls_attri->name ) <= lv_len.
         CONTINUE.
       ENDIF.
       IF NOT ( lv_len = 0 OR ls_attri->name(lv_len) = lv_prefix ).
         CONTINUE.
       ENDIF.
-      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO FIELD-SYMBOL(<flag>).
+      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO <flag>.
       IF sy-subrc <> 0 OR <flag> IS INITIAL.
         CONTINUE.
       ENDIF.
@@ -7965,7 +8416,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD msg_get_rap_element.
 
-    DATA(lt_suffix) = scan_flag_prefix( val       = val
+    DATA lt_suffix TYPE string_table.
+    lt_suffix = scan_flag_prefix( val       = val
                                         prefix = `%ELEMENT-` ).
     result = concat_lines_of( table = lt_suffix
                               sep   = `, ` ).
@@ -7981,9 +8433,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD msg_get_rap_action.
 
-    DATA(lt_suffix) = scan_flag_prefix( val       = val
+    DATA lt_suffix TYPE string_table.
+    DATA temp103 TYPE string.
+    DATA temp104 TYPE string.
+    lt_suffix = scan_flag_prefix( val       = val
                                         prefix = `%OP-%ACTION-` ).
-    result = VALUE #( lt_suffix[ 1 ] OPTIONAL ).
+    CLEAR temp103.
+    READ TABLE lt_suffix INTO temp104 INDEX 1.
+    IF sy-subrc = 0.
+      temp103 = temp104.
+    ENDIF.
+    result = temp103.
 
   ENDMETHOD.
 
@@ -8003,7 +8463,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD msg_get_rap_tky.
 
-    ASSIGN COMPONENT `%TKY` OF STRUCTURE val TO FIELD-SYMBOL(<tky>).
+    FIELD-SYMBOLS <tky> TYPE any.
+    ASSIGN COMPONENT `%TKY` OF STRUCTURE val TO <tky>.
     IF sy-subrc <> 0 OR <tky> IS INITIAL.
       RETURN.
     ENDIF.
@@ -8013,25 +8474,34 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD msg_get_rap_flatten.
 
-    DATA(lv_kind) = rtti_get_type_kind( val ).
+    DATA lv_kind TYPE string.
+    DATA lt_attri TYPE abap_component_tab.
+    DATA lt_part TYPE string_table.
+    DATA temp105 LIKE LINE OF lt_attri.
+    DATA ls_attri LIKE REF TO temp105.
+      FIELD-SYMBOLS <comp> TYPE any.
+      DATA lv_sub_kind TYPE string.
+        DATA lv_sub TYPE string.
+            DATA lv_str TYPE string.
+            DATA temp106 LIKE LINE OF lt_part.
+    lv_kind = rtti_get_type_kind( val ).
     IF lv_kind <> cl_abap_datadescr=>typekind_struct1
         AND lv_kind <> cl_abap_datadescr=>typekind_struct2.
       RETURN.
     ENDIF.
 
-    DATA(lt_attri) = rtti_get_t_attri_by_any( val ).
-    DATA lt_part TYPE string_table.
+    lt_attri = rtti_get_t_attri_by_any( val ).
 
-    LOOP AT lt_attri REFERENCE INTO DATA(ls_attri).
-      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO FIELD-SYMBOL(<comp>).
+    LOOP AT lt_attri REFERENCE INTO ls_attri.
+      ASSIGN COMPONENT ls_attri->name OF STRUCTURE val TO <comp>.
       IF sy-subrc <> 0.
         CONTINUE.
       ENDIF.
 
-      DATA(lv_sub_kind) = rtti_get_type_kind( <comp> ).
+      lv_sub_kind = rtti_get_type_kind( <comp> ).
       IF lv_sub_kind = cl_abap_datadescr=>typekind_struct1
           OR lv_sub_kind = cl_abap_datadescr=>typekind_struct2.
-        DATA(lv_sub) = msg_get_rap_flatten( <comp> ).
+        lv_sub = msg_get_rap_flatten( <comp> ).
         IF lv_sub IS NOT INITIAL.
           INSERT lv_sub INTO TABLE lt_part.
         ENDIF.
@@ -8042,9 +8512,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " TRY stays for the conversions that ARE class-based - a character
         " value the packed/numeric target refuses
         TRY.
-            DATA lv_str TYPE string.
             lv_str = <comp>.
-            INSERT |{ ls_attri->name }={ lv_str }| INTO TABLE lt_part.
+            temp106 = |{ ls_attri->name }={ lv_str }|.
+            INSERT temp106 INTO TABLE lt_part.
           CATCH cx_root ##NO_HANDLER.
         ENDTRY.
       ENDIF.
@@ -8058,35 +8528,59 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD msg_get_rap_meta.
 
     DATA lv TYPE string.
+      DATA temp107 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp108 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp109 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp110 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp111 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp112 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
 
     lv = msg_get_rap_element( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `element` v = lv ) INTO TABLE result.
+      CLEAR temp107.
+      temp107-n = `element`.
+      temp107-v = lv.
+      INSERT temp107 INTO TABLE result.
     ENDIF.
 
     lv = msg_get_rap_state_area( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `state_area` v = lv ) INTO TABLE result.
+      CLEAR temp108.
+      temp108-n = `state_area`.
+      temp108-v = lv.
+      INSERT temp108 INTO TABLE result.
     ENDIF.
 
     lv = msg_get_rap_action( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `action` v = lv ) INTO TABLE result.
+      CLEAR temp109.
+      temp109-n = `action`.
+      temp109-v = lv.
+      INSERT temp109 INTO TABLE result.
     ENDIF.
 
     lv = msg_get_rap_pid( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `pid` v = lv ) INTO TABLE result.
+      CLEAR temp110.
+      temp110-n = `pid`.
+      temp110-v = lv.
+      INSERT temp110 INTO TABLE result.
     ENDIF.
 
     lv = msg_get_rap_cid( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `cid` v = lv ) INTO TABLE result.
+      CLEAR temp111.
+      temp111-n = `cid`.
+      temp111-v = lv.
+      INSERT temp111 INTO TABLE result.
     ENDIF.
 
     lv = msg_get_rap_tky( val ).
     IF lv IS NOT INITIAL.
-      INSERT VALUE #( n = `tky` v = lv ) INTO TABLE result.
+      CLEAR temp112.
+      temp112-n = `tky`.
+      temp112-v = lv.
+      INSERT temp112 INTO TABLE result.
     ENDIF.
 
   ENDMETHOD.
@@ -8094,17 +8588,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD msg_get_rap_fail_text.
     " the base values of IF_ABAP_BEHV=>T_FAIL_CAUSE, read on an S/4HANA
     " system (2026-11-13) - HTTP-like codes, not a running number
-    result = SWITCH string( cause
-      WHEN 0    THEN `Operation failed`
-      WHEN 401  THEN `Authorization failure`
-      WHEN 404  THEN `Entity not found`
-      WHEN 409  THEN `Concurrent modification`
-      WHEN 423  THEN `Entity is locked`
-      WHEN 424  THEN `Dependent operation failed`
-      WHEN 501  THEN `Operation not implemented`
-      WHEN 4221 THEN `Operation disabled`
-      WHEN 4222 THEN `Entity is read-only`
-      ELSE |Operation failed (cause code { cause })| ).
+    DATA temp113 TYPE string.
+    CASE cause.
+      WHEN 0.
+        temp113 = `Operation failed`.
+      WHEN 401.
+        temp113 = `Authorization failure`.
+      WHEN 404.
+        temp113 = `Entity not found`.
+      WHEN 409.
+        temp113 = `Concurrent modification`.
+      WHEN 423.
+        temp113 = `Entity is locked`.
+      WHEN 424.
+        temp113 = `Dependent operation failed`.
+      WHEN 501.
+        temp113 = `Operation not implemented`.
+      WHEN 4221.
+        temp113 = `Operation disabled`.
+      WHEN 4222.
+        temp113 = `Entity is read-only`.
+      WHEN OTHERS.
+        temp113 = |Operation failed (cause code { cause })|.
+    ENDCASE.
+    result = temp113.
   ENDMETHOD.
 
   METHOD rtti_get_t_attri_on_prem.
@@ -8207,10 +8714,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_tabname TYPE c LENGTH 16.
     DATA lr_ddfields TYPE REF TO data.
     TYPES ty_c30 TYPE c LENGTH 30.
-    DATA names TYPE STANDARD TABLE OF ty_c30 WITH EMPTY KEY.
+    TYPES temp5 TYPE STANDARD TABLE OF ty_c30 WITH DEFAULT KEY.
+DATA names TYPE temp5.
     FIELD-SYMBOLS <any> TYPE any.
     FIELD-SYMBOLS <field> TYPE simple.
     FIELD-SYMBOLS <ddfields> TYPE ANY TABLE.
+            DATA lv_method2 TYPE string.
+            DATA workaround TYPE string.
+            DATA temp114 TYPE REF TO cl_abap_structdescr.
+            DATA lo_ddic LIKE temp114.
+    DATA lt_comp TYPE abap_component_tab.
+    DATA temp115 LIKE LINE OF lt_comp.
+    DATA lr_comp LIKE REF TO temp115.
+      DATA lv_check_key LIKE abap_false.
+      DATA temp116 LIKE sy-subrc.
+      DATA temp117 TYPE z2ui5_cl_utk_util_context=>ty_s_dfies.
 
 * convert to correct type,
     lv_tabname = tabname.
@@ -8223,7 +8741,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             IF strlen( tabname ) > 16.
               RAISE EXCEPTION TYPE cx_sy_dyn_call_illegal_class.
             ENDIF.
-            DATA(lv_method2) = `XCO_CP_ABAP_DICTIONARY`.
+            lv_method2 = `XCO_CP_ABAP_DICTIONARY`.
             CALL METHOD (lv_method2)=>(`DATABASE_TABLE`)
               EXPORTING
                 iv_name           = lv_tabname
@@ -8239,14 +8757,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               RECEIVING
                 rt_names = names.
           CATCH cx_sy_dyn_call_illegal_class.
-            DATA(workaround) = `DDFIELDS`.
+            workaround = `DDFIELDS`.
             CREATE DATA lr_ddfields TYPE (workaround).
             ASSIGN lr_ddfields->* TO <ddfields>.
             ASSERT <ddfields> IS ASSIGNED.
             " no key fields for a type that is no DDIC type - NOT_FOUND and
             " NO_DDIC_TYPE are classic exceptions no CATCH sees, so the list
             " is asked for non-functionally and the names stay empty then
-            DATA(lo_ddic) = CAST cl_abap_structdescr( rtti_describe_by_name( tabname ) ).
+            temp114 ?= rtti_describe_by_name( tabname ).
+            lo_ddic = temp114.
             IF lo_ddic->is_ddic_type( ) = abap_true.
               lo_ddic->get_ddic_field_list( RECEIVING  p_field_list = <ddfields>
                                             EXCEPTIONS not_found    = 1
@@ -8271,22 +8790,24 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " by NAME: rtti_get_t_attri_by_any( tabname ) described the string
     " holding the name, and the cast to a structure failed every time
-    DATA(lt_comp) = rtti_get_t_attri_by_table_name( tabname ).
-    LOOP AT lt_comp REFERENCE INTO DATA(lr_comp).
+    lt_comp = rtti_get_t_attri_by_table_name( tabname ).
+    LOOP AT lt_comp REFERENCE INTO lr_comp.
 
-      DATA(lv_check_key) = abap_false.
-      IF line_exists( names[ table_line = lr_comp->name ] ).
+      lv_check_key = abap_false.
+      READ TABLE names WITH KEY table_line = lr_comp->name TRANSPORTING NO FIELDS.
+      temp116 = sy-subrc.
+      IF temp116 = 0.
         lv_check_key = abap_true.
       ENDIF.
 
-      INSERT VALUE #(
-          fieldname = lr_comp->name
-          rollname  = lr_comp->name
-          keyflag = lv_check_key
-        scrtext_s =  lr_comp->name
-        scrtext_m =  lr_comp->name
-        scrtext_l =  lr_comp->name
-        ) INTO TABLE result.
+      CLEAR temp117.
+      temp117-fieldname = lr_comp->name.
+      temp117-rollname = lr_comp->name.
+      temp117-keyflag = lv_check_key.
+      temp117-scrtext_s = lr_comp->name.
+      temp117-scrtext_m = lr_comp->name.
+      temp117-scrtext_l = lr_comp->name.
+      INSERT temp117 INTO TABLE result.
 
     ENDLOOP.
 
@@ -8305,26 +8826,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD rtti_get_table_desrc.
 
     DATA ddtext TYPE c LENGTH 60.
+      DATA lan LIKE sy-langu.
+          DATA lv_tabname TYPE string.
 
     IF langu IS NOT SUPPLIED.
-      DATA(lan) = sy-langu.
+      lan = sy-langu.
     ELSE.
       lan = langu.
     ENDIF.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
 
       ddtext = tabname.
 
     ELSE.
 
       TRY.
-          DATA(lv_tabname) = `dd02t`.
+          lv_tabname = `dd02t`.
           SELECT SINGLE ddtext
-            FROM (lv_tabname)
-            WHERE tabname    = @tabname
-              AND ddlanguage = @lan
-            INTO @ddtext.
+            FROM (lv_tabname) INTO ddtext
+            WHERE tabname    = tabname
+              AND ddlanguage = lan.
         CATCH cx_root ##NO_HANDLER.
           " DD02T not available (e.g. JS transpiler runtime) - fall
           " back to the table name below
@@ -8344,6 +8866,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_default TYPE string.
     DATA lv_parid   TYPE c LENGTH 20.
+      FIELD-SYMBOLS <sy_value> TYPE any.
+      DATA temp118 TYPE string.
+    DATA lv_tabname TYPE string.
 
     lv_default = condense( iv_default ).
     IF lv_default IS INITIAL.
@@ -8356,8 +8881,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     IF strlen( lv_default ) > 3 AND to_upper( lv_default(3) ) = `SY-`.
-      FIELD-SYMBOLS <sy_value> TYPE any.
-      ASSIGN COMPONENT to_upper( substring( val = lv_default off = 3 ) ) OF STRUCTURE sy TO <sy_value>.
+      temp118 = to_upper( substring( val = lv_default off = 3 ) ).
+ASSIGN COMPONENT temp118 OF STRUCTURE sy TO <sy_value>.
       IF sy-subrc = 0.
         result = <sy_value>.
       ENDIF.
@@ -8367,13 +8892,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " the user's parameter values (SU3) - GET PARAMETER ID is no ABAP Cloud
     " statement, and in a request of abap2UI5 its memory holds nothing else
     lv_parid = to_upper( lv_default ).
-    DATA(lv_tabname) = `USR05`.
+    lv_tabname = `USR05`.
     TRY.
         SELECT SINGLE parva
-          FROM (lv_tabname)
-          WHERE bname = @sy-uname
-            AND parid = @lv_parid
-          INTO @result.
+          FROM (lv_tabname) INTO result
+          WHERE bname = sy-uname
+            AND parid = lv_parid.
       CATCH cx_sy_dynamic_osql_error.
         CLEAR result.
     ENDTRY.
@@ -8391,6 +8915,48 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " data ls_shlp type shlp_descr.
 
     DATA lr_shlp       TYPE REF TO data.
+    DATA lv_type TYPE string.
+    FIELD-SYMBOLS <shlp> TYPE any.
+    DATA lv_tabname TYPE c LENGTH 30.
+    DATA lv_fieldname TYPE c LENGTH 30.
+      DATA lv_fm TYPE string.
+        DATA lr_t_shlp TYPE REF TO data.
+        DATA lv_type2 TYPE string.
+        FIELD-SYMBOLS <shlp2> TYPE STANDARD TABLE.
+        FIELD-SYMBOLS <row2> TYPE any.
+      DATA temp119 LIKE LINE OF ms_shlp-interface.
+      DATA r_interface LIKE REF TO temp119.
+        FIELD-SYMBOLS <any> TYPE any.
+        FIELD-SYMBOLS <value> TYPE any.
+    DATA interface LIKE LINE OF ms_shlp-interface.
+        DATA temp120 TYPE z2ui5_cl_utk_util_context=>ty_shlp_descr-selopt.
+        DATA temp121 LIKE LINE OF temp120.
+        DATA temp8 TYPE z2ui5_cl_utk_util_context=>ty_ddshselopt-option.
+    DATA fieldrop LIKE LINE OF ms_shlp-fieldprop.
+      DATA temp122 LIKE sy-subrc.
+      DATA temp123 LIKE sy-subrc.
+      DATA temp124 LIKE sy-tabix.
+      DATA default_value TYPE string.
+      DATA temp125 TYPE z2ui5_cl_utk_util_context=>ty_shlp_descr-selopt.
+      DATA temp126 LIKE LINE OF temp125.
+      DATA temp9 TYPE z2ui5_cl_utk_util_context=>ty_ddshselopt-option.
+    DATA field_props LIKE LINE OF ms_shlp-fieldprop.
+      DATA temp127 TYPE z2ui5_cl_utk_util_context=>ty_s_dfies_2.
+      DATA temp128 TYPE z2ui5_cl_utk_util_context=>ty_s_dfies_2.
+      DATA descption LIKE temp127.
+    DATA temp129 LIKE sy-subrc.
+    DATA temp130 LIKE sy-subrc.
+    DATA temp131 LIKE sy-tabix.
+    DATA strucdescr TYPE REF TO cl_abap_structdescr.
+    DATA tabdescr TYPE REF TO cl_abap_tabledescr.
+    FIELD-SYMBOLS <fs_target_tab> TYPE STANDARD TABLE.
+    DATA result_line LIKE LINE OF lt_result_tab.
+      FIELD-SYMBOLS <fs_line> TYPE data.
+      DATA result_desc LIKE LINE OF mt_result_desc.
+        FIELD-SYMBOLS <line_content> TYPE any.
+    FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <line> TYPE any.
+      FIELD-SYMBOLS <row> TYPE any.
 
     " SHLP_DESCR and the F4IF_ modules are not there on ABAP Cloud: the
     " CREATE DATA below left as CX_SY_CREATE_DATA_ERROR, which this method
@@ -8406,19 +8972,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = `bus_search_help_read: mt_data is no reference to a standard table`.
     ENDIF.
 
-    DATA(lv_type) = `SHLP_DESCR`.
+    lv_type = `SHLP_DESCR`.
     CREATE DATA lr_shlp TYPE (lv_type).
-    FIELD-SYMBOLS <shlp> TYPE any.
     ASSIGN lr_shlp->* TO <shlp>.
 
-    DATA lv_tabname   TYPE c LENGTH 30.
-    DATA lv_fieldname TYPE c LENGTH 30.
     lv_tabname = mv_table.
     lv_fieldname = mv_fname.
 
     IF ms_shlp IS INITIAL.
       " Suchhilfe lesen
-      DATA(lv_fm) = `F4IF_DETERMINE_SEARCHHELP`.
+      lv_fm = `F4IF_DETERMINE_SEARCHHELP`.
       CALL FUNCTION lv_fm
         EXPORTING
           tabname           = lv_tabname
@@ -8436,14 +8999,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXPORTING
             val = |F4IF_DETERMINE_SEARCHHELP failed for { lv_tabname }-{ lv_fieldname }|.
       ENDIF.
-      ms_shlp = CORRESPONDING #( <shlp> ).
+      MOVE-CORRESPONDING <shlp> TO ms_shlp.
 
       IF ms_shlp-intdescr-issimple = abap_false.
 
-        DATA lr_t_shlp TYPE REF TO data.
-        DATA(lv_type2) = `SHLP_DESCT`.
+        lv_type2 = `SHLP_DESCT`.
         CREATE DATA lr_t_shlp TYPE (lv_type2).
-        FIELD-SYMBOLS <shlp2> TYPE STANDARD TABLE.
         ASSIGN lr_t_shlp->* TO <shlp2>.
 
         lv_fm = `F4IF_EXPAND_SEARCHHELP`.
@@ -8461,21 +9022,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             error_message = 1
             OTHERS        = 2.
 
-        FIELD-SYMBOLS <row2> TYPE any.
-        ASSIGN <shlp2>[ 1 ] TO <row2>.
+        READ TABLE <shlp2> INDEX 1 ASSIGNING <row2>.
         IF <row2> IS ASSIGNED.
-          ms_shlp = CORRESPONDING #( <row2> ).
+          MOVE-CORRESPONDING <row2> TO ms_shlp.
         ENDIF.
       ENDIF.
     ENDIF.
 
     IF mr_data IS BOUND.
       " Values from Caller app to Interface Values
-      LOOP AT ms_shlp-interface REFERENCE INTO DATA(r_interface) WHERE value IS INITIAL.
+      LOOP AT ms_shlp-interface REFERENCE INTO r_interface WHERE value IS INITIAL.
 
-        FIELD-SYMBOLS <any> TYPE any.
         ASSIGN mr_data->* TO <any>.
-        FIELD-SYMBOLS <value> TYPE any.
         ASSIGN COMPONENT r_interface->shlpfield OF STRUCTURE <any> TO <value>.
 
         IF sy-subrc <> 0.
@@ -8488,7 +9046,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Interface Fixed Values to Selopt
-    LOOP AT ms_shlp-interface INTO DATA(interface).
+    LOOP AT ms_shlp-interface INTO interface.
 
       " Match the name of the SH Field to the Input field name
       IF interface-valfield = mv_fname.
@@ -8497,12 +9055,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
       IF interface-value IS NOT INITIAL.
 
-        ms_shlp-selopt = VALUE #( BASE ms_shlp-selopt
-                                  ( shlpfield = interface-shlpfield
-                                    shlpname  = ms_shlp-shlpname
-                                    option    = COND #( WHEN interface-value CA `*` THEN `CP` ELSE `EQ` )
-                                    sign      = `I`
-                                    low       = interface-value  ) ).
+        CLEAR temp120.
+        temp120 = ms_shlp-selopt.
+        temp121-shlpfield = interface-shlpfield.
+        temp121-shlpname = ms_shlp-shlpname.
+        IF interface-value CA `*`.
+          temp8 = `CP`.
+        ELSE.
+          temp8 = `EQ`.
+        ENDIF.
+        temp121-option = temp8.
+        temp121-sign = `I`.
+        temp121-low = interface-value.
+        INSERT temp121 INTO TABLE temp120.
+        ms_shlp-selopt = temp120.
 
       ENDIF.
 
@@ -8512,27 +9078,41 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " literal as it is, SY-<field> from the system field, anything else is a
     " parameter ID. A field the caller or the user already restricts keeps
     " that restriction, an empty default restricts nothing
-    LOOP AT ms_shlp-fieldprop INTO DATA(fieldrop).
+    LOOP AT ms_shlp-fieldprop INTO fieldrop.
 
       IF fieldrop-defaultval IS INITIAL.
         CONTINUE.
       ENDIF.
 
-      IF line_exists( ms_shlp-selopt[ shlpfield = fieldrop-fieldname ] ).
+      temp123 = sy-subrc.
+      temp124 = sy-tabix.
+      READ TABLE ms_shlp-selopt WITH KEY shlpfield = fieldrop-fieldname TRANSPORTING NO FIELDS.
+      temp122 = sy-subrc.
+      sy-subrc = temp123.
+      sy-tabix = temp124.
+      IF temp122 = 0.
         CONTINUE.
       ENDIF.
 
-      DATA(default_value) = bus_search_help_default( fieldrop-defaultval ).
+      default_value = bus_search_help_default( fieldrop-defaultval ).
       IF default_value IS INITIAL.
         CONTINUE.
       ENDIF.
 
-      ms_shlp-selopt = VALUE #( BASE ms_shlp-selopt
-                                ( shlpfield = fieldrop-fieldname
-                                  shlpname  = ms_shlp-shlpname
-                                  option    = COND #( WHEN default_value CA `*+` THEN `CP` ELSE `EQ` )
-                                  sign      = `I`
-                                  low       = default_value  ) ).
+      CLEAR temp125.
+      temp125 = ms_shlp-selopt.
+      temp126-shlpfield = fieldrop-fieldname.
+      temp126-shlpname = ms_shlp-shlpname.
+      IF default_value CA `*+`.
+        temp9 = `CP`.
+      ELSE.
+        temp9 = `EQ`.
+      ENDIF.
+      temp126-option = temp9.
+      temp126-sign = `I`.
+      temp126-low = default_value.
+      INSERT temp126 INTO TABLE temp125.
+      ms_shlp-selopt = temp125.
 
     ENDLOOP.
 
@@ -8564,9 +9144,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     SORT ms_shlp-fieldprop BY shlplispos ASCENDING.
 
-    LOOP AT ms_shlp-fieldprop INTO DATA(field_props) WHERE shlplispos IS NOT INITIAL.
+    LOOP AT ms_shlp-fieldprop INTO field_props WHERE shlplispos IS NOT INITIAL.
 
-      DATA(descption) = VALUE #( mt_result_desc[ fieldname = field_props-fieldname ] OPTIONAL ).
+      CLEAR temp127.
+      READ TABLE mt_result_desc INTO temp128 WITH KEY fieldname = field_props-fieldname.
+      IF sy-subrc = 0.
+        temp127 = temp128.
+      ENDIF.
+      descption = temp127.
 
       " a list field the hit list does not describe has no column in the
       " records: no component - one without a name cannot be created
@@ -8580,22 +9165,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     ENDLOOP.
 
-    IF NOT line_exists( lt_comps[ name = `ROW_ID` ] ).
+    temp130 = sy-subrc.
+    temp131 = sy-tabix.
+    READ TABLE lt_comps WITH KEY name = `ROW_ID` TRANSPORTING NO FIELDS.
+    temp129 = sy-subrc.
+    sy-subrc = temp130.
+    sy-tabix = temp131.
+    IF NOT temp129 = 0.
       lo_datadescr ?= cl_abap_datadescr=>describe_by_name( `INT4` ).
       ls_comp-name  = `ROW_ID`.
       ls_comp-type ?= lo_datadescr.
       INSERT ls_comp INTO TABLE lt_comps.
     ENDIF.
 
-    DATA(strucdescr) = cl_abap_structdescr=>create( lt_comps ).
+    strucdescr = cl_abap_structdescr=>create( lt_comps ).
 
-    DATA(tabdescr) = cl_abap_tabledescr=>create( strucdescr ).
+    tabdescr = cl_abap_tabledescr=>create( strucdescr ).
 
     IF mt_data IS NOT BOUND.
       CREATE DATA mt_data TYPE HANDLE tabdescr.
     ENDIF.
 
-    FIELD-SYMBOLS <fs_target_tab> TYPE STANDARD TABLE.
     ASSIGN mt_data->* TO <fs_target_tab>.
 
     CLEAR <fs_target_tab>.
@@ -8605,15 +9195,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       CREATE DATA ms_data_row TYPE HANDLE strucdescr.
     ENDIF.
 
-    LOOP AT lt_result_tab INTO DATA(result_line).
+    LOOP AT lt_result_tab INTO result_line.
 
       CREATE DATA lr_line TYPE HANDLE strucdescr.
-      ASSIGN lr_line->* TO FIELD-SYMBOL(<fs_line>).
+      ASSIGN lr_line->* TO <fs_line>.
 
-      LOOP AT mt_result_desc INTO DATA(result_desc).
+      LOOP AT mt_result_desc INTO result_desc.
 
         ASSIGN COMPONENT result_desc-fieldname OF STRUCTURE <fs_line>
-               TO FIELD-SYMBOL(<line_content>).
+               TO <line_content>.
 
         IF sy-subrc <> 0.
           CONTINUE.
@@ -8660,14 +9250,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     ENDLOOP.
 
-    FIELD-SYMBOLS <tab>  TYPE STANDARD TABLE.
-    FIELD-SYMBOLS <line> TYPE any.
 
     ASSIGN mt_data->* TO <tab>.
 
     LOOP AT <tab> ASSIGNING <line>.
 
-      FIELD-SYMBOLS <row> TYPE any.
       UNASSIGN <row>.
       ASSIGN COMPONENT 'ROW_ID' OF STRUCTURE <line> TO <row>.
       IF <row> IS ASSIGNED.
@@ -8680,6 +9267,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD tab_get_where_by_dfies.
 
     DATA val TYPE string.
+    DATA temp132 LIKE LINE OF it_dfies.
+    DATA dfies LIKE REF TO temp132.
+      FIELD-SYMBOLS <row> TYPE data.
+      FIELD-SYMBOLS <value> TYPE any.
+        DATA and TYPE string.
 
     " no row, no value to restrict by: an unbound reference left <row>
     " unassigned, and reading a component of it is GETWA_NOT_ASSIGNED - a
@@ -8688,15 +9280,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    LOOP AT it_dfies REFERENCE INTO DATA(dfies).
+    LOOP AT it_dfies REFERENCE INTO dfies.
 
       IF NOT ( dfies->keyflag = abap_true OR dfies->fieldname = mv_check_tab_field ).
         CONTINUE.
       ENDIF.
 
-      ASSIGN ms_data_row->* TO FIELD-SYMBOL(<row>).
+      ASSIGN ms_data_row->* TO <row>.
 
-      FIELD-SYMBOLS <value> TYPE any.
       UNASSIGN <value>.
       ASSIGN COMPONENT dfies->fieldname OF STRUCTURE <row> TO <value>.
       IF <value> IS NOT ASSIGNED.
@@ -8707,7 +9298,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
 
       IF result IS NOT INITIAL.
-        DATA(and) = ` AND `.
+        and = ` AND `.
       ENDIF.
 
       val = <value>.
@@ -8733,16 +9324,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_tabkey_len TYPE i.
     DATA lv_field_len  TYPE i.
 
-    LOOP AT dfies INTO DATA(s_dfies) WHERE keyflag = abap_true.
-
+    DATA s_dfies LIKE LINE OF dfies.
       FIELD-SYMBOLS <value> TYPE any.
+      DATA lo_value_type TYPE REF TO cl_abap_typedescr.
+    LOOP AT dfies INTO s_dfies WHERE keyflag = abap_true.
+
       UNASSIGN <value>.
       ASSIGN COMPONENT s_dfies-fieldname OF STRUCTURE line TO <value>.
       IF <value> IS NOT ASSIGNED.
         CONTINUE.
       ENDIF.
 
-      DATA(lo_value_type) = cl_abap_typedescr=>describe_by_data( <value> ).
+      lo_value_type = cl_abap_typedescr=>describe_by_data( <value> ).
       lv_type = lo_value_type->type_kind.
 
       IF lv_type NA 'CDNT'.
@@ -8767,6 +9360,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD bus_tr_add.
+      FIELD-SYMBOLS <e071> TYPE any.
+      FIELD-SYMBOLS <t_e071k> TYPE STANDARD TABLE.
+      FIELD-SYMBOLS <t_e071> TYPE STANDARD TABLE.
+      DATA r_e071k TYPE REF TO data.
+      DATA r_e071 TYPE REF TO data.
+      DATA fb1 TYPE c LENGTH 27.
+      DATA fb2 TYPE c LENGTH 25.
     " E071 / E071K and the TR_ modules are not there on ABAP Cloud: the
     " call came back without recording anything and the caller took the
     " entries for recorded - it raises, as tr_add_table_keys does
@@ -8784,14 +9384,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     IF check_abap_cloud( ) = abap_false.
 
-      FIELD-SYMBOLS <e071>    TYPE any.
-      FIELD-SYMBOLS <t_e071k> TYPE STANDARD TABLE.
-      FIELD-SYMBOLS <t_e071>  TYPE STANDARD TABLE.
 
       " We need to set the MANDT is necessary
       set_mandt( ir_data ).
 
-      DATA(r_e071k) = _set_e071k( ir_data      = ir_data
+      r_e071k = _set_e071k( ir_data      = ir_data
                                   iv_tabname   = iv_tabname
                                   is_transport = is_transport ).
       ASSIGN r_e071k->* TO <e071>.
@@ -8799,13 +9396,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         RETURN.
       ENDIF.
 
-      DATA(r_e071) = _set_e071( iv_tabname   = iv_tabname
+      r_e071 = _set_e071( iv_tabname   = iv_tabname
                                 is_transport = is_transport ).
 
       ASSIGN r_e071k->* TO <t_e071k>.
       ASSIGN r_e071->* TO <t_e071>.
 
-      DATA(fb1) = 'TR_APPEND_TO_COMM_OBJS_KEYS'.
+      fb1 = 'TR_APPEND_TO_COMM_OBJS_KEYS'.
       CALL FUNCTION fb1
         EXPORTING
           " the task: the keys belong to it, E071/E071K carry its number
@@ -8823,7 +9420,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             val = |{ fb1 }: { sy-msgid } { sy-msgno } { sy-msgv1 } { sy-msgv2 } { sy-msgv3 } { sy-msgv4 }|.
       ENDIF.
 
-      DATA(fb2) = 'TR_SORT_AND_COMPRESS_COMM'.
+      fb2 = 'TR_SORT_AND_COMPRESS_COMM'.
       CALL FUNCTION fb2
         EXPORTING
           iv_trkorr     = is_transport-task
@@ -8851,13 +9448,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <tab>     TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line>    TYPE any.
 
-    DATA(t_comp) = rtti_get_t_attri_by_table_name( 'E071K' ).
+    DATA t_comp TYPE abap_component_tab.
+        DATA struct_desc TYPE REF TO cl_abap_structdescr.
+        DATA table_desc TYPE REF TO cl_abap_tabledescr.
+        DATA x TYPE REF TO cx_root.
+    DATA dfies TYPE z2ui5_cl_utk_util_context=>ty_t_dfies.
+    t_comp = rtti_get_t_attri_by_table_name( 'E071K' ).
 
     TRY.
 
-        DATA(struct_desc) = cl_abap_structdescr=>create( t_comp ).
+        struct_desc = cl_abap_structdescr=>create( t_comp ).
 
-        DATA(table_desc) = cl_abap_tabledescr=>create( p_line_type  = struct_desc
+        table_desc = cl_abap_tabledescr=>create( p_line_type  = struct_desc
                                                        p_table_kind = cl_abap_tabledescr=>tablekind_std ).
 
         CREATE DATA t_e071k TYPE HANDLE table_desc.
@@ -8866,7 +9468,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN t_e071k->* TO <t_e071k>.
         ASSIGN s_e071k->* TO <s_e071k>.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         " without the E071K line type nothing below can be filled - say why
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
@@ -8874,7 +9476,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             previous = x.
     ENDTRY.
 
-    DATA(dfies) = rtti_get_t_dfies_by_table_name( iv_tabname ).
+    dfies = rtti_get_t_dfies_by_table_name( iv_tabname ).
 
 *   is_transport-transport = assign_value( component = 'TRKORR'
 *                                          structure = <s_e071k> ).                                         )
@@ -8948,13 +9550,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <s_e071> TYPE any.
     FIELD-SYMBOLS <value>  TYPE any.
 
-    DATA(t_comp) = rtti_get_t_attri_by_table_name( 'E071' ).
+    DATA t_comp TYPE abap_component_tab.
+        DATA struct_desc_new TYPE REF TO cl_abap_structdescr.
+        DATA table_desc_new TYPE REF TO cl_abap_tabledescr.
+    t_comp = rtti_get_t_attri_by_table_name( 'E071' ).
 
     TRY.
 
-        DATA(struct_desc_new) = cl_abap_structdescr=>create( t_comp ).
+        struct_desc_new = cl_abap_structdescr=>create( t_comp ).
 
-        DATA(table_desc_new) = cl_abap_tabledescr=>create( p_line_type  = struct_desc_new
+        table_desc_new = cl_abap_tabledescr=>create( p_line_type  = struct_desc_new
                                                            p_table_kind = cl_abap_tabledescr=>tablekind_std ).
 
         CREATE DATA t_e071 TYPE HANDLE table_desc_new.
@@ -9013,14 +9618,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <line>  TYPE any.
     FIELD-SYMBOLS <value> TYPE any.
 
-    DATA(table_name) = 'E070'.
+    DATA table_name TYPE c LENGTH 4.
+        DATA t_comp TYPE abap_component_tab.
+        DATA new_struct_desc TYPE REF TO cl_abap_structdescr.
+        DATA new_table_desc TYPE REF TO cl_abap_tabledescr.
+        DATA where TYPE string.
+    table_name = 'E070'.
 
     TRY.
-        DATA(t_comp) = rtti_get_t_attri_by_table_name( table_name ).
+        t_comp = rtti_get_t_attri_by_table_name( table_name ).
 
-        DATA(new_struct_desc) = cl_abap_structdescr=>create( t_comp ).
+        new_struct_desc = cl_abap_structdescr=>create( t_comp ).
 
-        DATA(new_table_desc) = cl_abap_tabledescr=>create( p_line_type  = new_struct_desc
+        new_table_desc = cl_abap_tabledescr=>create( p_line_type  = new_struct_desc
                                                            p_table_kind = cl_abap_tabledescr=>tablekind_std ).
 
         CREATE DATA lo_tab TYPE HANDLE new_table_desc.
@@ -9029,22 +9639,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lo_tab->* TO <table>.
         ASSIGN lo_line->* TO <line>.
 
-        DATA(where) =
+        where =
           |( TRFUNCTION EQ 'Q' ) AND ( TRSTATUS EQ 'D' ) AND ( KORRDEV EQ 'CUST' ) AND ( AS4USER EQ '{ sy-uname }' )|.
 
-        SELECT trkorr,
-               trfunction,
-               trstatus,
-               tarsystem,
-               korrdev,
-               as4user,
-               as4date,
-               as4time,
+        SELECT trkorr
+               trfunction
+               trstatus
+               tarsystem
+               korrdev
+               as4user
+               as4date
+               as4time
                strkorr
-          FROM (table_name)
+          FROM (table_name) INTO TABLE <table>
           WHERE (where)
-          ORDER BY trkorr
-          INTO TABLE @<table>.
+          ORDER BY trkorr.
         IF sy-subrc <> 0.
           RETURN.
         ENDIF.
@@ -9083,25 +9692,52 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD bus_tr_read.
+      TYPES temp6 TYPE STANDARD TABLE OF REF TO object WITH DEFAULT KEY.
+DATA lt_filter_c TYPE temp6.
+      DATA lo_req_c TYPE REF TO object.
+      DATA lo_task_c TYPE REF TO object.
+      DATA lv_user_c TYPE c LENGTH 12.
+      FIELD-SYMBOLS <lt_req_c> TYPE ANY TABLE.
+      FIELD-SYMBOLS <lt_task_c> TYPE ANY TABLE.
+      FIELD-SYMBOLS <lo_any_c> TYPE any.
+      FIELD-SYMBOLS <prop_c> TYPE any.
+      FIELD-SYMBOLS <pcomp_c> TYPE any.
+      FIELD-SYMBOLS <owner_c> TYPE any.
+          DATA lo_filter_c TYPE REF TO object.
+          DATA lr_req_c TYPE REF TO data.
+            DATA temp133 TYPE ty_s_transport.
+            DATA ls_data_c LIKE temp133.
+            DATA lr_prop_c TYPE REF TO data.
+            DATA lr_task_c TYPE REF TO data.
+              DATA lr_owner_c TYPE REF TO data.
+              DATA lo_owner_c TYPE REF TO object.
+          DATA lx_read_c TYPE REF TO cx_root.
+      DATA lo_tab TYPE REF TO data.
+      DATA lo_line TYPE REF TO data.
+      FIELD-SYMBOLS <table> TYPE STANDARD TABLE.
+      FIELD-SYMBOLS <line> TYPE any.
+      FIELD-SYMBOLS <value> TYPE any.
+      DATA table_name TYPE c LENGTH 4.
+          DATA t_comp TYPE abap_component_tab.
+          DATA new_struct_desc TYPE REF TO cl_abap_structdescr.
+          DATA new_table_desc TYPE REF TO cl_abap_tabledescr.
+          DATA index TYPE i.
+          DATA line LIKE LINE OF mt_data.
+              DATA where TYPE string.
+        DATA temp134 TYPE sxco_transport.
+        DATA lv_trkorr LIKE temp134.
+        DATA lv_logon_langu TYPE abap_bool.
+        DATA temp10 TYPE xsdboolean.
+        FIELD-SYMBOLS <ls_data> LIKE LINE OF mt_data.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
 
       " Cloud: XCO_CP_CTS=>TRANSPORTS->WHERE( task, owner, modifiable,
       " customizing task )->RESOLVE( request ), then the tasks of each
       " request that belong to the user - the rows bus_tr_add records on
-      DATA lt_filter_c TYPE STANDARD TABLE OF REF TO object WITH EMPTY KEY.
-      DATA lo_req_c    TYPE REF TO object.
-      DATA lo_task_c   TYPE REF TO object.
-      DATA lv_user_c   TYPE c LENGTH 12.
-      FIELD-SYMBOLS <lt_req_c>  TYPE ANY TABLE.
-      FIELD-SYMBOLS <lt_task_c> TYPE ANY TABLE.
-      FIELD-SYMBOLS <lo_any_c>  TYPE any.
-      FIELD-SYMBOLS <prop_c>    TYPE any.
-      FIELD-SYMBOLS <pcomp_c>   TYPE any.
-      FIELD-SYMBOLS <owner_c>   TYPE any.
       TRY.
           lv_user_c = sy-uname.
-          DATA(lo_filter_c) = dyn_static( `XCO_CP_TRANSPORT=>FILTER` ).
+          lo_filter_c = dyn_static( `XCO_CP_TRANSPORT=>FILTER` ).
           INSERT dyn_call_obj( obj  = lo_filter_c
                                name = `KIND`
                                arg  = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>KIND` )
@@ -9120,7 +9756,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                arg  = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>TYPE` )
                                                     name = `CUSTOMIZING_TASK` ) ) INTO TABLE lt_filter_c.
 
-          DATA(lr_req_c) = dyn_call( obj  = dyn_call_obj( obj  = dyn_static( `XCO_CP_CTS=>TRANSPORTS` )
+          lr_req_c = dyn_call( obj  = dyn_call_obj( obj  = dyn_static( `XCO_CP_CTS=>TRANSPORTS` )
                                                           name = `WHERE`
                                                           arg  = lt_filter_c )
                                      name = `RESOLVE`
@@ -9130,10 +9766,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
           LOOP AT <lt_req_c> ASSIGNING <lo_any_c>.
             lo_req_c ?= <lo_any_c>.
-            DATA(ls_data_c) = VALUE ty_s_transport( ).
+            CLEAR temp133.
+            ls_data_c = temp133.
             ls_data_c-transport = xco_text( dyn_call( obj  = lo_req_c
                                                       name = `VALUE` ) ).
-            DATA(lr_prop_c) = dyn_call( obj  = dyn_call_obj( obj  = lo_req_c
+            lr_prop_c = dyn_call( obj  = dyn_call_obj( obj  = lo_req_c
                                                              name = `PROPERTIES` )
                                         name = `GET` ).
             ASSIGN lr_prop_c->* TO <prop_c>.
@@ -9142,17 +9779,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               ls_data_c-short_description = <pcomp_c>.
             ENDIF.
 
-            DATA(lr_task_c) = dyn_call( obj  = lo_req_c
+            lr_task_c = dyn_call( obj  = lo_req_c
                                         name = `GET_TASKS` ).
             ASSIGN lr_task_c->* TO <lt_task_c>.
             LOOP AT <lt_task_c> ASSIGNING <lo_any_c>.
               lo_task_c ?= <lo_any_c>.
               " the owner is an object with the user name as attribute NAME
-              DATA(lr_owner_c) = dyn_call( obj  = dyn_call_obj( obj  = lo_task_c
+              lr_owner_c = dyn_call( obj  = dyn_call_obj( obj  = lo_task_c
                                                                 name = `PROPERTIES` )
                                            name = `GET_OWNER` ).
               ASSIGN lr_owner_c->* TO <owner_c>.
-              DATA lo_owner_c TYPE REF TO object.
               lo_owner_c ?= <owner_c>.
               UNASSIGN <pcomp_c>.
               ASSIGN lo_owner_c->(`NAME`) TO <pcomp_c>.
@@ -9165,7 +9801,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDLOOP.
           ENDLOOP.
 
-        CATCH cx_root INTO DATA(lx_read_c).
+        CATCH cx_root INTO lx_read_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_read_c.
@@ -9173,12 +9809,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     ELSE.
 
-      DATA lo_tab  TYPE REF TO data.
-      DATA lo_line TYPE REF TO data.
 
-      FIELD-SYMBOLS <table> TYPE STANDARD TABLE.
-      FIELD-SYMBOLS <line>  TYPE any.
-      FIELD-SYMBOLS <value> TYPE any.
 
       _read_e070( CHANGING mt_data = mt_data ).
       " no task - an empty dynamic WHERE would read every text of E07T
@@ -9186,14 +9817,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         RETURN.
       ENDIF.
 
-      DATA(table_name) = 'E07T'.
+      table_name = 'E07T'.
 
       TRY.
-          DATA(t_comp) = rtti_get_t_attri_by_table_name( table_name ).
+          t_comp = rtti_get_t_attri_by_table_name( table_name ).
 
-          DATA(new_struct_desc) = cl_abap_structdescr=>create( t_comp ).
+          new_struct_desc = cl_abap_structdescr=>create( t_comp ).
 
-          DATA(new_table_desc) = cl_abap_tabledescr=>create( p_line_type  = new_struct_desc
+          new_table_desc = cl_abap_tabledescr=>create( p_line_type  = new_struct_desc
                                                              p_table_kind = cl_abap_tabledescr=>tablekind_std ).
 
           CREATE DATA lo_tab TYPE HANDLE new_table_desc.
@@ -9202,26 +9833,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ASSIGN lo_tab->* TO <table>.
           ASSIGN lo_line->* TO <line>.
 
-          DATA(index) = 0.
+          index = 0.
 
           " the description shown is the one of the request
-          LOOP AT mt_data INTO DATA(line).
+          LOOP AT mt_data INTO line.
             index = index + 1.
             IF index = 1.
-              DATA(where) = |TRKORR EQ { filter_sql_quote( line-transport ) }|.
+              where = |TRKORR EQ { filter_sql_quote( line-transport ) }|.
             ELSE.
               where = |{ where } OR TRKORR EQ { filter_sql_quote( line-transport ) }|.
             ENDIF.
             where = |( { where } )|.
           ENDLOOP.
 
-          SELECT trkorr,
-                 langu,
+          SELECT trkorr
+                 langu
                  as4text
-            FROM (table_name)
+            FROM (table_name) INTO TABLE <table>
             WHERE (where)
-            ORDER BY trkorr, langu
-            INTO TABLE @<table>.
+            ORDER BY trkorr langu.
           IF sy-subrc <> 0.
             RETURN.
           ENDIF.
@@ -9242,11 +9872,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF <value> IS NOT ASSIGNED.
           CONTINUE.
         ENDIF.
-        DATA(lv_trkorr) = CONV sxco_transport( <value> ).
+        temp134 = <value>.
+        lv_trkorr = temp134.
 
         UNASSIGN <value>.
         ASSIGN COMPONENT 'LANGU' OF STRUCTURE <line> TO <value>.
-        DATA(lv_logon_langu) = xsdbool( <value> IS ASSIGNED AND <value> = sy-langu ).
+        temp10 = boolc( <value> IS ASSIGNED AND <value> = sy-langu ).
+        lv_logon_langu = temp10.
 
         UNASSIGN <value>.
         ASSIGN COMPONENT 'AS4TEXT' OF STRUCTURE <line> TO <value>.
@@ -9254,7 +9886,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           CONTINUE.
         ENDIF.
 
-        LOOP AT mt_data ASSIGNING FIELD-SYMBOL(<ls_data>) WHERE transport = lv_trkorr.
+        LOOP AT mt_data ASSIGNING <ls_data> WHERE transport = lv_trkorr.
           IF <ls_data>-short_description IS INITIAL OR lv_logon_langu = abap_true.
             <ls_data>-short_description = <value>.
           ENDIF.
@@ -9270,12 +9902,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <tab>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line> TYPE any.
+      FIELD-SYMBOLS <row> TYPE any.
 
     ASSIGN ir_data->* TO <tab>.
 
     LOOP AT <tab> ASSIGNING <line>.
 
-      FIELD-SYMBOLS <row> TYPE any.
       UNASSIGN <row>.
       ASSIGN COMPONENT `MANDT` OF STRUCTURE <line> TO <row>.
       IF <row> IS ASSIGNED.
@@ -9291,20 +9923,39 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD bal_search.
+          DATA lt_logs_s TYPE z2ui5_cl_utk_util_context=>ty_t_object.
+          DATA lo_log_s LIKE LINE OF lt_logs_s.
+            DATA temp135 TYPE ty_s_bal_header.
+            DATA ls_hdr_c LIKE temp135.
+            DATA lo_header_s TYPE REF TO object.
+            DATA lv_stamp_s TYPE timestampl.
+          DATA lx_search_c TYPE REF TO cx_root.
+    DATA lr_filter TYPE REF TO data.
+    DATA lr_headers TYPE REF TO data.
+    FIELD-SYMBOLS <filter> TYPE any.
+    FIELD-SYMBOLS <headers> TYPE ANY TABLE.
+    FIELD-SYMBOLS <header> TYPE any.
+    FIELD-SYMBOLS <comp> TYPE any.
+          DATA temp136 TYPE d.
+          DATA temp10 TYPE d.
+          DATA temp137 TYPE ty_s_bal_header.
+          DATA ls_hdr LIKE temp137.
+        DATA lx_search TYPE REF TO cx_root.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       TRY.
-          DATA(lt_logs_s) = bal_cloud_load( object      = object
+          lt_logs_s = bal_cloud_load( object      = object
                                             subobject   = subobject
                                             id          = id
                                             date_from   = date_from
                                             date_to     = date_to
                                             header_only = abap_true ).
-          LOOP AT lt_logs_s INTO DATA(lo_log_s).
-            DATA(ls_hdr_c) = VALUE ty_s_bal_header( ).
+          LOOP AT lt_logs_s INTO lo_log_s.
+            CLEAR temp135.
+            ls_hdr_c = temp135.
             ls_hdr_c-log_handle = dyn_text( obj   = lo_log_s
                                                   names = `GET_HANDLE` ).
-            DATA(lo_header_s) = dyn_call_obj( obj  = lo_log_s
+            lo_header_s = dyn_call_obj( obj  = lo_log_s
                                               name = `GET_HEADER` ).
             ls_hdr_c-object = dyn_text( obj   = lo_header_s
                                               names = `OBJECT,GET_OBJECT` ).
@@ -9314,7 +9965,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                                    names = `EXTERNAL_ID,GET_EXTERNAL_ID` ).
             ls_hdr_c-user = dyn_text( obj   = lo_header_s
                                             names = `CREATE_USER,USER_NAME,USER_ID,GET_CREATE_USER` ).
-            DATA(lv_stamp_s) = bal_cloud_stamp( dyn_text( obj   = lo_header_s
+            lv_stamp_s = bal_cloud_stamp( dyn_text( obj   = lo_header_s
                                                                 names = `CREATE_TIMESTAMP,TIMESTAMP,GET_CREATE_TIMESTAMP` ) ).
             IF lv_stamp_s IS NOT INITIAL.
               CONVERT TIME STAMP lv_stamp_s TIME ZONE `UTC`
@@ -9329,7 +9980,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             INSERT ls_hdr_c INTO TABLE result.
           ENDLOOP.
 
-        CATCH cx_root INTO DATA(lx_search_c).
+        CATCH cx_root INTO lx_search_c.
           " a failed search is no empty result - the on-premise branch and
           " bal_read raise the same way
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -9340,13 +9991,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Standard ABAP: use BAL_DB_SEARCH
-    DATA lr_filter  TYPE REF TO data.
-    DATA lr_headers TYPE REF TO data.
-    FIELD-SYMBOLS <filter>  TYPE any.
     " generic: BALHDR_T is read by bal_std_load_handles the same way
-    FIELD-SYMBOLS <headers> TYPE ANY TABLE.
-    FIELD-SYMBOLS <header>  TYPE any.
-    FIELD-SYMBOLS <comp>    TYPE any.
 
     TRY.
         lr_filter = bal_std_build_filter( object    = object
@@ -9355,10 +10000,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_filter->* TO <filter>.
 
         IF date_from IS NOT INITIAL OR date_to IS NOT INITIAL.
+          IF date_from IS NOT INITIAL.
+            temp136 = date_from.
+          ELSE.
+            temp136 = '19000101'.
+          ENDIF.
+          IF date_to IS NOT INITIAL.
+            temp10 = date_to.
+          ELSE.
+            temp10 = sy-datum.
+          ENDIF.
           bal_std_filter_add( EXPORTING comp   = `ALDATE`
-                                        value  = COND d( WHEN date_from IS NOT INITIAL THEN date_from ELSE '19000101' )
+                                        value  = temp136
                                         option = `BT`
-                                        high   = COND d( WHEN date_to IS NOT INITIAL THEN date_to ELSE sy-datum )
+                                        high   = temp10
                               CHANGING  filter = <filter> ).
         ENDIF.
         bal_std_filter_add( EXPORTING comp   = `ALUSER`
@@ -9373,7 +10028,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_headers->* TO <headers>.
 
         LOOP AT <headers> ASSIGNING <header>.
-          DATA(ls_hdr) = VALUE ty_s_bal_header( ).
+          CLEAR temp137.
+          ls_hdr = temp137.
           ASSIGN COMPONENT `LOG_HANDLE` OF STRUCTURE <header> TO <comp>.
           IF sy-subrc = 0. ls_hdr-log_handle = <comp>. ENDIF.
           ASSIGN COMPONENT `OBJECT` OF STRUCTURE <header> TO <comp>.
@@ -9393,7 +10049,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           INSERT ls_hdr INTO TABLE result.
         ENDLOOP.
 
-      CATCH cx_root INTO DATA(lx_search).
+      CATCH cx_root INTO lx_search.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = lx_search.
@@ -9403,7 +10059,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD bal_read_latest.
 
-    DATA(lt_msgs) = bal_read( object    = object
+    DATA lt_msgs TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+      FIELD-SYMBOLS <temp138> LIKE LINE OF lt_msgs.
+      DATA temp139 LIKE sy-tabix.
+    lt_msgs = bal_read( object    = object
                               subobject = subobject
                               id        = id ).
     " the logs come in the order of their handles, not of their age: the
@@ -9411,18 +10070,26 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " on-premise - on ABAP Cloud the order stays as read)
     SORT lt_msgs STABLE BY timestampl.
     IF lt_msgs IS NOT INITIAL.
-      result = lt_msgs[ lines( lt_msgs ) ].
+      temp139 = sy-tabix.
+      READ TABLE lt_msgs INDEX lines( lt_msgs ) ASSIGNING <temp138>.
+      sy-tabix = temp139.
+      IF sy-subrc <> 0.
+        ASSERT 1 = 0.
+      ENDIF.
+      result = <temp138>.
     ENDIF.
 
   ENDMETHOD.
 
   METHOD bal_read_by_type.
 
-    DATA(lt_all) = bal_read( object    = object
+    DATA lt_all TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+    DATA ls_msg LIKE LINE OF lt_all.
+    lt_all = bal_read( object    = object
                              subobject = subobject
                              id        = id ).
 
-    LOOP AT lt_all INTO DATA(ls_msg)
+    LOOP AT lt_all INTO ls_msg
          WHERE type = msg_type.
       INSERT ls_msg INTO TABLE result.
     ENDLOOP.
@@ -9431,7 +10098,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD bal_count.
 
-    DATA(lt_msgs) = bal_read( object    = object
+    DATA lt_msgs TYPE z2ui5_cl_utk_util_context=>ty_t_msg.
+    lt_msgs = bal_read( object    = object
                               subobject = subobject
                               id        = id ).
     result = lines( lt_msgs ).
@@ -9439,18 +10107,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD bal_read.
+          DATA lt_logs_r TYPE z2ui5_cl_utk_util_context=>ty_t_object.
+          DATA lo_log_r LIKE LINE OF lt_logs_r.
+          DATA lx_read_c TYPE REF TO cx_root.
+      DATA lr_handles TYPE REF TO data.
+      FIELD-SYMBOLS <handles> TYPE ANY TABLE.
+            FIELD-SYMBOLS <loaded_r> TYPE ANY TABLE.
+          DATA lx_read TYPE REF TO cx_root.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
 
       TRY.
-          DATA(lt_logs_r) = bal_cloud_load( object    = object
+          lt_logs_r = bal_cloud_load( object    = object
                                             subobject = subobject
                                             id        = id ).
-          LOOP AT lt_logs_r INTO DATA(lo_log_r).
+          LOOP AT lt_logs_r INTO lo_log_r.
             INSERT LINES OF bal_cloud_read_items( lo_log_r ) INTO TABLE result.
           ENDLOOP.
 
-        CATCH cx_root INTO DATA(lx_read_c).
+        CATCH cx_root INTO lx_read_c.
           " a failed read is no empty log - as in the on-premise branch
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
@@ -9459,8 +10134,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     ELSE.
 
-      DATA lr_handles TYPE REF TO data.
-      FIELD-SYMBOLS <handles> TYPE ANY TABLE.
 
       TRY.
           lr_handles = bal_std_load_handles( object    = object
@@ -9475,13 +10148,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           " again - a log that was there before (written or changed in this
           " session and not saved yet) stays
           IF gr_bal_std_loaded IS BOUND.
-            FIELD-SYMBOLS <loaded_r> TYPE ANY TABLE.
             ASSIGN gr_bal_std_loaded->* TO <loaded_r>.
             bal_std_refresh( <loaded_r> ).
             CLEAR gr_bal_std_loaded.
           ENDIF.
 
-        CATCH cx_root INTO DATA(lx_read).
+        CATCH cx_root INTO lx_read.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_read.
@@ -9493,24 +10165,43 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD bal_read_by_handle.
 
-    DATA(lv_handle) = c_trim( log_handle ).
+    DATA lv_handle TYPE string.
+          DATA temp140 LIKE REF TO lv_handle.
+DATA temp11 TYPE abap_parmbind_tab.
+DATA temp12 LIKE LINE OF temp11.
+DATA lt_param LIKE temp11.
+          DATA lo_log TYPE REF TO object.
+          DATA lx_handle_c TYPE REF TO cx_root.
+      DATA lv_fm TYPE string.
+      DATA lr_handles TYPE REF TO data.
+      FIELD-SYMBOLS <handles> TYPE ANY TABLE.
+      FIELD-SYMBOLS <handle> TYPE any.
+          DATA lr_line TYPE REF TO data.
+          DATA lv_load_subrc LIKE sy-subrc.
+          DATA lx_own TYPE REF TO z2ui5_cx_utk_util_error.
+          DATA lx_handle TYPE REF TO cx_root.
+    lv_handle = c_trim( log_handle ).
     IF lv_handle IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `bal_read_by_handle: no log handle`.
     ENDIF.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
 
       TRY.
-          DATA(lt_param) = VALUE abap_parmbind_tab( ( name  = `HANDLE`
-                                                      kind  = cl_abap_objectdescr=>exporting
-                                                      value = REF #( lv_handle ) ) ).
-          DATA(lo_log) = dyn_call_obj( obj     = bal_cloud_db( )
+          GET REFERENCE OF lv_handle INTO temp140.
+CLEAR temp11.
+temp12-name = `HANDLE`.
+temp12-kind = cl_abap_objectdescr=>exporting.
+temp12-value = temp140.
+INSERT temp12 INTO TABLE temp11.
+lt_param = temp11.
+          lo_log = dyn_call_obj( obj     = bal_cloud_db( )
                                        name    = `LOAD_LOG`
                                        t_param = lt_param ).
           result = bal_cloud_read_items( lo_log ).
-        CATCH cx_root INTO DATA(lx_handle_c).
+        CATCH cx_root INTO lx_handle_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_handle_c.
@@ -9518,15 +10209,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     ELSE.
 
-      DATA lv_fm      TYPE string.
-      DATA lr_handles TYPE REF TO data.
-      FIELD-SYMBOLS <handles> TYPE ANY TABLE.
-      FIELD-SYMBOLS <handle>  TYPE any.
 
       TRY.
           CREATE DATA lr_handles TYPE ('BAL_T_LOGH').
           ASSIGN lr_handles->* TO <handles>.
-          DATA lr_line TYPE REF TO data.
           CREATE DATA lr_line TYPE ('BALLOGHNDL').
           ASSIGN lr_line->* TO <handle>.
           <handle> = lv_handle.
@@ -9544,7 +10230,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               log_already_loaded = 3
               error_message      = 4
               OTHERS             = 5.
-          DATA(lv_load_subrc) = sy-subrc.
+          lv_load_subrc = sy-subrc.
           IF lv_load_subrc <> 0 AND lv_load_subrc <> 3.
             RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
               EXPORTING
@@ -9557,9 +10243,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             bal_std_refresh( <handles> ).
           ENDIF.
 
-        CATCH z2ui5_cx_utk_util_error INTO DATA(lx_own).
+        CATCH z2ui5_cx_utk_util_error INTO lx_own.
           RAISE EXCEPTION lx_own.
-        CATCH cx_root INTO DATA(lx_handle).
+        CATCH cx_root INTO lx_handle.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_handle.
@@ -9570,22 +10256,66 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD tr_get_user_requests.
+      TYPES temp7 TYPE STANDARD TABLE OF REF TO object WITH DEFAULT KEY.
+DATA lt_filter TYPE temp7.
+      DATA lo_tr TYPE REF TO object.
+      FIELD-SYMBOLS <lt_transports> TYPE ANY TABLE.
+      FIELD-SYMBOLS <lo_tr> TYPE any.
+      FIELD-SYMBOLS <prop> TYPE any.
+      FIELD-SYMBOLS <pcomp> TYPE any.
+          DATA lv_user_c TYPE c LENGTH 12.
+          DATA temp141 LIKE lv_user_c.
+          DATA lo_tr_filter TYPE REF TO object.
+          DATA lo_constraint TYPE REF TO object.
+          DATA lo_query TYPE REF TO object.
+          DATA lr_transports TYPE REF TO data.
+            DATA temp142 TYPE ty_s_tr_request.
+            DATA ls_req_c LIKE temp142.
+            DATA lr_prop TYPE REF TO data.
+          DATA lx_requests_c TYPE REF TO cx_root.
+    DATA lv_user TYPE c LENGTH 12.
+    DATA lv_type TYPE c LENGTH 1.
+    DATA lr_data TYPE REF TO data.
+    FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <row> TYPE any.
+    FIELD-SYMBOLS <comp> TYPE any.
+        DATA lv_tab1 TYPE string.
+        DATA lv_tab2 TYPE string.
+        DATA lv_where TYPE string.
+        DATA lt_comp TYPE abap_component_tab.
+        DATA lo_struct TYPE REF TO cl_abap_structdescr.
+        DATA lo_table TYPE REF TO cl_abap_tabledescr.
+          DATA temp143 TYPE ty_s_tr_request.
+          DATA ls_req LIKE temp143.
+TYPES BEGIN OF ty_s_text.
+TYPES trkorr TYPE c LENGTH 20.
+TYPES as4text TYPE c LENGTH 60.
+TYPES END OF ty_s_text.
+        TYPES temp8 TYPE STANDARD TABLE OF ty_s_text WITH DEFAULT KEY.
+DATA lt_text TYPE temp8.
+        TYPES temp9 TYPE STANDARD TABLE OF ty_s_text WITH DEFAULT KEY.
+DATA lt_part TYPE temp9.
+        DATA lv_keys TYPE string.
+        DATA lv_count TYPE i.
+        DATA lv_index TYPE i.
+          DATA temp144 TYPE string.
+        DATA temp145 LIKE LINE OF result.
+        DATA lr_req LIKE REF TO temp145.
+          DATA ls_text LIKE LINE OF lt_text.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       " Cloud: XCO_CP_CTS=>TRANSPORTS->WHERE( owner, status modifiable )
       " ->RESOLVE( request ), as the template in bus_tr_read
-      DATA lt_filter TYPE STANDARD TABLE OF REF TO object WITH EMPTY KEY.
-      DATA lo_tr     TYPE REF TO object.
-      FIELD-SYMBOLS <lt_transports> TYPE ANY TABLE.
-      FIELD-SYMBOLS <lo_tr>         TYPE any.
-      FIELD-SYMBOLS <prop>          TYPE any.
-      FIELD-SYMBOLS <pcomp>         TYPE any.
       TRY.
-          DATA lv_user_c TYPE c LENGTH 12.
-          lv_user_c = COND #( WHEN user IS NOT INITIAL THEN user ELSE sy-uname ).
+          IF user IS NOT INITIAL.
+            temp141 = user.
+          ELSE.
+            temp141 = sy-uname.
+          ENDIF.
+          lv_user_c = temp141.
 
-          DATA(lo_tr_filter) = dyn_static( `XCO_CP_TRANSPORT=>FILTER` ).
-          DATA(lo_constraint) = dyn_call_obj( obj  = dyn_static( `XCO_CP_ABAP_SQL=>CONSTRAINT` )
+          lo_tr_filter = dyn_static( `XCO_CP_TRANSPORT=>FILTER` ).
+          lo_constraint = dyn_call_obj( obj  = dyn_static( `XCO_CP_ABAP_SQL=>CONSTRAINT` )
                                               name = `EQUAL`
                                               arg  = lv_user_c ).
           INSERT dyn_call_obj( obj  = lo_tr_filter
@@ -9596,10 +10326,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                arg  = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>STATUS` )
                                                     name = `MODIFIABLE` ) ) INTO TABLE lt_filter.
 
-          DATA(lo_query) = dyn_call_obj( obj  = dyn_static( `XCO_CP_CTS=>TRANSPORTS` )
+          lo_query = dyn_call_obj( obj  = dyn_static( `XCO_CP_CTS=>TRANSPORTS` )
                                          name = `WHERE`
                                          arg  = lt_filter ).
-          DATA(lr_transports) = dyn_call( obj  = lo_query
+          lr_transports = dyn_call( obj  = lo_query
                                           name = `RESOLVE`
                                           arg  = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>RESOLUTION` )
                                                                name = `REQUEST` ) ).
@@ -9607,11 +10337,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
           LOOP AT <lt_transports> ASSIGNING <lo_tr>.
             lo_tr ?= <lo_tr>.
-            DATA(ls_req_c) = VALUE ty_s_tr_request( owner  = lv_user_c
-                                                    status = `D` ).
+            CLEAR temp142.
+            temp142-owner = lv_user_c.
+            temp142-status = `D`.
+            ls_req_c = temp142.
             ls_req_c-trkorr = xco_text( dyn_call( obj  = lo_tr
                                                   name = `VALUE` ) ).
-            DATA(lr_prop) = dyn_call( obj  = dyn_call_obj( obj  = lo_tr
+            lr_prop = dyn_call( obj  = dyn_call_obj( obj  = lo_tr
                                                            name = `PROPERTIES` )
                                       name = `GET` ).
             ASSIGN lr_prop->* TO <prop>.
@@ -9627,7 +10359,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             INSERT ls_req_c INTO TABLE result.
           ENDLOOP.
 
-        CATCH cx_root INTO DATA(lx_requests_c).
+        CATCH cx_root INTO lx_requests_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_requests_c.
@@ -9636,36 +10368,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Standard ABAP: dynamic SELECT from E070, the texts from E07T
-    DATA lv_user  TYPE c LENGTH 12.
-    DATA lv_type  TYPE c LENGTH 1.
-    DATA lr_data  TYPE REF TO data.
-    FIELD-SYMBOLS <tab>   TYPE STANDARD TABLE.
-    FIELD-SYMBOLS <row>   TYPE any.
-    FIELD-SYMBOLS <comp>  TYPE any.
 
     TRY.
         lv_user = user.
         lv_type = request_type.
 
-        DATA(lv_tab1) = `E070`.
-        DATA(lv_tab2) = `E07T`.
-        DATA(lv_where) = |AS4USER = { filter_sql_quote( lv_user ) } AND TRSTATUS IN ('D','L')|.
+        lv_tab1 = `E070`.
+        lv_tab2 = `E07T`.
+        lv_where = |AS4USER = { filter_sql_quote( lv_user ) } AND TRSTATUS IN ('D','L')|.
 
         " First read transports from E070
-        DATA(lt_comp) = rtti_get_t_attri_by_table_name( lv_tab1 ).
-        DATA(lo_struct) = cl_abap_structdescr=>create( lt_comp ).
-        DATA(lo_table) = cl_abap_tabledescr=>create( lo_struct ).
+        lt_comp = rtti_get_t_attri_by_table_name( lv_tab1 ).
+        lo_struct = cl_abap_structdescr=>create( lt_comp ).
+        lo_table = cl_abap_tabledescr=>create( lo_struct ).
         CREATE DATA lr_data TYPE HANDLE lo_table.
         ASSIGN lr_data->* TO <tab>.
 
-        SELECT trkorr, as4user, trstatus, trfunction
-          FROM (lv_tab1)
+        SELECT trkorr as4user trstatus trfunction
+          FROM (lv_tab1) INTO CORRESPONDING FIELDS OF TABLE <tab>
           WHERE (lv_where)
-          ORDER BY trkorr
-          INTO CORRESPONDING FIELDS OF TABLE @<tab>.
+          ORDER BY trkorr.
 
         LOOP AT <tab> ASSIGNING <row>.
-          DATA(ls_req) = VALUE ty_s_tr_request( ).
+          CLEAR temp143.
+          ls_req = temp143.
           ASSIGN COMPONENT `TRKORR` OF STRUCTURE <row> TO <comp>.
           IF sy-subrc = 0. ls_req-trkorr = <comp>. ENDIF.
           ASSIGN COMPONENT `AS4USER` OF STRUCTURE <row> TO <comp>.
@@ -9683,37 +10409,33 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDLOOP.
 
         " the texts in one SELECT per 50 requests instead of one per request
-        TYPES:
-          BEGIN OF ty_s_text,
-            trkorr  TYPE c LENGTH 20,
-            as4text TYPE c LENGTH 60,
-          END OF ty_s_text.
-        DATA lt_text TYPE STANDARD TABLE OF ty_s_text WITH EMPTY KEY.
-        DATA lt_part TYPE STANDARD TABLE OF ty_s_text WITH EMPTY KEY.
-        DATA(lv_keys) = ``.
-        DATA(lv_count) = 0.
-        DATA(lv_index) = 0.
+        lv_keys = ``.
+        lv_count = 0.
+        lv_index = 0.
         LOOP AT result INTO ls_req.
           lv_index = lv_index + 1.
-          lv_keys = COND #( WHEN lv_keys IS INITIAL THEN |TRKORR = { filter_sql_quote( ls_req-trkorr ) }|
-                            ELSE |{ lv_keys } OR TRKORR = { filter_sql_quote( ls_req-trkorr ) }| ).
+          IF lv_keys IS INITIAL.
+            temp144 = |TRKORR = { filter_sql_quote( ls_req-trkorr ) }|.
+          ELSE.
+            temp144 = |{ lv_keys } OR TRKORR = { filter_sql_quote( ls_req-trkorr ) }|.
+          ENDIF.
+          lv_keys = temp144.
           lv_count = lv_count + 1.
           IF lv_count = 50 OR lv_index = lines( result ).
             lv_where = |LANGU = { filter_sql_quote( sy-langu ) } AND ( { lv_keys } )|.
             CLEAR lt_part.
-            SELECT trkorr, as4text
-              FROM (lv_tab2)
+            SELECT trkorr as4text
+              FROM (lv_tab2) INTO CORRESPONDING FIELDS OF TABLE lt_part
               WHERE (lv_where)
-              ORDER BY trkorr
-              INTO CORRESPONDING FIELDS OF TABLE @lt_part.
+              ORDER BY trkorr.
             INSERT LINES OF lt_part INTO TABLE lt_text.
             CLEAR lv_keys.
             lv_count = 0.
           ENDIF.
         ENDLOOP.
 
-        LOOP AT result REFERENCE INTO DATA(lr_req).
-          LOOP AT lt_text INTO DATA(ls_text) WHERE trkorr = lr_req->trkorr.
+        LOOP AT result REFERENCE INTO lr_req.
+          LOOP AT lt_text INTO ls_text WHERE trkorr = lr_req->trkorr.
             lr_req->description = ls_text-as4text.
             EXIT.
           ENDLOOP.
@@ -9725,13 +10447,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD tr_get_description.
-
-    IF check_abap_cloud( ).
-      " Cloud: XCO_CP_CTS=>TRANSPORT->FOR( )->PROPERTIES( )->GET( )
-      FIELD-SYMBOLS <prop_d>  TYPE any.
+      FIELD-SYMBOLS <prop_d> TYPE any.
       FIELD-SYMBOLS <pcomp_d> TYPE any.
+          DATA lr_prop_d TYPE REF TO data.
+          DATA lx_descr_c TYPE REF TO cx_root.
+    DATA lv_trkorr TYPE c LENGTH 20.
+        DATA lv_tab TYPE string.
+        DATA lv_where TYPE string.
+
+    IF check_abap_cloud( ) IS NOT INITIAL.
+      " Cloud: XCO_CP_CTS=>TRANSPORT->FOR( )->PROPERTIES( )->GET( )
       TRY.
-          DATA(lr_prop_d) = dyn_call( obj  = dyn_call_obj( obj  = xco_transport( trkorr )
+          lr_prop_d = dyn_call( obj  = dyn_call_obj( obj  = xco_transport( trkorr )
                                                            name = `PROPERTIES` )
                                       name = `GET` ).
           ASSIGN lr_prop_d->* TO <prop_d>.
@@ -9739,7 +10466,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF sy-subrc = 0.
             result = <pcomp_d>.
           ENDIF.
-        CATCH cx_root INTO DATA(lx_descr_c).
+        CATCH cx_root INTO lx_descr_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_descr_c.
@@ -9748,42 +10475,56 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Standard: dynamic SELECT from E07T
-    DATA lv_trkorr TYPE c LENGTH 20.
     lv_trkorr = trkorr.
 
     TRY.
-        DATA(lv_tab) = `E07T`.
-        DATA(lv_where) = |TRKORR = { filter_sql_quote( lv_trkorr ) } AND LANGU = { filter_sql_quote( sy-langu ) }|.
+        lv_tab = `E07T`.
+        lv_where = |TRKORR = { filter_sql_quote( lv_trkorr ) } AND LANGU = { filter_sql_quote( sy-langu ) }|.
 
         SELECT SINGLE as4text
-          FROM (lv_tab)
-          WHERE (lv_where)
-          INTO @result.
+          FROM (lv_tab) INTO result
+          WHERE (lv_where).
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
   ENDMETHOD.
 
   METHOD tr_is_released.
+          DATA lo_status_r TYPE REF TO object.
+          DATA lo_released TYPE REF TO object.
+          DATA temp11 TYPE xsdboolean.
+                DATA temp146 LIKE REF TO lo_released.
+DATA temp13 LIKE REF TO lo_status_r.
+DATA temp12 TYPE xsdboolean.
+          DATA lx_status_c TYPE REF TO cx_root.
+    DATA lv_trkorr TYPE c LENGTH 20.
+    DATA lv_status TYPE c LENGTH 1.
+        DATA lv_tab TYPE string.
+        DATA lv_where TYPE string.
+        DATA temp14 TYPE xsdboolean.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       " Cloud: XCO_CP_CTS=>TRANSPORT->FOR( )->GET_STATUS( ), compared with
       " XCO_CP_TRANSPORT=>STATUS->RELEASED. A failure raises - it read as
       " "not released"
       TRY.
-          DATA(lo_status_r) = dyn_call_obj( obj  = xco_transport( trkorr )
+          lo_status_r = dyn_call_obj( obj  = xco_transport( trkorr )
                                             name = `GET_STATUS` ).
-          DATA(lo_released) = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>STATUS` )
+          lo_released = dyn_call_obj( obj  = dyn_static( `XCO_CP_TRANSPORT=>STATUS` )
                                             name = `RELEASED` ).
-          result = xsdbool( lo_status_r = lo_released ).
+          temp11 = boolc( lo_status_r = lo_released ).
+          result = temp11.
           IF result = abap_false.
             " not the same instance - the same value then
             TRY.
-                result = xsdbool( xco_text( REF #( lo_status_r ) ) = xco_text( REF #( lo_released ) ) ).
+                GET REFERENCE OF lo_released INTO temp146.
+GET REFERENCE OF lo_status_r INTO temp13.
+temp12 = boolc( xco_text( temp13 ) = xco_text( temp146 ) ).
+result = temp12.
               CATCH z2ui5_cx_utk_util_error ##NO_HANDLER.
             ENDTRY.
           ENDIF.
-        CATCH cx_root INTO DATA(lx_status_c).
+        CATCH cx_root INTO lx_status_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_status_c.
@@ -9792,21 +10533,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Standard: dynamic SELECT from E070
-    DATA lv_trkorr TYPE c LENGTH 20.
-    DATA lv_status TYPE c LENGTH 1.
     lv_trkorr = trkorr.
 
     TRY.
-        DATA(lv_tab) = `E070`.
-        DATA(lv_where) = |TRKORR = { filter_sql_quote( lv_trkorr ) }|.
+        lv_tab = `E070`.
+        lv_where = |TRKORR = { filter_sql_quote( lv_trkorr ) }|.
 
         SELECT SINGLE trstatus
-          FROM (lv_tab)
-          WHERE (lv_where)
-          INTO @lv_status.
+          FROM (lv_tab) INTO lv_status
+          WHERE (lv_where).
         " R released, N released with import protection for repaired
         " objects - N read as not released
-        result = xsdbool( lv_status = `R` OR lv_status = `N` ).
+        temp14 = boolc( lv_status = `R` OR lv_status = `N` ).
+        result = temp14.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -9814,6 +10553,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD tr_create.
+        DATA lr_header TYPE REF TO data.
+        FIELD-SYMBOLS <header> TYPE any.
+        FIELD-SYMBOLS <trkorr> TYPE any.
+        DATA lv_class TYPE string.
+        DATA x TYPE REF TO cx_root.
 
     " Create an empty transport request (default type `T` = transport of copies).
     " Uses the released class CL_ADT_CTS_MANAGEMENT, available on standard ABAP
@@ -9822,10 +10566,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " z2ui5_cx_util_error is raised instead of a short dump.
     TRY.
 
-        DATA lr_header TYPE REF TO data.
-        FIELD-SYMBOLS <header> TYPE any.
-        FIELD-SYMBOLS <trkorr> TYPE any.
-        DATA lv_class TYPE string.
 
         CREATE DATA lr_header TYPE (`TRWBO_REQUEST_HEADER`).
         ASSIGN lr_header->* TO <header>.
@@ -9842,7 +10582,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN COMPONENT `TRKORR` OF STRUCTURE <header> TO <trkorr>.
         result = <trkorr>.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             previous = x.
@@ -9855,14 +10595,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a request number as the modules type it - a CLIKE actual of another
     " length or a string is a type conflict of the dynamic call
     DATA lv_trkorr_c TYPE c LENGTH 20.
+        DATA lo_api TYPE REF TO object.
+        DATA lv_class TYPE string.
+        DATA x TYPE REF TO cx_root.
     lv_trkorr_c = trkorr.
 
     " Release a transport request via the released CTS REST API
     " (CL_CTS_REST_API_FACTORY). Works on standard ABAP and ABAP Cloud.
     TRY.
 
-        DATA lo_api   TYPE REF TO object.
-        DATA lv_class TYPE string.
 
         lv_class = `CL_CTS_REST_API_FACTORY`.
         CALL METHOD (lv_class)=>(`CREATE_INSTANCE`)
@@ -9874,7 +10615,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             iv_trkorr       = lv_trkorr_c
             iv_ignore_locks = ignore_locks.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             previous = x.
@@ -9887,13 +10628,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a request number as the modules type it - a CLIKE actual of another
     " length or a string is a type conflict of the dynamic call
     DATA lv_source_c TYPE c LENGTH 20.
-    lv_source_c = source.
     DATA lv_dest_c TYPE c LENGTH 20.
+        DATA lr_headers TYPE REF TO data.
+        FIELD-SYMBOLS <headers> TYPE ANY TABLE.
+        FIELD-SYMBOLS <header> TYPE any.
+        FIELD-SYMBOLS <trkorr> TYPE any.
+        FIELD-SYMBOLS <strkorr> TYPE any.
+        DATA lv_fm TYPE string.
+        DATA lx_known TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
+    lv_source_c = source.
     lv_dest_c = destination.
 
     " Copying objects between requests relies on the classic transport
     " functions (TR_COPY_COMM) which are not released on ABAP Cloud.
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `tr_copy_objects is not supported on ABAP Cloud`.
@@ -9905,12 +10654,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " function modules only exist on-premise.
     TRY.
 
-        DATA lr_headers TYPE REF TO data.
-        FIELD-SYMBOLS <headers> TYPE ANY TABLE.
-        FIELD-SYMBOLS <header>  TYPE any.
-        FIELD-SYMBOLS <trkorr>  TYPE any.
-        FIELD-SYMBOLS <strkorr> TYPE any.
-        DATA lv_fm TYPE string.
 
         CREATE DATA lr_headers TYPE (`TRWBO_REQUEST_HEADERS`).
         ASSIGN lr_headers->* TO <headers>.
@@ -9957,9 +10700,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         ENDLOOP.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_known).
+      CATCH z2ui5_cx_utk_util_error INTO lx_known.
         RAISE EXCEPTION lx_known.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             previous = x.
@@ -9973,9 +10716,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_client  TYPE c LENGTH 3.
     DATA lv_seconds TYPE i VALUE 1.
     DATA lv_fm      TYPE string.
+      DATA temp147 LIKE lv_client.
+        DATA lv_tries LIKE max_wait_seconds.
+        DATA lx_known TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     " Importing transports via TMS (TMS_MGR_*) is not available on ABAP Cloud.
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `tr_import is not supported on ABAP Cloud`.
@@ -9986,11 +10733,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " client is used.
     SPLIT target_system AT `.` INTO lv_system lv_client.
     IF lv_client IS INITIAL.
-      lv_client = COND #( WHEN client IS NOT INITIAL THEN client ELSE sy-mandt ).
+      IF client IS NOT INITIAL.
+        temp147 = client.
+      ELSE.
+        temp147 = sy-mandt.
+      ENDIF.
+      lv_client = temp147.
     ENDIF.
 
     TRY.
-        DATA(lv_tries) = max_wait_seconds.
+        lv_tries = max_wait_seconds.
         DO.
           result = tr_import_call( trkorr         = trkorr
                                    system         = lv_system
@@ -10017,9 +10769,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDTRY.
         ENDDO.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_known).
+      CATCH z2ui5_cx_utk_util_error INTO lx_known.
         RAISE EXCEPTION lx_known.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             previous = x.
@@ -10032,11 +10784,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a request number as the modules type it - a CLIKE actual of another
     " length or a string is a type conflict of the dynamic call
     DATA lv_trkorr_c TYPE c LENGTH 20.
+        DATA lr_settings TYPE REF TO data.
+        DATA lr_cofile TYPE REF TO data.
+        DATA lr_sysline TYPE REF TO data.
+        FIELD-SYMBOLS <settings> TYPE any.
+        FIELD-SYMBOLS <systems> TYPE ANY TABLE.
+        FIELD-SYMBOLS <sysline> TYPE any.
+        FIELD-SYMBOLS <cofile> TYPE any.
+        FIELD-SYMBOLS <comp> TYPE any.
+        DATA lv_fm TYPE string.
+        DATA lx_known TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
     lv_trkorr_c = trkorr.
 
     " Reading the transport log (TR_READ_GLOBAL_INFO_OF_REQUEST) is not
     " available on ABAP Cloud.
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `tr_check_status is not supported on ABAP Cloud`.
@@ -10046,15 +10809,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " given system via the classic transport log API.
     TRY.
 
-        DATA lr_settings TYPE REF TO data.
-        DATA lr_cofile   TYPE REF TO data.
-        DATA lr_sysline  TYPE REF TO data.
-        FIELD-SYMBOLS <settings> TYPE any.
-        FIELD-SYMBOLS <systems>  TYPE ANY TABLE.
-        FIELD-SYMBOLS <sysline>  TYPE any.
-        FIELD-SYMBOLS <cofile>   TYPE any.
-        FIELD-SYMBOLS <comp>     TYPE any.
-        DATA lv_fm TYPE string.
 
         CREATE DATA lr_settings TYPE (`CTSLG_SETTINGS`).
         ASSIGN lr_settings->* TO <settings>.
@@ -10097,9 +10851,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN COMPONENT `RC` OF STRUCTURE <cofile> TO <comp>.
         rc = <comp>.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_known).
+      CATCH z2ui5_cx_utk_util_error INTO lx_known.
         RAISE EXCEPTION lx_known.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             previous = x.
@@ -10121,8 +10875,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <attr>      TYPE any.
     FIELD-SYMBOLS <arg>       TYPE any.
 
-    DATA(lv_name) = to_upper( name ).
-    DATA(lv_class_name) = to_upper( CONV string( class_name ) ).
+    DATA lv_name TYPE string.
+    DATA temp148 TYPE string.
+    DATA lv_class_name TYPE string.
+      DATA ls_intf LIKE LINE OF lo_class->interfaces.
+        DATA lv_static TYPE string.
+          DATA lv_attr TYPE string.
+    DATA ls_in LIKE LINE OF t_param.
+      DATA temp149 TYPE string.
+      DATA temp150 LIKE sy-subrc.
+      DATA temp151 LIKE sy-subrc.
+        DATA temp152 TYPE abap_parmbind.
+        DATA temp153 TYPE abap_parmbind.
+    lv_name = to_upper( name ).
+    temp148 = class_name.
+    lv_class_name = to_upper( temp148 ).
     IF obj IS BOUND.
       " REFERENCE_IS_INITIAL - see rtti_get_t_attri_by_oref
       cl_abap_typedescr=>describe_by_object_ref( EXPORTING  p_object_ref         = obj
@@ -10140,14 +10907,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     lo_owner = lo_class.
 
-    ASSIGN lo_class->methods[ name = lv_name ] TO <ls_method>.
+    READ TABLE lo_class->methods WITH KEY name = lv_name ASSIGNING <ls_method>.
     IF <ls_method> IS ASSIGNED.
       lv_member = lv_name.
     ELSE.
-      LOOP AT lo_class->interfaces INTO DATA(ls_intf).
+      LOOP AT lo_class->interfaces INTO ls_intf.
         lo_owner ?= rtti_describe_by_name( ls_intf-name ).
         UNASSIGN <ls_method>.
-        ASSIGN lo_owner->methods[ name = lv_name ] TO <ls_method>.
+        READ TABLE lo_owner->methods WITH KEY name = lv_name ASSIGNING <ls_method>.
         IF <ls_method> IS ASSIGNED.
           lv_member = |{ ls_intf-name }~{ lv_name }|.
           EXIT.
@@ -10160,12 +10927,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       IF obj IS BOUND.
         ASSIGN obj->(lv_name) TO <attr>.
       ELSE.
-        DATA(lv_static) = |{ lv_class_name }=>{ lv_name }|.
+        lv_static = |{ lv_class_name }=>{ lv_name }|.
         ASSIGN (lv_static) TO <attr>.
       ENDIF.
       IF <attr> IS NOT ASSIGNED AND obj IS BOUND.
         LOOP AT lo_class->interfaces INTO ls_intf.
-          DATA(lv_attr) = |{ ls_intf-name }~{ lv_name }|.
+          lv_attr = |{ ls_intf-name }~{ lv_name }|.
           UNASSIGN <attr>.
           ASSIGN obj->(lv_attr) TO <attr>.
           IF <attr> IS ASSIGNED.
@@ -10178,15 +10945,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXPORTING
             val = |{ lo_class->get_relative_name( ) } has no member { lv_name }|.
       ENDIF.
-      result = REF #( <attr> ).
+      GET REFERENCE OF <attr> INTO result.
       RETURN.
     ENDIF.
 
     " the values the caller passes in: typed like the parameter - a dynamic
     " call does not convert, a string for a CHAR parameter is a dump
-    LOOP AT t_param INTO DATA(ls_in).
+    LOOP AT t_param INTO ls_in.
       UNASSIGN <ls_param>.
-      ASSIGN <ls_method>-parameters[ name = to_upper( ls_in-name ) ] TO <ls_param>.
+      temp149 = to_upper( ls_in-name ).
+      READ TABLE <ls_method>-parameters WITH KEY name = temp149 ASSIGNING <ls_param>.
       IF <ls_param> IS ASSIGNED AND ls_in-kind = cl_abap_objectdescr=>exporting AND ls_in-value IS BOUND.
         " PARAMETER_NOT_FOUND and METHOD_NOT_FOUND are classic exceptions:
         " called functionally, they end the program where no CATCH sees them
@@ -10211,7 +10979,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDLOOP.
     LOOP AT <ls_method>-parameters ASSIGNING <ls_param>.
 
-      IF line_exists( lt_param[ name = <ls_param>-name ] ).
+      temp151 = sy-subrc.
+      READ TABLE lt_param WITH KEY name = <ls_param>-name TRANSPORTING NO FIELDS.
+      temp150 = sy-subrc.
+      sy-subrc = temp151.
+      IF temp150 = 0.
         CONTINUE.
       ENDIF.
 
@@ -10230,9 +11002,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
       IF <ls_param>-parm_kind = cl_abap_objectdescr=>returning.
         CREATE DATA result TYPE HANDLE lo_type.
-        INSERT VALUE #( name  = <ls_param>-name
-                        kind  = cl_abap_objectdescr=>receiving
-                        value = result ) INTO TABLE lt_param.
+        CLEAR temp152.
+        temp152-name = <ls_param>-name.
+        temp152-kind = cl_abap_objectdescr=>receiving.
+        temp152-value = result.
+        INSERT temp152 INTO TABLE lt_param.
 
       ELSEIF <ls_param>-parm_kind = cl_abap_objectdescr=>importing
           AND arg IS SUPPLIED
@@ -10241,9 +11015,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
              OR <ls_param>-name = to_upper( arg_name ) ).
         lr_arg = dyn_value( type = lo_type
                             val  = arg ).
-        INSERT VALUE #( name  = <ls_param>-name
-                        kind  = cl_abap_objectdescr=>exporting
-                        value = lr_arg ) INTO TABLE lt_param.
+        CLEAR temp153.
+        temp153-name = <ls_param>-name.
+        temp153-kind = cl_abap_objectdescr=>exporting.
+        temp153-value = lr_arg.
+        INSERT temp153 INTO TABLE lt_param.
       ENDIF.
 
     ENDLOOP.
@@ -10266,12 +11042,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <lt_in>  TYPE ANY TABLE.
     FIELD-SYMBOLS <line>   TYPE any.
     FIELD-SYMBOLS <ls_in>  TYPE any.
+        DATA temp154 TYPE REF TO cl_abap_tabledescr.
+        DATA lo_line_type TYPE REF TO cl_abap_datadescr.
 
     TRY.
         CREATE DATA result TYPE HANDLE type.
       CATCH cx_sy_create_data_error.
         " a generic parameter (CLIKE, ANY, DATA): the value as it is
-        result = REF #( val ).
+        GET REFERENCE OF val INTO result.
         RETURN.
     ENDTRY.
     ASSIGN result->* TO <value>.
@@ -10281,7 +11059,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         <value> ?= val.
       WHEN cl_abap_typedescr=>kind_table.
         " a table of filters and the like: one cast per line
-        DATA(lo_line_type) = CAST cl_abap_tabledescr( type )->get_table_line_type( ).
+        temp154 ?= type.
+        lo_line_type = temp154->get_table_line_type( ).
         ASSIGN <value> TO <lt_out>.
         ASSIGN val TO <lt_in>.
         LOOP AT <lt_in> ASSIGNING <ls_in>.
@@ -10312,9 +11091,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD dyn_call_obj.
 
     FIELD-SYMBOLS <obj> TYPE any.
+      DATA lr_value TYPE REF TO data.
 
     IF arg IS SUPPLIED.
-      DATA(lr_value) = dyn_call( obj        = obj
+      lr_value = dyn_call( obj        = obj
                                  class_name = class_name
                                  name       = name
                                  arg        = arg
@@ -10395,9 +11175,38 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_ts    TYPE timestamp.
     DATA lv_tsiso TYPE string.
 
-    DATA(lv_object)    = CONV string( object ).
-    DATA(lv_subobject) = CONV string( subobject ).
-    DATA(lv_id)        = CONV string( id ).
+    DATA temp155 TYPE string.
+    DATA lv_object LIKE temp155.
+    DATA temp156 TYPE string.
+    DATA lv_subobject LIKE temp156.
+    DATA temp157 TYPE string.
+    DATA lv_id LIKE temp157.
+    DATA temp158 TYPE d.
+    DATA lv_from LIKE temp158.
+    DATA temp159 TYPE d.
+    DATA lv_to LIKE temp159.
+    DATA lv_ts_from LIKE lv_ts.
+    DATA lv_ts_to LIKE lv_ts.
+    DATA temp160 LIKE REF TO lv_id.
+DATA temp14 LIKE REF TO lv_subobject.
+DATA temp1 LIKE REF TO lv_object.
+DATA temp6 TYPE abap_parmbind_tab.
+DATA temp7 LIKE LINE OF temp6.
+        DATA temp161 LIKE REF TO lv_ts_to.
+DATA temp15 LIKE REF TO lv_ts_from.
+DATA temp2 TYPE abap_parmbind_tab.
+DATA temp3 LIKE LINE OF temp2.
+        DATA lv_tsiso_to TYPE string.
+        DATA temp162 LIKE REF TO lv_tsiso_to.
+DATA temp16 LIKE REF TO lv_tsiso.
+DATA temp4 TYPE abap_parmbind_tab.
+DATA temp5 LIKE LINE OF temp4.
+    temp155 = object.
+    lv_object = temp155.
+    temp156 = subobject.
+    lv_subobject = temp156.
+    temp157 = id.
+    lv_id = temp157.
 
     " the interval as time stamps in UTC: a packed time stamp first, an
     " ISO text for a parameter typed UTCLONG. Checked before the filter is
@@ -10405,8 +11214,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " calendar (20240230) is not converted, and the time stamp stayed as it
     " was - an initial start (bal_search: every log up to date_to) or an
     " end equal to the start (no log at all)
-    DATA(lv_from) = COND d( WHEN date_from IS NOT INITIAL THEN date_from ELSE '19000101' ).
-    DATA(lv_to)   = COND d( WHEN date_to IS NOT INITIAL THEN date_to ELSE '99991231' ).
+    IF date_from IS NOT INITIAL.
+      temp158 = date_from.
+    ELSE.
+      temp158 = '19000101'.
+    ENDIF.
+    lv_from = temp158.
+    IF date_to IS NOT INITIAL.
+      temp159 = date_to.
+    ELSE.
+      temp159 = '99991231'.
+    ENDIF.
+    lv_to = temp159.
     IF check_is_date_valid( |{ lv_from(4) }-{ lv_from+4(2) }-{ lv_from+6(2) }| ) = abap_false.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -10418,38 +11237,65 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = |Application log: date_to { lv_to } is no valid date|.
     ENDIF.
     CONVERT DATE lv_from TIME '000000' INTO TIME STAMP lv_ts TIME ZONE `UTC`.
-    DATA(lv_ts_from) = lv_ts.
+    lv_ts_from = lv_ts.
     CONVERT DATE lv_to TIME '235959' INTO TIME STAMP lv_ts TIME ZONE `UTC`.
-    DATA(lv_ts_to) = lv_ts.
+    lv_ts_to = lv_ts.
 
     result = dyn_call_obj( class_name = `CL_BALI_LOG_FILTER`
                            name       = `CREATE` ).
-    dyn_call( obj     = result
+    GET REFERENCE OF lv_id INTO temp160.
+GET REFERENCE OF lv_subobject INTO temp14.
+GET REFERENCE OF lv_object INTO temp1.
+CLEAR temp6.
+temp7-kind = cl_abap_objectdescr=>exporting.
+temp7-name = `OBJECT`.
+temp7-value = temp1.
+INSERT temp7 INTO TABLE temp6.
+temp7-name = `SUBOBJECT`.
+temp7-value = temp14.
+INSERT temp7 INTO TABLE temp6.
+temp7-name = `EXTERNAL_ID`.
+temp7-value = temp160.
+INSERT temp7 INTO TABLE temp6.
+dyn_call( obj     = result
               name    = `SET_DESCRIPTOR`
-              t_param = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                 ( name = `OBJECT`      value = REF #( lv_object ) )
-                                 ( name = `SUBOBJECT`   value = REF #( lv_subobject ) )
-                                 ( name = `EXTERNAL_ID` value = REF #( lv_id ) ) ) ).
+              t_param = temp6 ).
 
     IF date_from IS INITIAL AND date_to IS INITIAL.
       RETURN.
     ENDIF.
 
     TRY.
-        dyn_call( obj     = result
+        GET REFERENCE OF lv_ts_to INTO temp161.
+GET REFERENCE OF lv_ts_from INTO temp15.
+CLEAR temp2.
+temp3-kind = cl_abap_objectdescr=>exporting.
+temp3-name = `START_TIME`.
+temp3-value = temp15.
+INSERT temp3 INTO TABLE temp2.
+temp3-name = `END_TIME`.
+temp3-value = temp161.
+INSERT temp3 INTO TABLE temp2.
+dyn_call( obj     = result
                   name    = `SET_TIME_INTERVAL`
-                  t_param = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                     ( name = `START_TIME` value = REF #( lv_ts_from ) )
-                                     ( name = `END_TIME`   value = REF #( lv_ts_to ) ) ) ).
+                  t_param = temp2 ).
       CATCH cx_root.
         lv_tsiso = |{ lv_from(4) }-{ lv_from+4(2) }-{ lv_from+6(2) }T00:00:00|.
-        DATA(lv_tsiso_to) = |{ lv_to(4) }-{ lv_to+4(2) }-{ lv_to+6(2) }T23:59:59|.
+        lv_tsiso_to = |{ lv_to(4) }-{ lv_to+4(2) }-{ lv_to+6(2) }T23:59:59|.
         " no fallback to an unrestricted filter: a delete would hit every log
-        dyn_call( obj     = result
+        GET REFERENCE OF lv_tsiso_to INTO temp162.
+GET REFERENCE OF lv_tsiso INTO temp16.
+CLEAR temp4.
+temp5-kind = cl_abap_objectdescr=>exporting.
+temp5-name = `START_TIME`.
+temp5-value = temp16.
+INSERT temp5 INTO TABLE temp4.
+temp5-name = `END_TIME`.
+temp5-value = temp162.
+INSERT temp5 INTO TABLE temp4.
+dyn_call( obj     = result
                   name    = `SET_TIME_INTERVAL`
-                  t_param = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                     ( name = `START_TIME` value = REF #( lv_tsiso ) )
-                                     ( name = `END_TIME`   value = REF #( lv_tsiso_to ) ) ) ).
+                  t_param = temp4 ).
     ENDTRY.
 
   ENDMETHOD.
@@ -10460,19 +11306,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <logs> TYPE ANY TABLE.
     FIELD-SYMBOLS <log>  TYPE any.
 
-    DATA(lo_filter) = bal_cloud_build_filter( object    = object
+    DATA lo_filter TYPE REF TO object.
+    DATA lv_header_only LIKE header_only.
+    DATA temp163 TYPE abap_parmbind_tab.
+    DATA lt_param LIKE temp163.
+      DATA temp164 LIKE REF TO lv_header_only.
+DATA temp17 TYPE abap_parmbind.
+    DATA lr_logs TYPE REF TO data.
+    lo_filter = bal_cloud_build_filter( object    = object
                                               subobject = subobject
                                               id        = id
                                               date_from = date_from
                                               date_to   = date_to ).
-    DATA(lv_header_only) = header_only.
-    DATA(lt_param) = VALUE abap_parmbind_tab( ).
+    lv_header_only = header_only.
+    CLEAR temp163.
+    lt_param = temp163.
     IF header_only = abap_true.
-      INSERT VALUE #( name  = `READ_ONLY_HEADER`
-                      kind  = cl_abap_objectdescr=>exporting
-                      value = REF #( lv_header_only ) ) INTO TABLE lt_param.
+      GET REFERENCE OF lv_header_only INTO temp164.
+CLEAR temp17.
+temp17-name = `READ_ONLY_HEADER`.
+temp17-kind = cl_abap_objectdescr=>exporting.
+temp17-value = temp164.
+INSERT temp17 INTO TABLE lt_param.
     ENDIF.
-    DATA(lr_logs) = dyn_call( obj      = bal_cloud_db( )
+    lr_logs = dyn_call( obj      = bal_cloud_db( )
                               name     = `LOAD_LOGS_VIA_FILTER`
                               arg      = lo_filter
                               arg_name = `FILTER`
@@ -10499,10 +11356,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <value> TYPE any.
 
-    SPLIT names AT `,` INTO TABLE DATA(lt_names).
-    LOOP AT lt_names INTO DATA(lv_name).
+    TYPES temp10 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_names TYPE temp10.
+    DATA lv_name LIKE LINE OF lt_names.
+          DATA lr_value TYPE REF TO data.
+    SPLIT names AT `,` INTO TABLE lt_names.
+    LOOP AT lt_names INTO lv_name.
       TRY.
-          DATA(lr_value) = dyn_call( obj  = obj
+          lr_value = dyn_call( obj  = obj
                                      name = lv_name ).
           IF lr_value IS BOUND.
             ASSIGN lr_value->* TO <value>.
@@ -10520,8 +11381,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a packed time stamp or an ISO text - the digits in their order
     " (no regex: POSIX is deprecated, PCRE is not there before 7.55)
     DATA lv_digits TYPE string.
-    DATA(lv_text) = CONV string( val ).
-    DATA(lv_off) = 0.
+    DATA temp165 TYPE string.
+    DATA lv_text LIKE temp165.
+    DATA lv_off TYPE i.
+    temp165 = val.
+    lv_text = temp165.
+    lv_off = 0.
     WHILE lv_off < strlen( lv_text ).
       IF lv_text+lv_off(1) CA `0123456789`.
         lv_digits = lv_digits && lv_text+lv_off(1).
@@ -10549,7 +11414,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <item>  TYPE any.
     DATA lo_item TYPE REF TO object.
 
-    DATA(lr_items) = dyn_call( obj  = log
+    DATA lr_items TYPE REF TO data.
+      DATA temp166 TYPE ty_s_msg.
+      DATA ls_msg LIKE temp166.
+        DATA temp167 TYPE i.
+    lr_items = dyn_call( obj  = log
                                name = `GET_ALL_ITEMS` ).
     ASSIGN lr_items->* TO <items>.
     LOOP AT <items> ASSIGNING <entry>.
@@ -10560,27 +11429,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       lo_item ?= <item>.
       " the getters are attributes of the released interfaces -
       " a method of the same purpose is the fallback
-      DATA(ls_msg) = VALUE ty_s_msg(
-          text = dyn_text( obj   = lo_item
-                                 names = `GET_MESSAGE_TEXT` )
-          type = dyn_text( obj   = lo_item
-                                 names = `SEVERITY,GET_SEVERITY` )
-          id   = dyn_text( obj   = lo_item
-                                 names = `ID,MESSAGE_ID,GET_MESSAGE_ID` )
-          no   = dyn_text( obj   = lo_item
-                                 names = `NUMBER,MESSAGE_NUMBER,GET_MESSAGE_NUMBER` )
-          v1   = dyn_text( obj   = lo_item
-                                 names = `VARIABLE_1,GET_MESSAGE_VARIABLE_1` )
-          v2   = dyn_text( obj   = lo_item
-                                 names = `VARIABLE_2,GET_MESSAGE_VARIABLE_2` )
-          v3   = dyn_text( obj   = lo_item
-                                 names = `VARIABLE_3,GET_MESSAGE_VARIABLE_3` )
-          v4   = dyn_text( obj   = lo_item
-                                 names = `VARIABLE_4,GET_MESSAGE_VARIABLE_4` )
-          timestampl = bal_cloud_stamp( dyn_text( obj   = lo_item
-                                                        names = `TIMESTAMP,GET_TIMESTAMP` ) ) ).
+      CLEAR temp166.
+      temp166-text = dyn_text( obj = lo_item names = `GET_MESSAGE_TEXT` ).
+      temp166-type = dyn_text( obj = lo_item names = `SEVERITY,GET_SEVERITY` ).
+      temp166-id = dyn_text( obj = lo_item names = `ID,MESSAGE_ID,GET_MESSAGE_ID` ).
+      temp166-no = dyn_text( obj = lo_item names = `NUMBER,MESSAGE_NUMBER,GET_MESSAGE_NUMBER` ).
+      temp166-v1 = dyn_text( obj = lo_item names = `VARIABLE_1,GET_MESSAGE_VARIABLE_1` ).
+      temp166-v2 = dyn_text( obj = lo_item names = `VARIABLE_2,GET_MESSAGE_VARIABLE_2` ).
+      temp166-v3 = dyn_text( obj = lo_item names = `VARIABLE_3,GET_MESSAGE_VARIABLE_3` ).
+      temp166-v4 = dyn_text( obj = lo_item names = `VARIABLE_4,GET_MESSAGE_VARIABLE_4` ).
+      temp166-timestampl = bal_cloud_stamp( dyn_text( obj = lo_item names = `TIMESTAMP,GET_TIMESTAMP` ) ).
+      ls_msg = temp166.
       IF ls_msg-no CO `0123456789` AND ls_msg-no IS NOT INITIAL.
-        ls_msg-no = |{ CONV i( ls_msg-no ) WIDTH = 3 ALIGN = RIGHT PAD = `0` }|.
+        temp167 = ls_msg-no.
+        ls_msg-no = |{ temp167 WIDTH = 3 ALIGN = RIGHT PAD = `0` }|.
       ENDIF.
       INSERT ls_msg INTO TABLE result.
     ENDLOOP.
@@ -10664,6 +11526,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <header>  TYPE any.
     FIELD-SYMBOLS <comp>    TYPE any.
     FIELD-SYMBOLS <handles> TYPE ANY TABLE.
+    FIELD-SYMBOLS <loaded> TYPE data.
+      DATA lv_found LIKE abap_false.
+      FIELD-SYMBOLS <known> TYPE ANY.
 
     lr_filter = bal_std_build_filter( object    = object
                                       subobject = subobject
@@ -10696,7 +11561,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDIF.
         IF lr_newest IS NOT BOUND OR lv_key > lv_newest.
           lv_newest = lv_key.
-          lr_newest = REF #( <header> ).
+          GET REFERENCE OF <header> INTO lr_newest.
         ENDIF.
       ENDLOOP.
       CREATE DATA lr_latest TYPE ('BALHDR_T').
@@ -10726,7 +11591,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " what this call loaded: a read takes exactly these out of memory again
     CREATE DATA gr_bal_std_loaded TYPE ('BAL_T_LOGH').
-    ASSIGN gr_bal_std_loaded->* TO FIELD-SYMBOL(<loaded>).
+    ASSIGN gr_bal_std_loaded->* TO <loaded>.
     <loaded> = <handles>.
 
     " a log already in memory (written or read before in this session) is
@@ -10738,8 +11603,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       IF sy-subrc <> 0 OR <comp> IS INITIAL.
         CONTINUE.
       ENDIF.
-      DATA(lv_found) = abap_false.
-      LOOP AT <handles> ASSIGNING FIELD-SYMBOL(<known>).
+      lv_found = abap_false.
+      LOOP AT <handles> ASSIGNING <known>.
         IF <known> = <comp>.
           lv_found = abap_true.
           EXIT.
@@ -10756,6 +11621,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_fm TYPE string.
     FIELD-SYMBOLS <headers> TYPE ANY TABLE.
+    DATA lv_subrc LIKE sy-subrc.
 
     CREATE DATA result TYPE ('BALHDR_T').
     ASSIGN result->* TO <headers>.
@@ -10771,7 +11637,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         no_filter_criteria = 2
         error_message      = 3
         OTHERS             = 4.
-    DATA(lv_subrc) = sy-subrc.
+    lv_subrc = sy-subrc.
     " LOG_NOT_FOUND: nothing matches the filter. Every other failure is a
     " search that was not made - it read as "no log", and a delete then
     " deleted nothing without a word
@@ -10844,6 +11710,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD bal_std_map_msg.
 
     FIELD-SYMBOLS <comp> TYPE any.
+      DATA temp168 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+      DATA temp18 TYPE string.
 
     ASSIGN COMPONENT `MSGTY` OF STRUCTURE msg TO <comp>.
     IF sy-subrc = 0.
@@ -10882,8 +11750,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " it travels in the meta data, also when it is initial
     ASSIGN COMPONENT `PROBCLASS` OF STRUCTURE msg TO <comp>.
     IF sy-subrc = 0.
-      INSERT VALUE #( n = `PROBCLASS`
-                      v = condense( CONV string( <comp> ) ) ) INTO TABLE result-t_meta.
+      CLEAR temp168.
+      temp168-n = `PROBCLASS`.
+      temp18 = <comp>.
+      temp168-v = condense( temp18 ).
+      INSERT temp168 INTO TABLE result-t_meta.
     ENDIF.
 
     " text_get types the variables as the message needs them - the
@@ -10932,6 +11803,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA ls_exception  TYPE abap_func_excpbind.
     DATA lv_function   TYPE string.
     DATA ls_lock       TYPE ty_s_lock.
+        DATA lx_error TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA lx_root TYPE REF TO cx_root.
 
     x_raise_on_cloud( `lock_read` ).
 
@@ -10951,20 +11824,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         ls_param-name = `GCLIENT`.
         ls_param-kind = abap_func_exporting.
-        ls_param-value = REF #( lv_client ).
+        GET REFERENCE OF lv_client INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_param-name = `GNAME`.
-        ls_param-value = REF #( lv_name ).
+        GET REFERENCE OF lv_name INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_param-name = `GUNAME`.
-        ls_param-value = REF #( lv_uname ).
+        GET REFERENCE OF lv_uname INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_param-name = `ENQ`.
         ls_param-kind = abap_func_tables.
-        ls_param-value = REF #( <lt_enq> ).
+        GET REFERENCE OF <lt_enq> INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_exception-name  = `ERROR_MESSAGE`.
@@ -11023,9 +11896,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           INSERT ls_lock INTO TABLE result.
         ENDLOOP.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_error).
+      CATCH z2ui5_cx_utk_util_error INTO lx_error.
         RAISE EXCEPTION lx_error.
-      CATCH cx_root INTO DATA(lx_root).
+      CATCH cx_root INTO lx_root.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = lx_root.
     ENDTRY.
 
@@ -11054,6 +11927,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_exception  TYPE abap_func_excpbind_tab.
     DATA ls_exception  TYPE abap_func_excpbind.
     DATA lv_function   TYPE string.
+        DATA temp15 TYPE xsdboolean.
 
     " the lock table is not there on ABAP Cloud: abap_false read as
     " "ENQUE_DELETE refused them"
@@ -11105,17 +11979,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         ls_param-name = `CHECK_UPD_REQUESTS`.
         ls_param-kind = abap_func_exporting.
-        ls_param-value = REF #( lv_check_upd ).
+        GET REFERENCE OF lv_check_upd INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_param-name = `SUBRC`.
         ls_param-kind = abap_func_importing.
-        ls_param-value = REF #( lv_subrc ).
+        GET REFERENCE OF lv_subrc INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_param-name = `ENQ`.
         ls_param-kind = abap_func_tables.
-        ls_param-value = REF #( <lt_enq> ).
+        GET REFERENCE OF <lt_enq> INTO ls_param-value.
         INSERT ls_param INTO TABLE lt_param.
 
         ls_exception-name  = `ERROR_MESSAGE`.
@@ -11130,7 +12004,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           PARAMETER-TABLE lt_param
           EXCEPTION-TABLE lt_exception.
 
-        result = xsdbool( sy-subrc = 0 AND lv_subrc = 0 ).
+        temp15 = boolc( sy-subrc = 0 AND lv_subrc = 0 ).
+        result = temp15.
 
       CATCH cx_root.
         result = abap_false.
@@ -11144,6 +12019,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_field    TYPE c LENGTH 10.
     DATA lv_value    TYPE c LENGTH 40.
     DATA lv_activity TYPE c LENGTH 2.
+    DATA temp16 TYPE xsdboolean.
 
     lv_object   = object.
     lv_field    = field.
@@ -11162,7 +12038,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ID 'ACTVT' FIELD lv_activity.
     ENDIF.
 
-    result = xsdbool( sy-subrc = 0 ).
+    temp16 = boolc( sy-subrc = 0 ).
+    result = temp16.
 
   ENDMETHOD.
 
@@ -11177,7 +12054,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " the name goes into FROM ( ... ) as it is - anything but a plain name
     " (a join, an alias, a subquery) would read other tables under the
     " authorization group of a name TDDAT does not know
-    DATA(lv_name) = to_upper( c_trim( tabname ) ).
+    DATA lv_name TYPE string.
+    DATA temp17 TYPE xsdboolean.
+    lv_name = to_upper( c_trim( tabname ) ).
     IF lv_name IS INITIAL OR strlen( lv_name ) > 30.
       RETURN.
     ENDIF.
@@ -11185,7 +12064,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       result = abap_true.
       RETURN.
     ENDIF.
@@ -11193,7 +12072,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     lv_table = lv_name.
     TRY.
         lv_tab = `TDDAT`.
-        SELECT SINGLE cclass FROM (lv_tab) WHERE tabname = @lv_table INTO @lv_group.
+        SELECT SINGLE cclass FROM (lv_tab) INTO lv_group WHERE tabname = lv_table.
         IF sy-subrc <> 0.
           CLEAR lv_group.
         ENDIF.
@@ -11217,7 +12096,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     AUTHORITY-CHECK OBJECT lv_object
       ID 'ACTVT' FIELD lv_actvt
       ID 'TABLE' FIELD lv_table.
-    result = xsdbool( sy-subrc = 0 ).
+    temp17 = boolc( sy-subrc = 0 ).
+    result = temp17.
 
   ENDMETHOD.
 
@@ -11225,10 +12105,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_object TYPE c LENGTH 10.
     DATA lv_tcode  TYPE c LENGTH 20.
+    DATA lv_name TYPE string.
+    DATA temp18 TYPE xsdboolean.
 
     x_raise_on_cloud( `auth_check_tcode` ).
 
-    DATA(lv_name) = to_upper( c_trim( tcode ) ).
+    lv_name = to_upper( c_trim( tcode ) ).
     IF lv_name IS INITIAL OR strlen( lv_name ) > 20.
       RETURN.
     ENDIF.
@@ -11237,7 +12119,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     lv_object = `S_TCODE`.
     AUTHORITY-CHECK OBJECT lv_object
       ID 'TCD' FIELD lv_tcode.
-    result = xsdbool( sy-subrc = 0 ).
+    temp18 = boolc( sy-subrc = 0 ).
+    result = temp18.
 
   ENDMETHOD.
 
@@ -11251,6 +12134,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_msgv4 TYPE c LENGTH 50.
     DATA lv_langu TYPE c LENGTH 1.
     DATA lv_text  TYPE c LENGTH 73.
+          DATA lv_tab TYPE string.
+            DATA temp169 TYPE string_table.
+            DATA temp1 TYPE string.
+            DATA temp2 TYPE string.
+            DATA temp3 TYPE string.
+            DATA temp4 TYPE string.
+            DATA lt_var LIKE temp169.
+              DATA lv_var LIKE LINE OF lt_var.
 
     lv_msgid = msgid.
     lv_msgno = msgno.
@@ -11266,16 +12157,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " variables put in as MESSAGE does (&1..&4, or & in their order)
     IF lv_langu IS NOT INITIAL AND lv_langu <> sy-langu AND check_abap_cloud( ) = abap_false.
       TRY.
-          DATA(lv_tab) = `T100`.
-          SELECT SINGLE text FROM (lv_tab)
-            WHERE sprsl = @lv_langu AND arbgb = @lv_msgid AND msgnr = @lv_msgno
-            INTO @lv_text.
+          lv_tab = `T100`.
+          SELECT SINGLE text FROM (lv_tab) INTO lv_text
+            WHERE sprsl = lv_langu AND arbgb = lv_msgid AND msgnr = lv_msgno.
           IF sy-subrc = 0.
             result = lv_text.
-            DATA(lt_var) = VALUE string_table( ( condense( lv_msgv1 ) ) ( condense( lv_msgv2 ) )
-                                               ( condense( lv_msgv3 ) ) ( condense( lv_msgv4 ) ) ).
+            CLEAR temp169.
+            temp1 = condense( lv_msgv1 ).
+            INSERT temp1 INTO TABLE temp169.
+            temp2 = condense( lv_msgv2 ).
+            INSERT temp2 INTO TABLE temp169.
+            temp3 = condense( lv_msgv3 ).
+            INSERT temp3 INTO TABLE temp169.
+            temp4 = condense( lv_msgv4 ).
+            INSERT temp4 INTO TABLE temp169.
+            lt_var = temp169.
             IF result CS `&1` OR result CS `&2` OR result CS `&3` OR result CS `&4`.
-              LOOP AT lt_var INTO DATA(lv_var).
+              LOOP AT lt_var INTO lv_var.
                 result = replace( val  = result
                                   sub  = |&{ sy-tabix }|
                                   with = lv_var
@@ -11317,18 +12215,124 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " T to, C copy, B blind copy
         kind    TYPE c LENGTH 1,
       END OF ty_s_rcpt.
-    DATA lt_rcpt TYPE STANDARD TABLE OF ty_s_rcpt WITH EMPTY KEY.
+    TYPES temp13 TYPE STANDARD TABLE OF ty_s_rcpt WITH DEFAULT KEY.
+DATA lt_rcpt TYPE temp13.
 
-    DATA(lv_content_type) = COND string( WHEN html = abap_true THEN `text/html` ELSE `text/plain` ).
+    DATA temp171 TYPE string.
+    DATA lv_content_type LIKE temp171.
+    DATA temp172 TYPE string_table.
+    DATA lv_address_t LIKE LINE OF temp172.
+      DATA temp173 TYPE ty_s_rcpt.
+    DATA temp174 TYPE string_table.
+    DATA lv_address_c LIKE LINE OF temp174.
+      DATA temp175 TYPE ty_s_rcpt.
+    DATA temp176 TYPE string_table.
+    DATA lv_address_b LIKE LINE OF temp176.
+      DATA temp177 TYPE ty_s_rcpt.
+      DATA lo_mail_c TYPE REF TO object.
+      DATA lr_status_c TYPE REF TO data.
+      FIELD-SYMBOLS <lt_status_c> TYPE ANY TABLE.
+      FIELD-SYMBOLS <ls_status_c> TYPE any.
+      FIELD-SYMBOLS <lv_status_c> TYPE any.
+      FIELD-SYMBOLS <lv_copy_c> TYPE any.
+          DATA ls_rcpt_c LIKE LINE OF lt_rcpt.
+            DATA temp178 TYPE abap_parmbind_tab.
+            DATA lt_copy_c LIKE temp178.
+              DATA temp179 TYPE string.
+              DATA lv_const_c LIKE temp179.
+              DATA temp180 TYPE string.
+              DATA lv_copy_value_c LIKE temp180.
+              DATA temp181 LIKE REF TO lv_copy_value_c.
+DATA temp19 TYPE abap_parmbind.
+          DATA temp182 LIKE REF TO lv_content_type.
+DATA temp20 TYPE abap_parmbind_tab.
+DATA temp21 LIKE LINE OF temp20.
+DATA lo_part_c TYPE REF TO object.
+          DATA ls_att_c LIKE LINE OF attachments.
+            DATA temp183 TYPE string.
+            DATA lv_att_type_c LIKE temp183.
+            DATA temp184 LIKE REF TO ls_att_c-name.
+DATA temp22 LIKE REF TO lv_att_type_c.
+DATA temp6 TYPE abap_parmbind_tab.
+DATA temp7 LIKE LINE OF temp6.
+DATA lo_att_c TYPE REF TO object.
+          DATA lx_mail_c TYPE REF TO cx_root.
+    DATA lo_mail TYPE REF TO object.
+    DATA lo_sender TYPE REF TO object.
+    DATA lo_recipient TYPE REF TO object.
+    DATA lo_doc TYPE REF TO object.
+    DATA lr_body TYPE REF TO data.
+    DATA lr_line TYPE REF TO data.
+    DATA lr_hex TYPE REF TO data.
+    DATA lr_hex_line TYPE REF TO data.
+    DATA lv_subject TYPE c LENGTH 50.
+    DATA lv_type TYPE c LENGTH 3.
+    DATA lv_flag TYPE c LENGTH 1 VALUE 'X'.
+    FIELD-SYMBOLS <body> TYPE STANDARD TABLE.
+    FIELD-SYMBOLS <line> TYPE any.
+    FIELD-SYMBOLS <field> TYPE any.
+    FIELD-SYMBOLS <hex> TYPE STANDARD TABLE.
+    DATA temp185 LIKE lv_type.
+        DATA ls_rcpt LIKE LINE OF lt_rcpt.
+          DATA temp186 TYPE abap_parmbind_tab.
+          DATA lt_copy LIKE temp186.
+              DATA temp187 LIKE REF TO lv_flag.
+DATA temp23 TYPE abap_parmbind.
+              DATA temp188 LIKE REF TO lv_flag.
+DATA temp24 TYPE abap_parmbind.
+        DATA temp189 TYPE string_table.
+        DATA temp25 TYPE string_table.
+        DATA lt_lines LIKE temp25.
+        DATA lv_body_line LIKE LINE OF lt_lines.
+        DATA temp191 LIKE REF TO lv_subject.
+DATA temp26 LIKE REF TO lv_type.
+DATA temp8 TYPE abap_parmbind_tab.
+DATA temp9 LIKE LINE OF temp8.
+        DATA ls_att LIKE LINE OF attachments.
+          DATA lv_size TYPE i.
+          DATA lv_off TYPE i.
+            DATA lv_len TYPE i.
+          DATA lv_ext TYPE string.
+          DATA temp192 TYPE string.
+          DATA lv_att_type LIKE temp192.
+          DATA lv_att_name LIKE ls_att-name.
+          DATA lv_att_size TYPE string.
+          DATA lr_att_head TYPE REF TO data.
+          FIELD-SYMBOLS <att_head> TYPE STANDARD TABLE.
+          DATA temp193 LIKE REF TO lv_att_size.
+DATA temp27 LIKE REF TO lv_att_name.
+DATA temp10 LIKE REF TO lv_att_type.
+DATA temp11 TYPE abap_parmbind_tab.
+DATA temp12 LIKE LINE OF temp11.
+        DATA lr_sent TYPE REF TO data.
+        DATA lx_mail TYPE REF TO cx_root.
+    IF html = abap_true.
+      temp171 = `text/html`.
+    ELSE.
+      temp171 = `text/plain`.
+    ENDIF.
+    lv_content_type = temp171.
 
-    LOOP AT mail_split_addresses( to ) INTO DATA(lv_address_t).
-      INSERT VALUE #( address = lv_address_t kind = `T` ) INTO TABLE lt_rcpt.
+    temp172 = mail_split_addresses( to ).
+    LOOP AT temp172 INTO lv_address_t.
+      CLEAR temp173.
+      temp173-address = lv_address_t.
+      temp173-kind = `T`.
+      INSERT temp173 INTO TABLE lt_rcpt.
     ENDLOOP.
-    LOOP AT mail_split_addresses( cc ) INTO DATA(lv_address_c).
-      INSERT VALUE #( address = lv_address_c kind = `C` ) INTO TABLE lt_rcpt.
+    temp174 = mail_split_addresses( cc ).
+    LOOP AT temp174 INTO lv_address_c.
+      CLEAR temp175.
+      temp175-address = lv_address_c.
+      temp175-kind = `C`.
+      INSERT temp175 INTO TABLE lt_rcpt.
     ENDLOOP.
-    LOOP AT mail_split_addresses( bcc ) INTO DATA(lv_address_b).
-      INSERT VALUE #( address = lv_address_b kind = `B` ) INTO TABLE lt_rcpt.
+    temp176 = mail_split_addresses( bcc ).
+    LOOP AT temp176 INTO lv_address_b.
+      CLEAR temp177.
+      temp177-address = lv_address_b.
+      temp177-kind = `B`.
+      INSERT temp177 INTO TABLE lt_rcpt.
     ENDLOOP.
     IF lt_rcpt IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -11336,15 +12340,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = `MAIL_SEND: no recipient`.
     ENDIF.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       " Cloud: CL_BCS_MAIL_MESSAGE - the body is a CL_BCS_MAIL_TEXTPART, and
       " SEND reports per recipient in ET_STATUS (it has no RETURNING value)
-      DATA lo_mail_c   TYPE REF TO object.
-      DATA lr_status_c TYPE REF TO data.
-      FIELD-SYMBOLS <lt_status_c> TYPE ANY TABLE.
-      FIELD-SYMBOLS <ls_status_c> TYPE any.
-      FIELD-SYMBOLS <lv_status_c> TYPE any.
-      FIELD-SYMBOLS <lv_copy_c>   TYPE any.
 
       TRY.
           lo_mail_c = dyn_call_obj( class_name = `CL_BCS_MAIL_MESSAGE`
@@ -11357,13 +12355,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                       name = `SET_SENDER`
                       arg  = sender ).
           ENDIF.
-          LOOP AT lt_rcpt INTO DATA(ls_rcpt_c).
-            DATA(lt_copy_c) = VALUE abap_parmbind_tab( ).
+          LOOP AT lt_rcpt INTO ls_rcpt_c.
+            CLEAR temp178.
+            lt_copy_c = temp178.
             IF ls_rcpt_c-kind <> `T`.
               " the kind of copy is a constant of the class
-              DATA(lv_const_c) = COND string( WHEN ls_rcpt_c-kind = `C`
-                                              THEN `CL_BCS_MAIL_MESSAGE=>CC`
-                                              ELSE `CL_BCS_MAIL_MESSAGE=>BCC` ).
+              IF ls_rcpt_c-kind = `C`.
+                temp179 = `CL_BCS_MAIL_MESSAGE=>CC`.
+              ELSE.
+                temp179 = `CL_BCS_MAIL_MESSAGE=>BCC`.
+              ENDIF.
+              lv_const_c = temp179.
               UNASSIGN <lv_copy_c>.
               ASSIGN (lv_const_c) TO <lv_copy_c>.
               IF <lv_copy_c> IS NOT ASSIGNED.
@@ -11371,10 +12373,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                   EXPORTING
                     val = |{ lv_const_c } is not available|.
               ENDIF.
-              DATA(lv_copy_value_c) = CONV string( <lv_copy_c> ).
-              INSERT VALUE #( name  = `IV_COPY`
-                              kind  = cl_abap_objectdescr=>exporting
-                              value = REF #( lv_copy_value_c ) ) INTO TABLE lt_copy_c.
+              temp180 = <lv_copy_c>.
+              lv_copy_value_c = temp180.
+              GET REFERENCE OF lv_copy_value_c INTO temp181.
+CLEAR temp19.
+temp19-name = `IV_COPY`.
+temp19-kind = cl_abap_objectdescr=>exporting.
+temp19-value = temp181.
+INSERT temp19 INTO TABLE lt_copy_c.
             ENDIF.
             dyn_call( obj      = lo_mail_c
                       name     = `ADD_RECIPIENT`
@@ -11386,28 +12392,44 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                     name = `SET_SUBJECT`
                     arg  = subject ).
 
-          DATA(lo_part_c) = dyn_call_obj(
+          GET REFERENCE OF lv_content_type INTO temp182.
+CLEAR temp20.
+temp21-name = `IV_CONTENT_TYPE`.
+temp21-kind = cl_abap_objectdescr=>exporting.
+temp21-value = temp182.
+INSERT temp21 INTO TABLE temp20.
+lo_part_c = dyn_call_obj(
                                 class_name = `CL_BCS_MAIL_TEXTPART`
                                 name       = `CREATE_INSTANCE`
                                 arg        = body
-                                t_param    = VALUE #( ( name  = `IV_CONTENT_TYPE`
-                                                        kind  = cl_abap_objectdescr=>exporting
-                                                        value = REF #( lv_content_type ) ) ) ).
+                                t_param    = temp20 ).
           dyn_call( obj  = lo_mail_c
                     name = `SET_MAIN`
                     arg  = lo_part_c ).
 
-          LOOP AT attachments INTO DATA(ls_att_c).
-            DATA(lv_att_type_c) = COND string( WHEN ls_att_c-mime_type IS NOT INITIAL THEN ls_att_c-mime_type
-                                               ELSE file_get_mimetype( ls_att_c-name ) ).
-            DATA(lo_att_c) = dyn_call_obj(
+          LOOP AT attachments INTO ls_att_c.
+            IF ls_att_c-mime_type IS NOT INITIAL.
+              temp183 = ls_att_c-mime_type.
+            ELSE.
+              temp183 = file_get_mimetype( ls_att_c-name ).
+            ENDIF.
+            lv_att_type_c = temp183.
+            GET REFERENCE OF ls_att_c-name INTO temp184.
+GET REFERENCE OF lv_att_type_c INTO temp22.
+CLEAR temp6.
+temp7-kind = cl_abap_objectdescr=>exporting.
+temp7-name = `IV_CONTENT_TYPE`.
+temp7-value = temp22.
+INSERT temp7 INTO TABLE temp6.
+temp7-name = `IV_FILENAME`.
+temp7-value = temp184.
+INSERT temp7 INTO TABLE temp6.
+lo_att_c = dyn_call_obj(
                                  class_name = `CL_BCS_MAIL_BINARYPART`
                                  name       = `CREATE_INSTANCE`
                                  arg        = ls_att_c-content
                                  arg_name   = `IV_CONTENT`
-                                 t_param    = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                                       ( name = `IV_CONTENT_TYPE` value = REF #( lv_att_type_c ) )
-                                                       ( name = `IV_FILENAME`     value = REF #( ls_att_c-name ) ) ) ).
+                                 t_param    = temp6 ).
             dyn_call( obj  = lo_mail_c
                       name = `ADD_ATTACHMENT`
                       arg  = lo_att_c ).
@@ -11433,7 +12455,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDIF.
           ENDLOOP.
 
-        CATCH cx_root INTO DATA(lx_mail_c).
+        CATCH cx_root INTO lx_mail_c.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = lx_mail_c.
@@ -11443,24 +12465,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " Standard ABAP: CL_BCS - every call through dyn_call, which casts the
     " object references to the interfaces the parameters are typed with
-    DATA lo_mail      TYPE REF TO object.
-    DATA lo_sender    TYPE REF TO object.
-    DATA lo_recipient TYPE REF TO object.
-    DATA lo_doc       TYPE REF TO object.
-    DATA lr_body      TYPE REF TO data.
-    DATA lr_line      TYPE REF TO data.
-    DATA lr_hex       TYPE REF TO data.
-    DATA lr_hex_line  TYPE REF TO data.
-    DATA lv_subject   TYPE c LENGTH 50.
-    DATA lv_type      TYPE c LENGTH 3.
-    DATA lv_flag      TYPE c LENGTH 1 VALUE 'X'.
-    FIELD-SYMBOLS <body>  TYPE STANDARD TABLE.
-    FIELD-SYMBOLS <line>  TYPE any.
-    FIELD-SYMBOLS <field> TYPE any.
-    FIELD-SYMBOLS <hex>   TYPE STANDARD TABLE.
 
     lv_subject = subject.
-    lv_type    = COND #( WHEN html = abap_true THEN `HTM` ELSE `RAW` ).
+    IF html = abap_true.
+      temp185 = `HTM`.
+    ELSE.
+      temp185 = `RAW`.
+    ENDIF.
+    lv_type    = temp185.
 
     TRY.
         lo_mail = dyn_call_obj( class_name = `CL_BCS`
@@ -11482,21 +12494,28 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                   arg  = lo_sender ).
 
         " Recipients - a copy and a blind copy flagged
-        LOOP AT lt_rcpt INTO DATA(ls_rcpt).
+        LOOP AT lt_rcpt INTO ls_rcpt.
           lo_recipient = dyn_call_obj( class_name = `CL_CAM_ADDRESS_BCS`
                                        name       = `CREATE_INTERNET_ADDRESS`
                                        arg        = ls_rcpt-address
                                        arg_name   = `I_ADDRESS_STRING` ).
-          DATA(lt_copy) = VALUE abap_parmbind_tab( ).
+          CLEAR temp186.
+          lt_copy = temp186.
           CASE ls_rcpt-kind.
             WHEN `C`.
-              INSERT VALUE #( name  = `I_COPY`
-                              kind  = cl_abap_objectdescr=>exporting
-                              value = REF #( lv_flag ) ) INTO TABLE lt_copy.
+              GET REFERENCE OF lv_flag INTO temp187.
+CLEAR temp23.
+temp23-name = `I_COPY`.
+temp23-kind = cl_abap_objectdescr=>exporting.
+temp23-value = temp187.
+INSERT temp23 INTO TABLE lt_copy.
             WHEN `B`.
-              INSERT VALUE #( name  = `I_BLIND_COPY`
-                              kind  = cl_abap_objectdescr=>exporting
-                              value = REF #( lv_flag ) ) INTO TABLE lt_copy.
+              GET REFERENCE OF lv_flag INTO temp188.
+CLEAR temp24.
+temp24-name = `I_BLIND_COPY`.
+temp24-kind = cl_abap_objectdescr=>exporting.
+temp24-value = temp188.
+INSERT temp24 INTO TABLE lt_copy.
           ENDCASE.
           dyn_call( obj      = lo_mail
                     name     = `ADD_RECIPIENT`
@@ -11516,11 +12535,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_line->* TO <line>.
         ASSIGN COMPONENT `LINE` OF STRUCTURE <line> TO <field>.
 
-        DATA(lt_lines) = COND string_table( WHEN html = abap_true
-                                            THEN VALUE #( ( body ) )
-                                            ELSE c_split( val = body
-                                                          sep = cv_char_util_newline ) ).
-        LOOP AT lt_lines INTO DATA(lv_body_line).
+        CLEAR temp189.
+        INSERT body INTO TABLE temp189.
+        IF html = abap_true.
+          temp25 = temp189.
+        ELSE.
+          temp25 = c_split( val = body
+sep = cv_char_util_newline ).
+        ENDIF.
+        lt_lines = temp25.
+        LOOP AT lt_lines INTO lv_body_line.
           DO.
             <field> = lv_body_line.
             INSERT <line> INTO TABLE <body>.
@@ -11532,56 +12556,84 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDDO.
         ENDLOOP.
 
-        lo_doc = dyn_call_obj( class_name = `CL_DOCUMENT_BCS`
+        GET REFERENCE OF lv_subject INTO temp191.
+GET REFERENCE OF lv_type INTO temp26.
+CLEAR temp8.
+temp9-kind = cl_abap_objectdescr=>exporting.
+temp9-name = `I_TYPE`.
+temp9-value = temp26.
+INSERT temp9 INTO TABLE temp8.
+temp9-name = `I_TEXT`.
+temp9-value = lr_body.
+INSERT temp9 INTO TABLE temp8.
+temp9-name = `I_SUBJECT`.
+temp9-value = temp191.
+INSERT temp9 INTO TABLE temp8.
+lo_doc = dyn_call_obj( class_name = `CL_DOCUMENT_BCS`
                                name       = `CREATE_DOCUMENT`
-                               t_param    = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                                     ( name = `I_TYPE`    value = REF #( lv_type ) )
-                                                     ( name = `I_TEXT`    value = lr_body )
-                                                     ( name = `I_SUBJECT` value = REF #( lv_subject ) ) ) ).
+                               t_param    = temp8 ).
 
         " the attachments as SOLIX lines (RAW255), the type from the
         " extension of the name - the document needs it to show the file
-        LOOP AT attachments INTO DATA(ls_att).
+        LOOP AT attachments INTO ls_att.
           CREATE DATA lr_hex TYPE (`SOLIX_TAB`).
           ASSIGN lr_hex->* TO <hex>.
           CREATE DATA lr_hex_line TYPE (`SOLIX`).
           ASSIGN lr_hex_line->* TO <line>.
           ASSIGN COMPONENT `LINE` OF STRUCTURE <line> TO <field>.
-          DATA(lv_size) = xstrlen( ls_att-content ).
-          DATA(lv_off) = 0.
+          lv_size = xstrlen( ls_att-content ).
+          lv_off = 0.
           WHILE lv_off < lv_size.
-            DATA(lv_len) = nmin( val1 = 255
+            lv_len = nmin( val1 = 255
                                  val2 = lv_size - lv_off ).
             CLEAR <field>.
             <field> = ls_att-content+lv_off(lv_len).
             INSERT <line> INTO TABLE <hex>.
             lv_off = lv_off + lv_len.
           ENDWHILE.
-          DATA(lv_ext) = to_upper( substring_after( val = ls_att-name
+          lv_ext = to_upper( substring_after( val = ls_att-name
                                                     sub = `.`
                                                     occ = -1 ) ).
-          DATA(lv_att_type) = COND string( WHEN lv_ext IS INITIAL OR strlen( lv_ext ) > 3 THEN `BIN` ELSE lv_ext ).
-          DATA(lv_att_name) = ls_att-name.
-          DATA(lv_att_size) = |{ lv_size }|.
+          IF lv_ext IS INITIAL OR strlen( lv_ext ) > 3.
+            temp192 = `BIN`.
+          ELSE.
+            temp192 = lv_ext.
+          ENDIF.
+          lv_att_type = temp192.
+          lv_att_name = ls_att-name.
+          lv_att_size = |{ lv_size }|.
           " the type has three characters, so report.xlsx goes as BIN: the
           " file name is told in the header, or the recipient gets a file
           " named by subject and type that no program opens
-          DATA lr_att_head TYPE REF TO data.
-          FIELD-SYMBOLS <att_head> TYPE STANDARD TABLE.
           CREATE DATA lr_att_head TYPE (`SOLI_TAB`).
           ASSIGN lr_att_head->* TO <att_head>.
           ASSIGN lr_line->* TO <line>.
           ASSIGN COMPONENT `LINE` OF STRUCTURE <line> TO <field>.
           <field> = |&SO_FILENAME={ lv_att_name }|.
           INSERT <line> INTO TABLE <att_head>.
-          dyn_call( obj     = lo_doc
+          GET REFERENCE OF lv_att_size INTO temp193.
+GET REFERENCE OF lv_att_name INTO temp27.
+GET REFERENCE OF lv_att_type INTO temp10.
+CLEAR temp11.
+temp12-kind = cl_abap_objectdescr=>exporting.
+temp12-name = `I_ATTACHMENT_TYPE`.
+temp12-value = temp10.
+INSERT temp12 INTO TABLE temp11.
+temp12-name = `I_ATTACHMENT_SUBJECT`.
+temp12-value = temp27.
+INSERT temp12 INTO TABLE temp11.
+temp12-name = `I_ATTACHMENT_SIZE`.
+temp12-value = temp193.
+INSERT temp12 INTO TABLE temp11.
+temp12-name = `I_ATT_CONTENT_HEX`.
+temp12-value = lr_hex.
+INSERT temp12 INTO TABLE temp11.
+temp12-name = `I_ATTACHMENT_HEADER`.
+temp12-value = lr_att_head.
+INSERT temp12 INTO TABLE temp11.
+dyn_call( obj     = lo_doc
                     name    = `ADD_ATTACHMENT`
-                    t_param = VALUE #( kind = cl_abap_objectdescr=>exporting
-                                       ( name = `I_ATTACHMENT_TYPE`    value = REF #( lv_att_type ) )
-                                       ( name = `I_ATTACHMENT_SUBJECT` value = REF #( lv_att_name ) )
-                                       ( name = `I_ATTACHMENT_SIZE`    value = REF #( lv_att_size ) )
-                                       ( name = `I_ATT_CONTENT_HEX`    value = lr_hex )
-                                       ( name = `I_ATTACHMENT_HEADER`  value = lr_att_head ) ) ).
+                    t_param = temp11 ).
         ENDLOOP.
 
         dyn_call( obj  = lo_mail
@@ -11603,7 +12655,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                   name = `SET_SEND_IMMEDIATELY`
                   arg  = lv_flag ).
 
-        DATA(lr_sent) = dyn_call( obj  = lo_mail
+        lr_sent = dyn_call( obj  = lo_mail
                                   name = `SEND` ).
         IF lr_sent IS BOUND.
           ASSIGN lr_sent->* TO <field>.
@@ -11613,7 +12665,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           COMMIT WORK AND WAIT.
         ENDIF.
 
-      CATCH cx_root INTO DATA(lx_mail).
+      CATCH cx_root INTO lx_mail.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = lx_mail.
@@ -11623,11 +12675,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD mail_split_addresses.
 
-    DATA(lv_list) = translate( val  = CONV string( val )
+    DATA temp194 TYPE string.
+    DATA lv_list TYPE string.
+    TYPES temp14 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_parts TYPE temp14.
+    DATA lv_part LIKE LINE OF lt_parts.
+    temp194 = val.
+    lv_list = translate( val  = temp194
                                from = `,`
                                to   = `;` ).
-    SPLIT lv_list AT `;` INTO TABLE DATA(lt_parts).
-    LOOP AT lt_parts INTO DATA(lv_part).
+    SPLIT lv_list AT `;` INTO TABLE lt_parts.
+    LOOP AT lt_parts INTO lv_part.
       lv_part = condense( lv_part ).
       IF lv_part IS NOT INITIAL.
         INSERT lv_part INTO TABLE result.
@@ -11637,10 +12695,54 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD job_submit.
+      DATA lv_tz TYPE string.
+    DATA lv_fm TYPE string.
+    DATA lv_jobname TYPE c LENGTH 32.
+    DATA lv_jobcount TYPE c LENGTH 8.
+    DATA lv_report TYPE c LENGTH 40.
+    DATA lv_variant TYPE c LENGTH 14.
+    DATA lx_failed TYPE REF TO cx_root.
+    DATA lx_util TYPE REF TO z2ui5_cx_utk_util_error.
+    DATA temp195 LIKE lv_jobname.
+        DATA lv_open_subrc LIKE sy-subrc.
+        DATA x_open TYPE REF TO cx_root.
+        DATA lt_close TYPE abap_func_parmbind_tab.
+        DATA lt_close_exc TYPE abap_func_excpbind_tab.
+        DATA lr_close TYPE REF TO data.
+        FIELD-SYMBOLS <close> TYPE any.
+        DATA lt_close_if TYPE z2ui5_cl_utk_util_context=>ty_t_fm_param.
+        DATA lv_periodic TYPE abap_bool.
+        DATA temp19 TYPE xsdboolean.
+        DATA lv_at TYPE abap_bool.
+        DATA temp20 TYPE xsdboolean.
+TYPES BEGIN OF ty_s_close.
+TYPES name TYPE string.
+TYPES value TYPE string.
+TYPES END OF ty_s_close.
+        TYPES temp15 TYPE STANDARD TABLE OF ty_s_close WITH DEFAULT KEY.
+DATA lt_close_val TYPE temp15.
+        DATA temp196 TYPE ty_s_close.
+        DATA temp197 TYPE ty_s_close.
+          DATA temp198 TYPE ty_s_close.
+          DATA temp28 TYPE ty_s_close-value.
+          DATA temp199 TYPE ty_s_close.
+          DATA temp200 TYPE ty_s_close.
+          DATA temp201 TYPE ty_s_close.
+          DATA temp202 TYPE ty_s_close.
+          DATA temp203 TYPE ty_s_close.
+          DATA temp204 TYPE ty_s_close.
+          DATA temp205 TYPE ty_s_close.
+        FIELD-SYMBOLS <close_if> LIKE LINE OF lt_close_if.
+        DATA ls_close_val LIKE LINE OF lt_close_val.
+          DATA temp206 TYPE ty_s_fm_param.
+          DATA ls_close_if LIKE temp206.
+          DATA temp207 TYPE abap_func_parmbind.
+        DATA temp208 TYPE abap_func_excpbind.
+        DATA temp209 TYPE abap_func_excpbind.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       " an application job of a job template - a report cannot be submitted
-      DATA(lv_tz) = time_get_zone_local( ).
+      lv_tz = time_get_zone_local( ).
       IF lv_tz IS INITIAL.
         lv_tz = `UTC`.
       ENDIF.
@@ -11661,18 +12763,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " Standard ABAP: JOB_OPEN / JOB_SUBMIT / JOB_CLOSE
-    DATA lv_fm       TYPE string.
-    DATA lv_jobname  TYPE c LENGTH 32.
-    DATA lv_jobcount TYPE c LENGTH 8.
-    DATA lv_report   TYPE c LENGTH 40.
-    DATA lv_variant  TYPE c LENGTH 14.
-    DATA lx_failed   TYPE REF TO cx_root.
-    DATA lx_util     TYPE REF TO z2ui5_cx_utk_util_error.
 
     lv_report = report.
     lv_variant = variant.
-    lv_jobname = COND #( WHEN job_name IS NOT INITIAL THEN job_name
-                         ELSE |JOB_{ sy-datum }{ sy-uzeit }| ).
+    IF job_name IS NOT INITIAL.
+      temp195 = job_name.
+    ELSE.
+      temp195 = |JOB_{ sy-datum }{ sy-uzeit }|.
+    ENDIF.
+    lv_jobname = temp195.
 
     lv_fm = `JOB_OPEN`.
     TRY.
@@ -11684,8 +12783,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXCEPTIONS
             error_message = 1
             OTHERS        = 1.
-        DATA(lv_open_subrc) = sy-subrc.
-      CATCH cx_root INTO DATA(x_open).
+        lv_open_subrc = sy-subrc.
+      CATCH cx_root INTO x_open.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x_open.
@@ -11717,42 +12816,68 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_fm = `JOB_CLOSE`.
         " only what is asked for goes to JOB_CLOSE, each value typed like
         " its parameter (PRDDAYS is NUMC 3, the other periods NUMC 2)
-        DATA lt_close     TYPE abap_func_parmbind_tab.
-        DATA lt_close_exc TYPE abap_func_excpbind_tab.
-        DATA lr_close     TYPE REF TO data.
-        FIELD-SYMBOLS <close> TYPE any.
-        DATA(lt_close_if) = sys_fm_get_interface( lv_fm ).
-        DATA(lv_periodic) = xsdbool( period_minutes > 0 OR period_hours > 0 OR period_days > 0
-                                     OR period_weeks > 0 OR period_months > 0 ).
-        DATA(lv_at) = xsdbool( start_date IS NOT INITIAL OR start_time IS NOT INITIAL ).
-        TYPES:
-          BEGIN OF ty_s_close,
-            name  TYPE string,
-            value TYPE string,
-          END OF ty_s_close.
-        DATA lt_close_val TYPE STANDARD TABLE OF ty_s_close WITH EMPTY KEY.
-        INSERT VALUE #( name = `JOBCOUNT` value = lv_jobcount ) INTO TABLE lt_close_val.
-        INSERT VALUE #( name = `JOBNAME`  value = lv_jobname ) INTO TABLE lt_close_val.
+        lt_close_if = sys_fm_get_interface( lv_fm ).
+        temp19 = boolc( period_minutes > 0 OR period_hours > 0 OR period_days > 0
+OR period_weeks > 0 OR period_months > 0 ).
+        lv_periodic = temp19.
+        temp20 = boolc( start_date IS NOT INITIAL OR start_time IS NOT INITIAL ).
+        lv_at = temp20.
+        CLEAR temp196.
+        temp196-name = `JOBCOUNT`.
+        temp196-value = lv_jobcount.
+        INSERT temp196 INTO TABLE lt_close_val.
+        CLEAR temp197.
+        temp197-name = `JOBNAME`.
+        temp197-value = lv_jobname.
+        INSERT temp197 INTO TABLE lt_close_val.
         IF lv_at = abap_true.
-          INSERT VALUE #( name  = `SDLSTRTDT`
-                          value = COND #( WHEN start_date IS NOT INITIAL THEN start_date ELSE sy-datum ) )
+          CLEAR temp198.
+          temp198-name = `SDLSTRTDT`.
+          IF start_date IS NOT INITIAL.
+            temp28 = start_date.
+          ELSE.
+            temp28 = sy-datum.
+          ENDIF.
+          temp198-value = temp28.
+          INSERT temp198
                  INTO TABLE lt_close_val.
-          INSERT VALUE #( name = `SDLSTRTTM` value = start_time ) INTO TABLE lt_close_val.
+          CLEAR temp199.
+          temp199-name = `SDLSTRTTM`.
+          temp199-value = start_time.
+          INSERT temp199 INTO TABLE lt_close_val.
         ELSEIF start_immediate = abap_true.
-          INSERT VALUE #( name = `STRTIMMED` value = abap_true ) INTO TABLE lt_close_val.
+          CLEAR temp200.
+          temp200-name = `STRTIMMED`.
+          temp200-value = abap_true.
+          INSERT temp200 INTO TABLE lt_close_val.
         ENDIF.
         IF lv_periodic = abap_true.
-          INSERT VALUE #( name = `PRDMINS`   value = period_minutes ) INTO TABLE lt_close_val.
-          INSERT VALUE #( name = `PRDHOURS`  value = period_hours ) INTO TABLE lt_close_val.
-          INSERT VALUE #( name = `PRDDAYS`   value = period_days ) INTO TABLE lt_close_val.
-          INSERT VALUE #( name = `PRDWEEKS`  value = period_weeks ) INTO TABLE lt_close_val.
-          INSERT VALUE #( name = `PRDMONTHS` value = period_months ) INTO TABLE lt_close_val.
+          CLEAR temp201.
+          temp201-name = `PRDMINS`.
+          temp201-value = period_minutes.
+          INSERT temp201 INTO TABLE lt_close_val.
+          CLEAR temp202.
+          temp202-name = `PRDHOURS`.
+          temp202-value = period_hours.
+          INSERT temp202 INTO TABLE lt_close_val.
+          CLEAR temp203.
+          temp203-name = `PRDDAYS`.
+          temp203-value = period_days.
+          INSERT temp203 INTO TABLE lt_close_val.
+          CLEAR temp204.
+          temp204-name = `PRDWEEKS`.
+          temp204-value = period_weeks.
+          INSERT temp204 INTO TABLE lt_close_val.
+          CLEAR temp205.
+          temp205-name = `PRDMONTHS`.
+          temp205-value = period_months.
+          INSERT temp205 INTO TABLE lt_close_val.
         ENDIF.
-        FIELD-SYMBOLS <close_if> LIKE LINE OF lt_close_if.
-        LOOP AT lt_close_val INTO DATA(ls_close_val).
-          DATA(ls_close_if) = VALUE ty_s_fm_param( ).
+        LOOP AT lt_close_val INTO ls_close_val.
+          CLEAR temp206.
+          ls_close_if = temp206.
           UNASSIGN <close_if>.
-          ASSIGN lt_close_if[ parameter = ls_close_val-name ] TO <close_if>.
+          READ TABLE lt_close_if WITH KEY parameter = ls_close_val-name ASSIGNING <close_if>.
           IF <close_if> IS ASSIGNED.
             ls_close_if = <close_if>.
           ELSE.
@@ -11763,12 +12888,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           lr_close = sys_fm_create_param( ls_close_if ).
           ASSIGN lr_close->* TO <close>.
           <close> = ls_close_val-value.
-          INSERT VALUE #( name  = ls_close_val-name
-                          kind  = abap_func_exporting
-                          value = lr_close ) INTO TABLE lt_close.
+          CLEAR temp207.
+          temp207-name = ls_close_val-name.
+          temp207-kind = abap_func_exporting.
+          temp207-value = lr_close.
+          INSERT temp207 INTO TABLE lt_close.
         ENDLOOP.
-        INSERT VALUE #( name = `ERROR_MESSAGE` value = 1 ) INTO TABLE lt_close_exc.
-        INSERT VALUE #( name = `OTHERS`        value = 1 ) INTO TABLE lt_close_exc.
+        CLEAR temp208.
+        temp208-name = `ERROR_MESSAGE`.
+        temp208-value = 1.
+        INSERT temp208 INTO TABLE lt_close_exc.
+        CLEAR temp209.
+        temp209-name = `OTHERS`.
+        temp209-value = 1.
+        INSERT temp209 INTO TABLE lt_close_exc.
         IF sys_fm_call( function    = lv_fm
                         t_param     = lt_close
                         t_exception = lt_close_exc ) <> 0.
@@ -11836,6 +12969,26 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <quantity> TYPE any.
     FIELD-SYMBOLS <returned> TYPE any.
     FIELD-SYMBOLS <rcode>    TYPE any.
+          DATA lv_cls TYPE string.
+          DATA lv_quantity LIKE quantity.
+          DATA temp210 LIKE REF TO lv_number.
+DATA temp29 LIKE REF TO lv_quantity.
+DATA temp11 LIKE REF TO lv_object.
+DATA temp13 LIKE REF TO lv_nr_sub.
+DATA temp1 TYPE abap_parmbind_tab.
+DATA temp2 LIKE LINE OF temp1.
+DATA lt_param_c LIKE temp1.
+            DATA temp211 LIKE REF TO lv_sub.
+DATA temp30 TYPE abap_parmbind.
+            DATA temp212 LIKE REF TO lv_toyear.
+DATA temp31 TYPE abap_parmbind.
+            DATA temp213 LIKE REF TO lv_ignore_buffer.
+DATA temp32 TYPE abap_parmbind.
+          DATA lv_fm TYPE string.
+        DATA temp214 TYPE string.
+        DATA temp215 TYPE string.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     lv_object = object.
     lv_nr_sub = subobject.
@@ -11850,38 +13003,70 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        IF check_abap_cloud( ).
+        IF check_abap_cloud( ) IS NOT INITIAL.
           " Cloud: CL_NUMBERRANGE_RUNTIME=>NUMBER_GET - every value typed like
           " its parameter, a dynamic call does not convert
-          DATA(lv_cls) = `CL_NUMBERRANGE_RUNTIME`.
+          lv_cls = `CL_NUMBERRANGE_RUNTIME`.
           lr_returned = sys_method_param( type_name = lv_cls
                                           method    = `NUMBER_GET`
                                           parameter = `RETURNED_QUANTITY` ).
           lr_rcode = sys_method_param( type_name = lv_cls
                                        method    = `NUMBER_GET`
                                        parameter = `RETURNCODE` ).
-          DATA(lv_quantity) = quantity.
-          DATA(lt_param_c) = VALUE abap_parmbind_tab(
-              ( name = `NR_RANGE_NR`       kind = cl_abap_objectdescr=>exporting value = REF #( lv_nr_sub ) )
-              ( name = `OBJECT`            kind = cl_abap_objectdescr=>exporting value = REF #( lv_object ) )
-              ( name = `QUANTITY`          kind = cl_abap_objectdescr=>exporting value = REF #( lv_quantity ) )
-              ( name = `NUMBER`            kind = cl_abap_objectdescr=>importing value = REF #( lv_number ) )
-              ( name = `RETURNED_QUANTITY` kind = cl_abap_objectdescr=>importing value = lr_returned )
-              ( name = `RETURNCODE`        kind = cl_abap_objectdescr=>importing value = lr_rcode ) ).
+          lv_quantity = quantity.
+          GET REFERENCE OF lv_number INTO temp210.
+GET REFERENCE OF lv_quantity INTO temp29.
+GET REFERENCE OF lv_object INTO temp11.
+GET REFERENCE OF lv_nr_sub INTO temp13.
+CLEAR temp1.
+temp2-name = `NR_RANGE_NR`.
+temp2-kind = cl_abap_objectdescr=>exporting.
+temp2-value = temp13.
+INSERT temp2 INTO TABLE temp1.
+temp2-name = `OBJECT`.
+temp2-kind = cl_abap_objectdescr=>exporting.
+temp2-value = temp11.
+INSERT temp2 INTO TABLE temp1.
+temp2-name = `QUANTITY`.
+temp2-kind = cl_abap_objectdescr=>exporting.
+temp2-value = temp29.
+INSERT temp2 INTO TABLE temp1.
+temp2-name = `NUMBER`.
+temp2-kind = cl_abap_objectdescr=>importing.
+temp2-value = temp210.
+INSERT temp2 INTO TABLE temp1.
+temp2-name = `RETURNED_QUANTITY`.
+temp2-kind = cl_abap_objectdescr=>importing.
+temp2-value = lr_returned.
+INSERT temp2 INTO TABLE temp1.
+temp2-name = `RETURNCODE`.
+temp2-kind = cl_abap_objectdescr=>importing.
+temp2-value = lr_rcode.
+INSERT temp2 INTO TABLE temp1.
+lt_param_c = temp1.
           IF lv_sub IS NOT INITIAL.
-            INSERT VALUE #( name  = `SUBOBJECT`
-                            kind  = cl_abap_objectdescr=>exporting
-                            value = REF #( lv_sub ) ) INTO TABLE lt_param_c.
+            GET REFERENCE OF lv_sub INTO temp211.
+CLEAR temp30.
+temp30-name = `SUBOBJECT`.
+temp30-kind = cl_abap_objectdescr=>exporting.
+temp30-value = temp211.
+INSERT temp30 INTO TABLE lt_param_c.
           ENDIF.
           IF lv_toyear IS NOT INITIAL.
-            INSERT VALUE #( name  = `TOYEAR`
-                            kind  = cl_abap_objectdescr=>exporting
-                            value = REF #( lv_toyear ) ) INTO TABLE lt_param_c.
+            GET REFERENCE OF lv_toyear INTO temp212.
+CLEAR temp31.
+temp31-name = `TOYEAR`.
+temp31-kind = cl_abap_objectdescr=>exporting.
+temp31-value = temp212.
+INSERT temp31 INTO TABLE lt_param_c.
           ENDIF.
           IF ignore_buffer = abap_true.
-            INSERT VALUE #( name  = `IGNORE_BUFFER`
-                            kind  = cl_abap_objectdescr=>exporting
-                            value = REF #( lv_ignore_buffer ) ) INTO TABLE lt_param_c.
+            GET REFERENCE OF lv_ignore_buffer INTO temp213.
+CLEAR temp32.
+temp32-name = `IGNORE_BUFFER`.
+temp32-kind = cl_abap_objectdescr=>exporting.
+temp32-value = temp213.
+INSERT temp32 INTO TABLE lt_param_c.
           ENDIF.
           dyn_call( class_name = lv_cls
                     name       = `NUMBER_GET`
@@ -11898,7 +13083,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           " QUANTITY is a parameter in both directions - a parameter table
           " has one row per name, the call names it twice. SUBOBJECT and
           " TOYEAR initial are their defaults
-          DATA(lv_fm) = `NUMBER_GET_NEXT`.
+          lv_fm = `NUMBER_GET_NEXT`.
           CALL FUNCTION lv_fm
             EXPORTING
               nr_range_nr   = lv_nr_sub
@@ -11923,13 +13108,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         ASSIGN lr_returned->* TO <returned>.
         ASSIGN lr_rcode->* TO <rcode>.
-        result-number = condense( CONV string( lv_number ) ).
+        temp214 = lv_number.
+        result-number = condense( temp214 ).
         result-returned_quantity = <returned>.
-        result-returncode = condense( CONV string( <rcode> ) ).
+        temp215 = <rcode>.
+        result-returncode = condense( temp215 ).
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -11942,6 +13129,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_rows  TYPE REF TO data.
     FIELD-SYMBOLS <rows>    TYPE ANY TABLE.
     FIELD-SYMBOLS <editpos> TYPE STANDARD TABLE.
+          DATA temp216 TYPE string.
+          DATA lv_objectclass LIKE temp216.
+          DATA lv_date_from LIKE date_from.
+          DATA temp217 LIKE REF TO lv_date_from.
+DATA temp33 LIKE REF TO lv_objectclass.
+DATA temp12 TYPE abap_parmbind_tab.
+DATA temp13 LIKE LINE OF temp12.
+        DATA lv_fm TYPE string.
+        DATA lv_objectclas TYPE c LENGTH 15.
+        DATA lv_objectid TYPE c LENGTH 90.
+        DATA lx_util TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA lx_root TYPE REF TO cx_root.
 
     " without an id both APIs answer with every object of the class, in
     " rows that do not say which object they belong to
@@ -11952,30 +13151,38 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        IF check_abap_cloud( ).
+        IF check_abap_cloud( ) IS NOT INITIAL.
 
           " Cloud: CL_CHDO_READ_TOOLS=>CHANGEDOCUMENT_READ, the change
           " documents of the object class from a day on, header and item in
           " one row (ET_CDREDADD_TAB) - the object id and the upper bound
           " are compared here
-          DATA(lv_objectclass) = CONV string( objectclass ).
-          DATA(lv_date_from) = date_from.
+          temp216 = objectclass.
+          lv_objectclass = temp216.
+          lv_date_from = date_from.
           " by sys_method_param: it raises where the release has no such
           " parameter - get_method_parameter_type ends the program there
           lr_rows = sys_method_param( type_name = `CL_CHDO_READ_TOOLS`
                                       method    = `CHANGEDOCUMENT_READ`
                                       parameter = `ET_CDREDADD_TAB` ).
-          dyn_call( class_name = `CL_CHDO_READ_TOOLS`
+          GET REFERENCE OF lv_date_from INTO temp217.
+GET REFERENCE OF lv_objectclass INTO temp33.
+CLEAR temp12.
+temp13-name = `I_OBJECTCLASS`.
+temp13-kind = cl_abap_objectdescr=>exporting.
+temp13-value = temp33.
+INSERT temp13 INTO TABLE temp12.
+temp13-name = `I_DATE_OF_CHANGE`.
+temp13-kind = cl_abap_objectdescr=>exporting.
+temp13-value = temp217.
+INSERT temp13 INTO TABLE temp12.
+temp13-name = `ET_CDREDADD_TAB`.
+temp13-kind = cl_abap_objectdescr=>importing.
+temp13-value = lr_rows.
+INSERT temp13 INTO TABLE temp12.
+dyn_call( class_name = `CL_CHDO_READ_TOOLS`
                     name       = `CHANGEDOCUMENT_READ`
-                    t_param    = VALUE #( ( name  = `I_OBJECTCLASS`
-                                            kind  = cl_abap_objectdescr=>exporting
-                                            value = REF #( lv_objectclass ) )
-                                          ( name  = `I_DATE_OF_CHANGE`
-                                            kind  = cl_abap_objectdescr=>exporting
-                                            value = REF #( lv_date_from ) )
-                                          ( name  = `ET_CDREDADD_TAB`
-                                            kind  = cl_abap_objectdescr=>importing
-                                            value = lr_rows ) ) ).
+                    t_param    = temp12 ).
           ASSIGN lr_rows->* TO <rows>.
           result = changdoc_map( rows     = <rows>
                                  objectid = objectid
@@ -11985,9 +13192,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         " Standard ABAP: CHANGEDOCUMENT_READ - headers and items in one call
         " (CDRED), the same row shape as the cloud API
-        DATA lv_fm         TYPE string.
-        DATA lv_objectclas TYPE c LENGTH 15.
-        DATA lv_objectid   TYPE c LENGTH 90.
         lv_objectclas = objectclass.
         lv_objectid   = objectid.
 
@@ -12022,9 +13226,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                objectid = ``
                                date_to  = '99991231' ).
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx_util).
+      CATCH z2ui5_cx_utk_util_error INTO lx_util.
         RAISE EXCEPTION lx_util.
-      CATCH cx_root INTO DATA(lx_root).
+      CATCH cx_root INTO lx_root.
         " a failed read is no empty history
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
@@ -12037,15 +13241,24 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <row>  TYPE any.
     FIELD-SYMBOLS <comp> TYPE any.
+        DATA temp218 TYPE string.
+        DATA temp34 TYPE string.
+      DATA temp219 TYPE ty_s_changdoc.
+      DATA ls_doc LIKE temp219.
+                       DATA temp220 TYPE string.
+                       DATA temp221 TYPE string.
 
     LOOP AT rows ASSIGNING <row>.
       IF objectid IS NOT INITIAL.
         ASSIGN COMPONENT `OBJECTID` OF STRUCTURE <row> TO <comp>.
-        IF sy-subrc = 0 AND condense( CONV string( <comp> ) ) <> condense( CONV string( objectid ) ).
+        temp218 = <comp>.
+        temp34 = objectid.
+        IF sy-subrc = 0 AND condense( temp218 ) <> condense( temp34 ).
           CONTINUE.
         ENDIF.
       ENDIF.
-      DATA(ls_doc) = VALUE ty_s_changdoc( ).
+      CLEAR temp219.
+      ls_doc = temp219.
       ASSIGN COMPONENT `UDATE` OF STRUCTURE <row> TO <comp>.
       IF sy-subrc = 0.
         ls_doc-udate = <comp>.
@@ -12064,9 +13277,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ASSIGN COMPONENT `FNAME` OF STRUCTURE <row> TO <comp>.
       IF sy-subrc = 0. ls_doc-fieldname = <comp>. ENDIF.
       ASSIGN COMPONENT `F_OLD` OF STRUCTURE <row> TO <comp>.
-      IF sy-subrc = 0. ls_doc-old_value = condense( CONV string( <comp> ) ). ENDIF.
+      IF sy-subrc = 0.
+                       temp220 = <comp>.
+                       ls_doc-old_value = condense( temp220 ). ENDIF.
       ASSIGN COMPONENT `F_NEW` OF STRUCTURE <row> TO <comp>.
-      IF sy-subrc = 0. ls_doc-new_value = condense( CONV string( <comp> ) ). ENDIF.
+      IF sy-subrc = 0.
+                       temp221 = <comp>.
+                       ls_doc-new_value = condense( temp221 ). ENDIF.
       ASSIGN COMPONENT `TABNAME` OF STRUCTURE <row> TO <comp>.
       IF sy-subrc = 0. ls_doc-tabname = <comp>. ENDIF.
       ASSIGN COMPONENT `CHNGIND` OF STRUCTURE <row> TO <comp>.
@@ -12087,6 +13304,39 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_function   TYPE string.
     DATA lt_interface  TYPE ty_t_fm_param.
     FIELD-SYMBOLS <value> TYPE any.
+    DATA lv_namespace TYPE string.
+    DATA lv_base LIKE lv_function.
+      DATA lv_ns_end TYPE i.
+TYPES BEGIN OF ty_s_cloud_param.
+TYPES name TYPE string.
+TYPES value TYPE REF TO data.
+TYPES END OF ty_s_cloud_param.
+TYPES BEGIN OF ty_s_table_mode.
+TYPES table_name TYPE string.
+TYPES mode TYPE string.
+TYPES END OF ty_s_table_mode.
+      TYPES temp16 TYPE STANDARD TABLE OF ty_s_cloud_param WITH DEFAULT KEY.
+DATA lt_cloud_param TYPE temp16.
+      TYPES temp17 TYPE STANDARD TABLE OF ty_s_table_mode WITH DEFAULT KEY.
+DATA lt_table_mode TYPE temp17.
+      DATA lt_extra TYPE abap_parmbind_tab.
+      FIELD-SYMBOLS <owner> TYPE any.
+          DATA lv_lock_object TYPE string.
+            DATA lv_pname TYPE string.
+              DATA temp222 TYPE abap_parmbind.
+              DATA temp223 TYPE ty_s_table_mode.
+              DATA temp224 TYPE ty_s_cloud_param.
+            DATA temp225 LIKE REF TO lt_table_mode.
+DATA temp35 TYPE abap_parmbind.
+            DATA temp226 TYPE abap_parmname.
+          DATA lo_lock TYPE REF TO object.
+          DATA temp227 TYPE string.
+          DATA lx_cloud TYPE REF TO cx_root.
+          DATA temp228 TYPE i.
+      DATA temp21 TYPE xsdboolean.
+          DATA ls_interface LIKE LINE OF lt_interface.
+        DATA temp22 TYPE xsdboolean.
+        DATA lx_call TYPE REF TO cx_root.
 
     CLEAR subrc.
     CLEAR result.
@@ -12095,10 +13345,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     lv_function = c_trim_upper( val ).
     " the name without a namespace in front (/ABC/ENQUEUE_EZOBJ): ENQUEUE_
     " or DEQUEUE_ is read from there, the lock object keeps the namespace
-    DATA(lv_namespace) = ``.
-    DATA(lv_base) = lv_function.
+    lv_namespace = ``.
+    lv_base = lv_function.
     IF strlen( lv_function ) > 1 AND lv_function(1) = `/`.
-      DATA(lv_ns_end) = find( val = lv_function
+      lv_ns_end = find( val = lv_function
                               sub = `/`
                               off = 1 ).
       IF lv_ns_end > 1.
@@ -12116,66 +13366,71 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " table (IT_TABLE_MODE), _SCOPE and _WAIT; the key fields are the
       " lock argument (IT_PARAMETER). X_<field> and _COLLECT have no
       " counterpart and are left out
-      TYPES:
-        BEGIN OF ty_s_cloud_param,
-          name  TYPE string,
-          value TYPE REF TO data,
-        END OF ty_s_cloud_param.
-      TYPES:
-        BEGIN OF ty_s_table_mode,
-          table_name TYPE string,
-          mode       TYPE string,
-        END OF ty_s_table_mode.
-      DATA lt_cloud_param TYPE STANDARD TABLE OF ty_s_cloud_param WITH EMPTY KEY.
-      DATA lt_table_mode  TYPE STANDARD TABLE OF ty_s_table_mode WITH EMPTY KEY.
-      DATA lt_extra       TYPE abap_parmbind_tab.
-      FIELD-SYMBOLS <owner> TYPE any.
       CLEAR gv_lock_owner.
       TRY.
-          DATA(lv_lock_object) = lv_namespace && substring( val = lv_base
+          lv_lock_object = lv_namespace && substring( val = lv_base
                                                             off = 8 ).
           LOOP AT t_param INTO ls_lock_param.
-            DATA(lv_pname) = c_trim_upper( ls_lock_param-name ).
+            lv_pname = c_trim_upper( ls_lock_param-name ).
             CREATE DATA lr_value TYPE string.
             ASSIGN lr_value->* TO <value>.
             <value> = ls_lock_param-value.
             IF lv_pname = `_SCOPE` OR lv_pname = `_WAIT`.
-              INSERT VALUE #( name  = lv_pname
-                              kind  = cl_abap_objectdescr=>exporting
-                              value = lr_value ) INTO TABLE lt_extra.
+              CLEAR temp222.
+              temp222-name = lv_pname.
+              temp222-kind = cl_abap_objectdescr=>exporting.
+              temp222-value = lr_value.
+              INSERT temp222 INTO TABLE lt_extra.
             ELSEIF lv_pname CP `MODE_*`.
-              INSERT VALUE #( table_name = substring( val = lv_pname
-                                                      off = 5 )
-                              mode       = ls_lock_param-value ) INTO TABLE lt_table_mode.
+              CLEAR temp223.
+              temp223-table_name = substring( val = lv_pname off = 5 ).
+              temp223-mode = ls_lock_param-value.
+              INSERT temp223 INTO TABLE lt_table_mode.
             ELSEIF lv_pname CP `X_*` OR lv_pname = `_COLLECT`.
               CONTINUE.
             ELSE.
-              INSERT VALUE #( name  = lv_pname
-                              value = lr_value ) INTO TABLE lt_cloud_param.
+              CLEAR temp224.
+              temp224-name = lv_pname.
+              temp224-value = lr_value.
+              INSERT temp224 INTO TABLE lt_cloud_param.
             ENDIF.
           ENDLOOP.
           IF lt_table_mode IS NOT INITIAL AND lv_base CP `ENQUEUE_*`.
-            INSERT VALUE #( name  = `IT_TABLE_MODE`
-                            kind  = cl_abap_objectdescr=>exporting
-                            value = REF #( lt_table_mode ) ) INTO TABLE lt_extra.
+            GET REFERENCE OF lt_table_mode INTO temp225.
+CLEAR temp35.
+temp35-name = `IT_TABLE_MODE`.
+temp35-kind = cl_abap_objectdescr=>exporting.
+temp35-value = temp225.
+INSERT temp35 INTO TABLE lt_extra.
           ENDIF.
           IF lv_base CP `DEQUEUE_*`.
             " _WAIT is a parameter of the enqueue only
-            DELETE lt_extra WHERE name = CONV abap_parmname( `_WAIT` ).
+            temp226 = `_WAIT`.
+            DELETE lt_extra WHERE name = temp226.
           ENDIF.
-          DATA(lo_lock) = dyn_call_obj( class_name = `CL_ABAP_LOCK_OBJECT_FACTORY`
+          lo_lock = dyn_call_obj( class_name = `CL_ABAP_LOCK_OBJECT_FACTORY`
                                         name       = `GET_INSTANCE`
                                         arg        = lv_lock_object ).
+          IF lv_base CP `DEQUEUE_*`.
+            temp227 = `DEQUEUE`.
+          ELSE.
+            temp227 = `ENQUEUE`.
+          ENDIF.
           dyn_call( obj      = lo_lock
-                    name     = COND #( WHEN lv_base CP `DEQUEUE_*` THEN `DEQUEUE` ELSE `ENQUEUE` )
+                    name     = temp227
                     arg      = lt_cloud_param
                     arg_name = `IT_PARAMETER`
                     t_param  = lt_extra ).
           subrc = 0.
-        CATCH cx_root INTO DATA(lx_cloud).
-          subrc = COND #( WHEN cl_abap_classdescr=>get_class_name( lx_cloud ) CS `FOREIGN_LOCK` THEN 1
-                          WHEN cl_abap_classdescr=>get_class_name( lx_cloud ) CS `LOCK` THEN 4
-                          ELSE 99 ).
+        CATCH cx_root INTO lx_cloud.
+          IF cl_abap_classdescr=>get_class_name( lx_cloud ) CS `FOREIGN_LOCK`.
+            temp228 = 1.
+          ELSEIF cl_abap_classdescr=>get_class_name( lx_cloud ) CS `LOCK`.
+            temp228 = 4.
+          ELSE.
+            temp228 = 99.
+          ENDIF.
+          subrc = temp228.
           " the user holding the lock is an attribute of the exception -
           " lock_get_owner reads it from here, the lock table is not
           " released
@@ -12186,7 +13441,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDIF.
           ENDIF.
       ENDTRY.
-      result = xsdbool( subrc = 0 ).
+      temp21 = boolc( subrc = 0 ).
+      result = temp21.
       IF subrc = 1.
         owner = gv_lock_owner.
         message = |{ lv_function }: locked by { gv_lock_owner }|.
@@ -12208,7 +13464,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ls_param-name = c_trim_upper( ls_lock_param-name ).
           ls_param-kind = abap_func_exporting.
           CLEAR lr_value.
-          LOOP AT lt_interface INTO DATA(ls_interface)
+          LOOP AT lt_interface INTO ls_interface
                WHERE parameter = ls_param-name AND paramclass = `I`.
             TRY.
                 lr_value = sys_fm_create_param( ls_interface ).
@@ -12245,7 +13501,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXCEPTION-TABLE lt_exception.
 
         subrc = sy-subrc.
-        result = xsdbool( subrc = 0 ).
+        temp22 = boolc( subrc = 0 ).
+        result = temp22.
         " the kernel names the user holding the lock in the first message
         " variable; any other failure has the message of the module
         IF subrc = 1.
@@ -12262,7 +13519,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           message = |{ lv_function } failed (sy-subrc { subrc })|.
         ENDIF.
 
-      CATCH cx_root INTO DATA(lx_call).
+      CATCH cx_root INTO lx_call.
         subrc = 99.
         result = abap_false.
         message = |{ lv_function }: { lx_call->get_text( ) }|.
@@ -12273,11 +13530,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD zip_pack.
 
     DATA lo_zip TYPE REF TO object.
+        DATA ls_file LIKE LINE OF files.
+        DATA x TYPE REF TO cx_root.
 
     TRY.
 
         CREATE OBJECT lo_zip TYPE ('CL_ABAP_ZIP').
-        LOOP AT files INTO DATA(ls_file).
+        LOOP AT files INTO ls_file.
           CALL METHOD lo_zip->('ADD')
             EXPORTING
               name    = ls_file-name
@@ -12287,20 +13546,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           RECEIVING
             zip = result.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = x.
     ENDTRY.
 
   ENDMETHOD.
 
   METHOD xml_reader_create.
+        DATA x TYPE REF TO cx_root.
 
     TRY.
         " no option set: as it comes, the reader reports a text of blanks
         " only where it is the whole content of an element and leaves out
         " the indentation between two elements - what a caller wants
         result = cl_sxml_string_reader=>create( val ).
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = `XML_READER_ERROR - the document cannot be read`
@@ -12312,6 +13572,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD xml_reader_next.
 
     DATA lo_reader TYPE REF TO if_sxml_reader.
+                DATA temp229 TYPE z2ui5_cl_utk_util_context=>ty_s_xml_attribute.
+        DATA x TYPE REF TO cx_root.
 
     CLEAR kind.
     CLEAR name.
@@ -12335,8 +13597,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                 IF lo_reader->node_type <> if_sxml_node=>co_nt_attribute.
                   EXIT.
                 ENDIF.
-                INSERT VALUE #( name  = lo_reader->name
-                                value = lo_reader->value ) INTO TABLE t_attribute.
+                CLEAR temp229.
+                temp229-name = lo_reader->name.
+                temp229-value = lo_reader->value.
+                INSERT temp229 INTO TABLE t_attribute.
               ENDDO.
             ENDIF.
           WHEN if_sxml_node=>co_nt_element_close.
@@ -12350,7 +13614,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             kind = cs_xml_node-end.
         ENDCASE.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = `XML_READER_ERROR - the document is not well-formed XML`
@@ -12370,6 +13634,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <files> TYPE ANY TABLE.
     FIELD-SYMBOLS <file>  TYPE any.
     FIELD-SYMBOLS <name>  TYPE any.
+        DATA x TYPE REF TO cx_root.
 
     " every ZIP archive starts with PK. Checked here, for the same answer
     " on every runtime: what the ZIP class does with other bytes differs,
@@ -12400,7 +13665,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ASSIGN COMPONENT `NAME` OF STRUCTURE <file> TO <name>.
             lv_name = <name>.
 
-            ls_result = VALUE #( name = lv_name ).
+            CLEAR ls_result.
+            ls_result-name = lv_name.
             CALL METHOD lo_zip->('GET')
               EXPORTING
                 name                    = lv_name
@@ -12418,7 +13684,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDLOOP.
         ENDIF.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = `ZIP_PARSE_ERROR - the ZIP archive cannot be read`
@@ -12439,6 +13705,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     CONSTANTS lc_signature TYPE x LENGTH 2 VALUE '504B'.
     DATA lv_error TYPE string.
+        DATA x TYPE REF TO cx_root.
 
     IF xstrlen( val ) < 4 OR val(2) <> lc_signature.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -12459,7 +13726,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF sy-subrc <> 0.
           lv_error = `ZIP_PARSE_ERROR - the data is no ZIP archive`.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = `ZIP_PARSE_ERROR - the ZIP archive cannot be read`
@@ -12479,6 +13746,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <files> TYPE ANY TABLE.
     FIELD-SYMBOLS <file>  TYPE any.
     FIELD-SYMBOLS <name>  TYPE any.
+      DATA temp230 LIKE LINE OF result.
 
     ASSIGN zip->('FILES') TO <files>.
     IF <files> IS NOT ASSIGNED.
@@ -12486,7 +13754,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     LOOP AT <files> ASSIGNING <file>.
       ASSIGN COMPONENT `NAME` OF STRUCTURE <file> TO <name>.
-      INSERT CONV string( <name> ) INTO TABLE result.
+      temp230 = <name>.
+      INSERT temp230 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -12494,6 +13763,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD zip_get.
 
     DATA lv_name TYPE string.
+        DATA lv_subrc LIKE sy-subrc.
+        DATA x TYPE REF TO cx_root.
 
     lv_name = name.
     TRY.
@@ -12506,8 +13777,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             zip_index_error         = 1
             zip_decompression_error = 2
             OTHERS                  = 3.
-        DATA(lv_subrc) = sy-subrc.
-      CATCH cx_root INTO DATA(x).
+        lv_subrc = sy-subrc.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val      = |ZIP_PARSE_ERROR - the file { lv_name } of the archive cannot be unpacked|
@@ -12534,8 +13805,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " the UTF-8 bytes, decoded by hand: the one conversion every release
     " and the transpiler have, and no character-code API is needed
-    lv_x = conv_get_xstring_by_string( CONV string( val ) ).
-    DATA(lv_len) = xstrlen( lv_x ).
+    DATA temp231 TYPE string.
+    DATA lv_len TYPE i.
+    temp231 = val.
+    lv_x = conv_get_xstring_by_string( temp231 ).
+    lv_len = xstrlen( lv_x ).
 
     WHILE lv_off < lv_len.
 
@@ -12584,6 +13858,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD c_escape_xml.
+          DATA temp232 TYPE xstring.
+      DATA lv_off TYPE i.
+      DATA lv_len TYPE i.
 
     " one CA scan up front: replace( occ = 0 ) copies the whole string on
     " every call even when nothing matches, and a value without any special
@@ -12597,9 +13874,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " legacy long text through a broken codepage conversion carries them,
       " and the XMLView parser refuses the whole document for one of them
       TRY.
+          temp232 = `000102030405060708` && `0B0C` && `0E0F101112131415161718191A1B1C1D1E1F`
+&& `EFBFBE` && `EFBFBF`.
           gv_xml_escape_controls = conv_get_string_by_xstring(
-              CONV xstring( `000102030405060708` && `0B0C` && `0E0F101112131415161718191A1B1C1D1E1F`
-                            && `EFBFBE` && `EFBFBF` ) ).
+              temp232 ).
         CATCH z2ui5_cx_utk_util_error.
           " No codepage API here (UNSUPPORTED_CODEPAGE_API). Degrade instead of
           " failing: the set stays empty, the CA scan below then matches no
@@ -12662,8 +13940,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       " one replace per character, no regex: [[:cntrl:]] is not a class every
       " runtime this code runs on knows (the transpiled one left every byte
       " in place), and this branch is the rare one
-      DATA(lv_off) = 0.
-      DATA(lv_len) = strlen( gv_xml_escape_controls ).
+      lv_off = 0.
+      lv_len = strlen( gv_xml_escape_controls ).
       WHILE lv_off < lv_len.
         result = replace( val  = result
                           sub  = gv_xml_escape_controls+lv_off(1)
@@ -12677,15 +13955,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD file_get_mimetype.
 
-    DATA(lv_name) = to_lower( c_trim( val ) ).
-    SPLIT lv_name AT `.` INTO TABLE DATA(lt_parts).
+    DATA lv_name TYPE string.
+    TYPES temp18 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_parts TYPE temp18.
+    DATA lv_ext LIKE LINE OF lt_parts.
+    FIELD-SYMBOLS <temp36> LIKE LINE OF lt_parts.
+    DATA temp37 LIKE sy-tabix.
+    lv_name = to_lower( c_trim( val ) ).
+    SPLIT lv_name AT `.` INTO TABLE lt_parts.
     " no name, no extension - an empty name splits into no part at all, a
     " name without a dot into one: `pdf` is a file called pdf, not a PDF
     IF lines( lt_parts ) < 2.
       result = `application/octet-stream`.
       RETURN.
     ENDIF.
-    DATA(lv_ext) = lt_parts[ lines( lt_parts ) ].
+    temp37 = sy-tabix.
+    READ TABLE lt_parts INDEX lines( lt_parts ) ASSIGNING <temp36>.
+    sy-tabix = temp37.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    lv_ext = <temp36>.
 
     CASE lv_ext.
       WHEN `txt` OR `text` OR `log` OR `md`.
@@ -12782,16 +14072,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_row TYPE REF TO data.
     FIELD-SYMBOLS <row>  TYPE any.
     FIELD-SYMBOLS <comp> TYPE any.
+    DATA lv_key TYPE string.
+          DATA lv_tab TYPE string.
 
     result = 2.
-    DATA(lv_key) = to_upper( c_trim( currency ) ).
+    lv_key = to_upper( c_trim( currency ) ).
     IF lv_key IS INITIAL.
       RETURN.
     ENDIF.
 
     TRY.
         IF check_abap_cloud( ) = abap_true.
-          DATA(lv_tab) = `I_CURRENCY`.
+          lv_tab = `I_CURRENCY`.
         ELSE.
           lv_tab = `TCURX`.
         ENDIF.
@@ -12799,14 +14091,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_row->* TO <row>.
         IF check_abap_cloud( ) = abap_true.
           SELECT SINGLE *
-            FROM (lv_tab)
-            WHERE currency = @lv_key
-            INTO CORRESPONDING FIELDS OF @<row>.
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF <row>
+            WHERE currency = lv_key.
         ELSE.
           SELECT SINGLE *
-            FROM (lv_tab)
-            WHERE currkey = @lv_key
-            INTO CORRESPONDING FIELDS OF @<row>.
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF <row>
+            WHERE currkey = lv_key.
         ENDIF.
         IF sy-subrc <> 0.
           RETURN.
@@ -12830,16 +14120,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_row TYPE REF TO data.
     FIELD-SYMBOLS <row>  TYPE any.
     FIELD-SYMBOLS <comp> TYPE any.
+    DATA lv_key TYPE string.
+          DATA lv_tab TYPE string.
 
     result = -1.
-    DATA(lv_key) = to_upper( c_trim( unit ) ).
+    lv_key = to_upper( c_trim( unit ) ).
     IF lv_key IS INITIAL.
       RETURN.
     ENDIF.
 
     TRY.
         IF check_abap_cloud( ) = abap_true.
-          DATA(lv_tab) = `I_UNITOFMEASURE`.
+          lv_tab = `I_UNITOFMEASURE`.
         ELSE.
           lv_tab = `T006`.
         ENDIF.
@@ -12847,14 +14139,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_row->* TO <row>.
         IF check_abap_cloud( ) = abap_true.
           SELECT SINGLE *
-            FROM (lv_tab)
-            WHERE unitofmeasure = @lv_key
-            INTO CORRESPONDING FIELDS OF @<row>.
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF <row>
+            WHERE unitofmeasure = lv_key.
         ELSE.
           SELECT SINGLE *
-            FROM (lv_tab)
-            WHERE msehi = @lv_key
-            INTO CORRESPONDING FIELDS OF @<row>.
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF <row>
+            WHERE msehi = lv_key.
         ENDIF.
         IF sy-subrc <> 0.
           RETURN.
@@ -12899,8 +14189,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD db_select_by_name.
 
-    DATA(lv_tab) = to_upper( c_trim( tabname ) ).
-    DATA(lv_where) = CONV string( where ).
+    DATA lv_tab TYPE string.
+    DATA temp233 TYPE string.
+    DATA lv_where LIKE temp233.
+    FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
+        DATA lx_error TYPE REF TO cx_root.
+    lv_tab = to_upper( c_trim( tabname ) ).
+    temp233 = where.
+    lv_where = temp233.
 
     IF check_auth = abap_true AND auth_check_table_display( lv_tab ) = abap_false.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -12909,7 +14205,6 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     result = rtti_create_tab_by_name( lv_tab ).
-    FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
     ASSIGN result->* TO <tab>.
     " rtti_create_tab_by_name answers an unknown name with an unbound
     " reference - the SELECT below would dump on the unassigned target
@@ -12921,11 +14216,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     TRY.
         IF max_rows > 0.
-          SELECT * FROM (lv_tab) WHERE (lv_where) ORDER BY PRIMARY KEY INTO TABLE @<tab> UP TO @max_rows ROWS.
+          SELECT * FROM (lv_tab) UP TO max_rows ROWS INTO TABLE <tab> WHERE (lv_where) ORDER BY PRIMARY KEY.
         ELSE.
-          SELECT * FROM (lv_tab) WHERE (lv_where) ORDER BY PRIMARY KEY INTO TABLE @<tab>.
+          SELECT * FROM (lv_tab) INTO TABLE <tab> WHERE (lv_where) ORDER BY PRIMARY KEY.
         ENDIF.
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = lx_error.
@@ -12935,8 +14230,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD db_count_by_name.
 
-    DATA(lv_tab) = to_upper( c_trim( tabname ) ).
-    DATA(lv_where) = CONV string( where ).
+    DATA lv_tab TYPE string.
+    DATA temp234 TYPE string.
+    DATA lv_where LIKE temp234.
+        DATA lx_error TYPE REF TO cx_root.
+    lv_tab = to_upper( c_trim( tabname ) ).
+    temp234 = where.
+    lv_where = temp234.
 
     IF check_auth = abap_true AND auth_check_table_display( lv_tab ) = abap_false.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -12945,8 +14245,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        SELECT COUNT(*) FROM (lv_tab) WHERE (lv_where) INTO @result.
-      CATCH cx_root INTO DATA(lx_error).
+        SELECT COUNT(*) FROM (lv_tab) INTO result WHERE (lv_where).
+      CATCH cx_root INTO lx_error.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = lx_error.
@@ -12958,29 +14258,51 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_tab TYPE string.
 
-    DATA(lv_jobname) = to_upper( c_trim( jobname ) ).
-    DATA(lv_jobcount) = c_trim( jobcount ).
+    DATA lv_jobname TYPE string.
+    DATA lv_jobcount TYPE string.
+          DATA lr_status TYPE REF TO data.
+          DATA temp235 LIKE REF TO lv_jobcount.
+DATA temp38 LIKE REF TO lv_jobname.
+DATA temp14 TYPE abap_parmbind_tab.
+DATA temp15 LIKE LINE OF temp14.
+DATA lt_call LIKE temp14.
+          FIELD-SYMBOLS <status> TYPE any.
+          DATA temp236 TYPE string.
+    lv_jobname = to_upper( c_trim( jobname ) ).
+    lv_jobcount = c_trim( jobcount ).
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       IF lv_jobname IS INITIAL OR lv_jobcount IS INITIAL.
         RETURN.
       ENDIF.
       TRY.
           " the name as it was given: the framework's names are not ours to change
           lv_jobname = c_trim( jobname ).
-          DATA(lr_status) = sys_method_param( type_name = `CL_APJ_RT_API`
+          lr_status = sys_method_param( type_name = `CL_APJ_RT_API`
                                               method    = `GET_JOB_STATUS`
                                               parameter = `EV_JOB_STATUS` ).
-          DATA(lt_call) = VALUE abap_parmbind_tab(
-              ( name = `IV_JOBNAME`    kind = cl_abap_objectdescr=>exporting value = REF #( lv_jobname ) )
-              ( name = `IV_JOBCOUNT`   kind = cl_abap_objectdescr=>exporting value = REF #( lv_jobcount ) )
-              ( name = `EV_JOB_STATUS` kind = cl_abap_objectdescr=>importing value = lr_status ) ).
+          GET REFERENCE OF lv_jobcount INTO temp235.
+GET REFERENCE OF lv_jobname INTO temp38.
+CLEAR temp14.
+temp15-name = `IV_JOBNAME`.
+temp15-kind = cl_abap_objectdescr=>exporting.
+temp15-value = temp38.
+INSERT temp15 INTO TABLE temp14.
+temp15-name = `IV_JOBCOUNT`.
+temp15-kind = cl_abap_objectdescr=>exporting.
+temp15-value = temp235.
+INSERT temp15 INTO TABLE temp14.
+temp15-name = `EV_JOB_STATUS`.
+temp15-kind = cl_abap_objectdescr=>importing.
+temp15-value = lr_status.
+INSERT temp15 INTO TABLE temp14.
+lt_call = temp14.
           dyn_call( class_name = `CL_APJ_RT_API`
                     name       = `GET_JOB_STATUS`
                     t_param    = lt_call ).
-          FIELD-SYMBOLS <status> TYPE any.
           ASSIGN lr_status->* TO <status>.
-          result = c_trim( CONV string( <status> ) ).
+          temp236 = <status>.
+          result = c_trim( temp236 ).
         CATCH cx_root.
           CLEAR result.
       ENDTRY.
@@ -12989,7 +14311,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     TRY.
         lv_tab = `TBTCO`.
-        SELECT SINGLE status FROM (lv_tab) WHERE jobname = @lv_jobname AND jobcount = @lv_jobcount INTO @result.
+        SELECT SINGLE status FROM (lv_tab) INTO result WHERE jobname = lv_jobname AND jobcount = lv_jobcount.
         IF sy-subrc <> 0.
           CLEAR result.
         ENDIF.
@@ -13007,6 +14329,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <log>   TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>   TYPE any.
     FIELD-SYMBOLS <field> TYPE any.
+        DATA lv_fm TYPE string.
+          DATA temp237 TYPE ty_s_job_log.
+          DATA ls_entry LIKE temp237.
+            DATA temp238 TYPE string.
 
     x_raise_on_cloud( `job_get_log` ).
 
@@ -13020,7 +14346,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CREATE DATA lr_log TYPE STANDARD TABLE OF (`TBTC5`).
         ASSIGN lr_log->* TO <log>.
 
-        DATA(lv_fm) = `BP_JOBLOG_READ`.
+        lv_fm = `BP_JOBLOG_READ`.
         CALL FUNCTION lv_fm
           EXPORTING
             jobcount      = lv_jobcount
@@ -13035,7 +14361,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDIF.
 
         LOOP AT <log> ASSIGNING <row>.
-          DATA(ls_entry) = VALUE ty_s_job_log( ).
+          CLEAR temp237.
+          ls_entry = temp237.
           UNASSIGN <field>.
           ASSIGN COMPONENT `ENTERDATE` OF STRUCTURE <row> TO <field>.
           IF <field> IS ASSIGNED.
@@ -13064,7 +14391,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           UNASSIGN <field>.
           ASSIGN COMPONENT `TEXT` OF STRUCTURE <row> TO <field>.
           IF <field> IS ASSIGNED.
-            ls_entry-text = c_trim( CONV string( <field> ) ).
+            temp238 = <field>.
+            ls_entry-text = c_trim( temp238 ).
           ENDIF.
           INSERT ls_entry INTO TABLE result.
         ENDLOOP.
@@ -13077,11 +14405,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD check_msg_container.
 
-    DATA(lv_kind) = rtti_get_type_kind( val ).
-    result = xsdbool( lv_kind = cl_abap_datadescr=>typekind_table
-                   OR lv_kind = cl_abap_datadescr=>typekind_struct1
-                   OR lv_kind = cl_abap_datadescr=>typekind_struct2
-                   OR lv_kind = cl_abap_datadescr=>typekind_oref ).
+    DATA lv_kind TYPE string.
+    DATA temp23 TYPE xsdboolean.
+    lv_kind = rtti_get_type_kind( val ).
+    temp23 = boolc( lv_kind = cl_abap_datadescr=>typekind_table
+OR lv_kind = cl_abap_datadescr=>typekind_struct1
+OR lv_kind = cl_abap_datadescr=>typekind_struct2
+OR lv_kind = cl_abap_datadescr=>typekind_oref ).
+    result = temp23.
 
   ENDMETHOD.
 
@@ -13170,10 +14501,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD msg_get_by_oref_attri.
 
     FIELD-SYMBOLS <comp> TYPE any.
+    DATA lt_attri_o TYPE abap_attrdescr_tab.
+    DATA temp239 LIKE LINE OF lt_attri_o.
+    DATA ls_attri_o LIKE REF TO temp239.
 
     result = is_msg.
-    DATA(lt_attri_o) = rtti_get_t_attri_by_oref( io_obj ).
-    LOOP AT lt_attri_o REFERENCE INTO DATA(ls_attri_o) "#EC CI_SORTSEQ
+    lt_attri_o = rtti_get_t_attri_by_oref( io_obj ).
+    LOOP AT lt_attri_o REFERENCE INTO ls_attri_o "#EC CI_SORTSEQ
          WHERE visibility = cv_objectdescr_public.
       " UNASSIGN + IS ASSIGNED, not sy-subrc - the loop-carried case (see
       " error_get_attributes). Here a stale 0 maps the PREVIOUS attribute's
@@ -13198,12 +14532,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " describes every table component of a row, which a business table of a
     " few thousand rows paid a few thousand times before the box even
     " decided it carries no message at all
-    DATA(lv_rap)   = abap_false.
-    DATA(lv_first) = abap_true.
-    LOOP AT it_tab ASSIGNING FIELD-SYMBOL(<row>).
+    DATA lv_rap LIKE abap_false.
+    DATA lv_first LIKE abap_true.
+    FIELD-SYMBOLS <row> TYPE ANY.
+        DATA lv_row_kind TYPE string.
+    lv_rap = abap_false.
+    lv_first = abap_true.
+    LOOP AT it_tab ASSIGNING <row>.
       IF lv_first = abap_true.
         lv_first = abap_false.
-        DATA(lv_row_kind) = rtti_get_type_kind( <row> ).
+        lv_row_kind = rtti_get_type_kind( <row> ).
         IF lv_row_kind = cl_abap_datadescr=>typekind_struct1
             OR lv_row_kind = cl_abap_datadescr=>typekind_struct2.
           lv_rap = check_is_rap_struct( <row> ).
@@ -13321,10 +14659,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD ui5_binding_by_kind.
 
-    DATA(lv_currency) = xsdbool( currency_path IS NOT INITIAL ).
-    DATA(lv_unit) = xsdbool( lv_currency = abap_false AND unit_path IS NOT INITIAL ).
+    DATA lv_currency TYPE abap_bool.
+    DATA temp24 TYPE xsdboolean.
+    DATA lv_unit TYPE abap_bool.
+    DATA temp25 TYPE xsdboolean.
+    DATA lv_type TYPE string.
+    DATA lv_options TYPE string.
+    temp24 = boolc( currency_path IS NOT INITIAL ).
+    lv_currency = temp24.
+    temp25 = boolc( lv_currency = abap_false AND unit_path IS NOT INITIAL ).
+    lv_unit = temp25.
 
-    DATA(lv_type) = ui5_get_model_type( type_kind      = type_kind
+    lv_type = ui5_get_model_type( type_kind      = type_kind
                                         check_currency = lv_currency
                                         check_unit     = lv_unit ).
     IF lv_type IS INITIAL.
@@ -13332,7 +14678,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lv_options) = ui5_get_format_options( type_kind      = type_kind
+    lv_options = ui5_get_format_options( type_kind      = type_kind
                                                decimals       = decimals
                                                check_currency = lv_currency
                                                check_unit     = lv_unit ).
@@ -13349,7 +14695,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD ui5_binding_typed.
 
-    DATA(lo_descr) = cl_abap_typedescr=>describe_by_data( val ).
+    DATA lo_descr TYPE REF TO cl_abap_typedescr.
+    DATA temp240 TYPE REF TO cl_abap_elemdescr.
+    DATA lo_elem LIKE temp240.
+    lo_descr = cl_abap_typedescr=>describe_by_data( val ).
     " a TIMESTAMP / TIMESTAMPL is a packed number here and an ISO text in
     " the model - a FloatType would refuse to parse it
     IF lo_descr->kind <> cl_abap_typedescr=>kind_elem
@@ -13359,7 +14708,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lo_elem) = CAST cl_abap_elemdescr( lo_descr ).
+    temp240 ?= lo_descr.
+    lo_elem = temp240.
     result = ui5_binding_by_kind( path          = path
                                   type_kind     = lo_descr->type_kind
                                   decimals      = lo_elem->decimals
@@ -13374,14 +14724,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_unit     TYPE string.
     FIELD-SYMBOLS <val> TYPE any.
 
-    DATA(lv_comp) = to_upper( condense( comp ) ).
+    DATA lv_comp TYPE string.
+    DATA ls_ref TYPE z2ui5_cl_utk_util_context=>ty_s_ref_field.
+    lv_comp = to_upper( condense( comp ) ).
     ASSIGN COMPONENT lv_comp OF STRUCTURE struc TO <val>.
     IF sy-subrc <> 0.
       result = |\{{ lv_comp }\}|.
       RETURN.
     ENDIF.
 
-    DATA(ls_ref) = rtti_get_ref_field( struc = struc
+    ls_ref = rtti_get_ref_field( struc = struc
                                        comp  = lv_comp ).
     IF ls_ref-currency = abap_true.
       lv_currency = ls_ref-name.
@@ -13408,14 +14760,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <datatype> TYPE any.
     FIELD-SYMBOLS <ref>      TYPE any.
 
-    DATA(lv_comp) = to_upper( condense( comp ) ).
+    DATA lv_comp TYPE string.
+        DATA lo_descr TYPE REF TO cl_abap_typedescr.
+        DATA temp241 TYPE REF TO cl_abap_structdescr.
+        DATA lo_struct LIKE temp241.
+          DATA temp242 TYPE string.
+          DATA temp243 TYPE string.
+          DATA temp26 TYPE xsdboolean.
+    lv_comp = to_upper( condense( comp ) ).
 
     TRY.
-        DATA(lo_descr) = cl_abap_typedescr=>describe_by_data( struc ).
+        lo_descr = cl_abap_typedescr=>describe_by_data( struc ).
         IF lo_descr->kind <> cl_abap_typedescr=>kind_struct OR lo_descr->is_ddic_type( ) = abap_false.
           RETURN.
         ENDIF.
-        DATA(lo_struct) = CAST cl_abap_structdescr( lo_descr ).
+        temp241 ?= lo_descr.
+        lo_struct = temp241.
 
         " DDFIELDS is not released on ABAP Cloud - there the lookup raises
         " and the field has no reference field
@@ -13440,7 +14800,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF <name> IS NOT ASSIGNED.
             RETURN.
           ENDIF.
-          IF to_upper( condense( CONV string( <name> ) ) ) <> lv_comp.
+          temp242 = <name>.
+          IF to_upper( condense( temp242 ) ) <> lv_comp.
             CONTINUE.
           ENDIF.
 
@@ -13452,7 +14813,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF <datatype> <> `CURR` AND <datatype> <> `QUAN`.
             RETURN.
           ENDIF.
-          lv_ref = to_upper( condense( CONV string( <reffield> ) ) ).
+          temp243 = <reffield>.
+          lv_ref = to_upper( condense( temp243 ) ).
           IF lv_ref IS INITIAL.
             RETURN.
           ENDIF.
@@ -13464,7 +14826,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDIF.
 
           result-name     = lv_ref.
-          result-currency = xsdbool( <datatype> = `CURR` ).
+          temp26 = boolc( <datatype> = `CURR` ).
+          result-currency = temp26.
           RETURN.
         ENDLOOP.
 
@@ -13479,12 +14842,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_hex TYPE string.
     FIELD-SYMBOLS <line> TYPE any.
     FIELD-SYMBOLS <x>    TYPE x.
+      DATA temp244 TYPE string.
 
     " the bytes of every line in hex, then one conversion: an xstring has no
     " append operator, and CONCATENATE ... IN BYTE MODE is not used here
     LOOP AT val ASSIGNING <line>.
       ASSIGN <line> TO <x> CASTING.
-      lv_hex = lv_hex && CONV string( <x> ).
+      temp244 = <x>.
+      lv_hex = lv_hex && temp244.
     ENDLOOP.
 
     IF length > 0 AND strlen( lv_hex ) > length * 2.
@@ -13498,6 +14863,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD rtti_get_ref_type_name.
 
     DATA lo_refdescr TYPE REF TO cl_abap_refdescr.
+        DATA lx TYPE REF TO cx_root.
 
     TRY.
         " the relative name, not the absolute one: `\INTERFACE=ZIF_ANY` on a
@@ -13505,7 +14871,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " name is `ZIF_ANY` on both
         lo_refdescr ?= cl_abap_typedescr=>describe_by_data( val ).
         result = lo_refdescr->get_referenced_type( )->get_relative_name( ).
-      CATCH cx_root INTO DATA(lx).
+      CATCH cx_root INTO lx.
         " not a reference variable - a programming error at the caller
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
@@ -13543,13 +14909,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         msg_cnt_s  TYPE i,
       END OF ty_s_row.
     TYPES ty_handle TYPE c LENGTH 22.
-    DATA lt_key    TYPE STANDARD TABLE OF ty_handle WITH EMPTY KEY.
-    DATA lt_row    TYPE STANDARD TABLE OF ty_s_row WITH EMPTY KEY.
+    TYPES temp19 TYPE STANDARD TABLE OF ty_handle WITH DEFAULT KEY.
+DATA lt_key    TYPE temp19.
+    TYPES temp20 TYPE STANDARD TABLE OF ty_s_row WITH DEFAULT KEY.
+DATA lt_row    TYPE temp20.
     DATA lv_handle TYPE ty_handle.
+    DATA lv_text LIKE LINE OF t_handle.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA ls_row LIKE LINE OF lt_row.
+      DATA temp245 TYPE ty_s_bal_header_count.
+      DATA ls_head LIKE temp245.
 
     x_raise_on_cloud( `bal_get_headers` ).
 
-    LOOP AT t_handle INTO DATA(lv_text).
+    LOOP AT t_handle INTO lv_text.
       lv_handle = lv_text.
       INSERT lv_handle INTO TABLE lt_key.
     ENDLOOP.
@@ -13559,21 +14933,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `BALHDR`.
-        SELECT log_handle, altcode, alprog, almode, probclass,
-               msg_cnt_al, msg_cnt_a, msg_cnt_e, msg_cnt_w, msg_cnt_i, msg_cnt_s
-          FROM (lv_tab)
-          FOR ALL ENTRIES IN @lt_key
-          WHERE log_handle = @lt_key-table_line
-          INTO CORRESPONDING FIELDS OF TABLE @lt_row.
-      CATCH cx_root INTO DATA(x).
+        lv_tab = `BALHDR`.
+        SELECT log_handle altcode alprog almode probclass
+               msg_cnt_al msg_cnt_a msg_cnt_e msg_cnt_w msg_cnt_i msg_cnt_s
+          FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_row
+          FOR ALL ENTRIES IN lt_key
+          WHERE log_handle = lt_key-table_line.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_row INTO DATA(ls_row).
-      DATA(ls_head) = VALUE ty_s_bal_header_count( ).
+    LOOP AT lt_row INTO ls_row.
+      CLEAR temp245.
+      ls_head = temp245.
       ls_head-log_handle = ls_row-log_handle.
       ls_head-tcode      = ls_row-altcode.
       ls_head-program    = ls_row-alprog.
@@ -13596,6 +14970,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_line    TYPE REF TO data.
     FIELD-SYMBOLS <handles> TYPE ANY TABLE.
     FIELD-SYMBOLS <handle>  TYPE any.
+        DATA lv_handle LIKE LINE OF t_handle.
+        DATA lv_fm TYPE string.
 
     IF t_handle IS INITIAL OR check_abap_cloud( ) = abap_true.
       RETURN.
@@ -13607,12 +14983,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_handles->* TO <handles>.
         CREATE DATA lr_line TYPE ('BALLOGHNDL').
         ASSIGN lr_line->* TO <handle>.
-        LOOP AT t_handle INTO DATA(lv_handle).
+        LOOP AT t_handle INTO lv_handle.
           <handle> = lv_handle.
           INSERT <handle> INTO TABLE <handles>.
         ENDLOOP.
 
-        DATA(lv_fm) = `BAL_GLB_MEMORY_REFRESH`.
+        lv_fm = `BAL_GLB_MEMORY_REFRESH`.
         CALL FUNCTION lv_fm
           EXPORTING
             i_refresh_all            = space
@@ -13656,6 +15032,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <t_e071k> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <e071>    TYPE any.
     FIELD-SYMBOLS <e071k>   TYPE any.
+    DATA lv_e071 TYPE string.
+    DATA lv_e071k TYPE string.
+    DATA ls_key LIKE LINE OF t_key.
 
     x_raise_on_cloud( `tr_add_table_keys` ).
 
@@ -13666,8 +15045,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " by name: E071, E071K and the modules are not released for ABAP Cloud,
     " where the class has to compile as well
-    DATA(lv_e071)  = `E071`.
-    DATA(lv_e071k) = `E071K`.
+    lv_e071  = `E071`.
+    lv_e071k = `E071K`.
     TRY.
         CREATE DATA lr_e071 TYPE STANDARD TABLE OF (lv_e071).
         CREATE DATA lr_e071k TYPE STANDARD TABLE OF (lv_e071k).
@@ -13683,7 +15062,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ASSIGN lr_line->* TO <e071>.
     ASSIGN lr_line_k->* TO <e071k>.
 
-    LOOP AT t_key INTO DATA(ls_key).
+    LOOP AT t_key INTO ls_key.
 
       CLEAR <e071>.
       tr_set_field( EXPORTING name = `TRKORR`   value = lv_trkorr      CHANGING structure = <e071> ).
@@ -13748,7 +15127,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA ls_t000 TYPE ty_s_t000.
 
     " the client goes into the condition as text - three digits only
-    DATA(lv_client) = c_trim( client ).
+    DATA lv_client TYPE string.
+    DATA lv_tab TYPE string.
+    DATA lv_where TYPE string.
+    lv_client = c_trim( client ).
     IF strlen( lv_client ) <> 3 OR lv_client CN `0123456789`.
       RETURN.
     ENDIF.
@@ -13762,13 +15144,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " T000 is cross-client: its MANDT is the key to read, not the client
     " handling of the statement - a dynamic condition, as for a dynamic
     " table
-    DATA(lv_tab) = `T000`.
-    DATA(lv_where) = |MANDT = '{ lv_client }'|.
+    lv_tab = `T000`.
+    lv_where = |MANDT = '{ lv_client }'|.
     TRY.
-        SELECT SINGLE cccategory, cccoractiv
-          FROM (lv_tab)
-          WHERE (lv_where)
-          INTO CORRESPONDING FIELDS OF @ls_t000.
+        SELECT SINGLE cccategory cccoractiv
+          FROM (lv_tab) INTO CORRESPONDING FIELDS OF ls_t000
+          WHERE (lv_where).
         IF sy-subrc = 0.
           result-cccategory = ls_t000-cccategory.
           result-cccoractiv = ls_t000-cccoractiv.
@@ -13794,7 +15175,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_tab       TYPE string.
     DATA ls_dd02l     TYPE ty_s_dd02l.
 
-    DATA(lv_name) = to_upper( c_trim( tabname ) ).
+    DATA lv_name TYPE string.
+    lv_name = to_upper( c_trim( tabname ) ).
     IF lv_name IS INITIAL OR strlen( lv_name ) > 30.
       RETURN.
     ENDIF.
@@ -13811,12 +15193,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " the class has to compile as well. What cannot be read stays empty
     TRY.
         lv_tab = `DD02L`.
-        SELECT SINGLE tabclass, contflag, clidep
-          FROM (lv_tab)
-          WHERE tabname  = @lv_tabname
+        SELECT SINGLE tabclass contflag clidep
+          FROM (lv_tab) INTO CORRESPONDING FIELDS OF ls_dd02l
+          WHERE tabname  = lv_tabname
             AND as4local = 'A'
-            AND as4vers  = '0000'
-          INTO CORRESPONDING FIELDS OF @ls_dd02l.
+            AND as4vers  = '0000'.
         IF sy-subrc = 0.
           result-found    = abap_true.
           result-tabclass = ls_dd02l-tabclass.
@@ -13829,9 +15210,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     TRY.
         lv_tab = `TDDAT`.
         SELECT SINGLE cclass
-          FROM (lv_tab)
-          WHERE tabname = @lv_tabname
-          INTO @lv_group.
+          FROM (lv_tab) INTO lv_group
+          WHERE tabname = lv_tabname.
         IF sy-subrc = 0.
           result-auth_group = lv_group.
         ENDIF.
@@ -13841,11 +15221,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     TRY.
         lv_tab = `TADIR`.
         SELECT SINGLE srcsystem
-          FROM (lv_tab)
+          FROM (lv_tab) INTO lv_srcsystem
           WHERE pgmid    = 'R3TR'
             AND object   = 'TABL'
-            AND obj_name = @lv_table
-          INTO @lv_srcsystem.
+            AND obj_name = lv_table.
         IF sy-subrc = 0.
           result-srcsystem = lv_srcsystem.
         ENDIF.
@@ -13864,49 +15243,58 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         high   TYPE c LENGTH 30,
       END OF ty_s_name_range.
     TYPES ty_tabname TYPE c LENGTH 30.
-    DATA lt_range TYPE STANDARD TABLE OF ty_s_name_range WITH EMPTY KEY.
-    DATA lt_name  TYPE STANDARD TABLE OF ty_tabname WITH EMPTY KEY.
+    TYPES temp21 TYPE STANDARD TABLE OF ty_s_name_range WITH DEFAULT KEY.
+DATA lt_range TYPE temp21.
+    TYPES temp22 TYPE STANDARD TABLE OF ty_tabname WITH DEFAULT KEY.
+DATA lt_name  TYPE temp22.
+    DATA ls_name LIKE LINE OF t_name.
+      DATA temp246 TYPE ty_s_name_range.
+    DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA lv_name LIKE LINE OF lt_name.
+      DATA temp247 LIKE LINE OF result.
 
     x_raise_on_cloud( `ddic_find_tables` ).
 
     IF t_name IS INITIAL.
       RETURN.
     ENDIF.
-    LOOP AT t_name INTO DATA(ls_name).
-      INSERT VALUE #( sign   = ls_name-sign
-                      option = ls_name-option
-                      low    = ls_name-low
-                      high   = ls_name-high ) INTO TABLE lt_range.
+    LOOP AT t_name INTO ls_name.
+      CLEAR temp246.
+      temp246-sign = ls_name-sign.
+      temp246-option = ls_name-option.
+      temp246-low = ls_name-low.
+      temp246-high = ls_name-high.
+      INSERT temp246 INTO TABLE lt_range.
     ENDLOOP.
 
     " by name: DD02L is not released for ABAP Cloud, where the class has to
     " compile as well
-    DATA(lv_tab) = `DD02L`.
+    lv_tab = `DD02L`.
     TRY.
         SELECT tabname
-          FROM (lv_tab)
-          WHERE tabname  IN @lt_range
+          FROM (lv_tab) UP TO max_rows ROWS INTO TABLE lt_name
+          WHERE tabname  IN lt_range
             AND tabclass = 'TRANSP'
             AND as4local = 'A'
             AND as4vers  = '0000'
-          ORDER BY tabname
-          INTO TABLE @lt_name
-          UP TO @max_rows ROWS.
-      CATCH cx_root INTO DATA(x).
+          ORDER BY tabname.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = |The dictionary cannot be read: { x->get_text( ) }|.
     ENDTRY.
 
-    LOOP AT lt_name INTO DATA(lv_name).
-      INSERT CONV string( lv_name ) INTO TABLE result.
+    LOOP AT lt_name INTO lv_name.
+      temp247 = lv_name.
+      INSERT temp247 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD x_raise_on_cloud.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = |{ method }: not available on ABAP Cloud|.
@@ -13936,6 +15324,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <params> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <param>  TYPE any.
     FIELD-SYMBOLS <field>  TYPE any.
+      DATA temp248 TYPE ty_s_fm_param.
+      DATA ls_param LIKE temp248.
+      DATA temp249 TYPE string.
+      DATA temp27 TYPE xsdboolean.
+      DATA temp250 TYPE string.
+      DATA lv_tabname TYPE string.
+      DATA temp251 TYPE string.
+      DATA lv_fieldname TYPE string.
 
     lv_funcname    = c_trim_upper( function ).
     lv_destination = destination.
@@ -13975,18 +15371,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     LOOP AT <params> ASSIGNING <param>.
-      DATA(ls_param) = VALUE ty_s_fm_param( ).
+      CLEAR temp248.
+      ls_param = temp248.
       ASSIGN COMPONENT `PARAMCLASS` OF STRUCTURE <param> TO <field>.
       ls_param-paramclass = <field>.
       ASSIGN COMPONENT `PARAMETER` OF STRUCTURE <param> TO <field>.
-      ls_param-parameter = c_trim( CONV string( <field> ) ).
+      temp249 = <field>.
+      ls_param-parameter = c_trim( temp249 ).
       ASSIGN COMPONENT `OPTIONAL` OF STRUCTURE <param> TO <field>.
-      ls_param-optional = xsdbool( <field> IS NOT INITIAL ).
+      temp27 = boolc( <field> IS NOT INITIAL ).
+      ls_param-optional = temp27.
 
       ASSIGN COMPONENT `TABNAME` OF STRUCTURE <param> TO <field>.
-      DATA(lv_tabname) = c_trim( CONV string( <field> ) ).
+      temp250 = <field>.
+      lv_tabname = c_trim( temp250 ).
       ASSIGN COMPONENT `FIELDNAME` OF STRUCTURE <param> TO <field>.
-      DATA(lv_fieldname) = c_trim( CONV string( <field> ) ).
+      temp251 = <field>.
+      lv_fieldname = c_trim( temp251 ).
       IF lv_tabname IS NOT INITIAL AND lv_fieldname IS NOT INITIAL.
         ls_param-typename = |{ lv_tabname }-{ lv_fieldname }|.
       ELSEIF lv_tabname IS NOT INITIAL.
@@ -14025,10 +15426,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD sys_fm_create_param.
 
     DATA lo_elem TYPE REF TO cl_abap_elemdescr.
+      DATA temp252 TYPE i.
+      DATA lv_chars LIKE temp252.
+      DATA temp253 TYPE i.
+      DATA lv_bytes LIKE temp253.
+          DATA lo_table TYPE REF TO cl_abap_tabledescr.
 
     IF param-typename IS INITIAL AND param-exid IS NOT INITIAL.
-      DATA(lv_chars) = COND i( WHEN param-intlength > 0 THEN param-intlength / cv_char_util_charsize ELSE 1 ).
-      DATA(lv_bytes) = COND i( WHEN param-intlength > 0 THEN param-intlength ELSE 1 ).
+      IF param-intlength > 0.
+        temp252 = param-intlength / cv_char_util_charsize.
+      ELSE.
+        temp252 = 1.
+      ENDIF.
+      lv_chars = temp252.
+      IF param-intlength > 0.
+        temp253 = param-intlength.
+      ELSE.
+        temp253 = 1.
+      ENDIF.
+      lv_bytes = temp253.
       CASE param-exid.
         WHEN `C`.
           lo_elem = cl_abap_elemdescr=>get_c( lv_chars ).
@@ -14048,7 +15464,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDCASE.
       IF lo_elem IS BOUND.
         IF param-paramclass = `T`.
-          DATA(lo_table) = cl_abap_tabledescr=>create( lo_elem ).
+          lo_table = cl_abap_tabledescr=>create( lo_elem ).
           CREATE DATA result TYPE HANDLE lo_table.
         ELSE.
           CREATE DATA result TYPE HANDLE lo_elem.
@@ -14087,12 +15503,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <object_b> TYPE any.
     FIELD-SYMBOLS <line>     TYPE any.
     FIELD-SYMBOLS <field>    TYPE any.
+    DATA temp254 TYPE string.
+    DATA lv_file TYPE string.
+    DATA lv_ext TYPE string.
+    DATA lv_dot TYPE i.
+    DATA temp255 LIKE lv_doctype.
+    DATA temp256 TYPE string.
+    DATA lv_descr LIKE temp256.
+        DATA lt_interface TYPE z2ui5_cl_utk_util_context=>ty_t_fm_param.
+        DATA temp257 TYPE z2ui5_cl_utk_util_context=>ty_s_fm_param.
+        DATA temp258 TYPE z2ui5_cl_utk_util_context=>ty_s_fm_param.
+        DATA lv_fm TYPE string.
+        DATA temp259 TYPE string.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `gos_attach` ).
 
-    DATA(lv_file) = c_trim( CONV string( file_name ) ).
-    DATA(lv_ext) = ``.
-    DATA(lv_dot) = find( val = lv_file
+    temp254 = file_name.
+    lv_file = c_trim( temp254 ).
+    lv_ext = ``.
+    lv_dot = find( val = lv_file
                          sub = `.`
                          occ = -1 ).
     IF lv_dot >= 0.
@@ -14103,20 +15534,35 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " JPEG are stored as DOC, XLS and JPE - the full name, which the
     " attachment opens by, is in &SO_FILENAME. A file without an extension
     " was an empty type, which SO_DOCUMENT_INSERT_API1 rejects
-    lv_doctype = COND #( WHEN lv_ext IS INITIAL THEN `BIN` ELSE lv_ext ).
-    DATA(lv_descr) = COND string( WHEN description IS NOT INITIAL THEN description
-                                  WHEN lv_dot > 0 THEN substring( val = lv_file
-                                                                  len = lv_dot )
-                                  ELSE lv_file ).
+    IF lv_ext IS INITIAL.
+      temp255 = `BIN`.
+    ELSE.
+      temp255 = lv_ext.
+    ENDIF.
+    lv_doctype = temp255.
+    IF description IS NOT INITIAL.
+      temp256 = description.
+    ELSEIF lv_dot > 0.
+      temp256 = substring( val = lv_file
+len = lv_dot ).
+    ELSE.
+      temp256 = lv_file.
+    ENDIF.
+    lv_descr = temp256.
 
     TRY.
         " the attachment is an office document in the user's root folder
-        DATA(lt_interface) = sys_fm_get_interface( `SO_DOCUMENT_INSERT_API1` ).
-        lr_folder = sys_fm_create_param( VALUE #( lt_interface[ parameter = `FOLDER_ID` ] OPTIONAL ) ).
+        lt_interface = sys_fm_get_interface( `SO_DOCUMENT_INSERT_API1` ).
+        CLEAR temp257.
+        READ TABLE lt_interface INTO temp258 WITH KEY parameter = `FOLDER_ID`.
+        IF sy-subrc = 0.
+          temp257 = temp258.
+        ENDIF.
+        lr_folder = sys_fm_create_param( temp257 ).
         ASSIGN lr_folder->* TO <folder>.
         CREATE DATA lr_object_a TYPE (`SOODK`).
         ASSIGN lr_object_a->* TO <object_a>.
-        DATA(lv_fm) = `SO_FOLDER_ROOT_ID_GET`.
+        lv_fm = `SO_FOLDER_ROOT_ID_GET`.
         CALL FUNCTION lv_fm
           EXPORTING
             region    = lv_region
@@ -14177,7 +15623,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               val = |gos_attach: { lv_file } could not be stored|.
         ENDIF.
         ASSIGN COMPONENT `DOC_ID` OF STRUCTURE <docinfo> TO <field>.
-        result = c_trim( CONV string( <field> ) ).
+        temp259 = <field>.
+        result = c_trim( temp259 ).
 
         " link it to the business object as an attachment
         CREATE DATA lr_object_a TYPE (`BORIDENT`).
@@ -14226,9 +15673,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               val = |gos_attach: { lv_file } could not be linked to { object_type } { object_key }|.
         ENDIF.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14252,6 +15699,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <header>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line>    TYPE any.
     FIELD-SYMBOLS <field>   TYPE any.
+        DATA lv_class TYPE string.
+        DATA lv_method TYPE string.
+        DATA temp260 TYPE abap_parmbind_tab.
+        DATA temp261 LIKE LINE OF temp260.
+        DATA lt_param LIKE temp260.
+            DATA x_call TYPE REF TO cx_sy_dyn_call_error.
+          DATA temp262 TYPE ty_s_gos.
+          DATA ls_result LIKE temp262.
+          DATA temp263 TYPE string.
+          DATA lv_fm TYPE string.
+              DATA temp264 TYPE string.
+              DATA temp265 TYPE string.
+              DATA temp266 TYPE string.
+              DATA lv_header TYPE string.
+          DATA lv_dot TYPE i.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `gos_list` ).
 
@@ -14259,8 +15722,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " the parameter types are read from the class - by sys_method_param:
         " PARAMETER_NOT_FOUND of the functional call was a classic exception
         " no CATCH sees
-        DATA(lv_class) = `CL_BINARY_RELATION`.
-        DATA(lv_method) = `READ_LINKS_OF_BINRELS`.
+        lv_class = `CL_BINARY_RELATION`.
+        lv_method = `READ_LINKS_OF_BINRELS`.
         " by sys_method_param: a parameter the release does not have
         " raises there, get_method_parameter_type ends the program
         lr_object = sys_method_param( type_name = lv_class
@@ -14291,14 +15754,24 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                      parameter = `ET_LINKS` ).
         ASSIGN lr_links->* TO <links>.
 
-        DATA(lt_param) = VALUE abap_parmbind_tab(
-            ( name = `IS_OBJECT`           kind = cl_abap_objectdescr=>exporting value = lr_object )
-            ( name = `IT_RELATION_OPTIONS` kind = cl_abap_objectdescr=>exporting value = lr_options )
-            ( name = `ET_LINKS`            kind = cl_abap_objectdescr=>importing value = lr_links ) ).
+        CLEAR temp260.
+        temp261-name = `IS_OBJECT`.
+        temp261-kind = cl_abap_objectdescr=>exporting.
+        temp261-value = lr_object.
+        INSERT temp261 INTO TABLE temp260.
+        temp261-name = `IT_RELATION_OPTIONS`.
+        temp261-kind = cl_abap_objectdescr=>exporting.
+        temp261-value = lr_options.
+        INSERT temp261 INTO TABLE temp260.
+        temp261-name = `ET_LINKS`.
+        temp261-kind = cl_abap_objectdescr=>importing.
+        temp261-value = lr_links.
+        INSERT temp261 INTO TABLE temp260.
+        lt_param = temp260.
         TRY.
             CALL METHOD (lv_class)=>(lv_method)
               PARAMETER-TABLE lt_param.
-          CATCH cx_sy_dyn_call_error INTO DATA(x_call).
+          CATCH cx_sy_dyn_call_error INTO x_call.
             " the call itself was not made (no such method, a parameter it
             " does not have): that says nothing about the attachments - it
             " read as "none", and gos_delete as "not attached". The CATCH
@@ -14315,13 +15788,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ASSIGN lr_header->* TO <header>.
 
         LOOP AT <links> ASSIGNING <link>.
-          DATA(ls_result) = VALUE ty_s_gos( ).
+          CLEAR temp262.
+          ls_result = temp262.
           ASSIGN COMPONENT `INSTID_B` OF STRUCTURE <link> TO <field>.
-          ls_result-doc_id = c_trim( CONV string( <field> ) ).
+          temp263 = <field>.
+          ls_result-doc_id = c_trim( temp263 ).
 
           CLEAR <docdata>.
           CLEAR <header>.
-          DATA(lv_fm) = `SO_DOCUMENT_READ_API1`.
+          lv_fm = `SO_DOCUMENT_READ_API1`.
           lv_doc_id = ls_result-doc_id.
           CALL FUNCTION lv_fm
             EXPORTING
@@ -14336,7 +15811,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF sy-subrc = 0.
             ASSIGN COMPONENT `OBJ_DESCR` OF STRUCTURE <docdata> TO <field>.
             IF sy-subrc = 0.
-              ls_result-description = c_trim( CONV string( <field> ) ).
+              temp264 = <field>.
+              ls_result-description = c_trim( temp264 ).
             ENDIF.
             ASSIGN COMPONENT `DOC_SIZE` OF STRUCTURE <docdata> TO <field>.
             IF sy-subrc = 0.
@@ -14344,7 +15820,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDIF.
             ASSIGN COMPONENT `CREAT_NAME` OF STRUCTURE <docdata> TO <field>.
             IF sy-subrc = 0.
-              ls_result-created_by = c_trim( CONV string( <field> ) ).
+              temp265 = <field>.
+              ls_result-created_by = c_trim( temp265 ).
             ENDIF.
             ASSIGN COMPONENT `CREAT_DATE` OF STRUCTURE <docdata> TO <field>.
             IF sy-subrc = 0.
@@ -14352,16 +15829,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDIF.
             LOOP AT <header> ASSIGNING <line>.
               ASSIGN COMPONENT 1 OF STRUCTURE <line> TO <field>.
-              DATA(lv_header) = c_trim( CONV string( <field> ) ).
+              temp266 = <field>.
+              lv_header = c_trim( temp266 ).
               IF c_starts_with( val    = lv_header
-                                prefix = `&SO_FILENAME=` ).
+                                prefix = `&SO_FILENAME=` ) IS NOT INITIAL.
                 ls_result-file_name = substring( val = lv_header
                                                  off = 13 ).
               ENDIF.
             ENDLOOP.
           ENDIF.
 
-          DATA(lv_dot) = find( val = ls_result-file_name
+          lv_dot = find( val = ls_result-file_name
                                sub = `.`
                                occ = -1 ).
           IF lv_dot >= 0.
@@ -14371,7 +15849,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           INSERT ls_result INTO TABLE result.
         ENDLOOP.
 
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14392,6 +15870,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <content> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line>    TYPE any.
     FIELD-SYMBOLS <field>   TYPE any.
+        DATA lv_fm TYPE string.
+          DATA temp267 TYPE string.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `gos_read` ).
 
@@ -14403,7 +15885,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CREATE DATA lr_content TYPE STANDARD TABLE OF (`SOLISTI1`).
         ASSIGN lr_content->* TO <content>.
 
-        DATA(lv_fm) = `SO_DOCUMENT_READ_API1`.
+        lv_fm = `SO_DOCUMENT_READ_API1`.
         lv_doc_id = doc_id.
         CALL FUNCTION lv_fm
           EXPORTING
@@ -14436,14 +15918,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " a text document (notes): the content comes as text lines
         LOOP AT <content> ASSIGNING <line>.
           ASSIGN COMPONENT 1 OF STRUCTURE <line> TO <field>.
-          lv_text = COND #( WHEN sy-tabix = 1 THEN <field>
-                            ELSE lv_text && cv_char_util_newline && <field> ).
+          IF sy-tabix = 1.
+            temp267 = <field>.
+          ELSE.
+            temp267 = lv_text && cv_char_util_newline && <field>.
+          ENDIF.
+          lv_text = temp267.
         ENDLOOP.
         result = conv_get_xstring_by_string( lv_text ).
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14460,15 +15946,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <object_a> TYPE any.
     FIELD-SYMBOLS <object_b> TYPE any.
     FIELD-SYMBOLS <field>    TYPE any.
+        DATA temp268 TYPE string.
+        DATA lv_id TYPE string.
+        DATA lt_attached TYPE z2ui5_cl_utk_util_context=>ty_t_gos.
+        DATA temp269 LIKE sy-subrc.
+        DATA temp270 LIKE sy-subrc.
+        DATA lv_fm TYPE string.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `gos_delete` ).
 
     TRY.
         " only what is attached to this object - doc_id may come from a user
-        DATA(lv_id) = c_trim( CONV string( doc_id ) ).
-        DATA(lt_attached) = gos_list( object_type = object_type
+        temp268 = doc_id.
+        lv_id = c_trim( temp268 ).
+        lt_attached = gos_list( object_type = object_type
                                       object_key  = object_key ).
-        IF lv_id IS INITIAL OR NOT line_exists( lt_attached[ doc_id = lv_id ] ).
+        IF NOT ( lv_id IS INITIAL ).
+          temp270 = sy-subrc.
+          READ TABLE lt_attached WITH KEY doc_id = lv_id TRANSPORTING NO FIELDS.
+          temp269 = sy-subrc.
+          sy-subrc = temp270.
+        ENDIF.
+        IF lv_id IS INITIAL OR NOT temp269 = 0.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = |gos_delete: document { lv_id } is not attached to { object_type } { object_key }|.
@@ -14477,7 +15978,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " the document first, without a commit: the user may not be allowed
         " to delete a document of somebody else's folder - the attachment
         " is removed all the same, as GOS does it
-        DATA(lv_fm) = `SO_DOCUMENT_DELETE_API1`.
+        lv_fm = `SO_DOCUMENT_DELETE_API1`.
         lv_doc_id = lv_id.
         CALL FUNCTION lv_fm
           EXPORTING
@@ -14518,9 +16019,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               val = |gos_delete: document { lv_id } could not be removed from { object_type } { object_key }|.
         ENDIF.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14534,6 +16035,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_components TYPE REF TO data.
     FIELD-SYMBOLS <signature>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <components> TYPE STANDARD TABLE.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `bds_list` ).
 
@@ -14549,9 +16052,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         result = bds_docs( signature  = <signature>
                            components = <components> ).
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14569,6 +16072,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <signature>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <components> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <content>    TYPE STANDARD TABLE.
+        DATA lt_doc TYPE z2ui5_cl_utk_util_context=>ty_t_bds.
+        DATA temp271 TYPE i.
+        DATA temp272 TYPE z2ui5_cl_utk_util_context=>ty_s_bds.
+        DATA lr_sign_get TYPE REF TO data.
+        DATA temp273 TYPE abap_parmbind_tab.
+        DATA temp274 LIKE LINE OF temp273.
+        DATA lv_subrc TYPE i.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `bds_read` ).
 
@@ -14591,21 +16103,32 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             EXPORTING
               val = |bds_read: document { doc_id } not found in { classname } { object_key }|.
         ENDIF.
-        DATA(lt_doc) = bds_docs( signature  = <signature>
+        lt_doc = bds_docs( signature  = <signature>
                                  components = <components> ).
-        lv_size = VALUE #( lt_doc[ 1 ]-size OPTIONAL ).
+        CLEAR temp271.
+        READ TABLE lt_doc INTO temp272 INDEX 1.
+        IF sy-subrc = 0.
+          temp271 = temp272-size.
+        ENDIF.
+        lv_size = temp271.
 
-        DATA(lr_sign_get) = bds_param( method = `GET_WITH_TABLE`
+        lr_sign_get = bds_param( method = `GET_WITH_TABLE`
                                        name   = `SIGNATURE`
                                        val    = <signature> ).
         lr_content = bds_param( method = `GET_WITH_TABLE`
                                 name   = `CONTENT` ).
-        DATA(lv_subrc) = bds_call( method     = `GET_WITH_TABLE`
+        CLEAR temp273.
+        temp274-name = `SIGNATURE`.
+        temp274-value = lr_sign_get.
+        INSERT temp274 INTO TABLE temp273.
+        temp274-name = `CONTENT`.
+        temp274-value = lr_content.
+        INSERT temp274 INTO TABLE temp273.
+        lv_subrc = bds_call( method     = `GET_WITH_TABLE`
                                    classname  = classname
                                    classtype  = classtype
                                    object_key = object_key
-                                   t_param    = VALUE #( ( name = `SIGNATURE` value = lr_sign_get )
-                                                         ( name = `CONTENT`   value = lr_content ) ) ).
+                                   t_param    = temp273 ).
         IF lv_subrc = 3.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
@@ -14624,9 +16147,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           result = conv_get_xstring_by_bintab( <content> ).
         ENDIF.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14645,34 +16168,74 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <content>    TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line>       TYPE any.
     FIELD-SYMBOLS <field>      TYPE any.
+    DATA lv_file TYPE string.
+    DATA lv_ext TYPE string.
+    DATA lv_dot TYPE i.
+    DATA temp275 TYPE string.
+    DATA lv_mime LIKE temp275.
+    DATA temp276 TYPE string.
+    DATA lv_doc_type LIKE temp276.
+    DATA temp277 TYPE string.
+    DATA lv_descr LIKE temp277.
+    DATA lv_pattern TYPE string.
+        DATA lt_before TYPE z2ui5_cl_utk_util_context=>ty_t_bds.
+          DATA ls_before LIKE LINE OF lt_before.
+        DATA temp278 TYPE ty_t_name_value.
+        DATA temp279 LIKE LINE OF temp278.
+        DATA temp39 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value-v.
+        DATA lt_prop LIKE temp278.
+        DATA ls_prop LIKE LINE OF lt_prop.
+        DATA temp280 TYPE abap_parmbind_tab.
+        DATA temp281 LIKE LINE OF temp280.
+        DATA lv_subrc TYPE i.
+          DATA lt_after TYPE z2ui5_cl_utk_util_context=>ty_t_bds.
+          DATA ls_after LIKE LINE OF lt_after.
+            DATA temp282 LIKE sy-subrc.
+        DATA ls_old LIKE LINE OF lt_old.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `bds_save` ).
 
-    DATA(lv_file) = c_trim( file_name ).
+    lv_file = c_trim( file_name ).
     IF lv_file IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `bds_save: no file name`.
     ENDIF.
-    DATA(lv_ext) = ``.
-    DATA(lv_dot) = find( val = lv_file
+    lv_ext = ``.
+    lv_dot = find( val = lv_file
                          sub = `.`
                          occ = -1 ).
     IF lv_dot >= 0.
       lv_ext = to_upper( substring( val = lv_file
                                     off = lv_dot + 1 ) ).
     ENDIF.
-    DATA(lv_mime) = COND string( WHEN mime_type IS NOT INITIAL THEN c_trim( mime_type )
-                                 ELSE file_get_mimetype( lv_file ) ).
-    DATA(lv_doc_type) = COND string( WHEN doc_type IS NOT INITIAL THEN c_trim_upper( doc_type )
-                                     WHEN c_starts_with( val    = lv_mime
-                                                         prefix = `image/` ) THEN `BDS_IMAGE`
-                                     ELSE `BDS_ATTACH` ).
-    DATA(lv_descr) = COND string( WHEN description IS NOT INITIAL THEN description
-                                  WHEN lv_dot > 0 THEN substring( val = lv_file
-                                                                  len = lv_dot )
-                                  ELSE lv_file ).
-    DATA(lv_pattern) = c_trim( replace_pattern ).
+    IF mime_type IS NOT INITIAL.
+      temp275 = c_trim( mime_type ).
+    ELSE.
+      temp275 = file_get_mimetype( lv_file ).
+    ENDIF.
+    lv_mime = temp275.
+    IF doc_type IS NOT INITIAL.
+      temp276 = c_trim_upper( doc_type ).
+    ELSEIF c_starts_with( val = lv_mime
+prefix = `image/` ) IS NOT INITIAL.
+      temp276 = `BDS_IMAGE`.
+    ELSE.
+      temp276 = `BDS_ATTACH`.
+    ENDIF.
+    lv_doc_type = temp276.
+    IF description IS NOT INITIAL.
+      temp277 = description.
+    ELSEIF lv_dot > 0.
+      temp277 = substring( val = lv_file
+len = lv_dot ).
+    ELSE.
+      temp277 = lv_file.
+    ENDIF.
+    lv_descr = temp277.
+    lv_pattern = c_trim( replace_pattern ).
 
     TRY.
         IF register = abap_true.
@@ -14683,11 +16246,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         " what is there before - the documents to replace, and what the new
         " one is told apart from if CREATE_WITH_TABLE does not hand its id back
-        DATA(lt_before) = bds_list( classname  = classname
+        lt_before = bds_list( classname  = classname
                                     classtype  = classtype
                                     object_key = object_key ).
         IF lv_pattern IS NOT INITIAL.
-          LOOP AT lt_before INTO DATA(ls_before).
+          LOOP AT lt_before INTO ls_before.
             IF ls_before-file_name CP lv_pattern.
               INSERT ls_before INTO TABLE lt_old.
             ENDIF.
@@ -14714,11 +16277,26 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lr_signature = bds_param( method = `CREATE_WITH_TABLE`
                                   name   = `SIGNATURE` ).
         ASSIGN lr_signature->* TO <signature>.
-        DATA(lt_prop) = VALUE ty_t_name_value( ( n = `BDS_DOCUMENTCLASS` v = COND #( WHEN lv_ext IS INITIAL THEN `BIN` ELSE lv_ext ) )
-                                               ( n = `BDS_DOCUMENTTYPE`  v = lv_doc_type )
-                                               ( n = `DESCRIPTION`       v = lv_descr )
-                                               ( n = `LANGUAGE`          v = sy-langu ) ).
-        LOOP AT lt_prop INTO DATA(ls_prop).
+        CLEAR temp278.
+        temp279-n = `BDS_DOCUMENTCLASS`.
+        IF lv_ext IS INITIAL.
+          temp39 = `BIN`.
+        ELSE.
+          temp39 = lv_ext.
+        ENDIF.
+        temp279-v = temp39.
+        INSERT temp279 INTO TABLE temp278.
+        temp279-n = `BDS_DOCUMENTTYPE`.
+        temp279-v = lv_doc_type.
+        INSERT temp279 INTO TABLE temp278.
+        temp279-n = `DESCRIPTION`.
+        temp279-v = lv_descr.
+        INSERT temp279 INTO TABLE temp278.
+        temp279-n = `LANGUAGE`.
+        temp279-v = sy-langu.
+        INSERT temp279 INTO TABLE temp278.
+        lt_prop = temp278.
+        LOOP AT lt_prop INTO ls_prop.
           INSERT INITIAL LINE INTO TABLE <signature> ASSIGNING <line>.
           ASSIGN COMPONENT `DOC_COUNT` OF STRUCTURE <line> TO <field>.
           <field> = 1.
@@ -14736,13 +16314,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         conv_get_bintab_by_xstring( EXPORTING val    = content
                                     IMPORTING result = <content> ).
 
-        DATA(lv_subrc) = bds_call( method     = `CREATE_WITH_TABLE`
+        CLEAR temp280.
+        temp281-name = `COMPONENTS`.
+        temp281-value = lr_components.
+        INSERT temp281 INTO TABLE temp280.
+        temp281-name = `SIGNATURE`.
+        temp281-value = lr_signature.
+        INSERT temp281 INTO TABLE temp280.
+        temp281-name = `CONTENT`.
+        temp281-value = lr_content.
+        INSERT temp281 INTO TABLE temp280.
+        lv_subrc = bds_call( method     = `CREATE_WITH_TABLE`
                                    classname  = classname
                                    classtype  = classtype
                                    object_key = object_key
-                                   t_param    = VALUE #( ( name = `COMPONENTS` value = lr_components )
-                                                         ( name = `SIGNATURE`  value = lr_signature )
-                                                         ( name = `CONTENT`    value = lr_content ) ) ).
+                                   t_param    = temp280 ).
         IF lv_subrc = 3.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
@@ -14763,18 +16349,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDIF.
         ENDLOOP.
         IF result IS INITIAL.
-          DATA(lt_after) = bds_list( classname  = classname
+          lt_after = bds_list( classname  = classname
                                      classtype  = classtype
                                      object_key = object_key ).
-          LOOP AT lt_after INTO DATA(ls_after) WHERE file_name = lv_file.
-            IF NOT line_exists( lt_before[ doc_id = ls_after-doc_id ] ).
+          LOOP AT lt_after INTO ls_after WHERE file_name = lv_file.
+            READ TABLE lt_before WITH KEY doc_id = ls_after-doc_id TRANSPORTING NO FIELDS.
+            temp282 = sy-subrc.
+            IF NOT temp282 = 0.
               result = ls_after-doc_id.
             ENDIF.
           ENDLOOP.
         ENDIF.
 
         " then the ones it replaces - never the new one
-        LOOP AT lt_old INTO DATA(ls_old) WHERE doc_id <> result.
+        LOOP AT lt_old INTO ls_old WHERE doc_id <> result.
           bds_delete( classname   = classname
                       classtype   = classtype
                       object_key  = object_key
@@ -14786,9 +16374,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           COMMIT WORK.
         ENDIF.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14803,6 +16391,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_found      TYPE abap_bool.
     FIELD-SYMBOLS <signature>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <components> TYPE STANDARD TABLE.
+        DATA lr_sign_del TYPE REF TO data.
+        DATA temp283 TYPE abap_parmbind_tab.
+        DATA temp284 LIKE LINE OF temp283.
+        DATA lv_subrc TYPE i.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `bds_delete` ).
 
@@ -14826,14 +16420,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
               val = |bds_delete: document { doc_id } is not a document of { classname } { object_key }|.
         ENDIF.
 
-        DATA(lr_sign_del) = bds_param( method = `DELETE`
+        lr_sign_del = bds_param( method = `DELETE`
                                        name   = `SIGNATURE`
                                        val    = <signature> ).
-        DATA(lv_subrc) = bds_call( method     = `DELETE`
+        CLEAR temp283.
+        temp284-name = `SIGNATURE`.
+        temp284-value = lr_sign_del.
+        INSERT temp284 INTO TABLE temp283.
+        lv_subrc = bds_call( method     = `DELETE`
                                    classname  = classname
                                    classtype  = classtype
                                    object_key = object_key
-                                   t_param    = VALUE #( ( name = `SIGNATURE` value = lr_sign_del ) ) ).
+                                   t_param    = temp283 ).
         IF lv_subrc = 3.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
@@ -14848,9 +16446,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           COMMIT WORK.
         ENDIF.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -14862,18 +16460,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <tab>  TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line> TYPE any.
+    DATA lv_pattern TYPE string.
+    DATA lr_tab TYPE REF TO data.
+      DATA temp285 TYPE ty_s_bds_class.
+      DATA ls_class LIKE temp285.
 
     x_raise_on_cloud( `bds_list_classes` ).
 
-    DATA(lv_pattern) = c_trim_upper( classname ).
-    DATA(lr_tab) = db_select_by_name( `BDS_LOCL` ).
+    lv_pattern = c_trim_upper( classname ).
+    lr_tab = db_select_by_name( `BDS_LOCL` ).
     ASSIGN lr_tab->* TO <tab>.
 
     LOOP AT <tab> ASSIGNING <line>.
-      DATA(ls_class) = VALUE ty_s_bds_class( classname = bds_comp( line = <line>
-                                                                   name = `CLASSNAME` )
-                                             classtype = bds_comp( line = <line>
-                                                                   name = `CLASSTYPE` ) ).
+      CLEAR temp285.
+      temp285-classname = bds_comp( line = <line> name = `CLASSNAME` ).
+      temp285-classtype = bds_comp( line = <line> name = `CLASSTYPE` ).
+      ls_class = temp285.
       IF lv_pattern IS NOT INITIAL AND ls_class-classname NP lv_pattern.
         CONTINUE.
       ENDIF.
@@ -14899,16 +16501,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD bds_list_keys.
 
     TYPES ty_key TYPE c LENGTH 70.
-    DATA lt_key TYPE STANDARD TABLE OF ty_key WITH EMPTY KEY.
+    TYPES temp23 TYPE STANDARD TABLE OF ty_key WITH DEFAULT KEY.
+DATA lt_key TYPE temp23.
+    DATA lv_class TYPE string.
+    DATA lv_type TYPE string.
+    DATA lt_class TYPE z2ui5_cl_utk_util_context=>ty_t_bds_class.
+    DATA temp286 TYPE string.
+    DATA temp287 TYPE z2ui5_cl_utk_util_context=>ty_s_bds_class.
+    DATA lv_tab LIKE temp286.
+        DATA lv_where TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA lv_key LIKE LINE OF lt_key.
 
     x_raise_on_cloud( `bds_list_keys` ).
 
-    DATA(lv_class) = c_trim_upper( classname ).
-    DATA(lv_type) = c_trim_upper( classtype ).
+    lv_class = c_trim_upper( classname ).
+    lv_type = c_trim_upper( classtype ).
 
-    DATA(lt_class) = bds_list_classes( ).
-    DATA(lv_tab) = VALUE string( lt_class[ classname = lv_class
-                                           classtype = lv_type ]-link_table OPTIONAL ).
+    lt_class = bds_list_classes( ).
+    CLEAR temp286.
+    READ TABLE lt_class INTO temp287 WITH KEY classname = lv_class classtype = lv_type.
+    IF sy-subrc = 0.
+      temp286 = temp287-link_table.
+    ENDIF.
+    lv_tab = temp286.
     IF lv_tab IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -14916,26 +16532,23 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        DATA(lv_where) = |CLASSNAME = { filter_sql_quote( lv_class ) } AND CLASSTYPE = { filter_sql_quote( lv_type ) }|.
+        lv_where = |CLASSNAME = { filter_sql_quote( lv_class ) } AND CLASSTYPE = { filter_sql_quote( lv_type ) }|.
         IF max_rows > 0.
-          SELECT DISTINCT object_key FROM (lv_tab)
+          SELECT DISTINCT object_key FROM (lv_tab) UP TO max_rows ROWS INTO TABLE lt_key
             WHERE (lv_where)
-            ORDER BY object_key
-            INTO TABLE @lt_key
-            UP TO @max_rows ROWS.
+            ORDER BY object_key.
         ELSE.
-          SELECT DISTINCT object_key FROM (lv_tab)
+          SELECT DISTINCT object_key FROM (lv_tab) INTO TABLE lt_key
             WHERE (lv_where)
-            ORDER BY object_key
-            INTO TABLE @lt_key.
+            ORDER BY object_key.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_key INTO DATA(lv_key).
+    LOOP AT lt_key INTO lv_key.
       INSERT c_trim( lv_key ) INTO TABLE result.
     ENDLOOP.
 
@@ -14945,7 +16558,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lo_type TYPE REF TO cl_abap_datadescr.
 
-    DATA(lo_class) = CAST cl_abap_classdescr( rtti_describe_by_name( `CL_BDS_DOCUMENT_SET` ) ).
+    DATA temp288 TYPE REF TO cl_abap_classdescr.
+    DATA lo_class LIKE temp288.
+    temp288 ?= rtti_describe_by_name( `CL_BDS_DOCUMENT_SET` ).
+    lo_class = temp288.
     lo_class->get_method_parameter_type( EXPORTING  p_method_name       = to_upper( method )
                                                     p_parameter_name    = to_upper( name )
                                          RECEIVING  p_descr_ref         = lo_type
@@ -14972,16 +16588,36 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_exception TYPE abap_excpbind_tab.
     FIELD-SYMBOLS <value> TYPE any.
 
-    DATA(lv_class) = `CL_BDS_DOCUMENT_SET`.
-    DATA(lv_method) = to_upper( method ).
+    DATA lv_class TYPE string.
+    DATA lv_method TYPE string.
+    DATA temp289 TYPE REF TO cl_abap_classdescr.
+    DATA lo_class LIKE temp289.
+    FIELD-SYMBOLS <method> TYPE abap_methdescr.
+    DATA lt_param LIKE t_param.
+    DATA lr_value TYPE REF TO data.
+    DATA temp290 TYPE abap_parmbind.
+    DATA temp291 TYPE abap_parmbind.
+    DATA temp292 TYPE abap_parmbind.
+    FIELD-SYMBOLS <formal> TYPE abap_parmdescr.
+    FIELD-SYMBOLS <param> LIKE LINE OF lt_param.
+    DATA temp293 LIKE sy-subrc.
+    DATA temp294 LIKE sy-subrc.
+      DATA temp295 TYPE abap_excpbind.
+    DATA temp296 LIKE sy-subrc.
+    DATA temp297 LIKE sy-subrc.
+      DATA temp298 TYPE abap_excpbind.
+    DATA temp299 TYPE abap_excpbind.
+    lv_class = `CL_BDS_DOCUMENT_SET`.
+    lv_method = to_upper( method ).
     IF c_trim( classname ) IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = |{ lv_class }=>{ lv_method }: no class name|.
     ENDIF.
 
-    DATA(lo_class) = CAST cl_abap_classdescr( rtti_describe_by_name( lv_class ) ).
-    ASSIGN lo_class->methods[ name = lv_method ] TO FIELD-SYMBOL(<method>).
+    temp289 ?= rtti_describe_by_name( lv_class ).
+    lo_class = temp289.
+    READ TABLE lo_class->methods WITH KEY name = lv_method ASSIGNING <method>.
     IF <method> IS NOT ASSIGNED.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -14989,29 +16625,37 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " the object: class name and type as BDS keeps them, in upper case
-    DATA(lt_param) = t_param.
-    DATA(lr_value) = bds_param( method = lv_method
+    lt_param = t_param.
+    lr_value = bds_param( method = lv_method
                                 name   = `CLASSNAME` ).
     ASSIGN lr_value->* TO <value>.
     <value> = c_trim_upper( classname ).
-    INSERT VALUE #( name = `CLASSNAME` value = lr_value ) INTO TABLE lt_param.
+    CLEAR temp290.
+    temp290-name = `CLASSNAME`.
+    temp290-value = lr_value.
+    INSERT temp290 INTO TABLE lt_param.
     lr_value = bds_param( method = lv_method
                           name   = `CLASSTYPE` ).
     ASSIGN lr_value->* TO <value>.
     <value> = c_trim_upper( classtype ).
-    INSERT VALUE #( name = `CLASSTYPE` value = lr_value ) INTO TABLE lt_param.
+    CLEAR temp291.
+    temp291-name = `CLASSTYPE`.
+    temp291-value = lr_value.
+    INSERT temp291 INTO TABLE lt_param.
     lr_value = bds_param( method = lv_method
                           name   = `OBJECT_KEY` ).
     ASSIGN lr_value->* TO <value>.
     <value> = c_trim( object_key ).
-    INSERT VALUE #( name = `OBJECT_KEY` value = lr_value ) INTO TABLE lt_param.
+    CLEAR temp292.
+    temp292-name = `OBJECT_KEY`.
+    temp292-value = lr_value.
+    INSERT temp292 INTO TABLE lt_param.
 
     " the kind of every parameter as the method declares it - OBJECT_KEY is
     " importing for most methods and changing for CREATE_WITH_TABLE
-    FIELD-SYMBOLS <formal> TYPE abap_parmdescr.
-    LOOP AT lt_param ASSIGNING FIELD-SYMBOL(<param>).
+    LOOP AT lt_param ASSIGNING <param>.
       UNASSIGN <formal>.
-      ASSIGN <method>-parameters[ name = <param>-name ] TO <formal>.
+      READ TABLE <method>-parameters WITH KEY name = <param>-name ASSIGNING <formal>.
       IF <formal> IS NOT ASSIGNED.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
@@ -15028,13 +16672,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDLOOP.
 
     " the classic exceptions the method has: no document, no authorization
-    IF line_exists( <method>-exceptions[ name = `NOTHING_FOUND` ] ).
-      INSERT VALUE #( name = `NOTHING_FOUND` value = 2 ) INTO TABLE lt_exception.
+    temp294 = sy-subrc.
+    READ TABLE <method>-exceptions WITH KEY name = `NOTHING_FOUND` TRANSPORTING NO FIELDS.
+    temp293 = sy-subrc.
+    sy-subrc = temp294.
+    IF temp293 = 0.
+      CLEAR temp295.
+      temp295-name = `NOTHING_FOUND`.
+      temp295-value = 2.
+      INSERT temp295 INTO TABLE lt_exception.
     ENDIF.
-    IF line_exists( <method>-exceptions[ name = `NOT_AUTHORIZED` ] ).
-      INSERT VALUE #( name = `NOT_AUTHORIZED` value = 3 ) INTO TABLE lt_exception.
+    temp297 = sy-subrc.
+    READ TABLE <method>-exceptions WITH KEY name = `NOT_AUTHORIZED` TRANSPORTING NO FIELDS.
+    temp296 = sy-subrc.
+    sy-subrc = temp297.
+    IF temp296 = 0.
+      CLEAR temp298.
+      temp298-name = `NOT_AUTHORIZED`.
+      temp298-value = 3.
+      INSERT temp298 INTO TABLE lt_exception.
     ENDIF.
-    INSERT VALUE #( name = `OTHERS` value = 1 ) INTO TABLE lt_exception.
+    CLEAR temp299.
+    temp299-name = `OTHERS`.
+    temp299-value = 1.
+    INSERT temp299 INTO TABLE lt_exception.
 
     CALL METHOD (lv_class)=>(lv_method)
       PARAMETER-TABLE lt_param
@@ -15046,17 +16707,26 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD bds_info.
 
     FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
+    DATA temp300 TYPE abap_parmbind_tab.
+    DATA temp301 LIKE LINE OF temp300.
+    DATA lv_subrc TYPE i.
 
     signature = bds_param( method = `GET_INFO`
                            name   = `SIGNATURE` ).
     components = bds_param( method = `GET_INFO`
                             name   = `COMPONENTS` ).
-    DATA(lv_subrc) = bds_call( method     = `GET_INFO`
+    CLEAR temp300.
+    temp301-name = `SIGNATURE`.
+    temp301-value = signature.
+    INSERT temp301 INTO TABLE temp300.
+    temp301-name = `COMPONENTS`.
+    temp301-value = components.
+    INSERT temp301 INTO TABLE temp300.
+    lv_subrc = bds_call( method     = `GET_INFO`
                                classname  = classname
                                classtype  = classtype
                                object_key = object_key
-                               t_param    = VALUE #( ( name = `SIGNATURE`  value = signature )
-                                                     ( name = `COMPONENTS` value = components ) ) ).
+                               t_param    = temp300 ).
     CASE lv_subrc.
       WHEN 0.
       WHEN 2.
@@ -15084,27 +16754,36 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         count TYPE i,
         doc   TYPE ty_s_bds,
       END OF ty_s_doc.
-    DATA lt_doc TYPE SORTED TABLE OF ty_s_doc WITH UNIQUE KEY count.
+    TYPES temp24 TYPE SORTED TABLE OF ty_s_doc WITH UNIQUE KEY count.
+DATA lt_doc TYPE temp24.
     DATA lv_count TYPE i.
     FIELD-SYMBOLS <doc>  TYPE ty_s_doc.
     FIELD-SYMBOLS <line> TYPE any.
+        DATA temp302 TYPE ty_s_doc.
+      DATA lv_value TYPE string.
+      DATA lv_name TYPE string.
+      DATA lv_size TYPE string.
+        DATA temp303 TYPE i.
+      DATA lv_dot TYPE i.
 
     " the signature: one row per property, DOC_COUNT says whose
     LOOP AT signature ASSIGNING <line>.
       lv_count = bds_comp( line = <line>
                            name = `DOC_COUNT` ).
       UNASSIGN <doc>.
-      ASSIGN lt_doc[ count = lv_count ] TO <doc>.
+      READ TABLE lt_doc WITH KEY count = lv_count ASSIGNING <doc>.
       IF <doc> IS NOT ASSIGNED.
-        INSERT VALUE #( count = lv_count ) INTO TABLE lt_doc ASSIGNING <doc>.
+        CLEAR temp302.
+        temp302-count = lv_count.
+        INSERT temp302 INTO TABLE lt_doc ASSIGNING <doc>.
       ENDIF.
       IF <doc>-doc-doc_id IS INITIAL.
         <doc>-doc-doc_id = bds_comp( line = <line>
                                      name = `DOC_ID` ).
       ENDIF.
-      DATA(lv_value) = bds_comp( line = <line>
+      lv_value = bds_comp( line = <line>
                                  name = `PROP_VALUE` ).
-      DATA(lv_name) = to_upper( bds_comp( line = <line>
+      lv_name = to_upper( bds_comp( line = <line>
                                           name = `PROP_NAME` ) ).
       CASE lv_name.
         WHEN `DESCRIPTION`.
@@ -15129,7 +16808,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       lv_count = bds_comp( line = <line>
                            name = `DOC_COUNT` ).
       UNASSIGN <doc>.
-      ASSIGN lt_doc[ count = lv_count ] TO <doc>.
+      READ TABLE lt_doc WITH KEY count = lv_count ASSIGNING <doc>.
       IF <doc> IS NOT ASSIGNED.
         CONTINUE.
       ENDIF.
@@ -15139,15 +16818,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         <doc>-doc-mime_type = bds_comp( line = <line>
                                         name = `MIMETYPE` ).
       ENDIF.
-      DATA(lv_size) = bds_comp( line = <line>
+      lv_size = bds_comp( line = <line>
                                 name = `COMP_SIZE` ).
       IF lv_size CO `0123456789` AND lv_size IS NOT INITIAL.
-        <doc>-doc-size = <doc>-doc-size + CONV i( lv_size ).
+        temp303 = lv_size.
+        <doc>-doc-size = <doc>-doc-size + temp303.
       ENDIF.
     ENDLOOP.
 
     LOOP AT lt_doc ASSIGNING <doc>.
-      DATA(lv_dot) = find( val = <doc>-doc-file_name
+      lv_dot = find( val = <doc>-doc-file_name
                            sub = `.`
                            occ = -1 ).
       IF lv_dot >= 0.
@@ -15170,9 +16850,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <line>  TYPE any.
     FIELD-SYMBOLS <kept>  TYPE any.
     FIELD-SYMBOLS <field> TYPE any.
+    DATA lv_id TYPE string.
 
     found = abap_false.
-    DATA(lv_id) = c_trim( doc_id ).
+    lv_id = c_trim( doc_id ).
     IF lv_id IS INITIAL.
       RETURN.
     ENDIF.
@@ -15234,11 +16915,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <row>   TYPE any.
     FIELD-SYMBOLS <field> TYPE any.
 
-    DATA(lv_tab) = `BDS_LOCL`.
-    DATA(lv_class) = c_trim_upper( classname ).
-    DATA(lv_type) = c_trim_upper( classtype ).
-    DATA(lv_template) = c_trim_upper( template ).
-    DATA(lv_where) = |CLASSNAME = { filter_sql_quote( lv_class ) } AND CLASSTYPE = { filter_sql_quote( lv_type ) }|.
+    DATA lv_tab TYPE string.
+    DATA lv_class TYPE string.
+    DATA lv_type TYPE string.
+    DATA lv_template TYPE string.
+    DATA lv_where TYPE string.
+    lv_tab = `BDS_LOCL`.
+    lv_class = c_trim_upper( classname ).
+    lv_type = c_trim_upper( classtype ).
+    lv_template = c_trim_upper( template ).
+    lv_where = |CLASSNAME = { filter_sql_quote( lv_class ) } AND CLASSTYPE = { filter_sql_quote( lv_type ) }|.
     IF db_count_by_name( tabname = lv_tab
                          where   = lv_where ) > 0.
       RETURN.
@@ -15249,7 +16935,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     CREATE DATA lr_row TYPE (lv_tab).
     ASSIGN lr_row->* TO <row>.
     lv_where = |CLASSNAME = { filter_sql_quote( lv_template ) }|.
-    SELECT SINGLE * FROM (lv_tab) WHERE (lv_where) INTO @<row>.
+    SELECT SINGLE * FROM (lv_tab) INTO <row> WHERE (lv_where).
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -15260,7 +16946,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ASSIGN COMPONENT `CLASSTYPE` OF STRUCTURE <row> TO <field>.
     <field> = lv_type.
 
-    INSERT (lv_tab) FROM @<row>.
+    INSERT (lv_tab) FROM <row>.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -15273,7 +16959,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lo_type TYPE REF TO cl_abap_datadescr.
 
-    DATA(lo_descr) = CAST cl_abap_objectdescr( rtti_describe_by_name( type_name ) ).
+    DATA temp304 TYPE REF TO cl_abap_objectdescr.
+    DATA lo_descr LIKE temp304.
+      FIELD-SYMBOLS <value> TYPE data.
+    temp304 ?= rtti_describe_by_name( type_name ).
+    lo_descr = temp304.
     " METHOD_NOT_FOUND and PARAMETER_NOT_FOUND are classic exceptions:
     " called functionally, a method or a parameter this release does not
     " have ended the program - no CATCH of a caller saw it
@@ -15290,7 +16980,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     CREATE DATA result TYPE HANDLE lo_type.
     IF value IS SUPPLIED.
-      ASSIGN result->* TO FIELD-SYMBOL(<value>).
+      ASSIGN result->* TO <value>.
       <value> = value.
     ENDIF.
 
@@ -15340,15 +17030,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_next_cr  TYPE i VALUE -1.
     DATA lv_next_lf  TYPE i VALUE -1.
 
-    DATA(lv_len) = strlen( val ).
-    DATA(lv_sep_len) = strlen( separator ).
+    DATA lv_len TYPE i.
+    DATA lv_sep_len TYPE i.
+      DATA lv_char TYPE string.
+        DATA lv_end TYPE i.
+    lv_len = strlen( val ).
+    lv_sep_len = strlen( separator ).
     IF lv_sep_len = 0.
       RETURN.
     ENDIF.
 
     WHILE lv_pos < lv_len.
 
-      DATA(lv_char) = substring( val = val
+      lv_char = substring( val = val
                                  off = lv_pos
                                  len = 1 ).
 
@@ -15394,7 +17088,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDIF.
 
       IF lv_char <> |\n| AND lv_char <> |\r|.
-        DATA(lv_end) = nmin( val1 = lv_next_sep
+        lv_end = nmin( val1 = lv_next_sep
                              val2 = nmin( val1 = lv_next_cr
                                           val2 = lv_next_lf ) ).
         lv_cell = lv_cell && substring( val = val
@@ -15449,7 +17143,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD filter_sql_quote.
 
-    result = |'{ replace( val  = CONV string( val )
+    DATA temp305 TYPE string.
+    temp305 = val.
+    result = |'{ replace( val  = temp305
                           sub  = `'`
                           with = `''`
                           occ  = 0 ) }'|.
@@ -15460,11 +17156,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " the text up to the next quote in one piece, not one concatenation
     " per character
-    DATA(lv_len) = strlen( val ).
+    DATA lv_len TYPE i.
+      DATA lv_quote TYPE i.
+    lv_len = strlen( val ).
     pos = pos + 1.
 
     WHILE pos < lv_len.
-      DATA(lv_quote) = find( val = val
+      lv_quote = find( val = val
                              sub = `"`
                              off = pos ).
       " a quote that is never closed: the cell runs to the end of the text
@@ -15491,6 +17189,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD csv_strip_bom.
+        DATA temp306 TYPE xstring.
+        DATA lv_bom TYPE string.
 
     " the UTF-8 decoding keeps the mark EF BB BF as the character U+FEFF in
     " front of the first column name. Built at run time from its bytes - a
@@ -15498,7 +17198,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " Where the decoding drops it, it is empty
     result = val.
     TRY.
-        DATA(lv_bom) = conv_get_string_by_xstring( CONV xstring( `EFBBBF` ) ).
+        temp306 = `EFBBBF`.
+        lv_bom = conv_get_string_by_xstring( temp306 ).
         IF lv_bom IS NOT INITIAL AND find( val = result
                                            sub = lv_bom ) = 0.
           result = substring( val = result
@@ -15514,11 +17215,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_pos TYPE i.
 
-    DATA(lv_name) = c_trim_upper( val ).
-    DATA(lv_len) = strlen( lv_name ).
+    DATA lv_name TYPE string.
+    DATA lv_len TYPE i.
+      DATA lv_char TYPE string.
+    lv_name = c_trim_upper( val ).
+    lv_len = strlen( lv_name ).
 
     WHILE lv_pos < lv_len.
-      DATA(lv_char) = substring( val = lv_name
+      lv_char = substring( val = lv_name
                                  off = lv_pos
                                  len = 1 ).
       IF lv_char CA `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_`.
@@ -15546,18 +17250,32 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " -1 for a name this release does not know, which the text keeps
     " the name in a variable: a SWITCH on to_upper( ) becomes a CASE on it
     " in the 7.02 downport, which 7.02 does not take
-    DATA(lv_cause) = to_upper( name ).
-    result = SWITCH i( lv_cause
-      WHEN `UNSPECIFIC`      THEN 0
-      WHEN `UNAUTHORIZED`    THEN 401
-      WHEN `NOT_FOUND`       THEN 404
-      WHEN `CONFLICT`        THEN 409
-      WHEN `LOCKED`          THEN 423
-      WHEN `DEPENDENCY`      THEN 424
-      WHEN `NOT_IMPLEMENTED` THEN 501
-      WHEN `DISABLED`        THEN 4221
-      WHEN `READONLY`        THEN 4222
-      ELSE -1 ).
+    DATA lv_cause TYPE string.
+    DATA temp307 TYPE i.
+    lv_cause = to_upper( name ).
+    CASE lv_cause.
+      WHEN `UNSPECIFIC`.
+        temp307 = 0.
+      WHEN `UNAUTHORIZED`.
+        temp307 = 401.
+      WHEN `NOT_FOUND`.
+        temp307 = 404.
+      WHEN `CONFLICT`.
+        temp307 = 409.
+      WHEN `LOCKED`.
+        temp307 = 423.
+      WHEN `DEPENDENCY`.
+        temp307 = 424.
+      WHEN `NOT_IMPLEMENTED`.
+        temp307 = 501.
+      WHEN `DISABLED`.
+        temp307 = 4221.
+      WHEN `READONLY`.
+        temp307 = 4222.
+      WHEN OTHERS.
+        temp307 = -1.
+    ENDCASE.
+    result = temp307.
 
   ENDMETHOD.
 
@@ -15651,10 +17369,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         tarclient TYPE c LENGTH 3,
         version   TYPE n LENGTH 10,
       END OF ty_s_target.
-    DATA lt_target TYPE STANDARD TABLE OF ty_s_target WITH EMPTY KEY.
+    TYPES temp25 TYPE STANDARD TABLE OF ty_s_target WITH DEFAULT KEY.
+DATA lt_target TYPE temp25.
     DATA lv_group  TYPE c LENGTH 10.
 
-    DATA(lv_target) = c_trim_upper( target ).
+    DATA lv_target TYPE string.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA lv_version TYPE n LENGTH 10.
+    FIELD-SYMBOLS <newest> TYPE ty_s_target.
+    DATA ls_target LIKE LINE OF lt_target.
+      DATA temp308 TYPE string.
+      DATA lv_system TYPE string.
+    lv_target = c_trim_upper( target ).
     IF lv_target IS INITIAL.
       RETURN.
     ENDIF.
@@ -15667,13 +17394,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     lv_group = lv_target.
     TRY.
-        DATA(lv_tab) = `TCETARG`.
-        SELECT tarsystem, tarclient, version
-          FROM (lv_tab)
-          WHERE targ_group = @lv_group
-          ORDER BY tarsystem, tarclient
-          INTO CORRESPONDING FIELDS OF TABLE @lt_target.
-      CATCH cx_root INTO DATA(x).
+        lv_tab = `TCETARG`.
+        SELECT tarsystem tarclient version
+          FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_target
+          WHERE targ_group = lv_group
+          ORDER BY tarsystem tarclient.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -15681,13 +17407,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " the group in its newest version - the older ones are its history
     SORT lt_target BY version DESCENDING.
-    DATA lv_version TYPE n LENGTH 10.
-    ASSIGN lt_target[ 1 ] TO FIELD-SYMBOL(<newest>).
+    READ TABLE lt_target INDEX 1 ASSIGNING <newest>.
     IF <newest> IS ASSIGNED.
       lv_version = <newest>-version.
     ENDIF.
-    LOOP AT lt_target INTO DATA(ls_target) WHERE version = lv_version.
-      DATA(lv_system) = c_trim( CONV string( ls_target-tarsystem ) ).
+    LOOP AT lt_target INTO ls_target WHERE version = lv_version.
+      temp308 = ls_target-tarsystem.
+      lv_system = c_trim( temp308 ).
       IF ls_target-tarclient IS NOT INITIAL.
         lv_system = |{ lv_system }.{ ls_target-tarclient }|.
       ENDIF.
@@ -15715,94 +17441,144 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         langu   TYPE c LENGTH 1,
         as4text TYPE c LENGTH 60,
       END OF ty_s_e07t.
-    DATA lt_e070   TYPE STANDARD TABLE OF ty_s_e070 WITH EMPTY KEY.
-    DATA lt_e07t   TYPE STANDARD TABLE OF ty_s_e07t WITH EMPTY KEY.
-    DATA lt_part   TYPE STANDARD TABLE OF ty_s_e07t WITH EMPTY KEY.
+    TYPES temp26 TYPE STANDARD TABLE OF ty_s_e070 WITH DEFAULT KEY.
+DATA lt_e070   TYPE temp26.
+    TYPES temp27 TYPE STANDARD TABLE OF ty_s_e07t WITH DEFAULT KEY.
+DATA lt_e07t   TYPE temp27.
+    TYPES temp28 TYPE STANDARD TABLE OF ty_s_e07t WITH DEFAULT KEY.
+DATA lt_part   TYPE temp28.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp309 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp310 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+    DATA lv_more TYPE string.
+      DATA temp311 TYPE string.
+      DATA temp312 TYPE string.
+      DATA temp313 TYPE string.
+        DATA lv_tab TYPE string.
+        DATA lv_tab_text TYPE string.
+        DATA lv_in TYPE string.
+        DATA lv_count TYPE i.
+        DATA ls_e070 LIKE LINE OF lt_e070.
+          DATA temp314 TYPE string.
+            DATA lv_where_text TYPE string.
+        DATA x TYPE REF TO cx_root.
+      DATA temp315 TYPE ty_s_tr_header.
+      DATA temp40 TYPE string.
+      DATA temp41 TYPE string.
+      DATA temp42 TYPE string.
+      DATA temp43 TYPE string.
+      DATA ls_result LIKE temp315.
+      DATA ls_e07t LIKE LINE OF lt_e07t.
+          DATA temp316 TYPE string.
+      DATA temp317 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
 
     x_raise_on_cloud( `tr_get_requests` ).
 
     " number and owner go into the WHERE clause as select-options do; the
     " text is filtered below - it is in E07T, not in E070
-    INSERT VALUE #( name    = `TRKORR`
-                    t_range = t_trkorr ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `AS4USER`
-                    t_range = t_owner ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
-    DATA(lv_more) = ``.
+    CLEAR temp309.
+    temp309-name = `TRKORR`.
+    temp309-t_range = t_trkorr.
+    INSERT temp309 INTO TABLE lt_filter.
+    CLEAR temp310.
+    temp310-name = `AS4USER`.
+    temp310-t_range = t_owner.
+    INSERT temp310 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
+    lv_more = ``.
     IF with_released = abap_false.
       lv_more = `TRSTATUS IN ('D','L')`.
     ENDIF.
     IF with_tasks = abap_false.
-      lv_more = COND #( WHEN lv_more IS INITIAL THEN `STRKORR = ' '`
-                        ELSE |{ lv_more } AND STRKORR = ' '| ).
+      IF lv_more IS INITIAL.
+        temp311 = `STRKORR = ' '`.
+      ELSE.
+        temp311 = |{ lv_more } AND STRKORR = ' '|.
+      ENDIF.
+      lv_more = temp311.
     ENDIF.
     IF with_copies = abap_false.
-      lv_more = COND #( WHEN lv_more IS INITIAL THEN `TRFUNCTION <> 'T'`
-                        ELSE |{ lv_more } AND TRFUNCTION <> 'T'| ).
+      IF lv_more IS INITIAL.
+        temp312 = `TRFUNCTION <> 'T'`.
+      ELSE.
+        temp312 = |{ lv_more } AND TRFUNCTION <> 'T'|.
+      ENDIF.
+      lv_more = temp312.
     ENDIF.
     IF lv_more IS NOT INITIAL.
-      lv_where = COND #( WHEN lv_where IS INITIAL THEN lv_more
-                         ELSE |( { lv_where } ) AND { lv_more }| ).
+      IF lv_where IS INITIAL.
+        temp313 = lv_more.
+      ELSE.
+        temp313 = |( { lv_where } ) AND { lv_more }|.
+      ENDIF.
+      lv_where = temp313.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `E070`.
+        lv_tab = `E070`.
         IF max_rows > 0.
-          SELECT trkorr, trfunction, trstatus, tarsystem, as4user, as4date, as4time, strkorr
-            FROM (lv_tab)
+          SELECT trkorr trfunction trstatus tarsystem as4user as4date as4time strkorr
+            FROM (lv_tab) UP TO max_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_e070
             WHERE (lv_where)
-            ORDER BY as4date DESCENDING, as4time DESCENDING, trkorr DESCENDING
-            INTO CORRESPONDING FIELDS OF TABLE @lt_e070
-            UP TO @max_rows ROWS.
+            ORDER BY as4date DESCENDING as4time DESCENDING trkorr DESCENDING.
         ELSE.
-          SELECT trkorr, trfunction, trstatus, tarsystem, as4user, as4date, as4time, strkorr
-            FROM (lv_tab)
+          SELECT trkorr trfunction trstatus tarsystem as4user as4date as4time strkorr
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_e070
             WHERE (lv_where)
-            ORDER BY as4date DESCENDING, as4time DESCENDING, trkorr DESCENDING
-            INTO CORRESPONDING FIELDS OF TABLE @lt_e070.
+            ORDER BY as4date DESCENDING as4time DESCENDING trkorr DESCENDING.
         ENDIF.
 
         " the texts in one SELECT per 50 requests
-        DATA(lv_tab_text) = `E07T`.
-        DATA(lv_in) = ``.
-        DATA(lv_count) = 0.
-        LOOP AT lt_e070 INTO DATA(ls_e070).
-          lv_in = COND #( WHEN lv_in IS INITIAL THEN filter_sql_quote( ls_e070-trkorr )
-                          ELSE |{ lv_in },{ filter_sql_quote( ls_e070-trkorr ) }| ).
+        lv_tab_text = `E07T`.
+        lv_in = ``.
+        lv_count = 0.
+        LOOP AT lt_e070 INTO ls_e070.
+          IF lv_in IS INITIAL.
+            temp314 = filter_sql_quote( ls_e070-trkorr ).
+          ELSE.
+            temp314 = |{ lv_in },{ filter_sql_quote( ls_e070-trkorr ) }|.
+          ENDIF.
+          lv_in = temp314.
           lv_count = lv_count + 1.
           IF lv_count = 50 OR sy-tabix = lines( lt_e070 ).
-            DATA(lv_where_text) = |TRKORR IN ({ lv_in })|.
+            lv_where_text = |TRKORR IN ({ lv_in })|.
             CLEAR lt_part.
-            SELECT trkorr, langu, as4text
-              FROM (lv_tab_text)
+            SELECT trkorr langu as4text
+              FROM (lv_tab_text) INTO CORRESPONDING FIELDS OF TABLE lt_part
               WHERE (lv_where_text)
-              ORDER BY trkorr, langu
-              INTO CORRESPONDING FIELDS OF TABLE @lt_part.
+              ORDER BY trkorr langu.
             INSERT LINES OF lt_part INTO TABLE lt_e07t.
             CLEAR lv_in.
             lv_count = 0.
           ENDIF.
         ENDLOOP.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
     LOOP AT lt_e070 INTO ls_e070.
-      DATA(ls_result) = VALUE ty_s_tr_header( trkorr = c_trim( CONV string( ls_e070-trkorr ) )
-                                              owner  = c_trim( CONV string( ls_e070-as4user ) )
-                                              status = ls_e070-trstatus
-                                              type   = ls_e070-trfunction
-                                              target = c_trim( CONV string( ls_e070-tarsystem ) )
-                                              parent = c_trim( CONV string( ls_e070-strkorr ) )
-                                              date   = ls_e070-as4date
-                                              time   = ls_e070-as4time ).
+      CLEAR temp315.
+      temp40 = ls_e070-trkorr.
+      temp315-trkorr = c_trim( temp40 ).
+      temp41 = ls_e070-as4user.
+      temp315-owner = c_trim( temp41 ).
+      temp315-status = ls_e070-trstatus.
+      temp315-type = ls_e070-trfunction.
+      temp42 = ls_e070-tarsystem.
+      temp315-target = c_trim( temp42 ).
+      temp43 = ls_e070-strkorr.
+      temp315-parent = c_trim( temp43 ).
+      temp315-date = ls_e070-as4date.
+      temp315-time = ls_e070-as4time.
+      ls_result = temp315.
       " the logon language wins, another one only fills a text still empty
-      LOOP AT lt_e07t INTO DATA(ls_e07t) WHERE trkorr = ls_e070-trkorr.
+      LOOP AT lt_e07t INTO ls_e07t WHERE trkorr = ls_e070-trkorr.
         IF ls_result-description IS INITIAL OR ls_e07t-langu = sy-langu.
-          ls_result-description = c_trim( CONV string( ls_e07t-as4text ) ).
+          temp316 = ls_e07t-as4text.
+          ls_result-description = c_trim( temp316 ).
         ENDIF.
       ENDLOOP.
       INSERT ls_result INTO TABLE result.
@@ -15810,8 +17586,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     IF t_text IS NOT INITIAL.
       CLEAR lt_filter.
-      INSERT VALUE #( name    = `DESCRIPTION`
-                      t_range = t_text ) INTO TABLE lt_filter.
+      CLEAR temp317.
+      temp317-name = `DESCRIPTION`.
+      temp317-t_range = t_text.
+      INSERT temp317 INTO TABLE lt_filter.
       filter_itab( EXPORTING filter = lt_filter
                    CHANGING  val    = result ).
     ENDIF.
@@ -15927,12 +17705,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_view TYPE c LENGTH 16.
     DATA lv_rest TYPE string.
 
-    DATA(lv_function) = c_trim_upper( val ).
-    DATA(lv_namespace) = ``.
+    DATA lv_function TYPE string.
+    DATA lv_namespace TYPE string.
+      DATA lv_end TYPE i.
+    DATA lv_name TYPE string.
+        DATA lv_tab TYPE string.
+        DATA temp28 TYPE xsdboolean.
+    lv_function = c_trim_upper( val ).
+    lv_namespace = ``.
 
     " a namespace in front: /ABC/ENQUEUE_EZOBJ - the lock object is /ABC/EZOBJ
     IF strlen( lv_function ) > 1 AND lv_function(1) = `/`.
-      DATA(lv_end) = find( val = lv_function
+      lv_end = find( val = lv_function
                            sub = `/`
                            off = 1 ).
       IF lv_end <= 1.
@@ -15958,7 +17742,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " a character set instead of a regex: PCRE is not on 7.02, POSIX not
     " on ABAP Cloud
-    DATA(lv_name) = |{ lv_namespace }{ lv_rest }|.
+    lv_name = |{ lv_namespace }{ lv_rest }|.
     IF lv_rest IS INITIAL
         OR lv_name CN `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/`
         OR strlen( lv_name ) > 16.
@@ -15979,14 +17763,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     lv_view = lv_name.
     TRY.
-        DATA(lv_tab) = `DD25L`.
+        lv_tab = `DD25L`.
         SELECT SINGLE viewname
-          FROM (lv_tab)
-          WHERE viewname = @lv_view
+          FROM (lv_tab) INTO lv_view
+          WHERE viewname = lv_view
             AND aggtype  = 'E'
-            AND as4local = 'A'
-          INTO @lv_view.
-        result = xsdbool( sy-subrc = 0 ).
+            AND as4local = 'A'.
+        temp28 = boolc( sy-subrc = 0 ).
+        result = temp28.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -16005,58 +17789,85 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         tabname  TYPE c LENGTH 30,
         tabpos   TYPE n LENGTH 4,
       END OF ty_s_dd26s.
-    DATA lt_view   TYPE STANDARD TABLE OF ty_s_dd25l WITH EMPTY KEY.
-    DATA lt_table  TYPE STANDARD TABLE OF ty_s_dd26s WITH EMPTY KEY.
-    DATA lt_part   TYPE STANDARD TABLE OF ty_s_dd26s WITH EMPTY KEY.
+    TYPES temp29 TYPE STANDARD TABLE OF ty_s_dd25l WITH DEFAULT KEY.
+DATA lt_view   TYPE temp29.
+    TYPES temp30 TYPE STANDARD TABLE OF ty_s_dd26s WITH DEFAULT KEY.
+DATA lt_table  TYPE temp30.
+    TYPES temp31 TYPE STANDARD TABLE OF ty_s_dd26s WITH DEFAULT KEY.
+DATA lt_part   TYPE temp31.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp318 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+    DATA temp319 TYPE string.
+        DATA lv_tab TYPE string.
+        DATA lv_tab_table TYPE string.
+        DATA lv_in TYPE string.
+        DATA lv_count TYPE i.
+        DATA ls_view LIKE LINE OF lt_view.
+          DATA temp320 TYPE string.
+            DATA lv_where_table TYPE string.
+        DATA x TYPE REF TO cx_root.
+      DATA lv_found LIKE abap_false.
+      DATA ls_table LIKE LINE OF lt_table.
+        DATA temp321 TYPE z2ui5_cl_utk_util_context=>ty_s_lock_object.
+        DATA temp44 TYPE string.
+        DATA temp45 TYPE string.
+        DATA temp322 TYPE z2ui5_cl_utk_util_context=>ty_s_lock_object.
+        DATA temp46 TYPE string.
 
     x_raise_on_cloud( `lock_get_objects` ).
 
-    INSERT VALUE #( name    = `VIEWNAME`
-                    t_range = t_name ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
-    lv_where = COND #( WHEN lv_where IS INITIAL THEN `AGGTYPE = 'E' AND AS4LOCAL = 'A'`
-                       ELSE |( { lv_where } ) AND AGGTYPE = 'E' AND AS4LOCAL = 'A'| ).
+    CLEAR temp318.
+    temp318-name = `VIEWNAME`.
+    temp318-t_range = t_name.
+    INSERT temp318 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
+    IF lv_where IS INITIAL.
+      temp319 = `AGGTYPE = 'E' AND AS4LOCAL = 'A'`.
+    ELSE.
+      temp319 = |( { lv_where } ) AND AGGTYPE = 'E' AND AS4LOCAL = 'A'|.
+    ENDIF.
+    lv_where = temp319.
 
     TRY.
-        DATA(lv_tab) = `DD25L`.
+        lv_tab = `DD25L`.
         IF max_rows > 0.
           SELECT viewname
-            FROM (lv_tab)
+            FROM (lv_tab) UP TO max_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_view
             WHERE (lv_where)
-            ORDER BY viewname
-            INTO CORRESPONDING FIELDS OF TABLE @lt_view
-            UP TO @max_rows ROWS.
+            ORDER BY viewname.
         ELSE.
           SELECT viewname
-            FROM (lv_tab)
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_view
             WHERE (lv_where)
-            ORDER BY viewname
-            INTO CORRESPONDING FIELDS OF TABLE @lt_view.
+            ORDER BY viewname.
         ENDIF.
 
         " the tables of the lock objects in one SELECT per 50 objects
-        DATA(lv_tab_table) = `DD26S`.
-        DATA(lv_in) = ``.
-        DATA(lv_count) = 0.
-        LOOP AT lt_view INTO DATA(ls_view).
-          lv_in = COND #( WHEN lv_in IS INITIAL THEN filter_sql_quote( ls_view-viewname )
-                          ELSE |{ lv_in },{ filter_sql_quote( ls_view-viewname ) }| ).
+        lv_tab_table = `DD26S`.
+        lv_in = ``.
+        lv_count = 0.
+        LOOP AT lt_view INTO ls_view.
+          IF lv_in IS INITIAL.
+            temp320 = filter_sql_quote( ls_view-viewname ).
+          ELSE.
+            temp320 = |{ lv_in },{ filter_sql_quote( ls_view-viewname ) }|.
+          ENDIF.
+          lv_in = temp320.
           lv_count = lv_count + 1.
           IF lv_count = 50 OR sy-tabix = lines( lt_view ).
-            DATA(lv_where_table) = |VIEWNAME IN ({ lv_in }) AND AS4LOCAL = 'A'|.
+            lv_where_table = |VIEWNAME IN ({ lv_in }) AND AS4LOCAL = 'A'|.
             CLEAR lt_part.
-            SELECT viewname, tabname, tabpos
-              FROM (lv_tab_table)
+            SELECT viewname tabname tabpos
+              FROM (lv_tab_table) INTO CORRESPONDING FIELDS OF TABLE lt_part
               WHERE (lv_where_table)
-              ORDER BY viewname, tabpos
-              INTO CORRESPONDING FIELDS OF TABLE @lt_part.
+              ORDER BY viewname tabpos.
             INSERT LINES OF lt_part INTO TABLE lt_table.
             CLEAR lv_in.
             lv_count = 0.
           ENDIF.
         ENDLOOP.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -16064,14 +17875,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     SORT lt_table BY viewname tabpos.
     LOOP AT lt_view INTO ls_view.
-      DATA(lv_found) = abap_false.
-      LOOP AT lt_table INTO DATA(ls_table) WHERE viewname = ls_view-viewname.
-        INSERT VALUE #( name    = c_trim( CONV string( ls_view-viewname ) )
-                        tabname = c_trim( CONV string( ls_table-tabname ) ) ) INTO TABLE result.
+      lv_found = abap_false.
+      LOOP AT lt_table INTO ls_table WHERE viewname = ls_view-viewname.
+        CLEAR temp321.
+        temp44 = ls_view-viewname.
+        temp321-name = c_trim( temp44 ).
+        temp45 = ls_table-tabname.
+        temp321-tabname = c_trim( temp45 ).
+        INSERT temp321 INTO TABLE result.
         lv_found = abap_true.
       ENDLOOP.
       IF lv_found = abap_false.
-        INSERT VALUE #( name = c_trim( CONV string( ls_view-viewname ) ) ) INTO TABLE result.
+        CLEAR temp322.
+        temp46 = ls_view-viewname.
+        temp322-name = c_trim( temp46 ).
+        INSERT temp322 INTO TABLE result.
       ENDIF.
     ENDLOOP.
 
@@ -16084,29 +17902,40 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         mandt TYPE c LENGTH 3,
         mtext TYPE c LENGTH 25,
       END OF ty_s_t000.
-    DATA lt_t000 TYPE STANDARD TABLE OF ty_s_t000 WITH EMPTY KEY.
+    TYPES temp32 TYPE STANDARD TABLE OF ty_s_t000 WITH DEFAULT KEY.
+DATA lt_t000 TYPE temp32.
+      DATA temp323 TYPE z2ui5_cl_utk_util_context=>ty_s_client.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA ls_t000 LIKE LINE OF lt_t000.
+      DATA temp324 TYPE z2ui5_cl_utk_util_context=>ty_s_client.
+      DATA temp47 TYPE string.
 
     " one client to a tenant, and T000 is not released
     IF check_abap_cloud( ) = abap_true.
-      INSERT VALUE #( client = sy-mandt ) INTO TABLE result.
+      CLEAR temp323.
+      temp323-client = sy-mandt.
+      INSERT temp323 INTO TABLE result.
       RETURN.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `T000`.
-        SELECT mandt, mtext
-          FROM (lv_tab)
-          ORDER BY mandt
-          INTO CORRESPONDING FIELDS OF TABLE @lt_t000.
-      CATCH cx_root INTO DATA(x).
+        lv_tab = `T000`.
+        SELECT mandt mtext
+          FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_t000
+          ORDER BY mandt.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_t000 INTO DATA(ls_t000).
-      INSERT VALUE #( client = ls_t000-mandt
-                      text   = c_trim( CONV string( ls_t000-mtext ) ) ) INTO TABLE result.
+    LOOP AT lt_t000 INTO ls_t000.
+      CLEAR temp324.
+      temp324-client = ls_t000-mandt.
+      temp47 = ls_t000-mtext.
+      temp324-text = c_trim( temp47 ).
+      INSERT temp324 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -16125,44 +17954,73 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         bname      TYPE c LENGTH 12,
         name_textc TYPE c LENGTH 80,
       END OF ty_s_addr.
-    DATA lt_usr02  TYPE STANDARD TABLE OF ty_s_usr02 WITH EMPTY KEY.
-    DATA lt_addr   TYPE STANDARD TABLE OF ty_s_addr WITH EMPTY KEY.
-    DATA lt_part   TYPE STANDARD TABLE OF ty_s_addr WITH EMPTY KEY.
+    TYPES temp33 TYPE STANDARD TABLE OF ty_s_usr02 WITH DEFAULT KEY.
+DATA lt_usr02  TYPE temp33.
+    TYPES temp34 TYPE STANDARD TABLE OF ty_s_addr WITH DEFAULT KEY.
+DATA lt_addr   TYPE temp34.
+    TYPES temp35 TYPE STANDARD TABLE OF ty_s_addr WITH DEFAULT KEY.
+DATA lt_part   TYPE temp35.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp325 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+      DATA temp326 TYPE string.
+        DATA lv_tab TYPE string.
+        DATA temp327 TYPE i.
+        DATA lv_rows LIKE temp327.
+        DATA x TYPE REF TO cx_root.
+      DATA lv_first_out TYPE i.
+        DATA lv_tab_addr TYPE string.
+        DATA lv_in TYPE string.
+        DATA lv_count TYPE i.
+        DATA ls_usr02 LIKE LINE OF lt_usr02.
+          DATA temp328 TYPE string.
+            DATA lv_where_addr TYPE string.
+    FIELD-SYMBOLS <addr> LIKE LINE OF lt_addr.
+      DATA temp329 TYPE ty_s_user.
+      DATA temp48 TYPE string.
+      DATA ls_user LIKE temp329.
+        DATA temp330 TYPE string.
 
     x_raise_on_cloud( `user_get_list` ).
 
-    INSERT VALUE #( name    = `BNAME`
-                    t_range = t_name ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp325.
+    temp325-name = `BNAME`.
+    temp325-t_range = t_name.
+    INSERT temp325 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
     IF only_valid = abap_true.
       " not locked (UFLAG 0) - the validity is checked below, an empty
       " date there means no limit
-      lv_where = COND #( WHEN lv_where IS INITIAL THEN `UFLAG = 0`
-                         ELSE |( { lv_where } ) AND UFLAG = 0| ).
+      IF lv_where IS INITIAL.
+        temp326 = `UFLAG = 0`.
+      ELSE.
+        temp326 = |( { lv_where } ) AND UFLAG = 0|.
+      ENDIF.
+      lv_where = temp326.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `USR02`.
+        lv_tab = `USR02`.
         " the validity filters after the SELECT: read a few more rows so the
         " list still has max_rows where some are out of their validity
-        DATA(lv_rows) = COND i( WHEN max_rows > 0 AND only_valid = abap_true THEN max_rows * 2
-                                ELSE max_rows ).
-        IF lv_rows > 0.
-          SELECT bname, gltgv, gltgb, uflag
-            FROM (lv_tab)
-            WHERE (lv_where)
-            ORDER BY bname
-            INTO CORRESPONDING FIELDS OF TABLE @lt_usr02
-            UP TO @lv_rows ROWS.
+        IF max_rows > 0 AND only_valid = abap_true.
+          temp327 = max_rows * 2.
         ELSE.
-          SELECT bname, gltgv, gltgb, uflag
-            FROM (lv_tab)
-            WHERE (lv_where)
-            ORDER BY bname
-            INTO CORRESPONDING FIELDS OF TABLE @lt_usr02.
+          temp327 = max_rows.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+        lv_rows = temp327.
+        IF lv_rows > 0.
+          SELECT bname gltgv gltgb uflag
+            FROM (lv_tab) UP TO lv_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_usr02
+            WHERE (lv_where)
+            ORDER BY bname.
+        ELSE.
+          SELECT bname gltgv gltgb uflag
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_usr02
+            WHERE (lv_where)
+            ORDER BY bname.
+        ENDIF.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -16173,28 +18031,31 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                          OR ( gltgb IS NOT INITIAL AND gltgb < sy-datum ).
     ENDIF.
     IF max_rows > 0 AND lines( lt_usr02 ) > max_rows.
-      DATA(lv_first_out) = max_rows + 1.
+      lv_first_out = max_rows + 1.
       DELETE lt_usr02 FROM lv_first_out.
     ENDIF.
 
     " the full names in one SELECT per 50 users - a user without an address
     " keeps an empty name
     TRY.
-        DATA(lv_tab_addr) = `USER_ADDR`.
-        DATA(lv_in) = ``.
-        DATA(lv_count) = 0.
-        LOOP AT lt_usr02 INTO DATA(ls_usr02).
-          lv_in = COND #( WHEN lv_in IS INITIAL THEN filter_sql_quote( ls_usr02-bname )
-                          ELSE |{ lv_in },{ filter_sql_quote( ls_usr02-bname ) }| ).
+        lv_tab_addr = `USER_ADDR`.
+        lv_in = ``.
+        lv_count = 0.
+        LOOP AT lt_usr02 INTO ls_usr02.
+          IF lv_in IS INITIAL.
+            temp328 = filter_sql_quote( ls_usr02-bname ).
+          ELSE.
+            temp328 = |{ lv_in },{ filter_sql_quote( ls_usr02-bname ) }|.
+          ENDIF.
+          lv_in = temp328.
           lv_count = lv_count + 1.
           IF lv_count = 50 OR sy-tabix = lines( lt_usr02 ).
-            DATA(lv_where_addr) = |BNAME IN ({ lv_in })|.
+            lv_where_addr = |BNAME IN ({ lv_in })|.
             CLEAR lt_part.
-            SELECT bname, name_textc
-              FROM (lv_tab_addr)
+            SELECT bname name_textc
+              FROM (lv_tab_addr) INTO CORRESPONDING FIELDS OF TABLE lt_part
               WHERE (lv_where_addr)
-              ORDER BY bname
-              INTO CORRESPONDING FIELDS OF TABLE @lt_part.
+              ORDER BY bname.
             INSERT LINES OF lt_part INTO TABLE lt_addr.
             CLEAR lv_in.
             lv_count = 0.
@@ -16203,13 +18064,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
-    FIELD-SYMBOLS <addr> LIKE LINE OF lt_addr.
     LOOP AT lt_usr02 INTO ls_usr02.
-      DATA(ls_user) = VALUE ty_s_user( name = c_trim( CONV string( ls_usr02-bname ) ) ).
+      CLEAR temp329.
+      temp48 = ls_usr02-bname.
+      temp329-name = c_trim( temp48 ).
+      ls_user = temp329.
       UNASSIGN <addr>.
-      ASSIGN lt_addr[ bname = ls_usr02-bname ] TO <addr>.
+      READ TABLE lt_addr WITH KEY bname = ls_usr02-bname ASSIGNING <addr>.
       IF <addr> IS ASSIGNED.
-        ls_user-full_name = c_trim( CONV string( <addr>-name_textc ) ).
+        temp330 = <addr>-name_textc.
+        ls_user-full_name = c_trim( temp330 ).
       ENDIF.
       INSERT ls_user INTO TABLE result.
     ENDLOOP.
@@ -16221,6 +18085,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_eventid   TYPE c LENGTH 32.
     DATA lv_eventparm TYPE c LENGTH 64.
     DATA lv_fm        TYPE string.
+        DATA lv_subrc LIKE sy-subrc.
+        DATA x TYPE REF TO cx_root.
 
     x_raise_on_cloud( `job_event_raise` ).
 
@@ -16245,8 +18111,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             raise_failed           = 4
             error_message          = 5
             OTHERS                 = 6.
-        DATA(lv_subrc) = sy-subrc.
-      CATCH cx_root INTO DATA(x).
+        lv_subrc = sy-subrc.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -16274,63 +18140,111 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         enddate   TYPE d,
         endtime   TYPE t,
       END OF ty_s_tbtco.
-    DATA lt_tbtco  TYPE STANDARD TABLE OF ty_s_tbtco WITH EMPTY KEY.
+    TYPES temp36 TYPE STANDARD TABLE OF ty_s_tbtco WITH DEFAULT KEY.
+DATA lt_tbtco  TYPE temp36.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp331 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp332 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp333 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+      DATA temp334 TYPE string.
+      DATA lv_from TYPE string.
+      DATA temp335 TYPE string.
+      DATA temp336 TYPE string.
+      DATA lv_to TYPE string.
+      DATA temp337 TYPE string.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA ls_tbtco LIKE LINE OF lt_tbtco.
+      DATA temp338 TYPE z2ui5_cl_utk_util_context=>ty_s_job_info.
+      DATA temp49 TYPE string.
+      DATA temp50 TYPE string.
+      DATA temp51 TYPE string.
+      DATA temp52 TYPE z2ui5_cl_utk_util_context=>ty_s_job_info-start_date.
+      DATA temp53 TYPE z2ui5_cl_utk_util_context=>ty_s_job_info-start_time.
 
     x_raise_on_cloud( `job_search` ).
 
-    INSERT VALUE #( name    = `JOBNAME`
-                    t_range = t_name ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `SDLUNAME`
-                    t_range = t_user ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `STATUS`
-                    t_range = t_status ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp331.
+    temp331-name = `JOBNAME`.
+    temp331-t_range = t_name.
+    INSERT temp331 INTO TABLE lt_filter.
+    CLEAR temp332.
+    temp332-name = `SDLUNAME`.
+    temp332-t_range = t_user.
+    INSERT temp332 INTO TABLE lt_filter.
+    CLEAR temp333.
+    temp333-name = `STATUS`.
+    temp333-t_range = t_status.
+    INSERT temp333 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
     " the date a job started, or for one not started the date it is due -
     " compared on the scheduled date, which every job has
     IF date_from IS NOT INITIAL.
-      DATA(lv_from) = |SDLSTRTDT >= { filter_sql_quote( CONV string( date_from ) ) }|.
-      lv_where = COND #( WHEN lv_where IS INITIAL THEN lv_from ELSE |( { lv_where } ) AND { lv_from }| ).
+      temp334 = date_from.
+      lv_from = |SDLSTRTDT >= { filter_sql_quote( temp334 ) }|.
+      IF lv_where IS INITIAL.
+        temp335 = lv_from.
+      ELSE.
+        temp335 = |( { lv_where } ) AND { lv_from }|.
+      ENDIF.
+      lv_where = temp335.
     ENDIF.
     IF date_to IS NOT INITIAL.
-      DATA(lv_to) = |SDLSTRTDT <= { filter_sql_quote( CONV string( date_to ) ) }|.
-      lv_where = COND #( WHEN lv_where IS INITIAL THEN lv_to ELSE |( { lv_where } ) AND { lv_to }| ).
+      temp336 = date_to.
+      lv_to = |SDLSTRTDT <= { filter_sql_quote( temp336 ) }|.
+      IF lv_where IS INITIAL.
+        temp337 = lv_to.
+      ELSE.
+        temp337 = |( { lv_where } ) AND { lv_to }|.
+      ENDIF.
+      lv_where = temp337.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `TBTCO`.
+        lv_tab = `TBTCO`.
         IF max_rows > 0.
-          SELECT jobname, jobcount, status, sdluname, sdlstrtdt, sdlstrttm, strtdate, strttime, enddate, endtime
-            FROM (lv_tab)
+          SELECT jobname jobcount status sdluname sdlstrtdt sdlstrttm strtdate strttime enddate endtime
+            FROM (lv_tab) UP TO max_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_tbtco
             WHERE (lv_where)
-            ORDER BY sdlstrtdt DESCENDING, sdlstrttm DESCENDING, jobname, jobcount
-            INTO CORRESPONDING FIELDS OF TABLE @lt_tbtco
-            UP TO @max_rows ROWS.
+            ORDER BY sdlstrtdt DESCENDING sdlstrttm DESCENDING jobname jobcount.
         ELSE.
-          SELECT jobname, jobcount, status, sdluname, sdlstrtdt, sdlstrttm, strtdate, strttime, enddate, endtime
-            FROM (lv_tab)
+          SELECT jobname jobcount status sdluname sdlstrtdt sdlstrttm strtdate strttime enddate endtime
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_tbtco
             WHERE (lv_where)
-            ORDER BY sdlstrtdt DESCENDING, sdlstrttm DESCENDING, jobname, jobcount
-            INTO CORRESPONDING FIELDS OF TABLE @lt_tbtco.
+            ORDER BY sdlstrtdt DESCENDING sdlstrttm DESCENDING jobname jobcount.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_tbtco INTO DATA(ls_tbtco).
+    LOOP AT lt_tbtco INTO ls_tbtco.
       " a job that has not started shows the time it is due
-      INSERT VALUE #( jobname    = c_trim( CONV string( ls_tbtco-jobname ) )
-                      jobcount   = c_trim( CONV string( ls_tbtco-jobcount ) )
-                      status     = ls_tbtco-status
-                      user       = c_trim( CONV string( ls_tbtco-sdluname ) )
-                      start_date = COND #( WHEN ls_tbtco-strtdate IS NOT INITIAL THEN ls_tbtco-strtdate
-                                           ELSE ls_tbtco-sdlstrtdt )
-                      start_time = COND #( WHEN ls_tbtco-strtdate IS NOT INITIAL THEN ls_tbtco-strttime
-                                           ELSE ls_tbtco-sdlstrttm )
-                      end_date   = ls_tbtco-enddate
-                      end_time   = ls_tbtco-endtime ) INTO TABLE result.
+      CLEAR temp338.
+      temp49 = ls_tbtco-jobname.
+      temp338-jobname = c_trim( temp49 ).
+      temp50 = ls_tbtco-jobcount.
+      temp338-jobcount = c_trim( temp50 ).
+      temp338-status = ls_tbtco-status.
+      temp51 = ls_tbtco-sdluname.
+      temp338-user = c_trim( temp51 ).
+      IF ls_tbtco-strtdate IS NOT INITIAL.
+        temp52 = ls_tbtco-strtdate.
+      ELSE.
+        temp52 = ls_tbtco-sdlstrtdt.
+      ENDIF.
+      temp338-start_date = temp52.
+      IF ls_tbtco-strtdate IS NOT INITIAL.
+        temp53 = ls_tbtco-strttime.
+      ELSE.
+        temp53 = ls_tbtco-sdlstrttm.
+      ENDIF.
+      temp338-start_time = temp53.
+      temp338-end_date = ls_tbtco-enddate.
+      temp338-end_time = ls_tbtco-endtime.
+      INSERT temp338 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -16348,46 +18262,76 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         nrlevel    TYPE c LENGTH 20,
         externind  TYPE c LENGTH 1,
       END OF ty_s_nriv.
-    DATA lt_nriv   TYPE STANDARD TABLE OF ty_s_nriv WITH EMPTY KEY.
+    TYPES temp37 TYPE STANDARD TABLE OF ty_s_nriv WITH DEFAULT KEY.
+DATA lt_nriv   TYPE temp37.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp339 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA ls_nriv LIKE LINE OF lt_nriv.
+      DATA temp340 TYPE z2ui5_cl_utk_util_context=>ty_s_numrange_interval.
+      DATA temp54 TYPE string.
+      DATA temp55 TYPE string.
+      DATA temp56 TYPE string.
+      DATA temp57 TYPE z2ui5_cl_utk_util_context=>ty_s_numrange_interval-toyear.
+        DATA temp16 TYPE string.
+      DATA temp58 TYPE string.
+      DATA temp59 TYPE string.
+      DATA temp60 TYPE string.
+      DATA temp29 TYPE xsdboolean.
 
     x_raise_on_cloud( `numrange_get_intervals` ).
 
-    INSERT VALUE #( name    = `OBJECT`
-                    t_range = t_object ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp339.
+    temp339-name = `OBJECT`.
+    temp339-t_range = t_object.
+    INSERT temp339 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
 
     TRY.
-        DATA(lv_tab) = `NRIV`.
+        lv_tab = `NRIV`.
         IF max_rows > 0.
-          SELECT object, subobject, nrrangenr, toyear, fromnumber, tonumber, nrlevel, externind
-            FROM (lv_tab)
+          SELECT object subobject nrrangenr toyear fromnumber tonumber nrlevel externind
+            FROM (lv_tab) UP TO max_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_nriv
             WHERE (lv_where)
-            ORDER BY object, subobject, nrrangenr, toyear
-            INTO CORRESPONDING FIELDS OF TABLE @lt_nriv
-            UP TO @max_rows ROWS.
+            ORDER BY object subobject nrrangenr toyear.
         ELSE.
-          SELECT object, subobject, nrrangenr, toyear, fromnumber, tonumber, nrlevel, externind
-            FROM (lv_tab)
+          SELECT object subobject nrrangenr toyear fromnumber tonumber nrlevel externind
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_nriv
             WHERE (lv_where)
-            ORDER BY object, subobject, nrrangenr, toyear
-            INTO CORRESPONDING FIELDS OF TABLE @lt_nriv.
+            ORDER BY object subobject nrrangenr toyear.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_nriv INTO DATA(ls_nriv).
-      INSERT VALUE #( object      = c_trim( CONV string( ls_nriv-object ) )
-                      subobject   = c_trim( CONV string( ls_nriv-subobject ) )
-                      interval    = c_trim( CONV string( ls_nriv-nrrangenr ) )
-                      toyear      = COND #( WHEN ls_nriv-toyear IS NOT INITIAL THEN CONV string( ls_nriv-toyear ) )
-                      from_number = c_trim( CONV string( ls_nriv-fromnumber ) )
-                      to_number   = c_trim( CONV string( ls_nriv-tonumber ) )
-                      current     = c_trim( CONV string( ls_nriv-nrlevel ) )
-                      external    = xsdbool( ls_nriv-externind IS NOT INITIAL ) ) INTO TABLE result.
+    LOOP AT lt_nriv INTO ls_nriv.
+      CLEAR temp340.
+      temp54 = ls_nriv-object.
+      temp340-object = c_trim( temp54 ).
+      temp55 = ls_nriv-subobject.
+      temp340-subobject = c_trim( temp55 ).
+      temp56 = ls_nriv-nrrangenr.
+      temp340-interval = c_trim( temp56 ).
+      IF ls_nriv-toyear IS NOT INITIAL.
+        temp16 = ls_nriv-toyear.
+        temp57 = temp16.
+      ELSE.
+        CLEAR temp57.
+      ENDIF.
+      temp340-toyear = temp57.
+      temp58 = ls_nriv-fromnumber.
+      temp340-from_number = c_trim( temp58 ).
+      temp59 = ls_nriv-tonumber.
+      temp340-to_number = c_trim( temp59 ).
+      temp60 = ls_nriv-nrlevel.
+      temp340-current = c_trim( temp60 ).
+      temp29 = boolc( ls_nriv-externind IS NOT INITIAL ).
+      temp340-external = temp29.
+      INSERT temp340 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -16402,46 +18346,69 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         pastandort TYPE c LENGTH 60,
         pamsg      TYPE c LENGTH 60,
       END OF ty_s_tsp03d.
-    DATA lt_tsp03d TYPE STANDARD TABLE OF ty_s_tsp03d WITH EMPTY KEY.
+    TYPES temp38 TYPE STANDARD TABLE OF ty_s_tsp03d WITH DEFAULT KEY.
+DATA lt_tsp03d TYPE temp38.
     DATA lt_filter TYPE ty_t_filter_multi.
+    DATA temp341 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+    DATA temp342 TYPE string.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+    DATA ls_tsp03d LIKE LINE OF lt_tsp03d.
+      DATA temp343 TYPE z2ui5_cl_utk_util_context=>ty_s_printer.
+      DATA temp61 TYPE string.
+      DATA temp62 TYPE string.
+      DATA temp63 TYPE string.
+      DATA temp64 TYPE string.
+      DATA temp65 TYPE string.
 
     x_raise_on_cloud( `print_get_printers` ).
 
-    INSERT VALUE #( name    = `NAME`
-                    t_range = t_name ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp341.
+    temp341-name = `NAME`.
+    temp341-t_range = t_name.
+    INSERT temp341 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
     " locked devices (SPAD, "Lock printer in system") are not offered
-    lv_where = COND #( WHEN lv_where IS INITIAL THEN `PADISABLED = ' '`
-                       ELSE |( { lv_where } ) AND PADISABLED = ' '| ).
+    IF lv_where IS INITIAL.
+      temp342 = `PADISABLED = ' '`.
+    ELSE.
+      temp342 = |( { lv_where } ) AND PADISABLED = ' '|.
+    ENDIF.
+    lv_where = temp342.
 
     TRY.
-        DATA(lv_tab) = `TSP03D`.
+        lv_tab = `TSP03D`.
         IF max_rows > 0.
-          SELECT padest, name, patype, pastandort, pamsg
-            FROM (lv_tab)
+          SELECT padest name patype pastandort pamsg
+            FROM (lv_tab) UP TO max_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_tsp03d
             WHERE (lv_where)
-            ORDER BY name
-            INTO CORRESPONDING FIELDS OF TABLE @lt_tsp03d
-            UP TO @max_rows ROWS.
+            ORDER BY name.
         ELSE.
-          SELECT padest, name, patype, pastandort, pamsg
-            FROM (lv_tab)
+          SELECT padest name patype pastandort pamsg
+            FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_tsp03d
             WHERE (lv_where)
-            ORDER BY name
-            INTO CORRESPONDING FIELDS OF TABLE @lt_tsp03d.
+            ORDER BY name.
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
-    LOOP AT lt_tsp03d INTO DATA(ls_tsp03d).
-      INSERT VALUE #( short_name  = c_trim( CONV string( ls_tsp03d-padest ) )
-                      name        = c_trim( CONV string( ls_tsp03d-name ) )
-                      device_type = c_trim( CONV string( ls_tsp03d-patype ) )
-                      location    = c_trim( CONV string( ls_tsp03d-pastandort ) )
-                      message     = c_trim( CONV string( ls_tsp03d-pamsg ) ) ) INTO TABLE result.
+    LOOP AT lt_tsp03d INTO ls_tsp03d.
+      CLEAR temp343.
+      temp61 = ls_tsp03d-padest.
+      temp343-short_name = c_trim( temp61 ).
+      temp62 = ls_tsp03d-name.
+      temp343-name = c_trim( temp62 ).
+      temp63 = ls_tsp03d-patype.
+      temp343-device_type = c_trim( temp63 ).
+      temp64 = ls_tsp03d-pastandort.
+      temp343-location = c_trim( temp64 ).
+      temp65 = ls_tsp03d-pamsg.
+      temp343-message = c_trim( temp65 ).
+      INSERT temp343 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -16450,29 +18417,36 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_spld TYPE c LENGTH 4.
     DATA lv_name TYPE c LENGTH 30.
+    DATA lv_user TYPE string.
+        DATA lv_tab TYPE string.
+        DATA x TYPE REF TO cx_root.
+      DATA temp344 TYPE string.
+      DATA temp345 TYPE string.
 
     x_raise_on_cloud( `print_get_default_printer` ).
 
-    DATA(lv_user) = to_upper( c_trim( user ) ).
+    lv_user = to_upper( c_trim( user ) ).
     TRY.
-        DATA(lv_tab) = `USR01`.
-        SELECT SINGLE spld FROM (lv_tab) WHERE bname = @lv_user INTO @lv_spld.
+        lv_tab = `USR01`.
+        SELECT SINGLE spld FROM (lv_tab) INTO lv_spld WHERE bname = lv_user.
         IF lv_spld IS INITIAL.
           RETURN.
         ENDIF.
         " USR01 keeps the short name, the user knows the long one
         lv_tab = `TSP03D`.
-        SELECT SINGLE name FROM (lv_tab) WHERE padest = @lv_spld INTO @lv_name.
-      CATCH cx_root INTO DATA(x).
+        SELECT SINGLE name FROM (lv_tab) INTO lv_name WHERE padest = lv_spld.
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
     ENDTRY.
 
     IF lv_name IS INITIAL.
-      result = c_trim( CONV string( lv_spld ) ).
+      temp344 = lv_spld.
+      result = c_trim( temp344 ).
     ELSE.
-      result = c_trim( CONV string( lv_name ) ).
+      temp345 = lv_name.
+      result = c_trim( temp345 ).
     ENDIF.
 
   ENDMETHOD.
@@ -16481,7 +18455,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lo_type TYPE REF TO cl_abap_typedescr.
 
-    DATA(lv_name) = to_upper( condense( val ) ).
+    DATA lv_name TYPE string.
+    lv_name = to_upper( condense( val ) ).
     " letters, digits, underscore and the namespace slash only - no blank,
     " so nothing after the name reaches the statement
     IF lv_name IS INITIAL OR lv_name CN `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/`.
@@ -16517,8 +18492,29 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_decl   TYPE ty_t_regex_match.
     DATA lo_srtti  TYPE REF TO z2ui5_cl_utk_srt_type.
 
-    DATA(lv_xml) = to_upper( val ).
-    DATA(lv_len) = strlen( lv_xml ).
+    DATA lv_xml TYPE string.
+    DATA lv_len TYPE i.
+    DATA temp346 TYPE REF TO cl_abap_refdescr.
+    DATA lo_srtti_ref LIKE temp346.
+    DATA lv_own_class TYPE string.
+    DATA temp347 TYPE string_table.
+    DATA temp1 TYPE string.
+    DATA lt_allowed LIKE temp347.
+    DATA ls_decl LIKE LINE OF lt_decl.
+      DATA lv_decl TYPE string.
+      DATA lv_name TYPE string.
+      DATA lv_quoted TYPE string.
+      DATA lv_value TYPE string.
+      DATA temp2 TYPE string.
+    DATA lv_prefix LIKE LINE OF lt_prefix.
+      DATA lv_tag TYPE string.
+      DATA lv_at TYPE i.
+        DATA lv_offset TYPE i.
+        DATA lv_ok LIKE abap_false.
+        DATA lv_allowed LIKE LINE OF lt_allowed.
+        DATA temp349 TYPE i.
+    lv_xml = to_upper( val ).
+    lv_len = strlen( lv_xml ).
 
     " a DTD can declare namespaces and entities the scan below does not see
     IF lv_xml CS `<!DOCTYPE` OR lv_xml CS `<!ENTITY`.
@@ -16529,11 +18525,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " taken by type, so a rename carries it, and its name without TYPE is
     " the prefix - and the original project (xml_srtti_descr uses it where
     " it is installed)
-    DATA(lo_srtti_ref) = CAST cl_abap_refdescr( cl_abap_typedescr=>describe_by_data( lo_srtti ) ).
-    DATA(lv_own_class) = lo_srtti_ref->get_referenced_type( )->get_relative_name( ).
-    DATA(lt_allowed) = VALUE string_table(
-        ( substring( val = lv_own_class len = strlen( lv_own_class ) - strlen( `TYPE` ) ) )
-        ( `ZCL_SRTTI_` ) ).
+    temp346 ?= cl_abap_typedescr=>describe_by_data( lo_srtti ).
+    lo_srtti_ref = temp346.
+    lv_own_class = lo_srtti_ref->get_referenced_type( )->get_relative_name( ).
+    CLEAR temp347.
+    temp1 = substring( val = lv_own_class len = strlen( lv_own_class ) - strlen( `TYPE` ) ).
+    INSERT temp1 INTO TABLE temp347.
+    INSERT `ZCL_SRTTI_` INTO TABLE temp347.
+    lt_allowed = temp347.
 
     " every namespace declaration, xmlns="..." or xmlns:p="..."
     TRY.
@@ -16543,13 +18542,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         RETURN.
     ENDTRY.
 
-    LOOP AT lt_decl INTO DATA(ls_decl).
+    LOOP AT lt_decl INTO ls_decl.
       " XMLNS[:P] = "value" - the part before the first = holds no =
-      DATA(lv_decl) = substring( val = lv_xml off = ls_decl-off len = ls_decl-len ).
-      SPLIT lv_decl AT `=` INTO DATA(lv_name) DATA(lv_quoted).
+      lv_decl = substring( val = lv_xml off = ls_decl-off len = ls_decl-len ).
+      SPLIT lv_decl AT `=` INTO lv_name lv_quoted.
       lv_name = condense( lv_name ).
       lv_quoted = condense( lv_quoted ).
-      DATA(lv_value) = condense( substring( val = lv_quoted off = 1 len = strlen( lv_quoted ) - 2 ) ).
+      lv_value = condense( substring( val = lv_quoted off = 1 len = strlen( lv_quoted ) - 2 ) ).
       " a character reference could spell a class namespace unseen
       IF lv_value CS `&`.
         RETURN.
@@ -16561,17 +18560,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       IF strlen( lv_name ) <= strlen( `XMLNS:` ).
         RETURN.
       ENDIF.
-      INSERT substring( val = lv_name off = strlen( `XMLNS:` ) ) INTO TABLE lt_prefix.
+      temp2 = substring( val = lv_name off = strlen( `XMLNS:` ) ).
+      INSERT temp2 INTO TABLE lt_prefix.
     ENDLOOP.
 
     " every element in one of those namespaces names an S-RTTI class
-    LOOP AT lt_prefix INTO DATA(lv_prefix).
-      DATA(lv_tag) = |<{ lv_prefix }:|.
-      DATA(lv_at) = find( val = lv_xml sub = lv_tag ).
+    LOOP AT lt_prefix INTO lv_prefix.
+      lv_tag = |<{ lv_prefix }:|.
+      lv_at = find( val = lv_xml sub = lv_tag ).
       WHILE lv_at >= 0.
-        DATA(lv_offset) = lv_at + strlen( lv_tag ).
-        DATA(lv_ok) = abap_false.
-        LOOP AT lt_allowed INTO DATA(lv_allowed).
+        lv_offset = lv_at + strlen( lv_tag ).
+        lv_ok = abap_false.
+        LOOP AT lt_allowed INTO lv_allowed.
           IF lv_offset + strlen( lv_allowed ) <= lv_len
               AND substring( val = lv_xml off = lv_offset len = strlen( lv_allowed ) ) = lv_allowed.
             lv_ok = abap_true.
@@ -16581,9 +18581,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF lv_ok = abap_false.
           RETURN.
         ENDIF.
-        lv_at = COND #( WHEN lv_offset < lv_len
-                        THEN find( val = lv_xml sub = lv_tag off = lv_offset )
-                        ELSE -1 ).
+        IF lv_offset < lv_len.
+          temp349 = find( val = lv_xml sub = lv_tag off = lv_offset ).
+        ELSE.
+          temp349 = -1.
+        ENDIF.
+        lv_at = temp349.
       ENDWHILE.
     ENDLOOP.
 
@@ -16597,12 +18600,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lr_attri TYPE REF TO data.
     DATA lo_descr TYPE REF TO cl_abap_typedescr.
     FIELD-SYMBOLS <attri> TYPE any.
+    DATA temp350 TYPE REF TO cl_abap_classdescr.
+    DATA lo_class LIKE temp350.
+    DATA temp351 LIKE LINE OF lo_class->attributes.
+    DATA lr_attri_descr LIKE REF TO temp351.
 
     IF app IS NOT BOUND.
       RETURN.
     ENDIF.
 
-    lr_val = REF #( val ).
+    GET REFERENCE OF val INTO lr_val.
     " REFERENCE_IS_INITIAL - see rtti_get_t_attri_by_oref
     cl_abap_typedescr=>describe_by_object_ref( EXPORTING  p_object_ref         = app
                                                RECEIVING  p_descr_ref          = lo_descr
@@ -16611,9 +18618,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     IF sy-subrc <> 0.
       RETURN.
     ENDIF.
-    DATA(lo_class) = CAST cl_abap_classdescr( lo_descr ).
+    temp350 ?= lo_descr.
+    lo_class = temp350.
 
-    LOOP AT lo_class->attributes REFERENCE INTO DATA(lr_attri_descr)
+    LOOP AT lo_class->attributes REFERENCE INTO lr_attri_descr
          WHERE visibility = cl_abap_classdescr=>public
            AND is_constant = abap_false.
 
@@ -16623,7 +18631,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      lr_attri = REF #( <attri> ).
+      GET REFERENCE OF <attri> INTO lr_attri.
       IF lr_attri = lr_val.
         result = lr_attri_descr->name.
         RETURN.
@@ -16649,6 +18657,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_name  TYPE c LENGTH 30.
     DATA lv_shlp  TYPE c LENGTH 30.
     DATA lv_field TYPE c LENGTH 30.
+        DATA lv_dd04l TYPE string.
 
     IF descr IS NOT BOUND OR descr->kind <> cl_abap_typedescr=>kind_elem.
       RETURN.
@@ -16661,10 +18670,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_name = descr->get_relative_name( ).
         " DD04L is not released on ABAP Cloud - there the select raises and
         " the field has no search help
-        DATA(lv_dd04l) = `DD04L`.
-        SELECT SINGLE shlpname, shlpfield FROM (lv_dd04l)
-          WHERE rollname = @lv_name AND as4local = 'A'
-          INTO (@lv_shlp, @lv_field).
+        lv_dd04l = `DD04L`.
+        SELECT SINGLE shlpname shlpfield FROM (lv_dd04l) INTO (lv_shlp, lv_field)
+          WHERE rollname = lv_name AND as4local = 'A'.
         IF sy-subrc = 0 AND lv_shlp IS NOT INITIAL AND lv_field IS NOT INITIAL.
           result-name  = lv_shlp.
           result-field = lv_field.
@@ -16701,24 +18709,44 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <tab>    TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>    TYPE any.
     FIELD-SYMBOLS <cell>   TYPE any.
+        DATA temp352 TYPE REF TO cl_abap_datadescr.
+        DATA lo_shlp LIKE temp352.
+        DATA temp353 TYPE REF TO cl_abap_datadescr.
+        DATA lo_shlps LIKE temp353.
+        DATA temp354 TYPE REF TO cl_abap_datadescr.
+        DATA lo_return TYPE REF TO cl_abap_tabledescr.
+        DATA temp355 TYPE char30.
+        DATA lv_name LIKE temp355.
+          FIELD-SYMBOLS <first> TYPE data.
+        FIELD-SYMBOLS <prop> TYPE ANY.
+          DATA temp356 TYPE string.
+          DATA lv_field LIKE temp356.
+          FIELD-SYMBOLS <fd> TYPE ANY.
+          DATA temp357 TYPE abap_componentdescr.
+        DATA lo_tab TYPE REF TO cl_abap_tabledescr.
+        FIELD-SYMBOLS <ret> TYPE ANY.
 
     IF help-name IS INITIAL.
       RETURN.
     ENDIF.
 
     TRY.
-        DATA(lo_shlp) = CAST cl_abap_datadescr( rtti_describe_by_name( `SHLP_DESCR` ) ).
+        temp352 ?= rtti_describe_by_name( `SHLP_DESCR` ).
+        lo_shlp = temp352.
         CREATE DATA lr_shlp TYPE HANDLE lo_shlp.
         ASSIGN lr_shlp->* TO <shlp>.
-        DATA(lo_shlps) = CAST cl_abap_datadescr( rtti_describe_by_name( `SHLP_DESCT` ) ).
+        temp353 ?= rtti_describe_by_name( `SHLP_DESCT` ).
+        lo_shlps = temp353.
         CREATE DATA lr_shlps TYPE HANDLE lo_shlps.
         ASSIGN lr_shlps->* TO <shlps>.
-        DATA(lo_return) = cl_abap_tabledescr=>create(
-            CAST cl_abap_datadescr( rtti_describe_by_name( `DDSHRETVAL` ) ) ).
+        temp354 ?= rtti_describe_by_name( `DDSHRETVAL` ).
+        lo_return = cl_abap_tabledescr=>create(
+            temp354 ).
         CREATE DATA lr_return TYPE HANDLE lo_return.
         ASSIGN lr_return->* TO <return>.
 
-        DATA(lv_name) = CONV char30( help-name ).
+        temp355 = help-name.
+        lv_name = temp355.
         " ERROR_MESSAGE on each of the three modules: a MESSAGE TYPE E - a
         " search help exit sends one - ends the request where no CATCH
         " reaches it; with it the select ends without a result
@@ -16752,7 +18780,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF sy-subrc <> 0 OR <shlps> IS INITIAL.
             RETURN.
           ENDIF.
-          ASSIGN <shlps>[ 1 ] TO FIELD-SYMBOL(<first>).
+          READ TABLE <shlps> INDEX 1 ASSIGNING <first>.
           <shlp> = <first>.
         ENDIF.
 
@@ -16760,9 +18788,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " output field, so that the hit list returns it
         ASSIGN COMPONENT `FIELDPROP` OF STRUCTURE <shlp> TO <props>.
         ASSIGN COMPONENT `FIELDDESCR` OF STRUCTURE <shlp> TO <descrs>.
-        LOOP AT <props> ASSIGNING FIELD-SYMBOL(<prop>).
+        LOOP AT <props> ASSIGNING <prop>.
           ASSIGN COMPONENT `FIELDNAME` OF STRUCTURE <prop> TO <comp>.
-          DATA(lv_field) = CONV string( <comp> ).
+          temp356 = <comp>.
+          lv_field = temp356.
           ASSIGN COMPONENT `SHLPLISPOS` OF STRUCTURE <prop> TO <comp>.
           lv_pos = <comp>.
           IF lv_pos = 0 AND lv_field <> help-field.
@@ -16799,7 +18828,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " the columns typed by the data elements of the search help
         LOOP AT lt_field INTO lv_field.
           CLEAR lo_type.
-          LOOP AT <descrs> ASSIGNING FIELD-SYMBOL(<fd>).
+          LOOP AT <descrs> ASSIGNING <fd>.
             ASSIGN COMPONENT `FIELDNAME` OF STRUCTURE <fd> TO <comp>.
             IF <comp> <> lv_field.
               CONTINUE.
@@ -16818,16 +18847,18 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF lo_type IS NOT BOUND.
             lo_type = cl_abap_elemdescr=>get_string( ).
           ENDIF.
-          INSERT VALUE #( name = lv_field
-                          type = lo_type ) INTO TABLE lt_comp.
+          CLEAR temp357.
+          temp357-name = lv_field.
+          temp357-type = lo_type.
+          INSERT temp357 INTO TABLE lt_comp.
         ENDLOOP.
 
-        DATA(lo_tab) = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_comp ) ).
+        lo_tab = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_comp ) ).
         CREATE DATA result TYPE HANDLE lo_tab.
         ASSIGN result->* TO <tab>.
 
         " one line of DDSHRETVAL per field and hit, the hit is RECORDPOS
-        LOOP AT <return> ASSIGNING FIELD-SYMBOL(<ret>).
+        LOOP AT <return> ASSIGNING <ret>.
           ASSIGN COMPONENT `RECORDPOS` OF STRUCTURE <ret> TO <comp>.
           lv_pos = <comp>.
           IF lv_pos <> lv_last.
@@ -16862,6 +18893,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_entity TYPE c LENGTH 30.
     FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
+    DATA lo_type TYPE REF TO cl_abap_typedescr.
+        DATA temp358 TYPE REF TO cl_abap_structdescr.
+        DATA lo_struct LIKE temp358.
+        DATA lo_table TYPE REF TO cl_abap_tabledescr.
+        DATA lv_order TYPE string.
+          DATA temp359 TYPE string.
+          DATA temp360 TYPE abap_compdescr.
+        DATA lv_where TYPE string.
 
     IF entity IS INITIAL.
       RETURN.
@@ -16869,26 +18908,32 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     lv_entity = to_upper( entity ).
     " an unknown name is a classic exception, no class-based one
     cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = lv_entity
-                                         RECEIVING  p_descr_ref    = DATA(lo_type)
+                                         RECEIVING  p_descr_ref    = lo_type
                                          EXCEPTIONS type_not_found = 1
                                                     OTHERS         = 2 ).
     IF sy-subrc <> 0 OR lo_type->kind <> cl_abap_typedescr=>kind_struct.
       RETURN.
     ENDIF.
     TRY.
-        DATA(lo_struct) = CAST cl_abap_structdescr( lo_type ).
-        DATA(lo_table) = cl_abap_tabledescr=>create( lo_struct ).
+        temp358 ?= lo_type.
+        lo_struct = temp358.
+        lo_table = cl_abap_tabledescr=>create( lo_struct ).
         CREATE DATA result TYPE HANDLE lo_table.
         ASSIGN result->* TO <tab>.
         " the first rows of the sort order, not any - and those the user
         " asked for with a pattern
-        DATA(lv_order) = to_upper( column ).
+        lv_order = to_upper( column ).
         IF lv_order IS INITIAL.
-          lv_order = VALUE #( lo_struct->components[ 1 ]-name OPTIONAL ).
+          CLEAR temp359.
+          READ TABLE lo_struct->components INTO temp360 INDEX 1.
+          IF sy-subrc = 0.
+            temp359 = temp360-name.
+          ENDIF.
+          lv_order = temp359.
         ENDIF.
-        DATA(lv_where) = sql_like( column  = lv_order
+        lv_where = sql_like( column  = lv_order
                                    pattern = pattern ).
-        SELECT * FROM (lv_entity) WHERE (lv_where) ORDER BY (lv_order) INTO TABLE @<tab> UP TO @max ROWS.
+        SELECT * FROM (lv_entity) UP TO max ROWS INTO TABLE <tab> WHERE (lv_where) ORDER BY (lv_order).
       CATCH cx_root.
         " no such entity, no structure, or no read access
         CLEAR result.
@@ -16907,7 +18952,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_text_comp  TYPE cl_abap_structdescr=>component_table.
     DATA lt_join       TYPE string_table.
     DATA lt_in         TYPE string_table.
-    DATA lt_text_by_key TYPE HASHED TABLE OF ty_s_text WITH UNIQUE KEY key.
+    TYPES temp39 TYPE HASHED TABLE OF ty_s_text WITH UNIQUE KEY key.
+DATA lt_text_by_key TYPE temp39.
     DATA lr_text       TYPE REF TO data.
     DATA lr_tcomp      TYPE REF TO abap_componentdescr.
     DATA lo_text       TYPE REF TO cl_abap_structdescr.
@@ -16922,6 +18968,43 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <key>   TYPE any.
     FIELD-SYMBOLS <cell>  TYPE any.
     FIELD-SYMBOLS <ttext> TYPE any.
+        DATA temp361 TYPE REF TO cl_abap_structdescr.
+        DATA lo_struct LIKE temp361.
+        DATA temp362 TYPE abap_component_tab.
+        DATA temp66 LIKE LINE OF temp362.
+        DATA lr_comp LIKE REF TO temp66.
+          DATA temp363 LIKE sy-subrc.
+          DATA temp364 LIKE sy-subrc.
+            DATA lv_dd08l TYPE string.
+            DATA temp365 TYPE char30.
+            DATA lv_check LIKE temp365.
+              DATA temp366 TYPE REF TO cl_abap_structdescr.
+              DATA temp367 TYPE abap_component_tab.
+                DATA lo_tcomp LIKE lr_tcomp->type.
+                DATA temp368 TYPE REF TO cl_abap_elemdescr.
+                DATA temp67 LIKE sy-subrc.
+                DATA temp68 LIKE sy-subrc.
+                DATA temp369 TYPE REF TO cl_abap_elemdescr.
+                  DATA temp370 TYPE abap_componentdescr.
+        DATA lo_tab TYPE REF TO cl_abap_tabledescr.
+        DATA temp371 TYPE abap_component_tab.
+          DATA temp372 LIKE sy-subrc.
+          DATA temp373 LIKE sy-subrc.
+            DATA temp374 LIKE LINE OF lt_join.
+            DATA temp375 TYPE abap_componentdescr.
+            DATA temp69 TYPE REF TO cl_abap_datadescr.
+        DATA temp376 LIKE sy-subrc.
+        DATA temp377 LIKE sy-subrc.
+        DATA lo_text_type TYPE REF TO cl_abap_datadescr.
+        DATA temp378 TYPE abap_componentdescr.
+        DATA lo_text_tab TYPE REF TO cl_abap_tabledescr.
+        DATA lt_fields LIKE lt_join.
+          DATA lv_literal TYPE string.
+          DATA temp379 LIKE sy-subrc.
+        FIELD-SYMBOLS <text> TYPE ANY.
+          DATA temp380 TYPE ty_s_text.
+        FIELD-SYMBOLS <row_text> LIKE LINE OF lt_text_by_key.
+          DATA lv_row_key TYPE string.
 
     IF table-table IS INITIAL.
       RETURN.
@@ -16930,9 +19013,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     TRY.
         " a table that is not there is a read that fails - a functional
         " describe_by_name ended the program for it (TYPE_NOT_FOUND)
-        DATA(lo_struct) = CAST cl_abap_structdescr( rtti_describe_by_name( table-table ) ).
-        LOOP AT lo_struct->get_components( ) REFERENCE INTO DATA(lr_comp).
-          IF line_exists( table-fields[ table_line = lr_comp->name ] ).
+        temp361 ?= rtti_describe_by_name( table-table ).
+        lo_struct = temp361.
+        temp362 = lo_struct->get_components( ).
+        LOOP AT temp362 REFERENCE INTO lr_comp.
+          temp364 = sy-subrc.
+          READ TABLE table-fields WITH KEY table_line = lr_comp->name TRANSPORTING NO FIELDS.
+          temp363 = sy-subrc.
+          sy-subrc = temp364.
+          IF temp363 = 0.
             INSERT lr_comp->* INTO TABLE lt_comp.
           ENDIF.
         ENDLOOP.
@@ -16940,27 +19029,37 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " the text table: DD08L knows it as the table with a TEXT foreign
         " key to the value table - not released on ABAP Cloud
         TRY.
-            DATA(lv_dd08l) = `DD08L`.
-            DATA(lv_check) = CONV char30( table-table ).
-            SELECT SINGLE tabname FROM (lv_dd08l)
-              WHERE checktable = @lv_check AND frkart = 'TEXT' AND as4local = 'A'
-              INTO @lv_text_table.
+            lv_dd08l = `DD08L`.
+            temp365 = table-table.
+            lv_check = temp365.
+            SELECT SINGLE tabname FROM (lv_dd08l) INTO lv_text_table
+              WHERE checktable = lv_check AND frkart = 'TEXT' AND as4local = 'A'.
             IF sy-subrc = 0.
-              lo_text = CAST cl_abap_structdescr( rtti_describe_by_name( lv_text_table ) ).
-              LOOP AT lo_text->get_components( ) REFERENCE INTO lr_tcomp.
-                DATA(lo_tcomp) = lr_tcomp->type.
+              temp366 ?= rtti_describe_by_name( lv_text_table ).
+              lo_text = temp366.
+              temp367 = lo_text->get_components( ).
+              LOOP AT temp367 REFERENCE INTO lr_tcomp.
+                lo_tcomp = lr_tcomp->type.
+                temp368 ?= lo_tcomp.
+                temp68 = sy-subrc.
+                READ TABLE lt_comp WITH KEY name = lr_tcomp->name TRANSPORTING NO FIELDS.
+                temp67 = sy-subrc.
+                sy-subrc = temp68.
                 IF lo_tcomp->type_kind = cl_abap_typedescr=>typekind_char
-                    AND CAST cl_abap_elemdescr( lo_tcomp )->get_relative_name( ) = `SPRAS`.
+                    AND temp368->get_relative_name( ) = `SPRAS`.
                   lv_lang_field = lr_tcomp->name.
                 ELSEIF lr_tcomp->name = table-field.
                   lv_key_field = lr_tcomp->name.
+                temp369 ?= lo_tcomp.
                 ELSEIF lv_text_field IS INITIAL AND lv_lang_field IS NOT INITIAL AND lv_key_field IS NOT INITIAL
                     AND lo_tcomp->type_kind = cl_abap_typedescr=>typekind_char
-                    AND CAST cl_abap_elemdescr( lo_tcomp )->output_length >= 10
-                    AND NOT line_exists( lt_comp[ name = lr_tcomp->name ] ).
+                    AND temp369->output_length >= 10
+                    AND NOT temp67 = 0.
                   lv_text_field = lr_tcomp->name.
-                  INSERT VALUE #( name = lr_tcomp->name
-                                  type = lr_tcomp->type ) INTO TABLE lt_comp.
+                  CLEAR temp370.
+                  temp370-name = lr_tcomp->name.
+                  temp370-type = lr_tcomp->type.
+                  INSERT temp370 INTO TABLE lt_comp.
                 ENDIF.
               ENDLOOP.
             ENDIF.
@@ -16968,15 +19067,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             CLEAR: lv_text_field, lv_lang_field, lv_key_field.
         ENDTRY.
 
-        DATA(lo_tab) = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_comp ) ).
+        lo_tab = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_comp ) ).
         CREATE DATA result TYPE HANDLE lo_tab.
         ASSIGN result->* TO <tab>.
         " the first rows by the key, not any - and those the user asked
         " for with a pattern
         lv_where = sql_like( column  = table-field
                              pattern = pattern ).
-        SELECT (table-fields) FROM (table-table) WHERE (lv_where) ORDER BY (table-field)
-          INTO CORRESPONDING FIELDS OF TABLE @<tab> UP TO @max ROWS.
+        SELECT (table-fields) FROM (table-table) UP TO max ROWS INTO CORRESPONDING FIELDS OF TABLE <tab> WHERE (lv_where) ORDER BY (table-field).
 
       CATCH cx_root.
         CLEAR result.
@@ -16991,19 +19089,33 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " every field the text table shares with the value table: a region's
     " text belongs to its country too. Without them the values stay
     TRY.
-        LOOP AT lo_text->get_components( ) REFERENCE INTO lr_tcomp.
+        temp371 = lo_text->get_components( ).
+        LOOP AT temp371 REFERENCE INTO lr_tcomp.
+          IF lr_tcomp->name <> lv_lang_field AND lr_tcomp->name <> lv_text_field.
+            temp373 = sy-subrc.
+            READ TABLE lt_comp WITH KEY name = lr_tcomp->name TRANSPORTING NO FIELDS.
+            temp372 = sy-subrc.
+            sy-subrc = temp373.
+          ENDIF.
           IF lr_tcomp->name <> lv_lang_field AND lr_tcomp->name <> lv_text_field
-              AND line_exists( lt_comp[ name = lr_tcomp->name ] ).
-            INSERT CONV string( lr_tcomp->name ) INTO TABLE lt_join.
-            INSERT VALUE #( name = lr_tcomp->name
-                            type = CAST #( lr_tcomp->type ) ) INTO TABLE lt_text_comp.
+              AND temp372 = 0.
+            temp374 = lr_tcomp->name.
+            INSERT temp374 INTO TABLE lt_join.
+            CLEAR temp375.
+            temp375-name = lr_tcomp->name.
+            temp69 ?= lr_tcomp->type.
+            temp375-type = temp69.
+            INSERT temp375 INTO TABLE lt_text_comp.
           ENDIF.
         ENDLOOP.
-        IF NOT line_exists( lt_join[ table_line = lv_key_field ] ).
+        temp377 = sy-subrc.
+        READ TABLE lt_join WITH KEY table_line = lv_key_field TRANSPORTING NO FIELDS.
+        temp376 = sy-subrc.
+        sy-subrc = temp377.
+        IF NOT temp376 = 0.
           RETURN.
         ENDIF.
         " COMPONENT_NOT_FOUND is a classic exception as well
-        DATA lo_text_type TYPE REF TO cl_abap_datadescr.
         lo_text->get_component_type( EXPORTING  p_name              = lv_text_field
                                      RECEIVING  p_descr_ref         = lo_text_type
                                      EXCEPTIONS component_not_found = 1
@@ -17011,40 +19123,44 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF sy-subrc <> 0.
           RETURN.
         ENDIF.
-        INSERT VALUE #( name = lv_text_field
-                        type = lo_text_type ) INTO TABLE lt_text_comp.
-        DATA(lo_text_tab) = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_text_comp ) ).
+        CLEAR temp378.
+        temp378-name = lv_text_field.
+        temp378-type = lo_text_type.
+        INSERT temp378 INTO TABLE lt_text_comp.
+        lo_text_tab = cl_abap_tabledescr=>create( cl_abap_structdescr=>create( lt_text_comp ) ).
         CREATE DATA lr_text TYPE HANDLE lo_text_tab.
         ASSIGN lr_text->* TO <texts>.
-        DATA(lt_fields) = lt_join.
+        lt_fields = lt_join.
         INSERT lv_text_field INTO TABLE lt_fields.
 
         " the key values as literals - a dynamic condition naming a host
         " variable is written differently on 7.02 and in strict mode
         LOOP AT <tab> ASSIGNING <row>.
           ASSIGN COMPONENT table-field OF STRUCTURE <row> TO <key>.
-          DATA(lv_literal) = |'{ replace( val = |{ <key> }| sub = `'` with = `''` occ = 0 ) }'|.
-          IF NOT line_exists( lt_in[ table_line = lv_literal ] ).
+          lv_literal = |'{ replace( val = |{ <key> }| sub = `'` with = `''` occ = 0 ) }'|.
+          READ TABLE lt_in WITH KEY table_line = lv_literal TRANSPORTING NO FIELDS.
+          temp379 = sy-subrc.
+          IF NOT temp379 = 0.
             INSERT lv_literal INTO TABLE lt_in.
           ENDIF.
         ENDLOOP.
         lv_where = |{ lv_lang_field } = '{ sy-langu }' AND { lv_key_field } IN ( { concat_lines_of( table = lt_in sep = `, ` ) } )|.
 
-        SELECT (lt_fields) FROM (lv_text_table) WHERE (lv_where) ORDER BY (lv_key_field) INTO CORRESPONDING FIELDS OF TABLE @<texts>.
+        SELECT (lt_fields) FROM (lv_text_table) INTO CORRESPONDING FIELDS OF TABLE <texts> WHERE (lv_where) ORDER BY (lv_key_field).
 
-        LOOP AT <texts> ASSIGNING FIELD-SYMBOL(<text>).
+        LOOP AT <texts> ASSIGNING <text>.
           ASSIGN COMPONENT lv_text_field OF STRUCTURE <text> TO <ttext>.
-          INSERT VALUE #( key  = row_key( row    = <text>
-                                          fields = lt_join )
-                          text = <ttext> ) INTO TABLE lt_text_by_key.
+          CLEAR temp380.
+          temp380-key = row_key( row = <text> fields = lt_join ).
+          temp380-text = <ttext>.
+          INSERT temp380 INTO TABLE lt_text_by_key.
         ENDLOOP.
-        FIELD-SYMBOLS <row_text> LIKE LINE OF lt_text_by_key.
         LOOP AT <tab> ASSIGNING <row>.
           ASSIGN COMPONENT lv_text_field OF STRUCTURE <row> TO <cell>.
-          DATA(lv_row_key) = row_key( row    = <row>
+          lv_row_key = row_key( row    = <row>
                                       fields = lt_join ).
           UNASSIGN <row_text>.
-          ASSIGN lt_text_by_key[ key = lv_row_key ] TO <row_text>.
+          READ TABLE lt_text_by_key WITH KEY key = lv_row_key ASSIGNING <row_text>.
           IF <row_text> IS ASSIGNED.
             <cell> = <row_text>-text.
           ENDIF.
@@ -17059,7 +19175,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " the blanks around the pattern only: condense( ) alone also made one
     " blank of two inside it, and the value with two was not found
-    DATA(lv_pattern) = shift_left( shift_right( CONV string( pattern ) ) ).
+    DATA temp381 TYPE string.
+    DATA lv_pattern TYPE string.
+    temp381 = pattern.
+    lv_pattern = shift_left( shift_right( temp381 ) ).
     IF lv_pattern NA `*+` OR column IS INITIAL.
       RETURN.
     ENDIF.
@@ -17099,9 +19218,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <field> TYPE any.
     FIELD-SYMBOLS <exit>  TYPE any.
     DATA lr_field TYPE REF TO data.
+        DATA temp382 TYPE REF TO cl_abap_elemdescr.
+        DATA lo_elem LIKE temp382.
+        DATA temp383 TYPE string.
 
     TRY.
-        DATA(lo_elem) = CAST cl_abap_elemdescr( cl_abap_typedescr=>describe_by_data( val ) ).
+        temp382 ?= cl_abap_typedescr=>describe_by_data( val ).
+        lo_elem = temp382.
         IF lo_elem->type_kind <> cl_abap_typedescr=>typekind_char OR lo_elem->is_ddic_type( ) = abap_false.
           RETURN.
         ENDIF.
@@ -17117,7 +19240,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           RETURN.
         ENDIF.
         ASSIGN val TO <char>.
-        <char> = |{ <char> ALPHA = IN }|.
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+          EXPORTING
+            input  = <char>
+          IMPORTING
+            output = temp383.
+<char> = |{ temp383 }|.
       CATCH cx_root ##NO_HANDLER.
         " no DDIC (ABAP Cloud, a type of the program) - no conversion
     ENDTRY.
@@ -17129,8 +19257,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lo_struct TYPE REF TO cl_abap_structdescr.
     DATA lo_comp   TYPE REF TO cl_abap_datadescr.
 
-    DATA(lo_table) = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( val ) ).
-    DATA(lo_line) = lo_table->get_table_line_type( ).
+    DATA temp384 TYPE REF TO cl_abap_tabledescr.
+    DATA lo_table LIKE temp384.
+    DATA lo_line TYPE REF TO cl_abap_datadescr.
+    DATA temp385 LIKE LINE OF lo_struct->components.
+    DATA lr_comp LIKE REF TO temp385.
+      DATA temp386 TYPE string.
+      DATA lv_name LIKE temp386.
+      DATA lv_label TYPE string.
+      DATA temp387 TYPE REF TO cl_abap_elemdescr.
+      DATA lo_elem LIKE temp387.
+      DATA temp388 TYPE z2ui5_cl_utk_util_context=>ty_s_comp.
+    temp384 ?= cl_abap_typedescr=>describe_by_data( val ).
+    lo_table = temp384.
+    lo_line = lo_table->get_table_line_type( ).
     IF lo_line->kind <> cl_abap_typedescr=>kind_struct.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -17138,8 +19278,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     lo_struct ?= lo_line.
 
-    LOOP AT lo_struct->components REFERENCE INTO DATA(lr_comp).
-      DATA(lv_name) = CONV string( lr_comp->name ).
+    LOOP AT lo_struct->components REFERENCE INTO lr_comp.
+      temp386 = lr_comp->name.
+      lv_name = temp386.
       " COMPONENT_NOT_FOUND is a classic exception: called functionally it
       " ends the program - a component without a type is left out instead
       CLEAR lo_comp.
@@ -17154,18 +19295,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      DATA(lv_label) = rtti_get_label_by_descr( lo_comp ).
+      lv_label = rtti_get_label_by_descr( lo_comp ).
       IF lv_label IS INITIAL.
         lv_label = lv_name.
       ENDIF.
 
-      DATA(lo_elem) = CAST cl_abap_elemdescr( lo_comp ).
-      INSERT VALUE #( name      = lv_name
-                      label     = lv_label
-                      type_kind = lr_comp->type_kind
-                      decimals  = lo_elem->decimals
-                      length    = lo_elem->output_length
-                      boolean   = rtti_check_boolean_descr( lo_comp ) ) INTO TABLE result.
+      temp387 ?= lo_comp.
+      lo_elem = temp387.
+      CLEAR temp388.
+      temp388-name = lv_name.
+      temp388-label = lv_label.
+      temp388-type_kind = lr_comp->type_kind.
+      temp388-decimals = lo_elem->decimals.
+      temp388-length = lo_elem->output_length.
+      temp388-boolean = rtti_check_boolean_descr( lo_comp ).
+      INSERT temp388 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -17226,6 +19370,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_has_include TYPE abap_bool.
     DATA lv_included    TYPE abap_bool.
     DATA lv_match       TYPE abap_bool.
+      DATA temp389 TYPE string.
+    DATA temp30 TYPE xsdboolean.
 
     LOOP AT range ASSIGNING <line>.
       UNASSIGN: <sign>, <option>, <low>, <high>.
@@ -17243,7 +19389,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                    low    = <low>
                                    high   = <high> ).
       " `e` as the token list and the WHERE clause read it: an excluding row
-      IF to_upper( CONV string( <sign> ) ) = `E`.
+      temp389 = <sign>.
+      IF to_upper( temp389 ) = `E`.
         IF lv_match = abap_true.
           RETURN.
         ENDIF.
@@ -17256,11 +19403,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDLOOP.
 
     " no include line at all selects everything the excludes left over
-    result = xsdbool( lv_has_include = abap_false OR lv_included = abap_true ).
+    temp30 = boolc( lv_has_include = abap_false OR lv_included = abap_true ).
+    result = temp30.
 
   ENDMETHOD.
 
   METHOD rtti_get_label_by_descr.
+    DATA lv_name TYPE string.
+    DATA ls_texts TYPE z2ui5_cl_utk_util_context=>ty_s_data_element_text.
 
     IF descr->kind <> cl_abap_typedescr=>kind_elem.
       RETURN.
@@ -17272,13 +19422,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lv_name) = substring_after( val = descr->absolute_name
+    lv_name = substring_after( val = descr->absolute_name
                                      sub = `\TYPE=` ).
     IF lv_name IS INITIAL.
       RETURN.
     ENDIF.
 
-    DATA(ls_texts) = rtti_get_data_element_texts( lv_name ).
+    ls_texts = rtti_get_data_element_texts( lv_name ).
     result = ls_texts-medium.
     IF result IS INITIAL.
       result = ls_texts-long.
@@ -17293,13 +19443,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lo_line TYPE REF TO cl_abap_structdescr.
     DATA lo_low  TYPE REF TO cl_abap_datadescr.
+        DATA temp390 TYPE REF TO cl_abap_tabledescr.
 
     TRY.
         result = cl_abap_typedescr=>describe_by_data( val ).
         IF result->kind <> cl_abap_typedescr=>kind_table.
           RETURN.
         ENDIF.
-        lo_line ?= CAST cl_abap_tabledescr( result )->get_table_line_type( ).
+        temp390 ?= result.
+        lo_line ?= temp390->get_table_line_type( ).
         " COMPONENT_NOT_FOUND is a classic exception: called functionally, a
         " table of rows without LOW ends the program - no CATCH sees it
         CLEAR result.
@@ -17332,6 +19484,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_values TYPE ty_t_fixvalue.
     DATA lo_elem   TYPE REF TO cl_abap_elemdescr.
     DATA lv_langu  TYPE c LENGTH 1.
+    DATA temp391 LIKE LINE OF lt_values.
+    DATA lr_value LIKE REF TO temp391.
+      DATA temp392 TYPE z2ui5_cl_utk_util_context=>ty_s_fix_value.
 
     IF descr IS NOT BOUND OR descr->kind <> cl_abap_typedescr=>kind_elem.
       RETURN.
@@ -17360,10 +19515,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         RETURN.
     ENDTRY.
 
-    LOOP AT lt_values REFERENCE INTO DATA(lr_value).
-      INSERT VALUE #( low  = lr_value->low
-                      high = lr_value->high
-                      text = lr_value->ddtext ) INTO TABLE result.
+    LOOP AT lt_values REFERENCE INTO lr_value.
+      CLEAR temp392.
+      temp392-low = lr_value->low.
+      temp392-high = lr_value->high.
+      temp392-text = lr_value->ddtext.
+      INSERT temp392 INTO TABLE result.
     ENDLOOP.
 
   ENDMETHOD.
@@ -17383,6 +19540,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <key>    TYPE any.
     FIELD-SYMBOLS <dom>    TYPE any.
     FIELD-SYMBOLS <type>   TYPE any.
+          DATA temp393 LIKE LINE OF result-fields.
 
     IF descr IS NOT BOUND OR descr->kind <> cl_abap_typedescr=>kind_elem.
       RETURN.
@@ -17452,7 +19610,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF <type> = `CLNT`.
             CONTINUE.
           ENDIF.
-          INSERT CONV string( <comp> ) INTO TABLE result-fields.
+          temp393 = <comp>.
+          INSERT temp393 INTO TABLE result-fields.
           IF result-field IS INITIAL AND <key> = abap_true AND <dom> = lv_domain.
             result-field = <comp>.
           ENDIF.
@@ -17471,6 +19630,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD rtti_check_value_help.
+    DATA temp31 TYPE xsdboolean.
 
     IF rtti_get_fixed_values( descr ) IS NOT INITIAL.
       result = abap_true.
@@ -17482,13 +19642,15 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    result = xsdbool( rtti_get_value_table( descr )-table IS NOT INITIAL ).
+    temp31 = boolc( rtti_get_value_table( descr )-table IS NOT INITIAL ).
+    result = temp31.
 
   ENDMETHOD.
 
   METHOD rtti_get_dtel_name.
 
-    DATA(lo_descr) = rtti_get_value_descr( val ).
+    DATA lo_descr TYPE REF TO cl_abap_typedescr.
+    lo_descr = rtti_get_value_descr( val ).
     IF lo_descr IS NOT BOUND OR lo_descr->kind <> cl_abap_typedescr=>kind_elem
         OR lo_descr->is_ddic_type( ) = abap_false OR lo_descr->absolute_name CS `\TYPE-POOL=`.
       RETURN.
@@ -17502,17 +19664,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_object TYPE c LENGTH 60.
     DATA lv_found  TYPE c LENGTH 60.
+        DATA lv_table TYPE string.
+        DATA temp32 TYPE xsdboolean.
 
     IF name IS INITIAL.
       RETURN.
     ENDIF.
     lv_object = to_upper( name ).
     TRY.
-        DATA(lv_table) = `DOKIL`.
-        SELECT SINGLE object FROM (lv_table)
-          WHERE id = 'DE' AND object = @lv_object AND typ = 'E'
-          INTO @lv_found.
-        result = xsdbool( sy-subrc = 0 ).
+        lv_table = `DOKIL`.
+        SELECT SINGLE object FROM (lv_table) INTO lv_found
+          WHERE id = 'DE' AND object = lv_object AND typ = 'E'.
+        temp32 = boolc( sy-subrc = 0 ).
+        result = temp32.
 
       CATCH cx_root.
         CLEAR result.
@@ -17527,18 +19691,31 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         tdformat TYPE c LENGTH 2,
         tdline   TYPE c LENGTH 132,
       END OF ty_s_line.
-    DATA lt_line   TYPE STANDARD TABLE OF ty_s_line WITH EMPTY KEY.
+    TYPES temp40 TYPE STANDARD TABLE OF ty_s_line WITH DEFAULT KEY.
+DATA lt_line   TYPE temp40.
     DATA lv_object TYPE c LENGTH 60.
     DATA lv_text   TYPE string.
+    DATA lv_function TYPE string.
+      DATA temp394 TYPE sy-langu.
+      DATA lv_langu LIKE temp394.
+    DATA ls_line LIKE LINE OF lt_line.
+      DATA temp395 TYPE string.
+      DATA lv_part TYPE string.
+        DATA temp1 TYPE string.
 
     IF name IS INITIAL.
       RETURN.
     ENDIF.
     lv_object = to_upper( name ).
 
-    DATA(lv_function) = `DOCU_GET`.
+    lv_function = `DOCU_GET`.
     DO 2 TIMES.
-      DATA(lv_langu) = COND sy-langu( WHEN sy-index = 1 THEN sy-langu ELSE 'E' ).
+      IF sy-index = 1.
+        temp394 = sy-langu.
+      ELSE.
+        temp394 = 'E'.
+      ENDIF.
+      lv_langu = temp394.
       CLEAR lt_line.
       TRY.
           CALL FUNCTION lv_function
@@ -17564,11 +19741,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a paragraph format (anything but the continuation '=' or ' ') starts
     " a new paragraph; tags <..>, symbols &..& and the headings of the
     " standard template go
-    LOOP AT lt_line INTO DATA(ls_line).
-      DATA(lv_part) = docu_strip( CONV string( ls_line-tdline ) ).
+    LOOP AT lt_line INTO ls_line.
+      temp395 = ls_line-tdline.
+      lv_part = docu_strip( temp395 ).
       lv_part = replace( val = lv_part sub = `,,` with = ` ` occ = 0 ).
       IF ls_line-tdformat <> `=` AND ls_line-tdformat <> ` ` AND ls_line-tdformat <> `/=` AND lv_text IS NOT INITIAL.
-        INSERT condense( lv_text ) INTO TABLE result.
+        temp1 = condense( lv_text ).
+        INSERT temp1 INTO TABLE result.
         CLEAR lv_text.
       ENDIF.
       IF ls_line-tdformat = `/:` OR ls_line-tdformat = `/*`.
@@ -17589,18 +19768,24 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_where TYPE string.
     DATA lr_found TYPE REF TO data.
     FIELD-SYMBOLS <found> TYPE any.
+    DATA lo_descr TYPE REF TO cl_abap_typedescr.
+    DATA lt_fix TYPE z2ui5_cl_utk_util_context=>ty_t_fix_value.
+      DATA lv_value TYPE string.
+      DATA ls_fix LIKE LINE OF lt_fix.
+    DATA ls_table TYPE z2ui5_cl_utk_util_context=>ty_s_value_table.
+        DATA temp33 TYPE xsdboolean.
 
     result = abap_true.
     IF val IS INITIAL.
       RETURN.
     ENDIF.
-    DATA(lo_descr) = rtti_get_value_descr( val ).
+    lo_descr = rtti_get_value_descr( val ).
 
-    DATA(lt_fix) = rtti_get_fixed_values( lo_descr ).
+    lt_fix = rtti_get_fixed_values( lo_descr ).
     IF lt_fix IS NOT INITIAL.
-      DATA(lv_value) = |{ val }|.
+      lv_value = |{ val }|.
       result = abap_false.
-      LOOP AT lt_fix INTO DATA(ls_fix).
+      LOOP AT lt_fix INTO ls_fix.
         IF ( ls_fix-high IS INITIAL AND lv_value = ls_fix-low )
             OR ( ls_fix-high IS NOT INITIAL AND lv_value >= ls_fix-low AND lv_value <= ls_fix-high ).
           result = abap_true.
@@ -17610,7 +19795,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(ls_table) = rtti_get_value_table( lo_descr ).
+    ls_table = rtti_get_value_table( lo_descr ).
     IF ls_table-table IS INITIAL OR ls_table-field IS INITIAL.
       RETURN.
     ENDIF.
@@ -17620,8 +19805,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_where = |{ ls_table-field } = '{ replace( val = |{ val }| sub = `'` with = `''` occ = 0 ) }'|.
         CREATE DATA lr_found LIKE val.
         ASSIGN lr_found->* TO <found>.
-        SELECT SINGLE (ls_table-field) FROM (ls_table-table) WHERE (lv_where) INTO @<found>.
-        result = xsdbool( sy-subrc = 0 ).
+        SELECT SINGLE (ls_table-field) FROM (ls_table-table) INTO <found> WHERE (lv_where).
+        temp33 = boolc( sy-subrc = 0 ).
+        result = temp33.
       CATCH cx_root.
         result = abap_true.
     ENDTRY.
@@ -17636,23 +19822,32 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " conv_decode_x_base64_abap)
     DATA lv_out  TYPE string.
 
-    DATA(lv_len) = strlen( val ).
-    DATA(lv_off) = 0.
+    DATA lv_len TYPE i.
+    DATA lv_off TYPE i.
+      DATA lv_char TYPE string.
+      DATA lv_hex TYPE string.
+          DATA temp396 TYPE string.
+        DATA temp397 TYPE string.
+      DATA temp398 TYPE string.
+    lv_len = strlen( val ).
+    lv_off = 0.
     WHILE lv_off < lv_len.
-      DATA(lv_char) = substring( val = val off = lv_off len = 1 ).
+      lv_char = substring( val = val off = lv_off len = 1 ).
       " only two hex digits make an escape - %ZZ stays as it is
-      DATA(lv_hex) = ``.
+      lv_hex = ``.
       IF lv_char = `%` AND lv_off + 2 < lv_len.
         lv_hex = to_upper( substring( val = val off = lv_off + 1 len = 2 ) ).
       ENDIF.
       IF lv_hex IS NOT INITIAL AND lv_hex CO `0123456789ABCDEF`.
         " the characters before it as UTF-8, then the byte
         IF lv_text IS NOT INITIAL.
-          lv_out = lv_out && CONV string( conv_get_xstring_by_string( lv_text ) ).
+          temp396 = conv_get_xstring_by_string( lv_text ).
+          lv_out = lv_out && temp396.
           CLEAR lv_text.
         ENDIF.
         lv_byte = lv_hex.
-        lv_out = lv_out && CONV string( lv_byte ).
+        temp397 = lv_byte.
+        lv_out = lv_out && temp397.
         lv_off = lv_off + 3.
         CONTINUE.
       ENDIF.
@@ -17660,7 +19855,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       lv_off = lv_off + 1.
     ENDWHILE.
     IF lv_text IS NOT INITIAL.
-      lv_out = lv_out && CONV string( conv_get_xstring_by_string( lv_text ) ).
+      temp398 = conv_get_xstring_by_string( lv_text ).
+      lv_out = lv_out && temp398.
     ENDIF.
     result = lv_out.
 
@@ -17668,7 +19864,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD text_align.
 
-    DATA(lv_fill) = width - strlen( val ).
+    DATA lv_fill TYPE i.
+        DATA lv_left TYPE i.
+    lv_fill = width - strlen( val ).
     IF lv_fill <= 0.
       result = val.
       RETURN.
@@ -17678,7 +19876,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         result = repeat( val = ` `
                          occ = lv_fill ) && val.
       WHEN `CENTER`.
-        DATA(lv_left) = lv_fill DIV 2.
+        lv_left = lv_fill DIV 2.
         result = repeat( val = ` `
                          occ = lv_left ) && val && repeat( val = ` `
                                                            occ = lv_fill - lv_left ).
@@ -17702,8 +19900,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_off   TYPE i.
     DATA lv_char  TYPE string.
 
-    DATA(lv_utf8) = conv_get_xstring_by_string( val ).
-    DATA(lv_len) = xstrlen( lv_utf8 ).
+    DATA lv_utf8 TYPE xstring.
+    DATA lv_len TYPE i.
+      DATA temp399 LIKE LINE OF lt_part.
+    lv_utf8 = conv_get_xstring_by_string( val ).
+    lv_len = xstrlen( lv_utf8 ).
     WHILE lv_off < lv_len.
       lv_byte = lv_utf8+lv_off(1).
       lv_value = lv_byte.
@@ -17716,7 +19917,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDIF.
       ENDIF.
       lv_hex = lv_byte.
-      INSERT |%{ lv_hex }| INTO TABLE lt_part.
+      temp399 = |%{ lv_hex }|.
+      INSERT temp399 INTO TABLE lt_part.
     ENDWHILE.
     result = concat_lines_of( lt_part ).
 
@@ -17727,10 +19929,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_value TYPE string_table.
     FIELD-SYMBOLS <value> TYPE any.
 
-    LOOP AT fields INTO DATA(lv_field).
+    DATA lv_field LIKE LINE OF fields.
+        DATA temp400 LIKE LINE OF lt_value.
+    LOOP AT fields INTO lv_field.
       ASSIGN COMPONENT lv_field OF STRUCTURE row TO <value>.
       IF sy-subrc = 0.
-        INSERT |{ <value> }| INTO TABLE lt_value.
+        temp400 = |{ <value> }|.
+        INSERT temp400 INTO TABLE lt_value.
       ENDIF.
     ENDLOOP.
     result = concat_lines_of( table = lt_value sep = cl_abap_char_utilities=>horizontal_tab ).
@@ -17749,15 +19954,19 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " append operator but CONCATENATE ... IN BYTE MODE
     DATA lv_hex   TYPE string.
 
-    DATA(lv_len) = strlen( val ).
-    DATA(lv_off) = 0.
+    DATA lv_len TYPE i.
+    DATA lv_off TYPE i.
+      DATA lv_value TYPE i.
+        DATA temp401 TYPE string.
+    lv_len = strlen( val ).
+    lv_off = 0.
     WHILE lv_off < lv_len.
       lv_char = substring( val = val off = lv_off len = 1 ).
       lv_off = lv_off + 1.
       IF lv_char = `=`.
         EXIT.
       ENDIF.
-      DATA(lv_value) = find( val = lc_alphabet sub = lv_char ).
+      lv_value = find( val = lc_alphabet sub = lv_char ).
       IF lv_value < 0.
         " a line break of a wrapped encoding is no character of it
         IF lv_char = |\n| OR lv_char = |\r| OR lv_char = ` `.
@@ -17775,7 +19984,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDDO.
         lv_byte = lv_bits DIV lv_power.
         lv_bits = lv_bits MOD lv_power.
-        lv_hex = lv_hex && CONV string( lv_byte ).
+        temp401 = lv_byte.
+        lv_hex = lv_hex && temp401.
       ENDIF.
     ENDWHILE.
     result = lv_hex.
@@ -17793,7 +20003,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_triple TYPE i.
     DATA lv_part   TYPE string.
 
-    DATA(lv_len) = xstrlen( val ).
+    DATA lv_len TYPE i.
+    lv_len = xstrlen( val ).
     WHILE lv_off < lv_len.
       lv_rest = lv_len - lv_off.
       lv_triple = 0.
@@ -17829,15 +20040,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_part TYPE string_table.
     DATA lv_off  TYPE i.
 
-    DATA(lv_len) = strlen( val ).
+    DATA lv_len TYPE i.
+      DATA lv_char TYPE string.
+        DATA lv_rest TYPE string.
+        DATA temp402 TYPE string.
+        DATA lv_close LIKE temp402.
+        DATA lv_end TYPE i.
+          DATA lv_inner TYPE string.
+    lv_len = strlen( val ).
     WHILE lv_off < lv_len.
-      DATA(lv_char) = substring( val = val off = lv_off len = 1 ).
+      lv_char = substring( val = val off = lv_off len = 1 ).
       IF lv_char = `<` OR lv_char = `&`.
-        DATA(lv_rest) = substring( val = val off = lv_off + 1 ).
-        DATA(lv_close) = COND string( WHEN lv_char = `<` THEN `>` ELSE `&` ).
-        DATA(lv_end) = find( val = lv_rest sub = lv_close ).
+        lv_rest = substring( val = val off = lv_off + 1 ).
+        IF lv_char = `<`.
+          temp402 = `>`.
+        ELSE.
+          temp402 = `&`.
+        ENDIF.
+        lv_close = temp402.
+        lv_end = find( val = lv_rest sub = lv_close ).
         IF lv_end >= 0.
-          DATA(lv_inner) = substring( val = lv_rest len = lv_end ).
+          lv_inner = substring( val = lv_rest len = lv_end ).
           " a tag is anything up to >, a symbol a name of A-Z, 0-9 and _
           IF lv_char = `<` OR ( lv_end > 0 AND lv_inner CO `ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789` ).
             lv_off = lv_off + lv_end + 2.
@@ -17858,6 +20081,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <option> TYPE any.
     FIELD-SYMBOLS <low>    TYPE any.
     FIELD-SYMBOLS <high>   TYPE any.
+    DATA lv_low TYPE string.
+    DATA lv_high TYPE string.
+    DATA temp403 TYPE string.
+    DATA lv_option TYPE string.
+    DATA temp404 TYPE string.
 
     ASSIGN COMPONENT `SIGN` OF STRUCTURE val TO <sign>.
     ASSIGN COMPONENT `OPTION` OF STRUCTURE val TO <option>.
@@ -17868,11 +20096,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lv_low) = conv_to_text( <low> ).
-    DATA(lv_high) = conv_to_text( <high> ).
+    lv_low = conv_to_text( <low> ).
+    lv_high = conv_to_text( <high> ).
     " sign and option in any case, as range_check( ) and
     " filter_get_sql_where( ) read them
-    DATA(lv_option) = to_upper( CONV string( <option> ) ).
+    temp403 = <option>.
+    lv_option = to_upper( temp403 ).
 
     CASE lv_option.
       WHEN `EQ` OR ``.
@@ -17887,7 +20116,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         result = |{ lv_option } { lv_low }|.
     ENDCASE.
 
-    IF to_upper( CONV string( <sign> ) ) = `E`.
+    temp404 = <sign>.
+    IF to_upper( temp404 ) = `E`.
       result = |!{ result }|.
     ENDIF.
 
@@ -17896,27 +20126,51 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD range_line_check.
 
     " `eq` is EQ, as the token list and the WHERE clause read it
-    CASE to_upper( CONV string( option ) ).
+    DATA temp405 TYPE string.
+    DATA temp1 TYPE string.
+        DATA temp34 TYPE xsdboolean.
+        DATA temp35 TYPE xsdboolean.
+        DATA temp36 TYPE xsdboolean.
+        DATA temp37 TYPE xsdboolean.
+        DATA temp38 TYPE xsdboolean.
+        DATA temp39 TYPE xsdboolean.
+        DATA temp40 TYPE xsdboolean.
+        DATA temp41 TYPE xsdboolean.
+        DATA temp42 TYPE xsdboolean.
+        DATA temp43 TYPE xsdboolean.
+    temp405 = option.
+    temp1 = to_upper( temp405 ).
+    CASE temp1.
       WHEN `EQ` OR ``.
-        result = xsdbool( val = low ).
+        temp34 = boolc( val = low ).
+        result = temp34.
       WHEN `NE`.
-        result = xsdbool( val <> low ).
+        temp35 = boolc( val <> low ).
+        result = temp35.
       WHEN `GT`.
-        result = xsdbool( val > low ).
+        temp36 = boolc( val > low ).
+        result = temp36.
       WHEN `GE`.
-        result = xsdbool( val >= low ).
+        temp37 = boolc( val >= low ).
+        result = temp37.
       WHEN `LT`.
-        result = xsdbool( val < low ).
+        temp38 = boolc( val < low ).
+        result = temp38.
       WHEN `LE`.
-        result = xsdbool( val <= low ).
+        temp39 = boolc( val <= low ).
+        result = temp39.
       WHEN `BT`.
-        result = xsdbool( val >= low AND val <= high ).
+        temp40 = boolc( val >= low AND val <= high ).
+        result = temp40.
       WHEN `NB`.
-        result = xsdbool( val < low OR val > high ).
+        temp41 = boolc( val < low OR val > high ).
+        result = temp41.
       WHEN `CP`.
-        result = xsdbool( val CP low ).
+        temp42 = boolc( val CP low ).
+        result = temp42.
       WHEN `NP`.
-        result = xsdbool( val NP low ).
+        temp43 = boolc( val NP low ).
+        result = temp43.
     ENDCASE.
 
   ENDMETHOD.
@@ -17965,7 +20219,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <copy> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>  TYPE any.
 
-    DATA(lv_lines) = lines( tab ).
+    DATA lv_lines TYPE i.
+    lv_lines = lines( tab ).
     IF order IS INITIAL OR lv_lines < 2.
       RETURN.
     ENDIF.
@@ -17984,7 +20239,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     CLEAR tab.
     LOOP AT lt_index INTO lv_number.
       UNASSIGN <row>.
-      ASSIGN <copy>[ lv_number ] TO <row>.
+      READ TABLE <copy> INDEX lv_number ASSIGNING <row>.
       IF <row> IS ASSIGNED.
         INSERT <row> INTO TABLE tab.
       ENDIF.
@@ -18001,23 +20256,38 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_b      TYPE i.
     DATA lv_number TYPE i.
 
-    DATA(lv_lines) = lines( index ).
+    DATA lv_lines TYPE i.
+    DATA lv_width TYPE i.
+      DATA lv_left TYPE i.
+        DATA lv_mid TYPE i.
+        DATA lv_end TYPE i.
+        DATA lv_i LIKE lv_left.
+        DATA lv_j LIKE lv_mid.
+            FIELD-SYMBOLS <temp406> LIKE LINE OF index.
+            DATA temp407 LIKE sy-tabix.
+            FIELD-SYMBOLS <temp408> LIKE LINE OF index.
+            DATA temp409 LIKE sy-tabix.
+            FIELD-SYMBOLS <temp410> LIKE LINE OF index.
+            DATA temp411 LIKE sy-tabix.
+            FIELD-SYMBOLS <temp412> LIKE LINE OF index.
+            DATA temp413 LIKE sy-tabix.
+    lv_lines = lines( index ).
     IF order IS INITIAL OR lv_lines < 2.
       RETURN.
     ENDIF.
 
-    DATA(lv_width) = 1.
+    lv_width = 1.
     WHILE lv_width < lv_lines.
       CLEAR lt_merged.
-      DATA(lv_left) = 1.
+      lv_left = 1.
       WHILE lv_left <= lv_lines.
         " the runs [left, mid) and [mid, end) into one
-        DATA(lv_mid) = nmin( val1 = lv_left + lv_width
+        lv_mid = nmin( val1 = lv_left + lv_width
                              val2 = lv_lines + 1 ).
-        DATA(lv_end) = nmin( val1 = lv_left + 2 * lv_width
+        lv_end = nmin( val1 = lv_left + 2 * lv_width
                              val2 = lv_lines + 1 ).
-        DATA(lv_i) = lv_left.
-        DATA(lv_j) = lv_mid.
+        lv_i = lv_left.
+        lv_j = lv_mid.
         WHILE lv_i < lv_mid OR lv_j < lv_end.
           IF lv_j >= lv_end.
             lv_right = abap_false.
@@ -18025,18 +20295,42 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             lv_right = abap_true.
           ELSE.
             " the right one only when it is really before - stable
-            lv_a = index[ lv_j ].
-            lv_b = index[ lv_i ].
+            temp407 = sy-tabix.
+            READ TABLE index INDEX lv_j ASSIGNING <temp406>.
+            sy-tabix = temp407.
+            IF sy-subrc <> 0.
+              ASSERT 1 = 0.
+            ENDIF.
+            lv_a = <temp406>.
+            temp409 = sy-tabix.
+            READ TABLE index INDEX lv_i ASSIGNING <temp408>.
+            sy-tabix = temp409.
+            IF sy-subrc <> 0.
+              ASSERT 1 = 0.
+            ENDIF.
+            lv_b = <temp408>.
             lv_right = itab_sort_rows_less( tab   = tab
                                             order = order
                                             a     = lv_a
                                             b     = lv_b ).
           ENDIF.
           IF lv_right = abap_true.
-            lv_number = index[ lv_j ].
+            temp411 = sy-tabix.
+            READ TABLE index INDEX lv_j ASSIGNING <temp410>.
+            sy-tabix = temp411.
+            IF sy-subrc <> 0.
+              ASSERT 1 = 0.
+            ENDIF.
+            lv_number = <temp410>.
             lv_j = lv_j + 1.
           ELSE.
-            lv_number = index[ lv_i ].
+            temp413 = sy-tabix.
+            READ TABLE index INDEX lv_i ASSIGNING <temp412>.
+            sy-tabix = temp413.
+            IF sy-subrc <> 0.
+              ASSERT 1 = 0.
+            ENDIF.
+            lv_number = <temp412>.
             lv_i = lv_i + 1.
           ENDIF.
           INSERT lv_number INTO TABLE lt_merged.
@@ -18055,17 +20349,21 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <row_b> TYPE any.
     FIELD-SYMBOLS <val_a> TYPE any.
     FIELD-SYMBOLS <val_b> TYPE any.
+    DATA ls_order LIKE LINE OF order.
+      DATA lv_name TYPE string.
+        DATA temp44 TYPE xsdboolean.
+        DATA temp45 TYPE xsdboolean.
 
-    ASSIGN tab[ a ] TO <row_a>.
+    READ TABLE tab INDEX a ASSIGNING <row_a>.
     IF <row_a> IS NOT ASSIGNED.
       RETURN.
     ENDIF.
-    ASSIGN tab[ b ] TO <row_b>.
+    READ TABLE tab INDEX b ASSIGNING <row_b>.
     IF <row_b> IS NOT ASSIGNED.
       RETURN.
     ENDIF.
-    LOOP AT order INTO DATA(ls_order).
-      DATA(lv_name) = to_upper( condense( ls_order-name ) ).
+    LOOP AT order INTO ls_order.
+      lv_name = to_upper( condense( ls_order-name ) ).
       UNASSIGN: <val_a>, <val_b>.
       ASSIGN COMPONENT lv_name OF STRUCTURE <row_a> TO <val_a>.
       ASSIGN COMPONENT lv_name OF STRUCTURE <row_b> TO <val_b>.
@@ -18073,9 +20371,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
       IF ls_order-descending = abap_true.
-        result = xsdbool( <val_a> > <val_b> ).
+        temp44 = boolc( <val_a> > <val_b> ).
+        result = temp44.
       ELSE.
-        result = xsdbool( <val_a> < <val_b> ).
+        temp45 = boolc( <val_a> < <val_b> ).
+        result = temp45.
       ENDIF.
       RETURN.
     ENDLOOP.
@@ -18084,11 +20384,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD c_html_to_text.
 
-    DATA(lv_html) = CONV string( val ).
-    DATA(lv_len) = strlen( lv_html ).
-    DATA(lv_at) = 0.
+    DATA temp414 TYPE string.
+    DATA lv_html LIKE temp414.
+    DATA lv_len TYPE i.
+    DATA lv_at TYPE i.
+      DATA lv_open TYPE i.
+      DATA lv_close TYPE i.
+      DATA lv_tag TYPE string.
+      DATA lv_rest TYPE string.
+    temp414 = val.
+    lv_html = temp414.
+    lv_len = strlen( lv_html ).
+    lv_at = 0.
     WHILE lv_at < lv_len.
-      DATA(lv_open) = find( val = lv_html
+      lv_open = find( val = lv_html
                             sub = `<`
                             off = lv_at ).
       IF lv_open < 0.
@@ -18099,16 +20408,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       result = result && substring( val = lv_html
                                     off = lv_at
                                     len = lv_open - lv_at ).
-      DATA(lv_close) = find( val = lv_html
+      lv_close = find( val = lv_html
                              sub = `>`
                              off = lv_open ).
       IF lv_close < 0.
         EXIT.
       ENDIF.
-      DATA(lv_tag) = to_lower( substring( val = lv_html
+      lv_tag = to_lower( substring( val = lv_html
                                           off = lv_open + 1
                                           len = lv_close - lv_open - 1 ) ).
-      SPLIT lv_tag AT ` ` INTO lv_tag DATA(lv_rest) ##NEEDED.
+      SPLIT lv_tag AT ` ` INTO lv_tag lv_rest ##NEEDED.
       CASE lv_tag.
         WHEN `br` OR `br/` OR `/p` OR `/div` OR `/tr` OR `/li`
             OR `/h1` OR `/h2` OR `/h3` OR `/h4` OR `/h5` OR `/h6`.
@@ -18130,15 +20439,30 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_char TYPE string_table.
     DATA lv_pos  TYPE i.
 
-    DATA(lv_value) = |{ val }|.
-    DATA(lv_mask) = |{ mask }|.
+    DATA lv_value TYPE string.
+    DATA lv_mask TYPE string.
+        DATA temp415 TYPE string.
+    DATA lv_right LIKE abap_false.
+      DATA lv_prefix TYPE string.
+        DATA temp46 TYPE xsdboolean.
+    DATA lv_mask_len TYPE i.
+    DATA lv_value_len TYPE i.
+        DATA lv_index TYPE i.
+        DATA lv_char TYPE string.
+    lv_value = |{ val }|.
+    lv_mask = |{ mask }|.
 
     IF strlen( lv_mask ) > 2 AND substring( val = lv_mask
                                             len = 2 ) = `==`.
       IF to_upper( substring( val = lv_mask
                               off = 2 ) ) = `ALPHA`.
         " the blanks ALPHA leaves behind a shortened value go
-        result = shift_right( val = |{ lv_value ALPHA = OUT }|
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
+          EXPORTING
+            input  = lv_value
+          IMPORTING
+            output = temp415.
+result = shift_right( val = |{ temp415 }|
                               sub = ` ` ).
       ELSE.
         result = lv_value.
@@ -18146,24 +20470,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(lv_right) = abap_false.
+    lv_right = abap_false.
     IF strlen( lv_mask ) >= 2.
-      DATA(lv_prefix) = to_upper( substring( val = lv_mask
+      lv_prefix = to_upper( substring( val = lv_mask
                                              len = 2 ) ).
       IF lv_prefix = `LL` OR lv_prefix = `RR`.
-        lv_right = xsdbool( lv_prefix = `RR` ).
+        temp46 = boolc( lv_prefix = `RR` ).
+        lv_right = temp46.
         lv_mask = substring( val = lv_mask
                              off = 2 ).
       ENDIF.
     ENDIF.
 
-    DATA(lv_mask_len) = strlen( lv_mask ).
-    DATA(lv_value_len) = strlen( lv_value ).
+    lv_mask_len = strlen( lv_mask ).
+    lv_value_len = strlen( lv_value ).
     IF lv_right = abap_false.
       lv_pos = 0.
       DO lv_mask_len TIMES.
-        DATA(lv_index) = sy-index - 1.
-        DATA(lv_char) = substring( val = lv_mask
+        lv_index = sy-index - 1.
+        lv_char = substring( val = lv_mask
                                    off = lv_index
                                    len = 1 ).
         IF lv_char = `_`.
@@ -18214,13 +20539,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_n2_minute TYPE n LENGTH 2.
     DATA lv_n2_second TYPE n LENGTH 2.
 
-    DATA(lv_text) = CONV string( val ).
-    DATA(lt_group) = c_digit_groups( lv_text ).
-    DATA(lv_count) = lines( lt_group ).
+    DATA temp416 TYPE string.
+    DATA lv_text LIKE temp416.
+    DATA lt_group TYPE string_table.
+    DATA lv_count TYPE i.
+    FIELD-SYMBOLS <temp417> LIKE LINE OF lt_group.
+    DATA temp418 LIKE sy-tabix.
+      DATA lv_upper TYPE string.
+    temp416 = val.
+    lv_text = temp416.
+    lt_group = c_digit_groups( lv_text ).
+    lv_count = lines( lt_group ).
     IF lv_count = 0.
       RETURN.
     ENDIF.
-    lv_group = lt_group[ 1 ].
+    temp418 = sy-tabix.
+    READ TABLE lt_group INDEX 1 ASSIGNING <temp417>.
+    sy-tabix = temp418.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    lv_group = <temp417>.
     IF lv_count = 1 AND strlen( lv_group ) = 6.
       lv_hour = substring( val = lv_group
                            len = 2 ).
@@ -18246,7 +20585,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       ENDLOOP.
       " a 12-hour format, also written `p.m.` - with its dots the PM went
       " unseen and the time was twelve hours off
-      DATA(lv_upper) = replace( val  = to_upper( lv_text )
+      lv_upper = replace( val  = to_upper( lv_text )
                                 sub  = `.`
                                 with = ``
                                 occ  = 0 ).
@@ -18274,9 +20613,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     DATA lv_group TYPE string.
 
-    DATA(lv_len) = strlen( val ).
+    DATA lv_len TYPE i.
+      DATA lv_char TYPE string.
+    lv_len = strlen( val ).
     DO lv_len TIMES.
-      DATA(lv_char) = substring( val = val
+      lv_char = substring( val = val
                                  off = sy-index - 1
                                  len = 1 ).
       IF lv_char CO `0123456789`.
@@ -18297,10 +20638,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " a raw NUL out of a binary-to-text conversion made JSON.parse refuse
     " the whole document
     CONSTANTS lc_ctrl_hex TYPE string VALUE `0001020304050607080B0C0E0F101112131415161718191A1B1C1D1E1F`.
+          DATA temp419 TYPE xstring.
+    DATA lv_i TYPE i.
+      DATA lv_code TYPE string.
+      DATA temp420 TYPE string.
+      DATA lv_escape LIKE temp420.
 
     IF gv_json_specials IS INITIAL.
       TRY.
-          gv_json_ctrl = conv_get_string_by_xstring( CONV xstring( lc_ctrl_hex ) ).
+          temp419 = lc_ctrl_hex.
+          gv_json_ctrl = conv_get_string_by_xstring( temp419 ).
         CATCH z2ui5_cx_utk_util_error.
           " no codepage API here: the control characters pass as they did
           " before, the five common characters are escaped all the same -
@@ -18343,15 +20690,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     IF gv_json_ctrl IS INITIAL OR result NA gv_json_ctrl.
       RETURN.
     ENDIF.
-    DATA(lv_i) = 0.
+    lv_i = 0.
     WHILE lv_i < strlen( gv_json_ctrl ).
-      DATA(lv_code) = substring( val = lc_ctrl_hex
+      lv_code = substring( val = lc_ctrl_hex
                                  off = lv_i * 2
                                  len = 2 ).
-      DATA(lv_escape) = SWITCH string( lv_code
-                                       WHEN `08` THEN `\b`
-                                       WHEN `0C` THEN `\f`
-                                       ELSE `\u00` && lv_code ).
+      CASE lv_code.
+        WHEN `08`.
+          temp420 = `\b`.
+        WHEN `0C`.
+          temp420 = `\f`.
+        WHEN OTHERS.
+          temp420 = `\u00` && lv_code.
+      ENDCASE.
+      lv_escape = temp420.
       result = replace( val  = result
                         sub  = substring( val = gv_json_ctrl
                                           off = lv_i
@@ -18364,31 +20716,37 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD url_decode.
 
-    DATA(lv_val) = CONV string( val ).
-    DATA(lv_len) = strlen( lv_val ).
+    DATA temp421 TYPE string.
+    DATA lv_val LIKE temp421.
+    DATA lv_len TYPE i.
     DATA lv_i TYPE i.
+    DATA lv_xbuf TYPE string.
+    DATA lv_raw TYPE string.
+      DATA lv_char TYPE string.
+      DATA lv_hex TYPE string.
+        DATA lv_x TYPE x LENGTH 1.
+    temp421 = val.
+    lv_val = temp421.
+    lv_len = strlen( lv_val ).
     " the pending bytes as hex digits - a byte string has no expression
     " that appends to it, the hex text converts back in one step
-    DATA lv_xbuf TYPE string.
     " the same escapes as written - what comes out when they are no UTF-8
-    DATA lv_raw TYPE string.
 
     WHILE lv_i < lv_len.
 
-      DATA(lv_char) = substring( val = lv_val
+      lv_char = substring( val = lv_val
                                  off = lv_i
                                  len = 1 ).
 
       " only two hex digits make an escape - `%ZZ` stays as it is instead
       " of becoming a NUL byte
-      DATA(lv_hex) = ``.
+      lv_hex = ``.
       IF lv_char = `%` AND lv_i + 2 < lv_len.
         lv_hex = to_upper( substring( val = lv_val
                                       off = lv_i + 1
                                       len = 2 ) ).
       ENDIF.
       IF lv_hex IS NOT INITIAL AND lv_hex CO `0123456789ABCDEF`.
-        DATA lv_x TYPE x LENGTH 1.
         lv_x = lv_hex.
         lv_xbuf = |{ lv_xbuf }{ lv_x }|.
         lv_raw = lv_raw && substring( val = lv_val
@@ -18428,7 +20786,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " `%E9` (a Latin-1 client), `%FF` or a cut `%C3` raised INVALID_UTF8
     " out of user-controlled input - such a run stays as it was written,
     " like `%ZZ` does
-    conv_get_string_by_xstring_cp( EXPORTING val      = CONV xstring( hex )
+    DATA temp422 TYPE xstring.
+    temp422 = hex.
+    conv_get_string_by_xstring_cp( EXPORTING val      = temp422
                                              codepage = `UTF-8`
                                              encoding = `UTF-8`
                                    IMPORTING result   = result
@@ -18440,6 +20800,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD job_cloud_request.
+      DATA temp423 TYPE d.
+      DATA lv_date LIKE temp423.
 
     result-template = c_trim_upper( template ).
     IF result-template IS INITIAL.
@@ -18462,7 +20824,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     IF start_date IS NOT INITIAL OR start_time IS NOT INITIAL.
-      DATA(lv_date) = COND d( WHEN start_date IS NOT INITIAL THEN start_date ELSE today ).
+      IF start_date IS NOT INITIAL.
+        temp423 = start_date.
+      ELSE.
+        temp423 = today.
+      ENDIF.
+      lv_date = temp423.
       result-start-timestamp = time_stampl_from_tz( date = lv_date
                                                     time = start_time
                                                     tz   = tz ).
@@ -18527,14 +20894,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD job_cloud_params.
 
-    LOOP AT val INTO DATA(ls_param).
+    DATA ls_param LIKE LINE OF val.
+      FIELD-SYMBOLS <ls_range> LIKE LINE OF ls_param-t_range.
+    LOOP AT val INTO ls_param.
       ls_param-name = c_trim_upper( ls_param-name ).
       IF ls_param-name IS INITIAL.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = `job_submit: a row of t_param has no name`.
       ENDIF.
-      LOOP AT ls_param-t_range ASSIGNING FIELD-SYMBOL(<ls_range>).
+      LOOP AT ls_param-t_range ASSIGNING <ls_range>.
         IF <ls_range>-sign IS INITIAL.
           <ls_range>-sign = `I`.
         ENDIF.
@@ -18563,36 +20932,75 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <ls_range>  TYPE any.
     FIELD-SYMBOLS <field>     TYPE any.
 
-    DATA(lv_class) = `CL_APJ_RT_API`.
-    DATA(lv_method) = `SCHEDULE_JOB`.
-    DATA(ls_request) = request.
+    DATA lv_class TYPE string.
+    DATA lv_method TYPE string.
+    DATA ls_request LIKE request.
+        DATA temp424 LIKE REF TO ls_request-template.
+DATA temp70 TYPE abap_parmbind.
+        DATA temp425 LIKE REF TO ls_request-job_text.
+DATA temp71 TYPE abap_parmbind.
+        DATA temp426 LIKE REF TO ls_request-start.
+DATA temp72 TYPE abap_parmbind.
+          DATA temp427 LIKE REF TO ls_request-scheduling.
+DATA temp73 TYPE abap_parmbind.
+          DATA lr_values TYPE REF TO data.
+          DATA temp428 TYPE REF TO cl_abap_tabledescr.
+          DATA lo_line TYPE REF TO cl_abap_datadescr.
+          DATA ls_param LIKE LINE OF ls_request-t_param.
+            DATA temp429 TYPE REF TO cl_abap_tabledescr.
+            DATA lo_range TYPE REF TO cl_abap_datadescr.
+            DATA ls_range LIKE LINE OF ls_param-t_range.
+          DATA temp430 TYPE abap_parmbind.
+        DATA lr_name TYPE REF TO data.
+        DATA lr_count TYPE REF TO data.
+        DATA temp431 TYPE abap_parmbind.
+        DATA temp432 TYPE abap_parmbind.
+        DATA temp433 TYPE string.
+        DATA temp434 TYPE string.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
+    lv_class = `CL_APJ_RT_API`.
+    lv_method = `SCHEDULE_JOB`.
+    ls_request = request.
 
     TRY.
-        INSERT VALUE #( name  = `IV_JOB_TEMPLATE_NAME`
-                        kind  = cl_abap_objectdescr=>exporting
-                        value = REF #( ls_request-template ) ) INTO TABLE lt_call.
-        INSERT VALUE #( name  = `IV_JOB_TEXT`
-                        kind  = cl_abap_objectdescr=>exporting
-                        value = REF #( ls_request-job_text ) ) INTO TABLE lt_call.
-        INSERT VALUE #( name  = `IS_START_INFO`
-                        kind  = cl_abap_objectdescr=>exporting
-                        value = REF #( ls_request-start ) ) INTO TABLE lt_call.
+        GET REFERENCE OF ls_request-template INTO temp424.
+CLEAR temp70.
+temp70-name = `IV_JOB_TEMPLATE_NAME`.
+temp70-kind = cl_abap_objectdescr=>exporting.
+temp70-value = temp424.
+INSERT temp70 INTO TABLE lt_call.
+        GET REFERENCE OF ls_request-job_text INTO temp425.
+CLEAR temp71.
+temp71-name = `IV_JOB_TEXT`.
+temp71-kind = cl_abap_objectdescr=>exporting.
+temp71-value = temp425.
+INSERT temp71 INTO TABLE lt_call.
+        GET REFERENCE OF ls_request-start INTO temp426.
+CLEAR temp72.
+temp72-name = `IS_START_INFO`.
+temp72-kind = cl_abap_objectdescr=>exporting.
+temp72-value = temp426.
+INSERT temp72 INTO TABLE lt_call.
         IF ls_request-periodic = abap_true.
-          INSERT VALUE #( name  = `IS_SCHEDULING_INFO`
-                          kind  = cl_abap_objectdescr=>exporting
-                          value = REF #( ls_request-scheduling ) ) INTO TABLE lt_call.
+          GET REFERENCE OF ls_request-scheduling INTO temp427.
+CLEAR temp73.
+temp73-name = `IS_SCHEDULING_INFO`.
+temp73-kind = cl_abap_objectdescr=>exporting.
+temp73-value = temp427.
+INSERT temp73 INTO TABLE lt_call.
         ENDIF.
 
         IF ls_request-t_param IS NOT INITIAL.
           " the table of the API, filled row by row in its own types - a
           " select-option row of strings does not convert to one of CHAR 255
-          DATA(lr_values) = sys_method_param( type_name = lv_class
+          lr_values = sys_method_param( type_name = lv_class
                                               method    = lv_method
                                               parameter = `IT_JOB_PARAMETER_VALUE` ).
           ASSIGN lr_values->* TO <lt_values>.
-          DATA(lo_line) = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( <lt_values> )
-                              )->get_table_line_type( ).
-          LOOP AT ls_request-t_param INTO DATA(ls_param).
+          temp428 ?= cl_abap_typedescr=>describe_by_data( <lt_values> ).
+          lo_line = temp428->get_table_line_type( ).
+          LOOP AT ls_request-t_param INTO ls_param.
             CREATE DATA lr_line TYPE HANDLE lo_line.
             ASSIGN lr_line->* TO <ls_value>.
             ASSIGN COMPONENT `NAME` OF STRUCTURE <ls_value> TO <field>.
@@ -18608,9 +21016,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                 EXPORTING
                   val = |{ lv_class }: a parameter value has no component T_VALUE|.
             ENDIF.
-            DATA(lo_range) = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( <lt_range> )
-                                 )->get_table_line_type( ).
-            LOOP AT ls_param-t_range INTO DATA(ls_range).
+            temp429 ?= cl_abap_typedescr=>describe_by_data( <lt_range> ).
+            lo_range = temp429->get_table_line_type( ).
+            LOOP AT ls_param-t_range INTO ls_range.
               CREATE DATA lr_range TYPE HANDLE lo_range.
               ASSIGN lr_range->* TO <ls_range>.
               MOVE-CORRESPONDING ls_range TO <ls_range>.
@@ -18618,36 +21026,44 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             ENDLOOP.
             INSERT <ls_value> INTO TABLE <lt_values>.
           ENDLOOP.
-          INSERT VALUE #( name  = `IT_JOB_PARAMETER_VALUE`
-                          kind  = cl_abap_objectdescr=>exporting
-                          value = lr_values ) INTO TABLE lt_call.
+          CLEAR temp430.
+          temp430-name = `IT_JOB_PARAMETER_VALUE`.
+          temp430-kind = cl_abap_objectdescr=>exporting.
+          temp430-value = lr_values.
+          INSERT temp430 INTO TABLE lt_call.
         ENDIF.
 
-        DATA(lr_name) = sys_method_param( type_name = lv_class
+        lr_name = sys_method_param( type_name = lv_class
                                           method    = lv_method
                                           parameter = `EV_JOBNAME` ).
-        DATA(lr_count) = sys_method_param( type_name = lv_class
+        lr_count = sys_method_param( type_name = lv_class
                                            method    = lv_method
                                            parameter = `EV_JOBCOUNT` ).
-        INSERT VALUE #( name  = `EV_JOBNAME`
-                        kind  = cl_abap_objectdescr=>importing
-                        value = lr_name ) INTO TABLE lt_call.
-        INSERT VALUE #( name  = `EV_JOBCOUNT`
-                        kind  = cl_abap_objectdescr=>importing
-                        value = lr_count ) INTO TABLE lt_call.
+        CLEAR temp431.
+        temp431-name = `EV_JOBNAME`.
+        temp431-kind = cl_abap_objectdescr=>importing.
+        temp431-value = lr_name.
+        INSERT temp431 INTO TABLE lt_call.
+        CLEAR temp432.
+        temp432-name = `EV_JOBCOUNT`.
+        temp432-kind = cl_abap_objectdescr=>importing.
+        temp432-value = lr_count.
+        INSERT temp432 INTO TABLE lt_call.
 
         dyn_call( class_name = lv_class
                   name       = lv_method
                   t_param    = lt_call ).
 
         ASSIGN lr_name->* TO <field>.
-        result-jobname = c_trim( CONV string( <field> ) ).
+        temp433 = <field>.
+        result-jobname = c_trim( temp433 ).
         ASSIGN lr_count->* TO <field>.
-        result-jobcount = c_trim( CONV string( <field> ) ).
+        temp434 = <field>.
+        result-jobcount = c_trim( temp434 ).
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -18657,13 +21073,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD job_status_is_final.
 
-    DATA(lv_status) = c_trim( status ).
+    DATA lv_status TYPE string.
+    DATA temp47 TYPE xsdboolean.
+    lv_status = c_trim( status ).
     IF lv_status IS INITIAL.
       RETURN.
     ENDIF.
     " case-sensitive: the application job framework has lower-case letters
-    result = xsdbool( lv_status <> `P` AND lv_status <> `S` AND lv_status <> `Y`
-                      AND lv_status <> `Z` AND lv_status <> `R` ).
+    temp47 = boolc( lv_status <> `P` AND lv_status <> `S` AND lv_status <> `Y`
+AND lv_status <> `Z` AND lv_status <> `R` ).
+    result = temp47.
 
   ENDMETHOD.
 
@@ -18684,6 +21103,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_jobcount TYPE c LENGTH 8.
     DATA lv_fm       TYPE string.
     DATA lt_call     TYPE abap_parmbind_tab.
+          DATA temp435 LIKE REF TO lv_jobname.
+DATA temp74 TYPE abap_parmbind.
+          DATA temp436 LIKE REF TO lv_jobcount.
+DATA temp75 TYPE abap_parmbind.
+          DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+          DATA x TYPE REF TO cx_root.
+    DATA lv_status TYPE string.
+        DATA lv_subrc LIKE sy-subrc.
+        DATA x_fm TYPE REF TO cx_root.
+    DATA temp437 TYPE abap_func_excpbind_tab.
+    DATA temp438 LIKE LINE OF temp437.
 
     lv_jobname  = c_trim( jobname ).
     lv_jobcount = c_trim( jobcount ).
@@ -18693,20 +21123,26 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           val = `job_cancel: no job name or no job count`.
     ENDIF.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       TRY.
-          INSERT VALUE #( name  = `IV_JOBNAME`
-                          kind  = cl_abap_objectdescr=>exporting
-                          value = REF #( lv_jobname ) ) INTO TABLE lt_call.
-          INSERT VALUE #( name  = `IV_JOBCOUNT`
-                          kind  = cl_abap_objectdescr=>exporting
-                          value = REF #( lv_jobcount ) ) INTO TABLE lt_call.
+          GET REFERENCE OF lv_jobname INTO temp435.
+CLEAR temp74.
+temp74-name = `IV_JOBNAME`.
+temp74-kind = cl_abap_objectdescr=>exporting.
+temp74-value = temp435.
+INSERT temp74 INTO TABLE lt_call.
+          GET REFERENCE OF lv_jobcount INTO temp436.
+CLEAR temp75.
+temp75-name = `IV_JOBCOUNT`.
+temp75-kind = cl_abap_objectdescr=>exporting.
+temp75-value = temp436.
+INSERT temp75 INTO TABLE lt_call.
           dyn_call( class_name = `CL_APJ_RT_API`
                     name       = `CANCEL_JOB`
                     t_param    = lt_call ).
-        CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+        CATCH z2ui5_cx_utk_util_error INTO lx.
           RAISE EXCEPTION lx.
-        CATCH cx_root INTO DATA(x).
+        CATCH cx_root INTO x.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = x.
@@ -18715,7 +21151,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     lv_jobname = to_upper( lv_jobname ).
-    DATA(lv_status) = job_get_status( jobname  = lv_jobname
+    lv_status = job_get_status( jobname  = lv_jobname
                                       jobcount = lv_jobcount ).
     IF lv_status IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -18741,16 +21177,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           EXCEPTIONS
             error_message = 1
             OTHERS        = 2.
-        DATA(lv_subrc) = sy-subrc.
-      CATCH cx_root INTO DATA(x_fm).
+        lv_subrc = sy-subrc.
+      CATCH cx_root INTO x_fm.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x_fm.
     ENDTRY.
+    CLEAR temp437.
+    temp438-name = `ERROR_MESSAGE`.
+    temp438-value = 1.
+    INSERT temp438 INTO TABLE temp437.
+    temp438-name = `OTHERS`.
+    temp438-value = 2.
+    INSERT temp438 INTO TABLE temp437.
     sys_fm_raise_subrc( function    = lv_fm
                         subrc       = lv_subrc
-                        t_exception = VALUE #( ( name = `ERROR_MESSAGE` value = 1 )
-                                               ( name = `OTHERS`        value = 2 ) ) ).
+                        t_exception = temp437 ).
 
   ENDMETHOD.
 
@@ -18761,46 +21203,75 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_call     TYPE abap_parmbind_tab.
     FIELD-SYMBOLS <batch> TYPE any.
     FIELD-SYMBOLS <field> TYPE any.
+          DATA lv_class TYPE string.
+          DATA lv_method TYPE string.
+          DATA lr_catalog TYPE REF TO data.
+          DATA lr_template TYPE REF TO data.
+          DATA lr_name TYPE REF TO data.
+          DATA lr_count TYPE REF TO data.
+          DATA temp439 TYPE abap_parmbind.
+          DATA temp440 TYPE abap_parmbind.
+          DATA temp441 TYPE abap_parmbind.
+          DATA temp442 TYPE abap_parmbind.
+          DATA temp443 TYPE string.
+          DATA temp444 TYPE string.
+          DATA temp445 TYPE string.
+          DATA temp446 TYPE string.
+        DATA lv_fm TYPE string.
+          DATA temp447 TYPE string.
+          DATA temp448 TYPE string.
 
-    IF check_abap_cloud( ).
+    IF check_abap_cloud( ) IS NOT INITIAL.
       TRY.
-          DATA(lv_class) = `CL_APJ_RT_API`.
-          DATA(lv_method) = `GET_JOB_RUNTIME_INFO`.
-          DATA(lr_catalog) = sys_method_param( type_name = lv_class
+          lv_class = `CL_APJ_RT_API`.
+          lv_method = `GET_JOB_RUNTIME_INFO`.
+          lr_catalog = sys_method_param( type_name = lv_class
                                                method    = lv_method
                                                parameter = `EV_CATALOG_NAME` ).
-          DATA(lr_template) = sys_method_param( type_name = lv_class
+          lr_template = sys_method_param( type_name = lv_class
                                                 method    = lv_method
                                                 parameter = `EV_TEMPLATE_NAME` ).
-          DATA(lr_name) = sys_method_param( type_name = lv_class
+          lr_name = sys_method_param( type_name = lv_class
                                             method    = lv_method
                                             parameter = `EV_JOBNAME` ).
-          DATA(lr_count) = sys_method_param( type_name = lv_class
+          lr_count = sys_method_param( type_name = lv_class
                                              method    = lv_method
                                              parameter = `EV_JOBCOUNT` ).
-          INSERT VALUE #( name  = `EV_CATALOG_NAME`
-                          kind  = cl_abap_objectdescr=>importing
-                          value = lr_catalog ) INTO TABLE lt_call.
-          INSERT VALUE #( name  = `EV_TEMPLATE_NAME`
-                          kind  = cl_abap_objectdescr=>importing
-                          value = lr_template ) INTO TABLE lt_call.
-          INSERT VALUE #( name  = `EV_JOBNAME`
-                          kind  = cl_abap_objectdescr=>importing
-                          value = lr_name ) INTO TABLE lt_call.
-          INSERT VALUE #( name  = `EV_JOBCOUNT`
-                          kind  = cl_abap_objectdescr=>importing
-                          value = lr_count ) INTO TABLE lt_call.
+          CLEAR temp439.
+          temp439-name = `EV_CATALOG_NAME`.
+          temp439-kind = cl_abap_objectdescr=>importing.
+          temp439-value = lr_catalog.
+          INSERT temp439 INTO TABLE lt_call.
+          CLEAR temp440.
+          temp440-name = `EV_TEMPLATE_NAME`.
+          temp440-kind = cl_abap_objectdescr=>importing.
+          temp440-value = lr_template.
+          INSERT temp440 INTO TABLE lt_call.
+          CLEAR temp441.
+          temp441-name = `EV_JOBNAME`.
+          temp441-kind = cl_abap_objectdescr=>importing.
+          temp441-value = lr_name.
+          INSERT temp441 INTO TABLE lt_call.
+          CLEAR temp442.
+          temp442-name = `EV_JOBCOUNT`.
+          temp442-kind = cl_abap_objectdescr=>importing.
+          temp442-value = lr_count.
+          INSERT temp442 INTO TABLE lt_call.
           dyn_call( class_name = lv_class
                     name       = lv_method
                     t_param    = lt_call ).
           ASSIGN lr_name->* TO <field>.
-          result-jobname = c_trim( CONV string( <field> ) ).
+          temp443 = <field>.
+          result-jobname = c_trim( temp443 ).
           ASSIGN lr_count->* TO <field>.
-          result-jobcount = c_trim( CONV string( <field> ) ).
+          temp444 = <field>.
+          result-jobcount = c_trim( temp444 ).
           ASSIGN lr_catalog->* TO <field>.
-          result-catalog = c_trim( CONV string( <field> ) ).
+          temp445 = <field>.
+          result-catalog = c_trim( temp445 ).
           ASSIGN lr_template->* TO <field>.
-          result-template = c_trim( CONV string( <field> ) ).
+          temp446 = <field>.
+          result-template = c_trim( temp446 ).
         CATCH cx_root.
           " not in a job: the API raises
           CLEAR result.
@@ -18813,7 +21284,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       RETURN.
     ENDIF.
     TRY.
-        DATA(lv_fm) = `GET_JOB_RUNTIME_INFO`.
+        lv_fm = `GET_JOB_RUNTIME_INFO`.
         CALL FUNCTION lv_fm
           IMPORTING
             jobcount      = lv_jobcount
@@ -18822,8 +21293,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             error_message = 1
             OTHERS        = 2.
         IF sy-subrc = 0.
-          result-jobname  = c_trim( CONV string( lv_jobname ) ).
-          result-jobcount = c_trim( CONV string( lv_jobcount ) ).
+          temp447 = lv_jobname.
+          result-jobname  = c_trim( temp447 ).
+          temp448 = lv_jobcount.
+          result-jobcount = c_trim( temp448 ).
         ENDIF.
       CATCH cx_root.
         CLEAR result.
@@ -18835,10 +21308,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <field> TYPE any.
 
-    DATA(lv_name) = to_upper( name ).
+    DATA lv_name TYPE string.
+      DATA temp449 TYPE string.
+    lv_name = to_upper( name ).
     ASSIGN COMPONENT lv_name OF STRUCTURE row TO <field>.
     IF sy-subrc = 0.
-      result = c_trim( CONV string( <field> ) ).
+      temp449 = <field>.
+      result = c_trim( temp449 ).
     ENDIF.
 
   ENDMETHOD.
@@ -18847,9 +21323,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
 
-    DATA(lv_tab) = to_upper( c_trim( tabname ) ).
-    DATA(lv_where) = CONV string( where ).
-    DATA(lv_order) = CONV string( order_by ).
+    DATA lv_tab TYPE string.
+    DATA temp450 TYPE string.
+    DATA lv_where LIKE temp450.
+    DATA temp451 TYPE string.
+    DATA lv_order LIKE temp451.
+        DATA x TYPE REF TO cx_root.
+    lv_tab = to_upper( c_trim( tabname ) ).
+    temp450 = where.
+    lv_where = temp450.
+    temp451 = order_by.
+    lv_order = temp451.
 
     result = rtti_create_tab_by_name( lv_tab ).
     ASSIGN result->* TO <tab>.
@@ -18861,11 +21345,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     TRY.
         IF max_rows > 0.
-          SELECT * FROM (lv_tab) WHERE (lv_where) ORDER BY (lv_order) INTO TABLE @<tab> UP TO @max_rows ROWS.
+          SELECT * FROM (lv_tab) UP TO max_rows ROWS INTO TABLE <tab> WHERE (lv_where) ORDER BY (lv_order).
         ELSE.
-          SELECT * FROM (lv_tab) WHERE (lv_where) ORDER BY (lv_order) INTO TABLE @<tab>.
+          SELECT * FROM (lv_tab) INTO TABLE <tab> WHERE (lv_where) ORDER BY (lv_order).
         ENDIF.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -18874,20 +21358,39 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD filter_sql_add_dates.
+      DATA temp452 TYPE string.
+      DATA lv_from TYPE string.
+      DATA temp453 TYPE string.
+      DATA temp454 TYPE string.
+      DATA lv_to TYPE string.
+      DATA temp455 TYPE string.
 
     result = where.
     IF date_from IS NOT INITIAL.
-      DATA(lv_from) = |{ column } >= { filter_sql_quote( CONV string( date_from ) ) }|.
-      result = COND #( WHEN result IS INITIAL THEN lv_from ELSE |( { result } ) AND { lv_from }| ).
+      temp452 = date_from.
+      lv_from = |{ column } >= { filter_sql_quote( temp452 ) }|.
+      IF result IS INITIAL.
+        temp453 = lv_from.
+      ELSE.
+        temp453 = |( { result } ) AND { lv_from }|.
+      ENDIF.
+      result = temp453.
     ENDIF.
     IF date_to IS NOT INITIAL.
-      DATA(lv_to) = |{ column } <= { filter_sql_quote( CONV string( date_to ) ) }|.
-      result = COND #( WHEN result IS INITIAL THEN lv_to ELSE |( { result } ) AND { lv_to }| ).
+      temp454 = date_to.
+      lv_to = |{ column } <= { filter_sql_quote( temp454 ) }|.
+      IF result IS INITIAL.
+        temp455 = lv_to.
+      ELSE.
+        temp455 = |( { result } ) AND { lv_to }|.
+      ENDIF.
+      result = temp455.
     ENDIF.
 
   ENDMETHOD.
 
   METHOD qrfc_map_queue.
+    DATA lv_qdeep TYPE string.
 
     result-client  = row_get_text( row  = row
                                    name = `MANDT` ).
@@ -18897,7 +21400,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                    name = `DEST` ).
     result-qstate  = row_get_text( row  = row
                                    name = `QSTATE` ).
-    DATA(lv_qdeep) = row_get_text( row  = row
+    lv_qdeep = row_get_text( row  = row
                                    name = `QDEEP` ).
     IF lv_qdeep IS NOT INITIAL AND lv_qdeep CO `0123456789`.
       result-qdeep = lv_qdeep.
@@ -18912,17 +21415,42 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <qview> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>   TYPE any.
 
-    DATA(lv_qname) = c_trim( CONV string( qname ) ).
+    DATA temp456 TYPE string.
+    DATA lv_qname TYPE string.
+    DATA temp457 TYPE string.
+    DATA lv_client TYPE string.
+    DATA temp458 TYPE string.
+    DATA lv_dest TYPE string.
+        DATA temp459 TYPE string.
+        DATA lv_function LIKE temp459.
+        DATA lt_interface TYPE z2ui5_cl_utk_util_context=>ty_t_fm_param.
+        DATA temp460 TYPE abap_func_parmbind_tab.
+        DATA lt_param LIKE temp460.
+        DATA temp461 LIKE sy-subrc.
+        DATA lr_qview TYPE REF TO data.
+        DATA temp462 TYPE abap_func_parmbind.
+        DATA temp463 TYPE abap_func_excpbind_tab.
+        DATA temp464 LIKE LINE OF temp463.
+        DATA lt_exception LIKE temp463.
+          DATA ls_queue TYPE z2ui5_cl_utk_util_context=>ty_s_qrfc_queue.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
+    temp456 = qname.
+    lv_qname = c_trim( temp456 ).
     IF lv_qname IS INITIAL.
       lv_qname = `*`.
     ENDIF.
-    DATA(lv_client) = c_trim( CONV string( client ) ).
-    DATA(lv_dest) = c_trim( CONV string( dest ) ).
+    temp457 = client.
+    lv_client = c_trim( temp457 ).
+    temp458 = dest.
+    lv_dest = c_trim( temp458 ).
 
     TRY.
-        DATA(lv_function) = CONV string( function ).
-        DATA(lt_interface) = sys_fm_get_interface( lv_function ).
-        DATA(lt_param) = VALUE abap_func_parmbind_tab( ).
+        temp459 = function.
+        lv_function = temp459.
+        lt_interface = sys_fm_get_interface( lv_function ).
+        CLEAR temp460.
+        lt_param = temp460.
 
         sys_fm_param_set( EXPORTING function    = lv_function
                                     t_interface = lt_interface
@@ -18938,7 +21466,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDIF.
         " the module selects by destination where it has the parameter;
         " the rows are compared below in any case
-        IF lv_dest IS NOT INITIAL AND line_exists( lt_interface[ parameter = `DEST` ] ).
+        IF lv_dest IS NOT INITIAL.
+          READ TABLE lt_interface WITH KEY parameter = `DEST` TRANSPORTING NO FIELDS.
+          temp461 = sy-subrc.
+        ENDIF.
+        IF lv_dest IS NOT INITIAL AND temp461 = 0.
           sys_fm_param_set( EXPORTING function    = lv_function
                                       t_interface = lt_interface
                                       name        = `DEST`
@@ -18946,19 +21478,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                             CHANGING  t_param     = lt_param ).
         ENDIF.
 
-        DATA(lr_qview) = sys_fm_param_ref( t_interface = lt_interface
+        lr_qview = sys_fm_param_ref( t_interface = lt_interface
                                            name        = `QVIEW` ).
         IF lr_qview IS NOT BOUND.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = |{ lv_function }: no parameter QVIEW|.
         ENDIF.
-        INSERT VALUE #( name  = `QVIEW`
-                        kind  = abap_func_tables
-                        value = lr_qview ) INTO TABLE lt_param.
+        CLEAR temp462.
+        temp462-name = `QVIEW`.
+        temp462-kind = abap_func_tables.
+        temp462-value = lr_qview.
+        INSERT temp462 INTO TABLE lt_param.
 
-        DATA(lt_exception) = VALUE abap_func_excpbind_tab( ( name = `ERROR_MESSAGE` value = 1 )
-                                                            ( name = `OTHERS`        value = 2 ) ).
+        CLEAR temp463.
+        temp464-name = `ERROR_MESSAGE`.
+        temp464-value = 1.
+        INSERT temp464 INTO TABLE temp463.
+        temp464-name = `OTHERS`.
+        temp464-value = 2.
+        INSERT temp464 INTO TABLE temp463.
+        lt_exception = temp463.
         sys_fm_raise_subrc( function    = lv_function
                             subrc       = sys_fm_call( function    = lv_function
                                                        t_param     = lt_param
@@ -18968,16 +21508,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         " the row is read by name - a field a release does not have stays initial
         ASSIGN lr_qview->* TO <qview>.
         LOOP AT <qview> ASSIGNING <row>.
-          DATA(ls_queue) = qrfc_map_queue( <row> ).
+          ls_queue = qrfc_map_queue( <row> ).
           IF lv_dest IS NOT INITIAL AND ls_queue-dest NP lv_dest.
             CONTINUE.
           ENDIF.
           INSERT ls_queue INTO TABLE result.
         ENDLOOP.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
             val = x.
@@ -19007,6 +21547,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD trfc_map_row.
+    DATA lv_retries TYPE string.
 
     result-tid        = |{ row_get_text( row  = row
                                          name = `ARFCIPID` ) }{ row_get_text( row  = row
@@ -19030,7 +21571,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                       name = `ARFCDATUM` ).
     result-time       = row_get_text( row  = row
                                       name = `ARFCUZEIT` ).
-    DATA(lv_retries) = row_get_text( row  = row
+    lv_retries = row_get_text( row  = row
                                      name = `ARFCRETRYS` ).
     IF lv_retries IS NOT INITIAL AND lv_retries CO `0123456789`.
       result-retries = lv_retries.
@@ -19047,23 +21588,37 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_filter TYPE ty_t_filter_multi.
     FIELD-SYMBOLS <rows> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>  TYPE any.
+    DATA temp465 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp466 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp467 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp468 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+    DATA lr_rows TYPE REF TO data.
 
     x_raise_on_cloud( `trfc_search` ).
 
-    INSERT VALUE #( name    = `ARFCDEST`
-                    t_range = t_dest ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `ARFCFNAM`
-                    t_range = t_function ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `ARFCSTATE`
-                    t_range = t_status ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `ARFCUSER`
-                    t_range = t_user ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_sql_add_dates( where     = filter_get_sql_where( lt_filter )
+    CLEAR temp465.
+    temp465-name = `ARFCDEST`.
+    temp465-t_range = t_dest.
+    INSERT temp465 INTO TABLE lt_filter.
+    CLEAR temp466.
+    temp466-name = `ARFCFNAM`.
+    temp466-t_range = t_function.
+    INSERT temp466 INTO TABLE lt_filter.
+    CLEAR temp467.
+    temp467-name = `ARFCSTATE`.
+    temp467-t_range = t_status.
+    INSERT temp467 INTO TABLE lt_filter.
+    CLEAR temp468.
+    temp468-name = `ARFCUSER`.
+    temp468-t_range = t_user.
+    INSERT temp468 INTO TABLE lt_filter.
+    lv_where = filter_sql_add_dates( where     = filter_get_sql_where( lt_filter )
                                            column    = `ARFCDATUM`
                                            date_from = date_from
                                            date_to   = date_to ).
 
-    DATA(lr_rows) = db_select_ordered(
+    lr_rows = db_select_ordered(
         tabname  = `ARFCSSTATE`
         where    = lv_where
         order_by = `ARFCDATUM DESCENDING, ARFCUZEIT DESCENDING, ARFCIPID, ARFCPID, ARFCTIME, ARFCTIDCNT, ARFCDEST, ARFCLUWCNT`
@@ -19086,27 +21641,43 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD idoc_status_text.
+    DATA temp469 TYPE string_table.
+    DATA lt_value LIKE temp469.
+    DATA lv_out TYPE string.
+    DATA lv_next TYPE i.
+    DATA lv_length TYPE i.
+    DATA lv_offset TYPE i.
+      DATA lv_char TYPE string.
+      DATA lv_index LIKE lv_next.
+        DATA lv_digit TYPE string.
+        FIELD-SYMBOLS <temp471> LIKE LINE OF lt_value.
+        DATA temp472 LIKE sy-tabix.
 
     result = c_trim( text ).
     IF result IS INITIAL.
       RETURN.
     ENDIF.
-    DATA(lt_value) = VALUE string_table( ( c_trim( v1 ) ) ( c_trim( v2 ) ) ( c_trim( v3 ) ) ( c_trim( v4 ) ) ).
+    CLEAR temp469.
+    INSERT c_trim( v1 ) INTO TABLE temp469.
+    INSERT c_trim( v2 ) INTO TABLE temp469.
+    INSERT c_trim( v3 ) INTO TABLE temp469.
+    INSERT c_trim( v4 ) INTO TABLE temp469.
+    lt_value = temp469.
     " by number first, so that a value holding `&` is not read again
-    DATA(lv_out) = ``.
-    DATA(lv_next) = 1.
-    DATA(lv_length) = strlen( result ).
-    DATA(lv_offset) = 0.
+    lv_out = ``.
+    lv_next = 1.
+    lv_length = strlen( result ).
+    lv_offset = 0.
     WHILE lv_offset < lv_length.
-      DATA(lv_char) = result+lv_offset(1).
+      lv_char = result+lv_offset(1).
       lv_offset = lv_offset + 1.
       IF lv_char <> `&`.
         lv_out = lv_out && lv_char.
         CONTINUE.
       ENDIF.
-      DATA(lv_index) = lv_next.
+      lv_index = lv_next.
       IF lv_offset < lv_length.
-        DATA(lv_digit) = result+lv_offset(1).
+        lv_digit = result+lv_offset(1).
         IF lv_digit CO `1234`.
           lv_index = lv_digit.
           lv_offset = lv_offset + 1.
@@ -19117,7 +21688,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_next = lv_next + 1.
       ENDIF.
       IF lv_index <= 4.
-        lv_out = lv_out && lt_value[ lv_index ].
+        temp472 = sy-tabix.
+        READ TABLE lt_value INDEX lv_index ASSIGNING <temp471>.
+        sy-tabix = temp472.
+        IF sy-subrc <> 0.
+          ASSERT 1 = 0.
+        ENDIF.
+        lv_out = lv_out && <temp471>.
       ENDIF.
     ENDWHILE.
     result = c_trim( lv_out ).
@@ -19166,37 +21743,75 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_filter TYPE ty_t_filter_multi.
     FIELD-SYMBOLS <rows> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>  TYPE any.
+    DATA lt_docnum LIKE t_docnum.
+    FIELD-SYMBOLS <ls_docnum> LIKE LINE OF lt_docnum.
+    DATA temp473 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp474 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp475 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp476 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA temp477 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+      DATA temp478 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+      DATA temp479 LIKE LINE OF temp478.
+      DATA lv_sender TYPE string.
+      DATA temp480 TYPE z2ui5_cl_utk_util_context=>ty_t_filter_multi.
+      DATA temp481 LIKE LINE OF temp480.
+      DATA lv_receiver TYPE string.
+        DATA lv_partner TYPE string.
+        DATA temp482 TYPE string.
+    DATA lr_rows TYPE REF TO data.
 
     x_raise_on_cloud( `idoc_search` ).
 
     " DOCNUM is NUMC 16: a number is compared with its leading zeros
-    DATA(lt_docnum) = t_docnum.
-    LOOP AT lt_docnum ASSIGNING FIELD-SYMBOL(<ls_docnum>).
+    lt_docnum = t_docnum.
+    LOOP AT lt_docnum ASSIGNING <ls_docnum>.
       <ls_docnum>-low  = idoc_docnum_in( <ls_docnum>-low ).
       <ls_docnum>-high = idoc_docnum_in( <ls_docnum>-high ).
     ENDLOOP.
 
-    INSERT VALUE #( name    = `DOCNUM`
-                    t_range = lt_docnum ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `STATUS`
-                    t_range = t_status ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `DIRECT`
-                    t_range = t_direction ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `MESTYP`
-                    t_range = t_message_type ) INTO TABLE lt_filter.
-    INSERT VALUE #( name    = `IDOCTP`
-                    t_range = t_basic_type ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp473.
+    temp473-name = `DOCNUM`.
+    temp473-t_range = lt_docnum.
+    INSERT temp473 INTO TABLE lt_filter.
+    CLEAR temp474.
+    temp474-name = `STATUS`.
+    temp474-t_range = t_status.
+    INSERT temp474 INTO TABLE lt_filter.
+    CLEAR temp475.
+    temp475-name = `DIRECT`.
+    temp475-t_range = t_direction.
+    INSERT temp475 INTO TABLE lt_filter.
+    CLEAR temp476.
+    temp476-name = `MESTYP`.
+    temp476-t_range = t_message_type.
+    INSERT temp476 INTO TABLE lt_filter.
+    CLEAR temp477.
+    temp477-name = `IDOCTP`.
+    temp477-t_range = t_basic_type.
+    INSERT temp477 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
 
     " the partner on either side
     IF t_partner IS NOT INITIAL.
-      DATA(lv_sender) = filter_get_sql_where( VALUE #( ( name    = `SNDPRN`
-                                                         t_range = t_partner ) ) ).
-      DATA(lv_receiver) = filter_get_sql_where( VALUE #( ( name    = `RCVPRN`
-                                                           t_range = t_partner ) ) ).
+      CLEAR temp478.
+      temp479-name = `SNDPRN`.
+      temp479-t_range = t_partner.
+      INSERT temp479 INTO TABLE temp478.
+      lv_sender = filter_get_sql_where( temp478 ).
+      CLEAR temp480.
+      temp481-name = `RCVPRN`.
+      temp481-t_range = t_partner.
+      INSERT temp481 INTO TABLE temp480.
+      lv_receiver = filter_get_sql_where( temp480 ).
       IF lv_sender IS NOT INITIAL AND lv_receiver IS NOT INITIAL.
-        DATA(lv_partner) = |( ( { lv_sender } ) OR ( { lv_receiver } ) )|.
-        lv_where = COND #( WHEN lv_where IS INITIAL THEN lv_partner ELSE |( { lv_where } ) AND { lv_partner }| ).
+        lv_partner = |( ( { lv_sender } ) OR ( { lv_receiver } ) )|.
+        IF lv_where IS INITIAL.
+          temp482 = lv_partner.
+        ELSE.
+          temp482 = |( { lv_where } ) AND { lv_partner }|.
+        ENDIF.
+        lv_where = temp482.
       ENDIF.
     ENDIF.
 
@@ -19205,7 +21820,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                      date_from = date_from
                                      date_to   = date_to ).
 
-    DATA(lr_rows) = db_select_ordered( tabname  = `EDIDC`
+    lr_rows = db_select_ordered( tabname  = `EDIDC`
                                        where    = lv_where
                                        order_by = `CREDAT DESCENDING, CRETIM DESCENDING, DOCNUM DESCENDING`
                                        max_rows = max_rows ).
@@ -19262,18 +21877,27 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         status TYPE c LENGTH 2,
         descrp TYPE c LENGTH 70,
       END OF ty_s_teds2.
-    DATA lt_teds2 TYPE STANDARD TABLE OF ty_s_teds2 WITH EMPTY KEY.
+    TYPES temp41 TYPE STANDARD TABLE OF ty_s_teds2 WITH DEFAULT KEY.
+DATA lt_teds2 TYPE temp41.
     FIELD-SYMBOLS <rows> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>  TYPE any.
+    DATA lv_docnum TYPE string.
+    DATA lr_rows TYPE REF TO data.
+        DATA lv_tab TYPE string.
+        DATA lv_langu TYPE z2ui5_cl_utk_util_context=>ty_syst-langu.
+    FIELD-SYMBOLS <ls_teds2> LIKE LINE OF lt_teds2.
+      DATA ls_status TYPE z2ui5_cl_utk_util_context=>ty_s_idoc_status.
+        DATA temp483 TYPE string.
+            DATA lv_text TYPE string.
 
     x_raise_on_cloud( `idoc_get_status` ).
 
-    DATA(lv_docnum) = idoc_docnum_in( docnum ).
+    lv_docnum = idoc_docnum_in( docnum ).
     IF lv_docnum IS INITIAL.
       RETURN.
     ENDIF.
 
-    DATA(lr_rows) = db_select_ordered( tabname  = `EDIDS`
+    lr_rows = db_select_ordered( tabname  = `EDIDS`
                                        where    = |DOCNUM = { filter_sql_quote( lv_docnum ) }|
                                        order_by = `LOGDAT, LOGTIM, COUNTR`
                                        max_rows = 0 ).
@@ -19283,26 +21907,25 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        DATA(lv_tab) = `TEDS2`.
-        DATA(lv_langu) = context_get_sy( )-langu.
-        SELECT status, descrp FROM (lv_tab) WHERE langua = @lv_langu
-          ORDER BY status
-          INTO CORRESPONDING FIELDS OF TABLE @lt_teds2.
+        lv_tab = `TEDS2`.
+        lv_langu = context_get_sy( )-langu.
+        SELECT status descrp FROM (lv_tab) INTO CORRESPONDING FIELDS OF TABLE lt_teds2 WHERE langua = lv_langu
+          ORDER BY status.
       CATCH cx_root.
         CLEAR lt_teds2.
     ENDTRY.
 
-    FIELD-SYMBOLS <ls_teds2> LIKE LINE OF lt_teds2.
     LOOP AT <rows> ASSIGNING <row>.
-      DATA(ls_status) = idoc_map_status( <row> ).
+      ls_status = idoc_map_status( <row> ).
       UNASSIGN <ls_teds2>.
-      ASSIGN lt_teds2[ status = ls_status-status ] TO <ls_teds2>.
+      READ TABLE lt_teds2 WITH KEY status = ls_status-status ASSIGNING <ls_teds2>.
       IF <ls_teds2> IS ASSIGNED.
-        ls_status-status_text = c_trim( CONV string( <ls_teds2>-descrp ) ).
+        temp483 = <ls_teds2>-descrp.
+        ls_status-status_text = c_trim( temp483 ).
       ENDIF.
       IF ls_status-msgid IS NOT INITIAL.
         TRY.
-            DATA(lv_text) = text_get( msgid = ls_status-msgid
+            lv_text = text_get( msgid = ls_status-msgid
                                       msgno = ls_status-msgno
                                       v1    = row_get_text( row  = <row>
                                                             name = `STAPA1` )
@@ -19325,33 +21948,47 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD dump_parse_flist.
 
-    DATA(lv_list) = CONV string( val ).
-    DATA(lv_length) = strlen( lv_list ).
-    DATA(lv_offset) = 0.
+    DATA temp484 TYPE string.
+    DATA lv_list LIKE temp484.
+    DATA lv_length TYPE i.
+    DATA lv_offset TYPE i.
+      DATA lv_id TYPE string.
+      DATA lv_digits TYPE string.
+      DATA temp485 TYPE i.
+      DATA lv_count LIKE temp485.
+      DATA temp486 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    temp484 = val.
+    lv_list = temp484.
+    lv_length = strlen( lv_list ).
+    lv_offset = 0.
 
     WHILE lv_offset + 5 <= lv_length.
-      DATA(lv_id) = lv_list+lv_offset(2).
+      lv_id = lv_list+lv_offset(2).
       lv_offset = lv_offset + 2.
-      DATA(lv_digits) = lv_list+lv_offset(3).
+      lv_digits = lv_list+lv_offset(3).
       lv_offset = lv_offset + 3.
       IF lv_id CO ` ` OR lv_digits CN `0123456789`.
         EXIT.
       ENDIF.
-      DATA(lv_count) = CONV i( lv_digits ).
+      temp485 = lv_digits.
+      lv_count = temp485.
       IF lv_offset + lv_count > lv_length.
         " the last value: trailing blanks are not stored
         lv_count = lv_length - lv_offset.
       ENDIF.
-      INSERT VALUE #( n = lv_id
-                      v = c_trim( substring( val = lv_list
-                                             off = lv_offset
-                                             len = lv_count ) ) ) INTO TABLE result.
+      CLEAR temp486.
+      temp486-n = lv_id.
+      temp486-v = c_trim( substring( val = lv_list off = lv_offset len = lv_count ) ).
+      INSERT temp486 INTO TABLE result.
       lv_offset = lv_offset + lv_count.
     ENDWHILE.
 
   ENDMETHOD.
 
   METHOD dump_map_row.
+    FIELD-SYMBOLS <flist> TYPE any.
+    DATA temp487 TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
+    DATA ls_field LIKE LINE OF temp487.
 
     result-date   = row_get_text( row  = row
                                   name = `DATUM` ).
@@ -19366,12 +22003,12 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     result-modno  = row_get_text( row  = row
                                   name = `MODNO` ).
 
-    FIELD-SYMBOLS <flist> TYPE any.
     ASSIGN COMPONENT `FLIST` OF STRUCTURE row TO <flist>.
     IF sy-subrc <> 0.
       RETURN.
     ENDIF.
-    LOOP AT dump_parse_flist( <flist> ) INTO DATA(ls_field).
+    temp487 = dump_parse_flist( <flist> ).
+    LOOP AT temp487 INTO ls_field.
       CASE ls_field-n.
         WHEN `FC`.
           result-runtime_error = ls_field-v.
@@ -19387,28 +22024,42 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lt_filter TYPE ty_t_filter_multi.
     FIELD-SYMBOLS <rows> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <row>  TYPE any.
+    DATA lv_from LIKE date_from.
+    DATA lv_to LIKE date_to.
+    DATA temp488 TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
+    DATA lv_where TYPE string.
+    DATA lv_first TYPE string.
+    DATA temp489 TYPE string.
+    DATA lr_rows TYPE REF TO data.
 
     x_raise_on_cloud( `dump_search` ).
 
-    DATA(lv_from) = date_from.
-    DATA(lv_to) = date_to.
+    lv_from = date_from.
+    lv_to = date_to.
     IF lv_from IS INITIAL AND lv_to IS INITIAL.
       lv_from = context_get_sy( )-datum.
       lv_to = lv_from.
     ENDIF.
 
-    INSERT VALUE #( name    = `UNAME`
-                    t_range = t_user ) INTO TABLE lt_filter.
-    DATA(lv_where) = filter_get_sql_where( lt_filter ).
+    CLEAR temp488.
+    temp488-name = `UNAME`.
+    temp488-t_range = t_user.
+    INSERT temp488 INTO TABLE lt_filter.
+    lv_where = filter_get_sql_where( lt_filter ).
     " the first row of a dump carries the fields of the list
-    DATA(lv_first) = |SEQNO = '000'|.
-    lv_where = COND #( WHEN lv_where IS INITIAL THEN lv_first ELSE |( { lv_where } ) AND { lv_first }| ).
+    lv_first = |SEQNO = '000'|.
+    IF lv_where IS INITIAL.
+      temp489 = lv_first.
+    ELSE.
+      temp489 = |( { lv_where } ) AND { lv_first }|.
+    ENDIF.
+    lv_where = temp489.
     lv_where = filter_sql_add_dates( where     = lv_where
                                      column    = `DATUM`
                                      date_from = lv_from
                                      date_to   = lv_to ).
 
-    DATA(lr_rows) = db_select_ordered( tabname  = `SNAP`
+    lr_rows = db_select_ordered( tabname  = `SNAP`
                                        where    = lv_where
                                        order_by = `DATUM DESCENDING, UZEIT DESCENDING, AHOST, UNAME, MANDT, MODNO`
                                        max_rows = max_rows ).
@@ -19441,18 +22092,34 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD wf_message_text.
 
-    DATA(lv_all) = ``.
-    LOOP AT t_lines ASSIGNING FIELD-SYMBOL(<row>).
-      DATA(lv_line) = row_get_text( row  = <row>
+    DATA lv_all TYPE string.
+    FIELD-SYMBOLS <row> TYPE ANY.
+      DATA lv_line TYPE string.
+      DATA temp490 TYPE string.
+      DATA lv_type TYPE string.
+        DATA temp491 TYPE string.
+    lv_all = ``.
+    LOOP AT t_lines ASSIGNING <row>.
+      lv_line = row_get_text( row  = <row>
                                     name = `LINE` ).
       IF lv_line IS INITIAL.
         CONTINUE.
       ENDIF.
-      lv_all = COND #( WHEN lv_all IS INITIAL THEN lv_line ELSE |{ lv_all }; { lv_line }| ).
-      DATA(lv_type) = row_get_text( row  = <row>
+      IF lv_all IS INITIAL.
+        temp490 = lv_line.
+      ELSE.
+        temp490 = |{ lv_all }; { lv_line }|.
+      ENDIF.
+      lv_all = temp490.
+      lv_type = row_get_text( row  = <row>
                                     name = `MSG_TYPE` ).
       IF lv_type = `E` OR lv_type = `A` OR lv_type = `X`.
-        result = COND #( WHEN result IS INITIAL THEN lv_line ELSE |{ result }; { lv_line }| ).
+        IF result IS INITIAL.
+          temp491 = lv_line.
+        ELSE.
+          temp491 = |{ result }; { lv_line }|.
+        ENDIF.
+        result = temp491.
       ENDIF.
     ENDLOOP.
     IF result IS INITIAL.
@@ -19463,8 +22130,17 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD wf_commit_param.
 
-    INSERT VALUE #( n = `DO_COMMIT`
-                    v = COND #( WHEN with_commit = abap_true THEN `X` ELSE ` ` ) ) INTO TABLE result.
+    DATA temp492 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    DATA temp76 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value-v.
+    CLEAR temp492.
+    temp492-n = `DO_COMMIT`.
+    IF with_commit = abap_true.
+      temp76 = `X`.
+    ELSE.
+      temp76 = ` `.
+    ENDIF.
+    temp492-v = temp76.
+    INSERT temp492 INTO TABLE result.
 
   ENDMETHOD.
 
@@ -19475,11 +22151,39 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <line>      TYPE any.
     FIELD-SYMBOLS <field>     TYPE any.
     FIELD-SYMBOLS <lines>     TYPE ANY TABLE.
+        DATA temp493 TYPE string.
+        DATA lv_function LIKE temp493.
+        DATA lt_interface TYPE z2ui5_cl_utk_util_context=>ty_t_fm_param.
+        DATA temp494 TYPE abap_func_parmbind_tab.
+        DATA lt_param LIKE temp494.
+        DATA ls_value LIKE LINE OF t_value.
+          DATA temp495 LIKE sy-subrc.
+          DATA temp496 LIKE sy-subrc.
+          DATA lr_container TYPE REF TO data.
+          DATA ls_element LIKE LINE OF t_container.
+          DATA temp497 TYPE abap_func_parmbind.
+        DATA lt_out LIKE t_out.
+        DATA lv_out LIKE LINE OF lt_out.
+          DATA temp498 LIKE sy-subrc.
+          DATA ls_interface LIKE LINE OF lt_interface.
+            DATA temp499 TYPE abap_func_parmbind.
+            DATA temp77 LIKE temp499-kind.
+        DATA temp500 TYPE abap_func_excpbind_tab.
+        DATA temp501 LIKE LINE OF temp500.
+        DATA lt_exception LIKE temp500.
+        DATA lv_return_code TYPE i.
+        FIELD-SYMBOLS <ls_code> TYPE abap_func_parmbind.
+          DATA lv_text TYPE string.
+          FIELD-SYMBOLS <ls_lines> TYPE abap_func_parmbind.
+        DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+        DATA x TYPE REF TO cx_root.
 
     TRY.
-        DATA(lv_function) = CONV string( function ).
-        DATA(lt_interface) = sys_fm_get_interface( lv_function ).
-        DATA(lt_param) = VALUE abap_func_parmbind_tab( ).
+        temp493 = function.
+        lv_function = temp493.
+        lt_interface = sys_fm_get_interface( lv_function ).
+        CLEAR temp494.
+        lt_param = temp494.
 
         IF workitem_id IS NOT INITIAL.
           sys_fm_param_set( EXPORTING function    = lv_function
@@ -19488,7 +22192,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                       value       = workitem_id
                             CHANGING  t_param     = lt_param ).
         ENDIF.
-        LOOP AT t_value INTO DATA(ls_value).
+        LOOP AT t_value INTO ls_value.
           sys_fm_param_set( EXPORTING function    = lv_function
                                       t_interface = lt_interface
                                       name        = ls_value-n
@@ -19496,7 +22200,11 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                             CHANGING  t_param     = lt_param ).
         ENDLOOP.
         LOOP AT t_optional INTO ls_value.
-          IF line_exists( lt_interface[ parameter = ls_value-n ] ).
+          temp496 = sy-subrc.
+          READ TABLE lt_interface WITH KEY parameter = ls_value-n TRANSPORTING NO FIELDS.
+          temp495 = sy-subrc.
+          sy-subrc = temp496.
+          IF temp495 = 0.
             sys_fm_param_set( EXPORTING function    = lv_function
                                         t_interface = lt_interface
                                         name        = ls_value-n
@@ -19506,7 +22214,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         ENDLOOP.
 
         IF t_container IS NOT INITIAL.
-          DATA(lr_container) = sys_fm_param_ref( t_interface = lt_interface
+          lr_container = sys_fm_param_ref( t_interface = lt_interface
                                                  name        = `SIMPLE_CONTAINER` ).
           IF lr_container IS NOT BOUND.
             RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -19514,7 +22222,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                 val = |{ lv_function }: no parameter SIMPLE_CONTAINER|.
           ENDIF.
           ASSIGN lr_container->* TO <container>.
-          LOOP AT t_container INTO DATA(ls_element).
+          LOOP AT t_container INTO ls_element.
             CREATE DATA lr_line LIKE LINE OF <container>.
             ASSIGN lr_line->* TO <line>.
             ASSIGN COMPONENT `ELEMENT` OF STRUCTURE <line> TO <field>.
@@ -19533,39 +22241,55 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             <field> = ls_element-v.
             INSERT <line> INTO TABLE <container>.
           ENDLOOP.
-          INSERT VALUE #( name  = `SIMPLE_CONTAINER`
-                          kind  = abap_func_tables
-                          value = lr_container ) INTO TABLE lt_param.
+          CLEAR temp497.
+          temp497-name = `SIMPLE_CONTAINER`.
+          temp497-kind = abap_func_tables.
+          temp497-value = lr_container.
+          INSERT temp497 INTO TABLE lt_param.
         ENDIF.
 
         " what comes back: the return code, the messages and what the
         " caller asks for
-        DATA(lt_out) = t_out.
+        lt_out = t_out.
         INSERT `RETURN_CODE` INTO TABLE lt_out.
         INSERT `MESSAGE_LINES` INTO TABLE lt_out.
-        LOOP AT lt_out INTO DATA(lv_out).
-          IF line_exists( lt_param[ name = lv_out ] ).
+        LOOP AT lt_out INTO lv_out.
+          READ TABLE lt_param WITH KEY name = lv_out TRANSPORTING NO FIELDS.
+          temp498 = sy-subrc.
+          IF temp498 = 0.
             CONTINUE.
           ENDIF.
-          LOOP AT lt_interface INTO DATA(ls_interface) WHERE parameter = lv_out AND paramclass <> `X`.
-            INSERT VALUE #( name  = lv_out
-                            kind  = COND #( WHEN ls_interface-paramclass = `T` THEN abap_func_tables
-                                            ELSE abap_func_importing )
-                            value = sys_fm_create_param( ls_interface ) ) INTO TABLE lt_param.
+          LOOP AT lt_interface INTO ls_interface WHERE parameter = lv_out AND paramclass <> `X`.
+            CLEAR temp499.
+            temp499-name = lv_out.
+            IF ls_interface-paramclass = `T`.
+              temp77 = abap_func_tables.
+            ELSE.
+              temp77 = abap_func_importing.
+            ENDIF.
+            temp499-kind = temp77.
+            temp499-value = sys_fm_create_param( ls_interface ).
+            INSERT temp499 INTO TABLE lt_param.
             EXIT.
           ENDLOOP.
         ENDLOOP.
 
-        DATA(lt_exception) = VALUE abap_func_excpbind_tab( ( name = `ERROR_MESSAGE` value = 1 )
-                                                            ( name = `OTHERS`        value = 2 ) ).
+        CLEAR temp500.
+        temp501-name = `ERROR_MESSAGE`.
+        temp501-value = 1.
+        INSERT temp501 INTO TABLE temp500.
+        temp501-name = `OTHERS`.
+        temp501-value = 2.
+        INSERT temp501 INTO TABLE temp500.
+        lt_exception = temp500.
         sys_fm_raise_subrc( function    = lv_function
                             subrc       = sys_fm_call( function    = lv_function
                                                        t_param     = lt_param
                                                        t_exception = lt_exception )
                             t_exception = lt_exception ).
 
-        DATA(lv_return_code) = 0.
-        ASSIGN lt_param[ name = `RETURN_CODE` ] TO FIELD-SYMBOL(<ls_code>).
+        lv_return_code = 0.
+        READ TABLE lt_param WITH KEY name = `RETURN_CODE` ASSIGNING <ls_code>.
         IF <ls_code> IS ASSIGNED.
           ASSIGN <ls_code>-value->* TO <field>.
           lv_return_code = <field>.
@@ -19574,8 +22298,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           IF no_raise = abap_true.
             RETURN.
           ENDIF.
-          DATA(lv_text) = ``.
-          ASSIGN lt_param[ name = `MESSAGE_LINES` ] TO FIELD-SYMBOL(<ls_lines>).
+          lv_text = ``.
+          READ TABLE lt_param WITH KEY name = `MESSAGE_LINES` ASSIGNING <ls_lines>.
           IF <ls_lines> IS ASSIGNED.
             ASSIGN <ls_lines>-value->* TO <lines>.
             lv_text = wf_message_text( <lines> ).
@@ -19590,13 +22314,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
         result = lt_param.
 
-      CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+      CATCH z2ui5_cx_utk_util_error INTO lx.
         IF no_raise = abap_true.
           CLEAR result.
           RETURN.
         ENDIF.
         RAISE EXCEPTION lx.
-      CATCH cx_root INTO DATA(x).
+      CATCH cx_root INTO x.
         IF no_raise = abap_true.
           CLEAR result.
           RETURN.
@@ -19609,6 +22333,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD wf_map_item.
+    DATA temp48 TYPE xsdboolean.
 
     result-workitem_id  = row_get_text( row  = row
                                         name = `WI_ID` ).
@@ -19632,7 +22357,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                                         name = `WI_CREATOR` ).
     result-forwarded_by = row_get_text( row  = row
                                         name = `WI_FORW_BY` ).
-    result-is_decision  = xsdbool( result-task_id = `TS00008267` ).
+    temp48 = boolc( result-task_id = `TS00008267` ).
+    result-is_decision  = temp48.
 
   ENDMETHOD.
 
@@ -19640,20 +22366,33 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <worklist> TYPE ANY TABLE.
     FIELD-SYMBOLS <row>      TYPE any.
+    DATA lv_user TYPE string.
+    DATA temp502 TYPE ty_t_name_value.
+    DATA lt_optional LIKE temp502.
+      DATA temp503 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    DATA temp504 TYPE string_table.
+    DATA lt_param TYPE abap_func_parmbind_tab.
+    FIELD-SYMBOLS <ls_worklist> TYPE abap_func_parmbind.
+      DATA ls_item TYPE z2ui5_cl_utk_util_context=>ty_s_wf_item.
 
     x_raise_on_cloud( `wf_get_worklist` ).
 
-    DATA(lv_user) = c_trim_upper( user ).
-    DATA(lt_optional) = VALUE ty_t_name_value( ).
+    lv_user = c_trim_upper( user ).
+    CLEAR temp502.
+    lt_optional = temp502.
     IF lv_user IS NOT INITIAL.
-      INSERT VALUE #( n = `USER`
-                      v = lv_user ) INTO TABLE lt_optional.
+      CLEAR temp503.
+      temp503-n = `USER`.
+      temp503-v = lv_user.
+      INSERT temp503 INTO TABLE lt_optional.
     ENDIF.
 
-    DATA(lt_param) = wf_call( function   = `SAP_WAPI_CREATE_WORKLIST`
+    CLEAR temp504.
+    INSERT `WORKLIST` INTO TABLE temp504.
+    lt_param = wf_call( function   = `SAP_WAPI_CREATE_WORKLIST`
                               t_value    = lt_optional
-                              t_out      = VALUE #( ( `WORKLIST` ) ) ).
-    ASSIGN lt_param[ name = `WORKLIST` ] TO FIELD-SYMBOL(<ls_worklist>).
+                              t_out      = temp504 ).
+    READ TABLE lt_param WITH KEY name = `WORKLIST` ASSIGNING <ls_worklist>.
     IF <ls_worklist> IS NOT ASSIGNED.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
@@ -19662,7 +22401,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ASSIGN <ls_worklist>-value->* TO <worklist>.
 
     LOOP AT <worklist> ASSIGNING <row>.
-      DATA(ls_item) = wf_map_item( <row> ).
+      ls_item = wf_map_item( <row> ).
       IF only_open = abap_true AND ls_item-status <> `READY` AND ls_item-status <> `SELECTED`
           AND ls_item-status <> `STARTED`.
         CONTINUE.
@@ -19685,24 +22424,41 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <rows>  TYPE ANY TABLE.
     FIELD-SYMBOLS <row>   TYPE any.
     FIELD-SYMBOLS <field> TYPE any.
+    DATA lv_id TYPE string.
+    DATA temp506 TYPE string_table.
+    DATA lt_param TYPE abap_func_parmbind_tab.
+    FIELD-SYMBOLS <ls_param> TYPE abap_func_parmbind.
+      DATA lv_first LIKE abap_true.
+        DATA lv_line TYPE string.
+    DATA temp508 TYPE string_table.
+        DATA temp510 TYPE z2ui5_cl_utk_util_context=>ty_s_name_value.
+    DATA temp511 TYPE string_table.
+        DATA temp513 TYPE z2ui5_cl_utk_util_context=>ty_s_wf_object.
+          DATA temp514 TYPE z2ui5_cl_utk_util_context=>ty_s_wf_object.
+    DATA temp515 TYPE string_table.
+        DATA temp517 TYPE z2ui5_cl_utk_util_context=>ty_s_wf_alternative.
+    DATA temp49 TYPE xsdboolean.
+      DATA temp518 TYPE string.
 
     x_raise_on_cloud( `wf_get_detail` ).
 
-    DATA(lv_id) = wf_workitem_id( val    = workitem_id
+    lv_id = wf_workitem_id( val    = workitem_id
                                   method = `wf_get_detail` ).
     result-workitem_id = lv_id.
 
     " the description
-    DATA(lt_param) = wf_call( function    = `SAP_WAPI_WORKITEM_DESCRIPTION`
+    CLEAR temp506.
+    INSERT `TEXT_LINES` INTO TABLE temp506.
+    lt_param = wf_call( function    = `SAP_WAPI_WORKITEM_DESCRIPTION`
                               workitem_id = lv_id
-                              t_out       = VALUE #( ( `TEXT_LINES` ) )
+                              t_out       = temp506
                               no_raise    = abap_true ).
-    ASSIGN lt_param[ name = `TEXT_LINES` ] TO FIELD-SYMBOL(<ls_param>).
+    READ TABLE lt_param WITH KEY name = `TEXT_LINES` ASSIGNING <ls_param>.
     IF <ls_param> IS ASSIGNED.
       ASSIGN <ls_param>-value->* TO <rows>.
-      DATA(lv_first) = abap_true.
+      lv_first = abap_true.
       LOOP AT <rows> ASSIGNING <row>.
-        DATA(lv_line) = row_get_text( row  = <row>
+        lv_line = row_get_text( row  = <row>
                                       name = `TEXTLINE` ).
         IF lv_first = abap_true.
           result-description = lv_line.
@@ -19714,75 +22470,85 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " the container
+    CLEAR temp508.
+    INSERT `SIMPLE_CONTAINER` INTO TABLE temp508.
     lt_param = wf_call( function    = `SAP_WAPI_READ_CONTAINER`
                         workitem_id = lv_id
-                        t_out       = VALUE #( ( `SIMPLE_CONTAINER` ) )
+                        t_out       = temp508
                         no_raise    = abap_true ).
     UNASSIGN <ls_param>.
-    ASSIGN lt_param[ name = `SIMPLE_CONTAINER` ] TO <ls_param>.
+    READ TABLE lt_param WITH KEY name = `SIMPLE_CONTAINER` ASSIGNING <ls_param>.
     IF <ls_param> IS ASSIGNED.
       ASSIGN <ls_param>-value->* TO <rows>.
       LOOP AT <rows> ASSIGNING <row>.
-        INSERT VALUE #( n = row_get_text( row  = <row>
-                                          name = `ELEMENT` )
-                        v = row_get_text( row  = <row>
-                                          name = `VALUE` ) ) INTO TABLE result-t_container.
+        CLEAR temp510.
+        temp510-n = row_get_text( row = <row> name = `ELEMENT` ).
+        temp510-v = row_get_text( row = <row> name = `VALUE` ).
+        INSERT temp510 INTO TABLE result-t_container.
       ENDLOOP.
     ENDIF.
 
     " the attached objects: by category, type and key where the module
     " hands them out that way
+    CLEAR temp511.
+    INSERT `OBJECTS_2` INTO TABLE temp511.
+    INSERT `OBJECTS` INTO TABLE temp511.
     lt_param = wf_call( function    = `SAP_WAPI_GET_OBJECTS`
                         workitem_id = lv_id
-                        t_out       = VALUE #( ( `OBJECTS_2` ) ( `OBJECTS` ) )
+                        t_out       = temp511
                         no_raise    = abap_true ).
     UNASSIGN <ls_param>.
-    ASSIGN lt_param[ name = `OBJECTS_2` ] TO <ls_param>.
+    READ TABLE lt_param WITH KEY name = `OBJECTS_2` ASSIGNING <ls_param>.
     IF <ls_param> IS ASSIGNED.
       ASSIGN <ls_param>-value->* TO <rows>.
       LOOP AT <rows> ASSIGNING <row>.
-        INSERT VALUE #( category = row_get_text( row  = <row>
-                                                 name = `CATID` )
-                        type     = row_get_text( row  = <row>
-                                                 name = `TYPEID` )
-                        key      = row_get_text( row  = <row>
-                                                 name = `INSTID` ) ) INTO TABLE result-t_object.
+        CLEAR temp513.
+        temp513-category = row_get_text( row = <row> name = `CATID` ).
+        temp513-type = row_get_text( row = <row> name = `TYPEID` ).
+        temp513-key = row_get_text( row = <row> name = `INSTID` ).
+        INSERT temp513 INTO TABLE result-t_object.
       ENDLOOP.
     ELSE.
       UNASSIGN <ls_param>.
-      ASSIGN lt_param[ name = `OBJECTS` ] TO <ls_param>.
+      READ TABLE lt_param WITH KEY name = `OBJECTS` ASSIGNING <ls_param>.
       IF <ls_param> IS ASSIGNED.
         ASSIGN <ls_param>-value->* TO <rows>.
         LOOP AT <rows> ASSIGNING <row>.
-          INSERT VALUE #( category = `BO`
-                          key      = row_get_text( row  = <row>
-                                                   name = `OBJECT_ID` ) ) INTO TABLE result-t_object.
+          CLEAR temp514.
+          temp514-category = `BO`.
+          temp514-key = row_get_text( row = <row> name = `OBJECT_ID` ).
+          INSERT temp514 INTO TABLE result-t_object.
         ENDLOOP.
       ENDIF.
     ENDIF.
 
     " a user decision: its title and alternatives
+    CLEAR temp515.
+    INSERT `DECISION_TITLE` INTO TABLE temp515.
+    INSERT `ALTERNATIVES` INTO TABLE temp515.
     lt_param = wf_call( function    = `SAP_WAPI_DECISION_READ`
                         workitem_id = lv_id
-                        t_out       = VALUE #( ( `DECISION_TITLE` ) ( `ALTERNATIVES` ) )
+                        t_out       = temp515
                         no_raise    = abap_true ).
     UNASSIGN <ls_param>.
-    ASSIGN lt_param[ name = `ALTERNATIVES` ] TO <ls_param>.
+    READ TABLE lt_param WITH KEY name = `ALTERNATIVES` ASSIGNING <ls_param>.
     IF <ls_param> IS ASSIGNED.
       ASSIGN <ls_param>-value->* TO <rows>.
       LOOP AT <rows> ASSIGNING <row>.
-        INSERT VALUE #( key  = row_get_text( row  = <row>
-                                             name = `ALTKEY` )
-                        text = row_get_text( row  = <row>
-                                             name = `ALTTEXT` ) ) INTO TABLE result-t_alternative.
+        CLEAR temp517.
+        temp517-key = row_get_text( row = <row> name = `ALTKEY` ).
+        temp517-text = row_get_text( row = <row> name = `ALTTEXT` ).
+        INSERT temp517 INTO TABLE result-t_alternative.
       ENDLOOP.
     ENDIF.
-    result-is_decision = xsdbool( result-t_alternative IS NOT INITIAL ).
+    temp49 = boolc( result-t_alternative IS NOT INITIAL ).
+    result-is_decision = temp49.
     UNASSIGN <ls_param>.
-    ASSIGN lt_param[ name = `DECISION_TITLE` ] TO <ls_param>.
+    READ TABLE lt_param WITH KEY name = `DECISION_TITLE` ASSIGNING <ls_param>.
     IF <ls_param> IS ASSIGNED AND result-is_decision = abap_true.
       ASSIGN <ls_param>-value->* TO <field>.
-      result-decision_title = c_trim( CONV string( <field> ) ).
+      temp518 = <field>.
+      result-decision_title = c_trim( temp518 ).
     ENDIF.
 
   ENDMETHOD.
@@ -19791,38 +22557,67 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     FIELD-SYMBOLS <header> TYPE any.
     FIELD-SYMBOLS <field>  TYPE any.
+    DATA lv_id TYPE string.
+    DATA lv_key TYPE string.
+    DATA temp519 TYPE string.
+    DATA lv_note LIKE temp519.
+          DATA lv_function TYPE string.
+          DATA lt_interface TYPE z2ui5_cl_utk_util_context=>ty_t_fm_param.
+          DATA temp520 TYPE abap_func_parmbind_tab.
+          DATA lt_param LIKE temp520.
+          DATA temp521 TYPE string.
+          DATA lr_header TYPE REF TO data.
+          DATA lr_text TYPE REF TO data.
+          DATA temp522 TYPE abap_func_parmbind.
+          DATA temp523 TYPE abap_func_parmbind.
+          DATA lr_code TYPE REF TO data.
+            DATA temp524 TYPE abap_func_parmbind.
+          DATA temp525 TYPE abap_func_excpbind_tab.
+          DATA temp526 LIKE LINE OF temp525.
+          DATA lt_exception LIKE temp525.
+          DATA lx TYPE REF TO z2ui5_cx_utk_util_error.
+          DATA x TYPE REF TO cx_root.
+    DATA temp527 TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
+    DATA temp528 LIKE LINE OF temp527.
 
     x_raise_on_cloud( `wf_decide` ).
 
-    DATA(lv_id) = wf_workitem_id( val    = workitem_id
+    lv_id = wf_workitem_id( val    = workitem_id
                                   method = `wf_decide` ).
-    DATA(lv_key) = c_trim( decision_key ).
+    lv_key = c_trim( decision_key ).
     IF lv_key IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `wf_decide: no decision key`.
     ENDIF.
 
-    DATA(lv_note) = CONV string( note ).
+    temp519 = note.
+    lv_note = temp519.
     IF c_trim( lv_note ) IS NOT INITIAL.
       " the note as a text attachment of the work item
       TRY.
-          DATA(lv_function) = `SAP_WAPI_ATTACHMENT_ADD`.
-          DATA(lt_interface) = sys_fm_get_interface( lv_function ).
-          DATA(lt_param) = VALUE abap_func_parmbind_tab( ).
+          lv_function = `SAP_WAPI_ATTACHMENT_ADD`.
+          lt_interface = sys_fm_get_interface( lv_function ).
+          CLEAR temp520.
+          lt_param = temp520.
           sys_fm_param_set( EXPORTING function    = lv_function
                                       t_interface = lt_interface
                                       name        = `WORKITEM_ID`
                                       value       = lv_id
                             CHANGING  t_param     = lt_param ).
+          IF with_commit = abap_true.
+            temp521 = `X`.
+          ELSE.
+            temp521 = ` `.
+          ENDIF.
           sys_fm_param_set( EXPORTING function    = lv_function
                                       t_interface = lt_interface
                                       name        = `DO_COMMIT`
-                                      value       = COND string( WHEN with_commit = abap_true THEN `X` ELSE ` ` )
+                                      value       = temp521
                             CHANGING  t_param     = lt_param ).
-          DATA(lr_header) = sys_fm_param_ref( t_interface = lt_interface
+          lr_header = sys_fm_param_ref( t_interface = lt_interface
                                               name        = `ATT_HEADER` ).
-          DATA(lr_text) = sys_fm_param_ref( t_interface = lt_interface
+          lr_text = sys_fm_param_ref( t_interface = lt_interface
                                             name        = `ATT_TXT` ).
           IF lr_header IS NOT BOUND OR lr_text IS NOT BOUND.
             RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -19848,21 +22643,33 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           ENDIF.
           ASSIGN lr_text->* TO <field>.
           <field> = lv_note.
-          INSERT VALUE #( name  = `ATT_HEADER`
-                          kind  = abap_func_exporting
-                          value = lr_header ) INTO TABLE lt_param.
-          INSERT VALUE #( name  = `ATT_TXT`
-                          kind  = abap_func_exporting
-                          value = lr_text ) INTO TABLE lt_param.
-          DATA(lr_code) = sys_fm_param_ref( t_interface = lt_interface
+          CLEAR temp522.
+          temp522-name = `ATT_HEADER`.
+          temp522-kind = abap_func_exporting.
+          temp522-value = lr_header.
+          INSERT temp522 INTO TABLE lt_param.
+          CLEAR temp523.
+          temp523-name = `ATT_TXT`.
+          temp523-kind = abap_func_exporting.
+          temp523-value = lr_text.
+          INSERT temp523 INTO TABLE lt_param.
+          lr_code = sys_fm_param_ref( t_interface = lt_interface
                                             name        = `RETURN_CODE` ).
           IF lr_code IS BOUND.
-            INSERT VALUE #( name  = `RETURN_CODE`
-                            kind  = abap_func_importing
-                            value = lr_code ) INTO TABLE lt_param.
+            CLEAR temp524.
+            temp524-name = `RETURN_CODE`.
+            temp524-kind = abap_func_importing.
+            temp524-value = lr_code.
+            INSERT temp524 INTO TABLE lt_param.
           ENDIF.
-          DATA(lt_exception) = VALUE abap_func_excpbind_tab( ( name = `ERROR_MESSAGE` value = 1 )
-                                                              ( name = `OTHERS`        value = 2 ) ).
+          CLEAR temp525.
+          temp526-name = `ERROR_MESSAGE`.
+          temp526-value = 1.
+          INSERT temp526 INTO TABLE temp525.
+          temp526-name = `OTHERS`.
+          temp526-value = 2.
+          INSERT temp526 INTO TABLE temp525.
+          lt_exception = temp525.
           sys_fm_raise_subrc( function    = lv_function
                               subrc       = sys_fm_call( function    = lv_function
                                                          t_param     = lt_param
@@ -19876,18 +22683,22 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
                   val = |{ lv_function }: the note could not be attached (return code { <field> })|.
             ENDIF.
           ENDIF.
-        CATCH z2ui5_cx_utk_util_error INTO DATA(lx).
+        CATCH z2ui5_cx_utk_util_error INTO lx.
           RAISE EXCEPTION lx.
-        CATCH cx_root INTO DATA(x).
+        CATCH cx_root INTO x.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val = x.
       ENDTRY.
     ENDIF.
 
+    CLEAR temp527.
+    temp528-n = `DECISION_KEY`.
+    temp528-v = lv_key.
+    INSERT temp528 INTO TABLE temp527.
     wf_call( function    = `SAP_WAPI_DECISION_COMPLETE`
              workitem_id = lv_id
-             t_value     = VALUE #( ( n = `DECISION_KEY` v = lv_key ) )
+             t_value     = temp527
              t_optional  = wf_commit_param( with_commit ) ).
 
   ENDMETHOD.
@@ -19927,21 +22738,29 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD wf_forward.
+    DATA lv_id TYPE string.
+    DATA lv_user TYPE string.
+    DATA temp529 TYPE z2ui5_cl_utk_util_context=>ty_t_name_value.
+    DATA temp530 LIKE LINE OF temp529.
 
     x_raise_on_cloud( `wf_forward` ).
 
-    DATA(lv_id) = wf_workitem_id( val    = workitem_id
+    lv_id = wf_workitem_id( val    = workitem_id
                                   method = `wf_forward` ).
-    DATA(lv_user) = c_trim_upper( user ).
+    lv_user = c_trim_upper( user ).
     IF lv_user IS INITIAL.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
         EXPORTING
           val = `wf_forward: no user`.
     ENDIF.
 
+    CLEAR temp529.
+    temp530-n = `USER_ID`.
+    temp530-v = lv_user.
+    INSERT temp530 INTO TABLE temp529.
     wf_call( function    = `SAP_WAPI_FORWARD_WORKITEM`
              workitem_id = lv_id
-             t_value     = VALUE #( ( n = `USER_ID` v = lv_user ) )
+             t_value     = temp529
              t_optional  = wf_commit_param( with_commit ) ).
 
   ENDMETHOD.
@@ -19959,8 +22778,16 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
   METHOD time_get_user_now.
 
-    DATA(lv_stamp) = time_get_timestampl( ).
-    DATA(lv_tz) = COND string( WHEN tz IS NOT INITIAL THEN tz ELSE time_get_user_timezone( ) ).
+    DATA lv_stamp TYPE timestampl.
+    DATA temp531 TYPE string.
+    DATA lv_tz LIKE temp531.
+    lv_stamp = time_get_timestampl( ).
+    IF tz IS NOT INITIAL.
+      temp531 = tz.
+    ELSE.
+      temp531 = time_get_user_timezone( ).
+    ENDIF.
+    lv_tz = temp531.
     IF lv_tz IS INITIAL.
       lv_tz = `UTC`.
     ENDIF.
@@ -19992,22 +22819,28 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD cal_get_weekday.
 
     " 1900-01-01 was a Monday, so the day distance modulo 7 yields the weekday
-    DATA(lv_days) = date - CONV d( `19000101` ).
+    DATA temp532 TYPE d.
+    DATA lv_days TYPE i.
+    temp532 = `19000101`.
+    lv_days = date - temp532.
     result = lv_days MOD 7 + 1.
 
   ENDMETHOD.
 
   METHOD sys_fm_raise_subrc.
+    DATA lv_exception TYPE string.
+    DATA ls_exception LIKE LINE OF t_exception.
+    DATA lv_msg TYPE string.
 
     IF subrc = 0.
       RETURN.
     ENDIF.
 
-    DATA(lv_exception) = `OTHERS`.
-    LOOP AT t_exception INTO DATA(ls_exception) WHERE value = subrc.
+    lv_exception = `OTHERS`.
+    LOOP AT t_exception INTO ls_exception WHERE value = subrc.
       lv_exception = ls_exception-name.
     ENDLOOP.
-    DATA(lv_msg) = ``.
+    lv_msg = ``.
     IF sy-msgid IS NOT INITIAL.
       lv_msg = |: { text_get( msgid = sy-msgid
                               msgno = sy-msgno
@@ -20027,8 +22860,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_length TYPE i.
     FIELD-SYMBOLS <value> TYPE any.
 
-    DATA(lv_name) = c_trim_upper( name ).
-    DATA(lr_value) = sys_fm_param_ref( t_interface = t_interface
+    DATA lv_name TYPE string.
+    DATA lr_value TYPE REF TO data.
+    DATA temp533 TYPE string.
+    DATA lv_value LIKE temp533.
+    DATA temp534 TYPE abap_func_parmbind.
+    lv_name = c_trim_upper( name ).
+    lr_value = sys_fm_param_ref( t_interface = t_interface
                                        name        = lv_name ).
     IF lr_value IS NOT BOUND.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
@@ -20037,7 +22875,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     ASSIGN lr_value->* TO <value>.
 
-    DATA(lv_value) = CONV string( value ).
+    temp533 = value.
+    lv_value = temp533.
     IF rtti_get_type_kind( <value> ) = cl_abap_datadescr=>typekind_char.
       lv_length = cl_abap_typedescr=>describe_by_data( <value> )->length / cv_char_util_charsize.
       IF strlen( lv_value ) > lv_length.
@@ -20048,16 +22887,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
     <value> = lv_value.
 
-    INSERT VALUE #( name  = lv_name
-                    kind  = abap_func_exporting
-                    value = lr_value ) INTO TABLE t_param.
+    CLEAR temp534.
+    temp534-name = lv_name.
+    temp534-kind = abap_func_exporting.
+    temp534-value = lr_value.
+    INSERT temp534 INTO TABLE t_param.
 
   ENDMETHOD.
 
   METHOD sys_fm_param_ref.
 
-    DATA(lv_name) = c_trim_upper( name ).
-    LOOP AT t_interface INTO DATA(ls_interface) WHERE parameter = lv_name AND paramclass <> `X`.
+    DATA lv_name TYPE string.
+    DATA ls_interface LIKE LINE OF t_interface.
+    lv_name = c_trim_upper( name ).
+    LOOP AT t_interface INTO ls_interface WHERE parameter = lv_name AND paramclass <> `X`.
       result = sys_fm_create_param( ls_interface ).
       RETURN.
     ENDLOOP.
@@ -20087,17 +22930,34 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     FIELD-SYMBOLS <method> TYPE abap_methdescr.
     FIELD-SYMBOLS <value>  TYPE any.
 
-    DATA(lv_class) = `CL_ABAP_CONTEXT_INFO`.
-    DATA(lv_user) = CONV string( uname ).
+    DATA lv_class TYPE string.
+    DATA temp535 TYPE string.
+    DATA lv_user LIKE temp535.
+      DATA temp536 TYPE REF TO cl_abap_classdescr.
+      DATA lo_class LIKE temp536.
+      DATA temp537 TYPE string.
+        DATA ls_param LIKE LINE OF <method>-parameters.
+          DATA temp538 LIKE REF TO lv_user.
+DATA temp78 TYPE abap_parmbind.
+    DATA lr_value TYPE REF TO data.
+      DATA temp539 TYPE string.
+    lv_class = `CL_ABAP_CONTEXT_INFO`.
+    temp535 = uname.
+    lv_user = temp535.
     IF lv_user IS NOT INITIAL.
-      DATA(lo_class) = CAST cl_abap_classdescr( rtti_describe_by_name( lv_class ) ).
-      ASSIGN lo_class->methods[ name = to_upper( method ) ] TO <method>.
+      temp536 ?= rtti_describe_by_name( lv_class ).
+      lo_class = temp536.
+      temp537 = to_upper( method ).
+      READ TABLE lo_class->methods WITH KEY name = temp537 ASSIGNING <method>.
       IF <method> IS ASSIGNED.
-        LOOP AT <method>-parameters INTO DATA(ls_param)
+        LOOP AT <method>-parameters INTO ls_param
              WHERE parm_kind = cl_abap_objectdescr=>importing.
-          INSERT VALUE #( name  = ls_param-name
-                          kind  = cl_abap_objectdescr=>exporting
-                          value = REF #( lv_user ) ) INTO TABLE lt_param.
+          GET REFERENCE OF lv_user INTO temp538.
+CLEAR temp78.
+temp78-name = ls_param-name.
+temp78-kind = cl_abap_objectdescr=>exporting.
+temp78-value = temp538.
+INSERT temp78 INTO TABLE lt_param.
           EXIT.
         ENDLOOP.
       ENDIF.
@@ -20107,12 +22967,13 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
             val = |{ lv_class }=>{ method } answers for the current user only|.
       ENDIF.
     ENDIF.
-    DATA(lr_value) = dyn_call( class_name = lv_class
+    lr_value = dyn_call( class_name = lv_class
                                name       = method
                                t_param    = lt_param ).
     IF lr_value IS BOUND.
       ASSIGN lr_value->* TO <value>.
-      result = condense( CONV string( <value> ) ).
+      temp539 = <value>.
+      result = condense( temp539 ).
     ENDIF.
 
   ENDMETHOD.
@@ -20124,14 +22985,34 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_group      TYPE string.
     DATA lv_index      TYPE i.
 
-    DATA(lv_val) = CONV string( val ).
-    DATA(lv_fmt) = CONV string( format ).
+    DATA temp540 TYPE string.
+    DATA lv_val LIKE temp540.
+    DATA temp541 TYPE string.
+    DATA lv_fmt LIKE temp541.
+    DATA lv_clean TYPE string.
+    DATA lv_i TYPE i.
+      DATA lv_c TYPE string.
+    DATA lv_fmt_clean TYPE string.
+    DATA lv_year TYPE string.
+    DATA lv_month TYPE string.
+    DATA lv_day TYPE string.
+      DATA temp542 LIKE LINE OF lt_fmt_groups.
+      DATA lr_fmt LIKE REF TO temp542.
+        FIELD-SYMBOLS <temp543> LIKE LINE OF lt_val_groups.
+        DATA temp544 LIKE sy-tabix.
+        DATA lv_len TYPE i.
+        DATA lv_len_max LIKE lv_len.
+      DATA lv_pos TYPE i.
+    temp540 = val.
+    lv_val = temp540.
+    temp541 = format.
+    lv_fmt = temp541.
 
     " the digits of the value, all of them and in their runs
-    DATA(lv_clean) = ``.
-    DATA(lv_i) = 0.
+    lv_clean = ``.
+    lv_i = 0.
     WHILE lv_i < strlen( lv_val ).
-      DATA(lv_c) = lv_val+lv_i(1).
+      lv_c = lv_val+lv_i(1).
       IF lv_c >= `0` AND lv_c <= `9`.
         lv_clean = lv_clean && lv_c.
         lv_group = lv_group && lv_c.
@@ -20147,7 +23028,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDIF.
 
     " the letters of the format, all of them and in runs of one letter
-    DATA(lv_fmt_clean) = ``.
+    lv_fmt_clean = ``.
     lv_i = 0.
     WHILE lv_i < strlen( lv_fmt ).
       lv_c = lv_fmt+lv_i(1).
@@ -20168,9 +23049,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
       INSERT lv_group INTO TABLE lt_fmt_groups.
     ENDIF.
 
-    DATA(lv_year)  = ``.
-    DATA(lv_month) = ``.
-    DATA(lv_day)   = ``.
+    lv_year  = ``.
+    lv_month = ``.
+    lv_day   = ``.
 
     " a value written with separators is read by its parts, in the order
     " the format names them: `5.3.2024` is the 5th of March, and a time
@@ -20179,14 +23060,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " year 2410. A day or a month may have one digit, a year its full
     " length; a part longer than the format allows is no date
     IF lines( lt_val_groups ) > 1 AND lines( lt_val_groups ) >= lines( lt_fmt_groups ).
-      LOOP AT lt_fmt_groups REFERENCE INTO DATA(lr_fmt).
+      LOOP AT lt_fmt_groups REFERENCE INTO lr_fmt.
         lv_index = lv_index + 1.
-        lv_group = lt_val_groups[ lv_index ].
-        DATA(lv_len) = strlen( lr_fmt->* ).
+        temp544 = sy-tabix.
+        READ TABLE lt_val_groups INDEX lv_index ASSIGNING <temp543>.
+        sy-tabix = temp544.
+        IF sy-subrc <> 0.
+          ASSERT 1 = 0.
+        ENDIF.
+        lv_group = <temp543>.
+        lv_len = strlen( lr_fmt->* ).
         " one letter for the day or the month (`D.M.YYYY`, `M/D/YYYY`) is
         " the format without leading zeros: its part has one or two digits,
         " else the 15th and the months from October on were no date
-        DATA(lv_len_max) = lv_len.
+        lv_len_max = lv_len.
         IF lr_fmt->*(1) <> `Y` AND lv_len_max < 2.
           lv_len_max = 2.
         ENDIF.
@@ -20220,7 +23107,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         RETURN.
       ENDIF.
 
-      DATA(lv_pos) = 0.
+      lv_pos = 0.
       lv_i = 0.
       WHILE lv_i < strlen( lv_fmt_clean ).
         lv_c = lv_fmt_clean+lv_i(1).
@@ -20259,6 +23146,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD rtti_check_table_standard.
 
     DATA lo_type TYPE REF TO cl_abap_typedescr.
+        DATA temp545 TYPE REF TO cl_abap_tabledescr.
+        DATA temp50 TYPE xsdboolean.
 
     " REFERENCE_IS_INITIAL is a classic exception, the CATCH below cannot see it
     cl_abap_typedescr=>describe_by_data_ref( EXPORTING  p_data_ref           = val
@@ -20272,7 +23161,9 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         IF lo_type->kind <> cl_abap_typedescr=>kind_table.
           RETURN.
         ENDIF.
-        result = xsdbool( CAST cl_abap_tabledescr( lo_type )->table_kind = cl_abap_tabledescr=>tablekind_std ).
+        temp545 ?= lo_type.
+        temp50 = boolc( temp545->table_kind = cl_abap_tabledescr=>tablekind_std ).
+        result = temp50.
       CATCH cx_root ##NO_HANDLER.
     ENDTRY.
 
@@ -20291,7 +23182,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     " more than the format has letters (`202403151` for YYYYMMDD) is no
     " date. conv_string_to_date reads the first eight and drops the rest,
     " as it does with a time behind a date
-    lv_str = condense( CONV string( val ) ).
+    DATA temp546 TYPE string.
+    DATA temp51 TYPE xsdboolean.
+    temp546 = val.
+    lv_str = condense( temp546 ).
     IF lv_str IS NOT INITIAL AND lv_str CO `0123456789`.
       lv_fmt = format.
       lv_max = count( val = lv_fmt
@@ -20339,7 +23233,8 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         lv_max = 31.
     ENDCASE.
 
-    result = xsdbool( lv_day <= lv_max ).
+    temp51 = boolc( lv_day <= lv_max ).
+    result = temp51.
   ENDMETHOD.
 
   METHOD bus_search_help_field_type.
@@ -20366,11 +23261,20 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
 
     " ISO 639-1 codes are case-insensitive, the SAP key comes back as T002
     " or the map has it
-    DATA(lv_iso) = to_lower( c_trim( val ) ).
+    DATA lv_iso TYPE string.
+    TYPES temp42 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_pairs TYPE temp42.
+    DATA lv_pair LIKE LINE OF lt_pairs.
+      DATA lv_key TYPE string.
+      DATA lv_map_iso TYPE string.
+        DATA lv_laiso TYPE string.
+          DATA lv_view TYPE string.
+          DATA lv_tab TYPE string.
+    lv_iso = to_lower( c_trim( val ) ).
 
-    SPLIT cv_lang_map AT `;` INTO TABLE DATA(lt_pairs).
-    LOOP AT lt_pairs INTO DATA(lv_pair).
-      SPLIT lv_pair AT `:` INTO DATA(lv_key) DATA(lv_map_iso).
+    SPLIT cv_lang_map AT `;` INTO TABLE lt_pairs.
+    LOOP AT lt_pairs INTO lv_pair.
+      SPLIT lv_pair AT `:` INTO lv_key lv_map_iso.
       IF lv_map_iso = lv_iso.
         result = lv_key.
         RETURN.
@@ -20378,14 +23282,14 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     ENDLOOP.
 
     TRY.
-        DATA(lv_laiso) = to_upper( lv_iso ).
+        lv_laiso = to_upper( lv_iso ).
         " the released view on ABAP Cloud, where T002 cannot be read
         IF check_abap_cloud( ) = abap_true.
-          DATA(lv_view) = `I_LANGUAGE`.
-          SELECT SINGLE language FROM (lv_view) WHERE languageisocode = @lv_laiso INTO @result.
+          lv_view = `I_LANGUAGE`.
+          SELECT SINGLE language FROM (lv_view) INTO result WHERE languageisocode = lv_laiso.
         ELSE.
-          DATA(lv_tab) = `T002`.
-          SELECT SINGLE spras FROM (lv_tab) WHERE laiso = @lv_laiso INTO @result.
+          lv_tab = `T002`.
+          SELECT SINGLE spras FROM (lv_tab) INTO result WHERE laiso = lv_laiso.
         ENDIF.
         IF sy-subrc <> 0.
           CLEAR result.
@@ -20399,7 +23303,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
   METHOD sys_langu.
 
     " a two-letter ISO code (EN, DE) becomes the one-letter SAP key
-    DATA(lv_val) = c_trim( CONV string( val ) ).
+    DATA temp547 TYPE string.
+    DATA lv_val TYPE string.
+    temp547 = val.
+    lv_val = c_trim( temp547 ).
     IF strlen( lv_val ) = 2.
       result = lang_iso_to_sap( lv_val ).
     ELSE.
@@ -20489,7 +23396,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
     DATA lv_off       TYPE i.
     DATA lv_len       TYPE i.
 
-    DATA(lo_matcher) = regex_create_matcher( val   = val
+    DATA lo_matcher TYPE REF TO object.
+          DATA lx_error TYPE REF TO cx_root.
+      DATA temp548 TYPE z2ui5_cl_utk_util_context=>ty_s_regex_match.
+    lo_matcher = regex_create_matcher( val   = val
                                              regex = regex ).
 
     DO.
@@ -20509,7 +23419,7 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
           CALL METHOD lo_matcher->(`GET_LENGTH`)
             RECEIVING
               length = lv_len.
-        CATCH cx_root INTO DATA(lx_error).
+        CATCH cx_root INTO lx_error.
           RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
             EXPORTING
               val      = |Regular expression { regex }: { lx_error->get_text( ) }|
@@ -20527,8 +23437,10 @@ CLASS z2ui5_cl_utk_util_context IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      INSERT VALUE #( off = lv_off
-                      len = lv_len ) INTO TABLE result.
+      CLEAR temp548.
+      temp548-off = lv_off.
+      temp548-len = lv_len.
+      INSERT temp548 INTO TABLE result.
     ENDDO.
 
   ENDMETHOD.

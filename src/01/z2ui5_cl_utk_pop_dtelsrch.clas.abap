@@ -452,23 +452,22 @@ CLASS z2ui5_cl_utk_pop_dtelsrch IMPLEMENTATION.
     lv_rows    = max_rows + 1.
 
     TRY.
-        SELECT rollname, ddlanguage, ddtext, reptext, scrtext_s, scrtext_m, scrtext_l
-          FROM (lv_tabname)
-          WHERE ddlanguage = @lv_langu
+        SELECT rollname ddlanguage ddtext reptext scrtext_s scrtext_m scrtext_l
+          FROM (lv_tabname) UP TO lv_rows ROWS INTO CORRESPONDING FIELDS OF TABLE lt_dd04t
+          WHERE ddlanguage = lv_langu
             AND as4local   = 'A'
-            AND (    rollname  LIKE @lv_p2 ESCAPE '#'
-                  OR ddtext    LIKE @lv_p1 ESCAPE '#' OR ddtext    LIKE @lv_p2 ESCAPE '#'
-                  OR ddtext    LIKE @lv_p3 ESCAPE '#' OR ddtext    LIKE @lv_p4 ESCAPE '#'
-                  OR reptext   LIKE @lv_p1 ESCAPE '#' OR reptext   LIKE @lv_p2 ESCAPE '#'
-                  OR reptext   LIKE @lv_p3 ESCAPE '#' OR reptext   LIKE @lv_p4 ESCAPE '#'
-                  OR scrtext_s LIKE @lv_p1 ESCAPE '#' OR scrtext_s LIKE @lv_p2 ESCAPE '#'
-                  OR scrtext_s LIKE @lv_p3 ESCAPE '#' OR scrtext_s LIKE @lv_p4 ESCAPE '#'
-                  OR scrtext_m LIKE @lv_p1 ESCAPE '#' OR scrtext_m LIKE @lv_p2 ESCAPE '#'
-                  OR scrtext_m LIKE @lv_p3 ESCAPE '#' OR scrtext_m LIKE @lv_p4 ESCAPE '#'
-                  OR scrtext_l LIKE @lv_p1 ESCAPE '#' OR scrtext_l LIKE @lv_p2 ESCAPE '#'
-                  OR scrtext_l LIKE @lv_p3 ESCAPE '#' OR scrtext_l LIKE @lv_p4 ESCAPE '#' )
-          ORDER BY rollname
-          INTO CORRESPONDING FIELDS OF TABLE @lt_dd04t UP TO @lv_rows ROWS.
+            AND (    rollname  LIKE lv_p2 ESCAPE '#'
+                  OR ddtext    LIKE lv_p1 ESCAPE '#' OR ddtext    LIKE lv_p2 ESCAPE '#'
+                  OR ddtext    LIKE lv_p3 ESCAPE '#' OR ddtext    LIKE lv_p4 ESCAPE '#'
+                  OR reptext   LIKE lv_p1 ESCAPE '#' OR reptext   LIKE lv_p2 ESCAPE '#'
+                  OR reptext   LIKE lv_p3 ESCAPE '#' OR reptext   LIKE lv_p4 ESCAPE '#'
+                  OR scrtext_s LIKE lv_p1 ESCAPE '#' OR scrtext_s LIKE lv_p2 ESCAPE '#'
+                  OR scrtext_s LIKE lv_p3 ESCAPE '#' OR scrtext_s LIKE lv_p4 ESCAPE '#'
+                  OR scrtext_m LIKE lv_p1 ESCAPE '#' OR scrtext_m LIKE lv_p2 ESCAPE '#'
+                  OR scrtext_m LIKE lv_p3 ESCAPE '#' OR scrtext_m LIKE lv_p4 ESCAPE '#'
+                  OR scrtext_l LIKE lv_p1 ESCAPE '#' OR scrtext_l LIKE lv_p2 ESCAPE '#'
+                  OR scrtext_l LIKE lv_p3 ESCAPE '#' OR scrtext_l LIKE lv_p4 ESCAPE '#' )
+          ORDER BY rollname.
 
       CATCH cx_root INTO lx.
         client->message_toast_display( |Search failed: { lx->get_text( ) }| ).
@@ -567,27 +566,24 @@ DATA lt_r_rollname TYPE temp2.
     lv_dd04l  = `DD04L`.
 
     TRY.
-        SELECT rollname, ddlanguage, ddtext, reptext, scrtext_s, scrtext_m, scrtext_l
-          FROM (lv_dd04t)
-          WHERE rollname   IN @lt_r_rollname
-            AND ddlanguage = @lv_langu2
+        SELECT rollname ddlanguage ddtext reptext scrtext_s scrtext_m scrtext_l
+          FROM (lv_dd04t) INTO CORRESPONDING FIELDS OF TABLE lt_text2
+          WHERE rollname   IN lt_r_rollname
+            AND ddlanguage = lv_langu2
             AND as4local   = 'A'
-          ORDER BY rollname, ddlanguage
-          INTO CORRESPONDING FIELDS OF TABLE @lt_text2.
+          ORDER BY rollname ddlanguage.
 
-        SELECT rollname, ddlanguage
-          FROM (lv_dd04t)
-          WHERE rollname IN @lt_r_rollname
+        SELECT rollname ddlanguage
+          FROM (lv_dd04t) INTO CORRESPONDING FIELDS OF TABLE lt_count
+          WHERE rollname IN lt_r_rollname
             AND as4local = 'A'
-          ORDER BY rollname, ddlanguage
-          INTO CORRESPONDING FIELDS OF TABLE @lt_count.
+          ORDER BY rollname ddlanguage.
 
-        SELECT rollname, datatype, leng
-          FROM (lv_dd04l)
-          WHERE rollname IN @lt_r_rollname
+        SELECT rollname datatype leng
+          FROM (lv_dd04l) INTO CORRESPONDING FIELDS OF TABLE lt_dd04l
+          WHERE rollname IN lt_r_rollname
             AND as4local = 'A'
-          ORDER BY rollname
-          INTO CORRESPONDING FIELDS OF TABLE @lt_dd04l.
+          ORDER BY rollname.
 
       CATCH cx_root INTO lx.
         client->message_toast_display( |Details could not be read: { lx->get_text( ) }| ).
