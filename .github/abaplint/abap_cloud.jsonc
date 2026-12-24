@@ -14,7 +14,7 @@
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
       // the release abaplint.jsonc pins - moved with it by scripts/core-pin.mjs
-      "branch": "main",
+      "branch": "1.153.0",
       "folder": "/abap2UI5",
       "files": "/src/0[0-2]/**/*.*"
     }
