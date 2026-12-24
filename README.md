@@ -24,6 +24,18 @@ they are; every object here has a name of its own (`z2ui5_*_utk_*`), so ui-toolk
 installs next to them and an app switches when it is ready - see
 [Switching from layout-management, popups or range-filter](#switching-from-layout-management-popups-or-range-filter).
 
+## Browser demo and customer directory
+
+[Run the demo locally](web/README.md) or start `?app_start=z2ui5_cl_utk_app_smp_62`
+in SAP. Create a customer, select its row, edit the name and save. Select the row
+again to delete it. The example stores only session data.
+
+`z2ui5_cl_utk_crud` in package 05 manages keyed text records. Call `add`,
+`list` and `get`, then pass the returned row with its revision to `change` or
+`remove`. A stale revision or duplicate ID raises `z2ui5_cx_utk_util_error`.
+The revision protects this instance only. Enforce authorisations, locks and
+persistence in the application before saving business data.
+
 ## What is inside
 
 | Package | Prefix | What |
@@ -44,11 +56,8 @@ installs next to them and an app switches when it is ready - see
 - NetWeaver 7.02 - 7.40: the branch `702`, downported from `main` with
   abaplint on every push
 - [abap2UI5](https://github.com/abap2UI5/abap2UI5) - nothing else; the
-  checks run against the version pinned in `abaplint.jsonc` - its `main` for
-  now: the unit test of `z2ui5_cl_utk_pop_range` implements the client
-  interface of `main`, which dropped `_event_client` after 1.151.0 - with
-  1.151.0 or older that test class does not activate (until 1.152.0 is
-  released, install abap2UI5 from its `main`)
+  checks target release 1.153.0 (1.153.0-702 on older systems).
+  The client double in the range popup tests requires at least 1.152.0.
 
 **Steps** - with [abapGit](https://abapgit.org): abap2UI5, then this
 repository - branch `main`, or `702` below 7.50.

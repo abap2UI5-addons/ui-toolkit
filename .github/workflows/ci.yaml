@@ -11,8 +11,7 @@ name: ci
 #   rename        the namespace rename check (npm run rename)
 #   abap2ui5lint  the app classes and their views (abap2ui5lint.jsonc)
 #
-# The core is pinned to a release tag (scripts/core-pin.mjs) - to its main
-# for now, until 1.152.0 (MIN_RELEASE) is released.
+# The core is pinned to a release tag (scripts/core-pin.mjs).
 #
 # ui-toolkit builds on abap2UI5 alone, no sibling addon -
 # there is no .github/deps.json. The weekly run is the canary: it lints and
