@@ -89,6 +89,7 @@ CLASS /z2ui5/cl_utk_app_smp_00 IMPLEMENTATION.
                          ( key = `55` text = `Select-Options and variants of the app` info = `var_filter=>factory_by_filter, var_pop_read, var_pop_save, pop_filter=>factory` )
                          ( key = `56` text = `Variants and selection keys by code` info = `var_store=>dynamic_value, resolve, filter_of_values, transport, var_sel=>keys, delete, transport` )
                          ( key = `57` text = `Search fields of a list` info = `var_filter=>factory_by_fields: labels, language, variants of the app` )
+                         ( key = `62` text = `Customer directory` info = `crud: create, edit and delete session records` )
                          ( key = `61` text = `Message strip` info = `msg_strip: set, set_by_msg, clear, set_output` ) ).
       view_display( ).
       RETURN.
@@ -228,6 +229,8 @@ CLASS /z2ui5/cl_utk_app_smp_00 IMPLEMENTATION.
         CREATE OBJECT lo_app TYPE /z2ui5/cl_utk_app_smp_56.
       WHEN `57`.
         CREATE OBJECT lo_app TYPE /z2ui5/cl_utk_app_smp_57.
+      WHEN `62`.
+        CREATE OBJECT lo_app TYPE /z2ui5/cl_utk_app_smp_62.
       WHEN `61`.
         CREATE OBJECT lo_app TYPE /z2ui5/cl_utk_app_smp_61.
       WHEN OTHERS.
