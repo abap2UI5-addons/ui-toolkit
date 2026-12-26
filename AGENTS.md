@@ -93,9 +93,9 @@ the former 7.02 `standard` became `main` with its SQL rewritten once, the
 branch `cloud` is gone.
 
 **ABAP SQL: commas in every list, `INTO` last.** A statement with `@` is
-checked in strict mode by the system, and abaplint (2.120.125) accepts what
-the system refuses - the SQL rewritten on 2026-11-29 passed every gate here
-and did not activate on the first pull (2026-11-30):
+checked in strict mode by the system. The SQL rewritten on 2026-11-29 passed
+every gate here and did not activate on the first pull (2026-11-30);
+`check_syntax` reports a list without commas since (abaplint/abaplint#4961):
 
 ```abap
 SELECT arbgb, msgnr, COUNT( * ) AS cnt
