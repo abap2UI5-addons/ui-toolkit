@@ -4,9 +4,7 @@
   "version": "1.0.0",
   "description": "The building blocks most abap2UI5 apps need: popups, table and form layouts users arrange themselves, select-options with selection variants.",
   "scripts": {
-    "syfixes": "find src -type f -name '*.abap' -exec sed -i -e 's/ RAISE EXCEPTION TYPE cx_sy_itab_line_not_found/ ASSERT 1 = 0/g' {} + ",
-    "strip_trailing_ws": "find src -type f -name '*.abap' -exec sed -i 's/[[:space:]]\\+$//' {} +",
-    "auto_downport": "npm run check:702 && rm -rf src && cp -r build/702/src src && npm run syfixes && npm run strip_trailing_ws && cp -f .github/abaplint/abap_702.jsonc abaplint.jsonc && abaplint abaplint.jsonc",
+    "auto_downport": "npm run check:702 && rm -rf src && cp -r build/702/src src && cp -f .github/abaplint/abap_702.jsonc abaplint.jsonc && abaplint abaplint.jsonc",
     "rename": "node .github/scripts/rename.mjs",
     "lint": "abaplint ./abaplint.jsonc",
     "check:cloud": "abaplint .github/abaplint/abap_cloud.jsonc",
@@ -28,9 +26,14 @@
   "devDependencies": {
     "@abap2ui5/linter": "^0.13.2",
     "@abap2ui5/linter-render": "^0.13.2",
-    "@abaplint/cli": "^2.120.149"
+    "@abaplint/cli": "2.120.149"
   },
   "engines": {
     "node": ">=22"
+  },
+  "updateDeps": {
+    "skip": {
+      "@abaplint/cli": "from 2.120.150 on redundant_conversion reports INSERT CONV string( lr_tcomp->name ) in the abap-util copy z2ui5_cl_utk_util_context - back to ^latest once abap-util has dropped the CONV and the copy is refreshed"
+    }
   }
 }
