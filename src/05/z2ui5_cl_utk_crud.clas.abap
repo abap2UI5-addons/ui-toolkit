@@ -28,16 +28,29 @@ ENDCLASS.
 
 CLASS z2ui5_cl_utk_crud IMPLEMENTATION.
   METHOD add.
-    DATA(lv_id) = condense( id ).
-    IF lv_id IS INITIAL OR condense( content ) = `` OR line_exists( mt_rows[ id = lv_id ] ).
+    DATA lv_id TYPE string.
+    DATA temp1 LIKE sy-subrc.
+    DATA temp2 TYPE z2ui5_cl_utk_crud=>ty_s_row.
+    lv_id = condense( id ).
+    IF NOT ( lv_id IS INITIAL ) AND NOT ( condense( content ) = `` ).
+      READ TABLE mt_rows WITH KEY id = lv_id TRANSPORTING NO FIELDS.
+      temp1 = sy-subrc.
+    ENDIF.
+    IF lv_id IS INITIAL OR condense( content ) = `` OR temp1 = 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Enter a unique ID and a value`.
     ENDIF.
     mv_revision = mv_revision + 1.
-    INSERT VALUE #( id = lv_id content = content revision = mv_revision ) INTO TABLE mt_rows.
+    CLEAR temp2.
+    temp2-id = lv_id.
+    temp2-content = content.
+    temp2-revision = mv_revision.
+    INSERT temp2 INTO TABLE mt_rows.
   ENDMETHOD.
 
   METHOD get.
-    READ TABLE mt_rows INTO result WITH TABLE KEY id = condense( id ).
+    DATA temp1 TYPE string.
+    temp1 = condense( id ).
+    READ TABLE mt_rows INTO result WITH TABLE KEY id = temp1.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Unknown record`.
     ENDIF.
@@ -54,12 +67,17 @@ CLASS z2ui5_cl_utk_crud IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD change.
+    DATA temp3 TYPE z2ui5_cl_utk_crud=>ty_s_row.
     check_revision( row ).
     IF condense( row-content ) = ``.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Enter a value`.
     ENDIF.
     mv_revision = mv_revision + 1.
-    MODIFY TABLE mt_rows FROM VALUE #( id = condense( row-id ) content = row-content revision = mv_revision ).
+    CLEAR temp3.
+    temp3-id = condense( row-id ).
+    temp3-content = row-content.
+    temp3-revision = mv_revision.
+    MODIFY TABLE mt_rows FROM temp3.
   ENDMETHOD.
 
   METHOD remove.

@@ -8,7 +8,7 @@ CLASS z2ui5_cl_utk_crud_db DEFINITION PUBLIC FINAL CREATE PUBLIC.
         content TYPE string,
         token TYPE string,
       END OF ty_s_row.
-    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH EMPTY KEY.
+    TYPES ty_t_row TYPE STANDARD TABLE OF ty_s_row WITH DEFAULT KEY.
     DATA scope_id TYPE string READ-ONLY.
     "! Select the application scope within the current user.
     METHODS constructor IMPORTING scope TYPE string.
@@ -47,20 +47,29 @@ CLASS z2ui5_cl_utk_crud_db IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD add.
+    DATA temp3 TYPE z2ui5_utk5.
+    DATA ls_row LIKE temp3.
     validate( content ).
-    DATA(ls_row) = VALUE z2ui5_utk5( uname = sy-uname scope_id = scope_id id = key_of( id )
-                                      content = content token = z2ui5_cl_utk_util_context=>uuid_get_c32( ) ).
-    INSERT z2ui5_utk5 FROM @ls_row.
+    CLEAR temp3.
+    temp3-uname = sy-uname.
+    temp3-scope_id = scope_id.
+    temp3-id = key_of( id ).
+    temp3-content = content.
+    temp3-token = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
+    ls_row = temp3.
+    INSERT z2ui5_utk5 FROM ls_row.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `This ID already exists`.
     ENDIF.
   ENDMETHOD.
 
   METHOD get.
-    DATA(lv_id) = key_of( id ).
-    SELECT SINGLE id, content, token FROM z2ui5_utk5
-      WHERE uname = @sy-uname AND scope_id = @scope_id AND id = @lv_id
-      INTO CORRESPONDING FIELDS OF @result.
+    DATA lv_id TYPE string.
+    DATA temp1 LIKE scope_id.
+    lv_id = key_of( id ).
+    temp1 = scope_id.
+    SELECT SINGLE id content token FROM z2ui5_utk5 INTO CORRESPONDING FIELDS OF result
+      WHERE uname = sy-uname AND scope_id = temp1 AND id = lv_id.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Record no longer available`.
     ENDIF.
@@ -68,31 +77,39 @@ CLASS z2ui5_cl_utk_crud_db IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD list.
-    SELECT id, content, token FROM z2ui5_utk5
-      WHERE uname = @sy-uname AND scope_id = @scope_id
-      ORDER BY id INTO CORRESPONDING FIELDS OF TABLE @result.
-    LOOP AT result ASSIGNING FIELD-SYMBOL(<row>).
+    DATA temp2 LIKE scope_id.
+    FIELD-SYMBOLS <row> LIKE LINE OF result.
+    temp2 = scope_id.
+    SELECT id content token FROM z2ui5_utk5 INTO CORRESPONDING FIELDS OF TABLE result
+      WHERE uname = sy-uname AND scope_id = temp2
+      ORDER BY id.
+    LOOP AT result ASSIGNING <row>.
       <row>-id = condense( <row>-id ).
     ENDLOOP.
   ENDMETHOD.
 
   METHOD change.
+    DATA lv_id TYPE string.
+    DATA lv_token TYPE string.
+    DATA lv_scope LIKE scope_id.
     validate( row-content ).
-    DATA(lv_id) = key_of( row-id ).
-    DATA(lv_token) = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
-    DATA(lv_scope) = scope_id.
-    UPDATE z2ui5_utk5 SET content = @row-content, token = @lv_token
-      WHERE uname = @sy-uname AND scope_id = @lv_scope AND id = @lv_id AND token = @row-token.
+    lv_id = key_of( row-id ).
+    lv_token = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
+    lv_scope = scope_id.
+    UPDATE z2ui5_utk5 SET content = row-content, token = lv_token
+      WHERE uname = sy-uname AND scope_id = lv_scope AND id = lv_id AND token = row-token.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Record changed. Select it again.`.
     ENDIF.
   ENDMETHOD.
 
   METHOD remove.
-    DATA(lv_id) = key_of( row-id ).
-    DATA(lv_scope) = scope_id.
+    DATA lv_id TYPE string.
+    DATA lv_scope LIKE scope_id.
+    lv_id = key_of( row-id ).
+    lv_scope = scope_id.
     DELETE FROM z2ui5_utk5
-      WHERE uname = @sy-uname AND scope_id = @lv_scope AND id = @lv_id AND token = @row-token.
+      WHERE uname = sy-uname AND scope_id = lv_scope AND id = lv_id AND token = row-token.
     IF sy-subrc <> 0.
       RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error EXPORTING val = `Record changed. Select it again.`.
     ENDIF.

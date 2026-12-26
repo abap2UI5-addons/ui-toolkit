@@ -1277,6 +1277,12 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
   METHOD cell_control.
 
     DATA entry LIKE LINE OF t_cell_control.
+    DATA lv_name TYPE string.
+    DATA temp7 TYPE string_table.
+    DATA lt_kind LIKE temp7.
+    DATA temp9 TYPE string_table.
+    DATA lt_control LIKE temp9.
+    DATA lv_kind LIKE LINE OF lt_kind.
     LOOP AT t_cell_control INTO entry.
       IF rollname CP entry-rollname.
         result = entry-control.
@@ -1286,18 +1292,38 @@ CLASS z2ui5_cl_utk_layo_builder IMPLEMENTATION.
 
     " the type name ends in _CELL_<kind> (ty_s_cell_* of this class) or in
     " _UTK_S_<kind> (a structure of an app, a column of an older layout)
-    DATA(lv_name) = to_upper( rollname ).
-    DATA(lt_kind) = VALUE string_table( ( `ICON` ) ( `RADIALCHART` ) ( `PROGRESSIND` ) ( `STATUSIND` )
-                                        ( `GENERICTAG` ) ( `SWITCH` ) ( `INPUT` ) ( `BUTTON` ) ( `BUTTONS` )
-                                        ( `OBJSTATUS` ) ( `OBJNUMBER` ) ( `OBJIDENT` ) ( `LINK` ) ).
-    DATA(lt_control) = VALUE string_table( ( cs_cell_control-icon ) ( cs_cell_control-radial_chart )
-                                           ( cs_cell_control-progress_ind ) ( cs_cell_control-status_ind )
-                                           ( cs_cell_control-generic_tag ) ( cs_cell_control-switch )
-                                           ( cs_cell_control-input ) ( cs_cell_control-button )
-                                           ( cs_cell_control-buttons )
-                                           ( cs_cell_control-obj_status ) ( cs_cell_control-obj_number )
-                                           ( cs_cell_control-obj_ident ) ( cs_cell_control-link ) ).
-    LOOP AT lt_kind INTO DATA(lv_kind).
+    lv_name = to_upper( rollname ).
+    CLEAR temp7.
+    INSERT `ICON` INTO TABLE temp7.
+    INSERT `RADIALCHART` INTO TABLE temp7.
+    INSERT `PROGRESSIND` INTO TABLE temp7.
+    INSERT `STATUSIND` INTO TABLE temp7.
+    INSERT `GENERICTAG` INTO TABLE temp7.
+    INSERT `SWITCH` INTO TABLE temp7.
+    INSERT `INPUT` INTO TABLE temp7.
+    INSERT `BUTTON` INTO TABLE temp7.
+    INSERT `BUTTONS` INTO TABLE temp7.
+    INSERT `OBJSTATUS` INTO TABLE temp7.
+    INSERT `OBJNUMBER` INTO TABLE temp7.
+    INSERT `OBJIDENT` INTO TABLE temp7.
+    INSERT `LINK` INTO TABLE temp7.
+    lt_kind = temp7.
+    CLEAR temp9.
+    INSERT cs_cell_control-icon INTO TABLE temp9.
+    INSERT cs_cell_control-radial_chart INTO TABLE temp9.
+    INSERT cs_cell_control-progress_ind INTO TABLE temp9.
+    INSERT cs_cell_control-status_ind INTO TABLE temp9.
+    INSERT cs_cell_control-generic_tag INTO TABLE temp9.
+    INSERT cs_cell_control-switch INTO TABLE temp9.
+    INSERT cs_cell_control-input INTO TABLE temp9.
+    INSERT cs_cell_control-button INTO TABLE temp9.
+    INSERT cs_cell_control-buttons INTO TABLE temp9.
+    INSERT cs_cell_control-obj_status INTO TABLE temp9.
+    INSERT cs_cell_control-obj_number INTO TABLE temp9.
+    INSERT cs_cell_control-obj_ident INTO TABLE temp9.
+    INSERT cs_cell_control-link INTO TABLE temp9.
+    lt_control = temp9.
+    LOOP AT lt_kind INTO lv_kind.
       IF lv_name CP |*_CELL_{ lv_kind }| OR lv_name CP |*_UTK_S_{ lv_kind }|.
         READ TABLE lt_control INTO result INDEX sy-tabix.
         RETURN.
