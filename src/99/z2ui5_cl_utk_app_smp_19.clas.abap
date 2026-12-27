@@ -54,20 +54,20 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       mv_object_key = `4711`.
       mv_file_type  = `txt,csv,pdf,png,jpg`.
       view_display( ).
-    ELSEIF client->check_on_nav_back( ).
+    ELSEIF client->check_on_nav_back( ) IS NOT INITIAL.
       " the way back from the popup - before check_on_navigated( ), which is
       " true then too
       view_display( ).
       on_navigation( ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       " the first start is the arm above; this is a restore, where
       " get_app_prev( ) is no popup
       view_display( ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 
@@ -93,6 +93,7 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
   METHOD on_navigation.
 
     DATA popup TYPE REF TO z2ui5_cl_utk_pop_attach.
+      DATA lv_files TYPE i.
 
     TRY.
         popup ?= client->get_app_prev( ).
@@ -101,7 +102,7 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
     ENDTRY.
     IF popup IS BOUND.
       " the app reads its store like the popup does
-      DATA(lv_files) = lines( z2ui5_if_utk_pop_store~list( object_type = cv_object_type
+      lv_files = lines( z2ui5_if_utk_pop_store~list( object_type = cv_object_type
                                                            object_key  = mv_object_key ) ).
       client->message_toast_display( |{ lv_files } file(s) kept for { mv_object_key }| ).
     ENDIF.
@@ -127,11 +128,11 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
     DATA ls_gos  TYPE z2ui5_cl_utk_util_context=>ty_s_gos.
     DATA lv_dot  TYPE i.
 
-    LOOP AT z2ui5_cl_utk_util_db=>load_multi_by_handle( uname   = sy-uname
-                                                        handle  = cv_handle
-                                                        handle2 = object_handle( object_type = object_type
-                                                                                 object_key  = object_key ) )
-         INTO DATA(ls_db).
+    DATA temp1 TYPE z2ui5_cl_utk_util_db=>ty_t_db.
+    DATA ls_db LIKE LINE OF temp1.
+    temp1 = z2ui5_cl_utk_util_db=>load_multi_by_handle( uname = sy-uname handle = cv_handle handle2 = object_handle( object_type = object_type object_key = object_key ) ).
+    LOOP AT temp1
+         INTO ls_db.
       " a row that cannot be read is no file
       TRY.
           CLEAR ls_file.
@@ -179,8 +180,10 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
     DATA ls_file TYPE ty_s_file.
 
     " a check of the store: what it refuses, it raises - nothing is stored
-    LOOP AT z2ui5_if_utk_pop_store~list( object_type = object_type
-                                         object_key  = object_key ) INTO DATA(ls_gos).
+    DATA temp2 TYPE z2ui5_cl_utk_util_context=>ty_t_gos.
+    DATA ls_gos LIKE LINE OF temp2.
+    temp2 = z2ui5_if_utk_pop_store~list( object_type = object_type object_key = object_key ).
+    LOOP AT temp2 INTO ls_gos.
       IF to_upper( ls_gos-file_name ) = to_upper( file_name ).
         RAISE EXCEPTION TYPE z2ui5_cx_utk_util_error
           EXPORTING
@@ -214,14 +217,16 @@ CLASS z2ui5_cl_utk_app_smp_19 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Attachments in a Store of the App`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )

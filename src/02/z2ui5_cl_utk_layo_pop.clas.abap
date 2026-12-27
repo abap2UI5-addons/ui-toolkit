@@ -372,6 +372,8 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
       DATA temp6 LIKE sy-subrc.
       FIELD-SYMBOLS <temp7> LIKE LINE OF lt_comp.
       DATA temp8 LIKE sy-tabix.
+    DATA temp1 TYPE z2ui5_if_client=>ty_s_event_control.
+      DATA temp3 TYPE string_table.
     popup = z2ui5_cl_ui5_view_builder=>factory(
                       )->ele( n = `FragmentDefinition` ns = `core`
                       )->a( n = `xmlns` v = `sap.m`
@@ -402,6 +404,9 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
     " the search runs on every keystroke: the last firing is kept (a
     " roundtrip in flight drops the events behind it), without the busy
     " overlay
+    CLEAR temp1.
+    temp1-check_queue_last = abap_true.
+    temp1-check_no_busy = abap_true.
     tab->ele( `headerToolbar`
         )->ele( `OverflowToolbar`
         )->tag( `ToolbarSpacer`
@@ -412,13 +417,16 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
                                          z2ui5_cl_utk_util_context=>rtti_get_data_element_texts( 'NAME_FELD' )-long }|
         )->a( n = `liveChange` v = client->_event( val    = 'BUTTON_SEARCH'
                                                       arg    = `${$source>/value}`
-                                                      s_ctrl = VALUE #( check_queue_last = abap_true
-                                                                        check_no_busy    = abap_true ) ) ).
+                                                      s_ctrl = temp1 ) ).
 
 
     " the rows dragged to their place - the drop names the dragged row and
     " the row it was dropped on by their binding paths
     IF mo_layout->ms_popup-move = abap_true.
+      CLEAR temp3.
+      INSERT `${$parameters>/draggedControl}.getBindingContext().getPath()` INTO TABLE temp3.
+      INSERT `${$parameters>/droppedControl}.getBindingContext().getPath()` INTO TABLE temp3.
+      INSERT `${$parameters>/dropPosition}` INTO TABLE temp3.
       tab->ele( `dragDropConfig`
           )->ele( n = `DragDropInfo` ns = `dnd`
           )->a( n = `sourceAggregation` v = `items`
@@ -426,9 +434,7 @@ CLASS z2ui5_cl_utk_layo_pop IMPLEMENTATION.
           )->a( n = `dropPosition` v = `Between`
           )->a( n = `drop` v = client->_event(
                                    val   = 'COLUMN_DROP'
-                                   t_arg = VALUE #( ( `${$parameters>/draggedControl}.getBindingContext().getPath()` )
-                                                    ( `${$parameters>/droppedControl}.getBindingContext().getPath()` )
-                                                    ( `${$parameters>/dropPosition}` ) ) ) ).
+                                   t_arg = temp3 ) ).
     ENDIF.
 
     list = tab->ele( `ColumnListItem` ).

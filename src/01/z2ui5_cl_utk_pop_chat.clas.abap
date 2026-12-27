@@ -347,7 +347,9 @@ CLASS z2ui5_cl_utk_pop_chat IMPLEMENTATION.
 
   METHOD check_confirmed.
 
-    result = xsdbool( mv_last_answer IS NOT INITIAL ).
+    DATA temp1 TYPE xsdboolean.
+    temp1 = boolc( mv_last_answer IS NOT INITIAL ).
+    result = temp1.
 
   ENDMETHOD.
 

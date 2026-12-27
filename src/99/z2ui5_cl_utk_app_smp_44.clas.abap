@@ -102,7 +102,7 @@ z2ui5_cl_utk_layo_builder=>xml_build_simple_form( i_data   = temp1
 
   METHOD get_data.
 
-    SELECT SINGLE * FROM z2ui5_utk1 INTO @ms_data ##SUBRC_OK.      "#EC CI_NOORDER
+    SELECT SINGLE * FROM z2ui5_utk1 INTO ms_data ##SUBRC_OK.      "#EC CI_NOORDER
 
   ENDMETHOD.
 

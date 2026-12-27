@@ -45,22 +45,22 @@ CLASS z2ui5_cl_utk_app_smp_03 IMPLEMENTATION.
 
     me->client = client.
 
-    IF client->check_on_init( ).
+    IF client->check_on_init( ) IS NOT INITIAL.
       mv_image       = `https://raw.githubusercontent.com/abap2UI5/abap2UI5/main/docs/images/logo.png`.
       mv_mode        = `Crop`.
       mv_buttons     = `Crop,Transform`.
       mv_keep_crop   = abap_true.
       mv_keep_resize = abap_true.
       view_display( ).
-    ELSEIF client->check_on_nav_back( ).
+    ELSEIF client->check_on_nav_back( ) IS NOT INITIAL.
       " the way back from the popup - before check_on_navigated( ), which is
       " true then too
       view_display( ).
       on_navigation( ).
-    ELSEIF client->check_on_navigated( ).
+    ELSEIF client->check_on_navigated( ) IS NOT INITIAL.
       " a restore, where get_app_prev( ) is no popup
       view_display( ).
-    ELSEIF client->check_on_event( ).
+    ELSEIF client->check_on_event( ) IS NOT INITIAL.
       on_event( ).
     ENDIF.
 
@@ -97,16 +97,25 @@ CLASS z2ui5_cl_utk_app_smp_03 IMPLEMENTATION.
 
   METHOD flag.
 
-    result = COND #( WHEN val = abap_true THEN `true` ELSE `false` ).
+    DATA temp1 TYPE string.
+    IF val = abap_true.
+      temp1 = `true`.
+    ELSE.
+      temp1 = `false`.
+    ENDIF.
+    result = temp1.
 
   ENDMETHOD.
 
   METHOD on_navigation.
+        DATA temp2 TYPE REF TO z2ui5_cl_utk_pop_img_edit.
+        DATA lo_popup LIKE temp2.
 
     " the popup hands its result over through check_confirmed( ), value( )
     " and value_string( ) - the edited image as a data URL
     TRY.
-        DATA(lo_popup) = CAST z2ui5_cl_utk_pop_img_edit( client->get_app_prev( ) ).
+        temp2 ?= client->get_app_prev( ).
+        lo_popup = temp2.
       CATCH cx_sy_move_cast_error.
         RETURN.
     ENDTRY.
@@ -119,7 +128,10 @@ CLASS z2ui5_cl_utk_app_smp_03 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA box TYPE REF TO z2ui5_cl_ui5_view_builder.
+    view = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`        v = `sap.m`
             )->a( n = `xmlns:mvc`    v = `sap.ui.core.mvc`
@@ -127,13 +139,13 @@ CLASS z2ui5_cl_utk_app_smp_03 IMPLEMENTATION.
             )->a( n = `displayBlock` v = `true`
             )->a( n = `height`       v = `100%` ).
 
-    DATA(page) = view->ele( `Shell`
+    page = view->ele( `Shell`
         )->ele( `Page`
             )->a( n = `title`          v = `abap2UI5 - Popup Image Editor`
             )->a( n = `navButtonPress` v = client->_event_nav_app_leave( )
             )->a( n = `showNavButton`  b = client->check_app_prev_stack( ) ).
 
-    DATA(box) = page->ele( `VBox`
+    box = page->ele( `VBox`
         )->a( n = `class` v = `sapUiSmallMargin` ).
 
     box->tag( `Title`

@@ -93,7 +93,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD greeting_shown.
 
     " the greeting is shown, but is not part of what goes to the model
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( i_greeting = `How can I help?` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( i_greeting = `How can I help?` ).
     cl_abap_unit_assert=>assert_equals( exp = 1
                                         act = lines( lo_pop->mt_row ) ).
     cl_abap_unit_assert=>assert_initial( lo_pop->mt_message ).
@@ -103,7 +104,12 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD send_and_answer.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    FIELD-SYMBOLS <temp1> LIKE LINE OF lo_pop->mt_row.
+    DATA temp2 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF mo_answer->mt_received.
+    DATA temp4 LIKE sy-tabix.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
     lo_pop->mv_input = `What is open?`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
@@ -114,10 +120,22 @@ CLASS ltcl_test IMPLEMENTATION.
     cl_abap_unit_assert=>assert_initial( lo_pop->mv_input ).
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = lines( lo_pop->mt_row ) ).
+    temp2 = sy-tabix.
+    READ TABLE lo_pop->mt_row INDEX 1 ASSIGNING <temp1>.
+    sy-tabix = temp2.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `You`
-                                        act = lo_pop->mt_row[ 1 ]-sender ).
+                                        act = <temp1>-sender ).
+    temp4 = sy-tabix.
+    READ TABLE mo_answer->mt_received INDEX 1 ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `user`
-                                        act = mo_answer->mt_received[ 1 ]-role ).
+                                        act = <temp3>-role ).
 
   ENDMETHOD.
 
@@ -125,7 +143,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
     " the whole conversation goes along with every question
     DATA lr_conversation TYPE REF TO z2ui5_cl_utk_util_ai=>ty_t_message.
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
     lo_pop->mv_input = `First`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
@@ -145,7 +164,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD empty_input.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
     cl_abap_unit_assert=>assert_initial( mo_answer->mt_received ).
@@ -154,10 +174,11 @@ CLASS ltcl_test IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD answer_fails.
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
 
     " the question stays in the conversation, the error is shown
     mo_answer->mv_fail = abap_true.
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
     lo_pop->mv_input = `Hello`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
@@ -172,7 +193,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD clear.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
     lo_pop->mv_input = `Hello`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
@@ -184,10 +206,11 @@ CLASS ltcl_test IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD unknown_class.
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
 
     " a class that does not exist: a message, never a dump
     CLEAR z2ui5_cl_utk_pop_chat=>gi_answer_test.
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( i_answer_class = `zcl_utk_no_such_class` ).
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( i_answer_class = `zcl_utk_no_such_class` ).
     lo_pop->mv_input = `Hello`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
@@ -198,14 +221,17 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD embedded.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_chat=>factory( ).
-    DATA(lo_view) = z2ui5_cl_ui5_view_builder=>factory( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_chat.
+    DATA lo_view TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA lv_xml TYPE string.
+    lo_pop = z2ui5_cl_utk_pop_chat=>factory( ).
+    lo_view = z2ui5_cl_ui5_view_builder=>factory( ).
     lo_pop->mo_parent_view = lo_view->ele( `Page` ).
     lo_pop->mv_input = `Hello`.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_chat=>cs_event-send ).
     cl_abap_unit_assert=>assert_true( lo_pop->mv_view_display ).
-    DATA(lv_xml) = lo_view->stringify( ).
+    lv_xml = lo_view->stringify( ).
     IF lv_xml NS `FeedListItem` OR lv_xml CS `Dialog`.
       cl_abap_unit_assert=>fail( `not the embedded chat` ).
     ENDIF.

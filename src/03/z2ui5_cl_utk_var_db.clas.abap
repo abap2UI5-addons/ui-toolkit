@@ -185,12 +185,47 @@ CLASS z2ui5_cl_utk_var_db IMPLEMENTATION.
 
   METHOD scope_read.
 
+    DATA temp1 TYPE z2ui5_cl_utk_layo_db=>ty_r_control.
+    DATA temp2 LIKE LINE OF temp1.
+    DATA temp3 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp4 LIKE LINE OF temp3.
+    DATA temp5 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp6 LIKE LINE OF temp5.
+    DATA temp7 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp8 LIKE LINE OF temp7.
+    DATA temp9 TYPE z2ui5_cl_utk_layo_db=>ty_r_handle.
+    DATA temp10 LIKE LINE OF temp9.
+    CLEAR temp1.
+    temp2-sign = `I`.
+    temp2-option = `EQ`.
+    temp2-low = z2ui5_cl_utk_layo_db=>cv_control_variant.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp3.
+    temp4-sign = `I`.
+    temp4-option = `EQ`.
+    temp4-low = s_info-handle01.
+    INSERT temp4 INTO TABLE temp3.
+    CLEAR temp5.
+    temp6-sign = `I`.
+    temp6-option = `EQ`.
+    temp6-low = s_info-handle02.
+    INSERT temp6 INTO TABLE temp5.
+    CLEAR temp7.
+    temp8-sign = `I`.
+    temp8-option = `EQ`.
+    temp8-low = s_info-handle03.
+    INSERT temp8 INTO TABLE temp7.
+    CLEAR temp9.
+    temp10-sign = `I`.
+    temp10-option = `EQ`.
+    temp10-low = space.
+    INSERT temp10 INTO TABLE temp9.
     result = z2ui5_cl_utk_layo_db=>select(
-        control  = VALUE #( ( sign = `I` option = `EQ` low = z2ui5_cl_utk_layo_db=>cv_control_variant ) )
-        handle01 = VALUE #( ( sign = `I` option = `EQ` low = s_info-handle01 ) )
-        handle02 = VALUE #( ( sign = `I` option = `EQ` low = s_info-handle02 ) )
-        handle03 = VALUE #( ( sign = `I` option = `EQ` low = s_info-handle03 ) )
-        handle04 = VALUE #( ( sign = `I` option = `EQ` low = space ) ) ).
+        control  = temp1
+        handle01 = temp3
+        handle02 = temp5
+        handle03 = temp7
+        handle04 = temp9 ).
 
   ENDMETHOD.
 

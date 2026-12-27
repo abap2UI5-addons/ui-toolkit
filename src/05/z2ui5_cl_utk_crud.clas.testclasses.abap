@@ -7,19 +7,23 @@ ENDCLASS.
 
 CLASS ltcl_crud IMPLEMENTATION.
   METHOD lifecycle.
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud( ).
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud.
+    DATA ls_row TYPE z2ui5_cl_utk_crud=>ty_s_row.
+    DATA ls_saved TYPE z2ui5_cl_utk_crud=>ty_s_row.
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud.
     lo_store->add( id = ` A ` content = `old` ).
-    DATA(ls_row) = lo_store->get( `A` ).
+    ls_row = lo_store->get( `A` ).
     ls_row-content = `new`.
     lo_store->change( ls_row ).
-    DATA(ls_saved) = lo_store->get( `A` ).
+    ls_saved = lo_store->get( `A` ).
     cl_abap_unit_assert=>assert_equals( act = ls_saved-content exp = `new` ).
     lo_store->remove( ls_saved ).
     cl_abap_unit_assert=>assert_initial( lo_store->list( ) ).
   ENDMETHOD.
 
   METHOD duplicate.
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud( ).
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud.
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud.
     lo_store->add( id = `A` content = `old` ).
     TRY.
         lo_store->add( id = ` A ` content = `other` ).
@@ -30,9 +34,11 @@ CLASS ltcl_crud IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD stale_delete.
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud( ).
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud.
+    DATA ls_row TYPE z2ui5_cl_utk_crud=>ty_s_row.
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud.
     lo_store->add( id = `A` content = `old` ).
-    DATA(ls_row) = lo_store->get( `A` ).
+    ls_row = lo_store->get( `A` ).
     lo_store->remove( ls_row ).
     lo_store->add( id = `A` content = `new` ).
     TRY.

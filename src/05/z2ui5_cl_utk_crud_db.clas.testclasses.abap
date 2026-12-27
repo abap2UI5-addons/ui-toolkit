@@ -7,25 +7,41 @@ ENDCLASS.
 
 CLASS ltcl_persistent IMPLEMENTATION.
   METHOD reopen.
-    DATA(lv_scope) = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud_db( lv_scope ).
+    DATA lv_scope TYPE string.
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud_db.
+    DATA lo_next TYPE REF TO z2ui5_cl_utk_crud_db.
+    DATA ls_row TYPE z2ui5_cl_utk_crud_db=>ty_s_row.
+    DATA lt_rows TYPE z2ui5_cl_utk_crud_db=>ty_t_row.
+    FIELD-SYMBOLS <temp1> LIKE LINE OF lt_rows.
+    DATA temp2 LIKE sy-tabix.
+    DATA lo_other TYPE REF TO z2ui5_cl_utk_crud_db.
+    lv_scope = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud_db EXPORTING SCOPE = lv_scope.
     lo_store->add( id = `1` content = `First` ).
-    DATA(lo_next) = NEW z2ui5_cl_utk_crud_db( lv_scope ).
-    DATA(ls_row) = lo_next->get( `1` ).
+    CREATE OBJECT lo_next TYPE z2ui5_cl_utk_crud_db EXPORTING SCOPE = lv_scope.
+    ls_row = lo_next->get( `1` ).
     cl_abap_unit_assert=>assert_equals( act = ls_row-content exp = `First` ).
     cl_abap_unit_assert=>assert_equals( act = strlen( ls_row-id ) exp = 1 ).
-    DATA(lt_rows) = lo_next->list( ).
-    cl_abap_unit_assert=>assert_equals( act = strlen( lt_rows[ 1 ]-id ) exp = 1 ).
-    DATA(lo_other) = NEW z2ui5_cl_utk_crud_db( z2ui5_cl_utk_util_context=>uuid_get_c32( ) ).
+    lt_rows = lo_next->list( ).
+    temp2 = sy-tabix.
+    READ TABLE lt_rows INDEX 1 ASSIGNING <temp1>.
+    sy-tabix = temp2.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    cl_abap_unit_assert=>assert_equals( act = strlen( <temp1>-id ) exp = 1 ).
+    CREATE OBJECT lo_other TYPE z2ui5_cl_utk_crud_db EXPORTING SCOPE = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
     cl_abap_unit_assert=>assert_initial( lo_other->list( ) ).
     lo_next->remove( ls_row ).
     cl_abap_unit_assert=>assert_initial( lo_store->list( ) ).
   ENDMETHOD.
 
   METHOD stale.
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud_db( z2ui5_cl_utk_util_context=>uuid_get_c32( ) ).
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud_db.
+    DATA ls_row TYPE z2ui5_cl_utk_crud_db=>ty_s_row.
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud_db EXPORTING SCOPE = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
     lo_store->add( id = `1` content = `Original` ).
-    DATA(ls_row) = lo_store->get( `1` ).
+    ls_row = lo_store->get( `1` ).
     ls_row-content = `Current`.
     lo_store->change( ls_row ).
     TRY.
@@ -43,7 +59,8 @@ CLASS ltcl_persistent IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD duplicate.
-    DATA(lo_store) = NEW z2ui5_cl_utk_crud_db( z2ui5_cl_utk_util_context=>uuid_get_c32( ) ).
+    DATA lo_store TYPE REF TO z2ui5_cl_utk_crud_db.
+    CREATE OBJECT lo_store TYPE z2ui5_cl_utk_crud_db EXPORTING SCOPE = z2ui5_cl_utk_util_context=>uuid_get_c32( ).
     lo_store->add( id = `1` content = `Original` ).
     TRY.
         lo_store->add( id = ` 1 ` content = `Duplicate` ).

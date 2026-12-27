@@ -51,7 +51,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         "! texts of the data element are added
         aliases   TYPE string_table,
       END OF ty_s_field.
-    TYPES ty_t_field TYPE STANDARD TABLE OF ty_s_field WITH EMPTY KEY.
+    TYPES ty_t_field TYPE STANDARD TABLE OF ty_s_field WITH DEFAULT KEY.
 
     TYPES:
       "! a column of the file that has a header
@@ -60,7 +60,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         col    TYPE i,
         header TYPE string,
       END OF ty_s_column.
-    TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH EMPTY KEY.
+    TYPES ty_t_column TYPE STANDARD TABLE OF ty_s_column WITH DEFAULT KEY.
 
     TYPES:
       "! a file as read: the columns of its header row and the cells of
@@ -84,7 +84,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         "! the number of the column as text - `0`: none
         column    TYPE string,
       END OF ty_s_map.
-    TYPES ty_t_map TYPE STANDARD TABLE OF ty_s_map WITH EMPTY KEY.
+    TYPES ty_t_map TYPE STANDARD TABLE OF ty_s_map WITH DEFAULT KEY.
 
     TYPES:
       "! a row of the file and whether it is a good one
@@ -94,7 +94,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         "! a good row that has a warning
         warning TYPE abap_bool,
       END OF ty_s_status.
-    TYPES ty_t_status TYPE STANDARD TABLE OF ty_s_status WITH EMPTY KEY.
+    TYPES ty_t_status TYPE STANDARD TABLE OF ty_s_status WITH DEFAULT KEY.
 
     TYPES:
       "! an entry of a list box of the popup
@@ -102,7 +102,7 @@ CLASS z2ui5_cl_utk_pop_import DEFINITION
         key  TYPE string,
         text TYPE string,
       END OF ty_s_item.
-    TYPES ty_t_item TYPE STANDARD TABLE OF ty_s_item WITH EMPTY KEY.
+    TYPES ty_t_item TYPE STANDARD TABLE OF ty_s_item WITH DEFAULT KEY.
 
     TYPES:
       "! what the popup did. rows_total, rows_good and rows_bad count the
@@ -856,7 +856,7 @@ CLASS z2ui5_cl_utk_pop_import IMPLEMENTATION.
         text  TYPE string,
         taken TYPE abap_bool,
       END OF ty_s_head.
-    DATA lt_head   TYPE STANDARD TABLE OF ty_s_head WITH EMPTY KEY.
+    DATA lt_head   TYPE STANDARD TABLE OF ty_s_head WITH DEFAULT KEY.
     DATA ls_head   TYPE ty_s_head.
     DATA ls_column TYPE ty_s_column.
     DATA ls_field  TYPE ty_s_field.
@@ -1451,12 +1451,12 @@ CLASS z2ui5_cl_utk_pop_import IMPLEMENTATION.
         mandatory TYPE abap_bool,
         col       TYPE i,
       END OF ty_s_active.
-    DATA lt_active   TYPE STANDARD TABLE OF ty_s_active WITH EMPTY KEY.
+    DATA lt_active   TYPE STANDARD TABLE OF ty_s_active WITH DEFAULT KEY.
     DATA ls_active   TYPE ty_s_active.
     DATA ls_map      TYPE ty_s_map.
     DATA lt_cell     TYPE ty_t_cell_sorted.
     DATA ls_cell     TYPE z2ui5_cl_utk_util_xlsx=>ty_s_cell.
-    DATA lt_row      TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    DATA lt_row      TYPE STANDARD TABLE OF i WITH DEFAULT KEY.
     DATA lv_row      TYPE i.
     DATA lv_last     TYPE i.
     DATA lr_line     TYPE REF TO data.
@@ -1868,7 +1868,7 @@ CLASS z2ui5_cl_utk_pop_import IMPLEMENTATION.
 
     DATA lt_name    TYPE string_table.
     DATA ls_map     TYPE ty_s_map.
-    DATA lt_col     TYPE STANDARD TABLE OF i WITH EMPTY KEY.
+    DATA lt_col     TYPE STANDARD TABLE OF i WITH DEFAULT KEY.
     DATA lv_col     TYPE i.
     DATA lv_index   TYPE i.
     DATA lt_cell    TYPE ty_t_cell_sorted.

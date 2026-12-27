@@ -45,7 +45,7 @@ CLASS z2ui5_cl_utk_var_filter DEFINITION
         name  TYPE string,
         label TYPE string,
       END OF ty_s_label.
-    TYPES ty_t_label TYPE STANDARD TABLE OF ty_s_label WITH EMPTY KEY.
+    TYPES ty_t_label TYPE STANDARD TABLE OF ty_s_label WITH DEFAULT KEY.
 
     TYPES:
       "! the texts of the select-options - default_texts( ) has the English
@@ -255,6 +255,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
     DATA ls_filter LIKE LINE OF lt_filter.
     DATA ls_field  LIKE LINE OF fields.
     DATA ls_texts  TYPE ty_s_texts.
+      DATA temp1 TYPE string.
 
     LOOP AT fields INTO ls_field.
       CLEAR ls_filter.
@@ -265,7 +266,8 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
     ls_texts = texts_by_language( langu ).
     ls_texts-title = title.
     IF ls_texts-title IS INITIAL.
-      CASE to_upper( condense( langu ) ).
+      temp1 = to_upper( condense( langu ) ).
+      CASE temp1.
         WHEN `D` OR `DE`.
           ls_texts-title = `Selektion`.
         WHEN OTHERS.
@@ -426,9 +428,10 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
 
     FIELD-SYMBOLS <text>    TYPE any.
     FIELD-SYMBOLS <default> TYPE any.
+    DATA ls_default TYPE z2ui5_cl_utk_var_filter=>ty_s_texts.
 
     result = texts.
-    DATA(ls_default) = default_texts( ).
+    ls_default = default_texts( ).
     DO.
       ASSIGN COMPONENT sy-index OF STRUCTURE result TO <text>.
       IF sy-subrc <> 0.
@@ -465,15 +468,26 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
     DATA lv_index TYPE i.
     FIELD-SYMBOLS <filter> TYPE z2ui5_cl_utk_util_context=>ty_s_filter_multi.
 
-    DATA(tab) = view->ele( `Table` ).
+    DATA tab TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA toolbar TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA temp39 TYPE string.
+    DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA items TYPE REF TO z2ui5_cl_ui5_view_builder.
+      DATA cells TYPE REF TO z2ui5_cl_ui5_view_builder.
+      DATA temp40 TYPE string_table.
+      DATA temp42 TYPE string_table.
+    tab = view->ele( `Table` ).
 
-    DATA(toolbar) = tab->ele( `headerToolbar`
+    toolbar = tab->ele( `headerToolbar`
                         )->ele( `OverflowToolbar` ).
 
+    IF ms_texts-title IS INITIAL.
+      temp39 = ms_result-tab_name.
+    ELSE.
+      temp39 = ms_texts-title.
+    ENDIF.
     toolbar->tag( `Title`
-        )->a( n = `text` t = COND string( WHEN ms_texts-title IS INITIAL
-                                          THEN ms_result-tab_name
-                                          ELSE ms_texts-title ) ).
+        )->a( n = `text` t = temp39 ).
     toolbar->tag( `ToolbarSpacer` ).
     toolbar->tag( `Button`
         )->a( n = `text`  t = ms_texts-clear
@@ -498,7 +512,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
     " squeezed into a few characters. Popped in as a Block: without a header
     " (WithoutHeader) UI5 renders the value as an inline-block, which shrinks
     " an empty field to the size of its input - half the row on a phone
-    DATA(columns) = tab->ele( `columns` ).
+    columns = tab->ele( `columns` ).
     columns->ele( `Column`
         )->tag( `Text`
             )->a( n = `text` t = ms_texts-name ).
@@ -521,7 +535,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
     " One row per field, written out instead of a row template: the label of
     " a field is not part of ms_result-t_filter - variants keep that table,
     " under the technical names. The tokens stay bound to its rows
-    DATA(items) = tab->ele( `items` ).
+    items = tab->ele( `items` ).
     LOOP AT ms_result-t_filter ASSIGNING <filter>.
       lv_index = sy-tabix.
       lv_label = label( <filter>-name ).
@@ -532,7 +546,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
         lv_name = <filter>-name.
       ENDIF.
 
-      DATA(cells) = items->ele( `ColumnListItem`
+      cells = items->ele( `ColumnListItem`
                         )->a( n = `vAlign` v = `Middle`
                         )->ele( `cells` ).
       cells->tag( `ObjectIdentifier`
@@ -554,32 +568,44 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
                   )->a( n = `selected` v = `{SELKZ}`
                   )->a( n = `editable` v = `{EDITABLE}` ).
 
+      CLEAR temp40.
+      INSERT <filter>-name INTO TABLE temp40.
       cells->tag( `Button`
           )->a( n = `text`  t = ms_texts-select
           )->a( n = `press` v = client->_event( val   = `LIST_OPEN`
-                                                t_arg = VALUE #( ( <filter>-name ) ) ) ).
+                                                t_arg = temp40 ) ).
 
+      CLEAR temp42.
+      INSERT <filter>-name INTO TABLE temp42.
       cells->tag( `Button`
           )->a( n = `icon`    v = `sap-icon://delete`
           )->a( n = `type`    v = `Transparent`
           )->a( n = `tooltip` t = ms_texts-clear
           )->a( n = `press`   v = client->_event( val   = `LIST_DELETE`
-                                                  t_arg = VALUE #( ( <filter>-name ) ) ) ).
+                                                  t_arg = temp42 ) ).
     ENDLOOP.
 
   ENDMETHOD.
 
   METHOD labels_by_data.
+        DATA temp44 TYPE abap_component_tab.
+        DATA temp6 LIKE LINE OF temp44.
+        DATA lr_comp LIKE REF TO temp6.
+          DATA lv_label TYPE string.
+            DATA temp45 TYPE z2ui5_cl_utk_var_filter=>ty_s_label.
 
     TRY.
-        LOOP AT z2ui5_cl_utk_util_context=>rtti_get_t_attri_by_any( val ) REFERENCE INTO DATA(lr_comp).
+        temp44 = z2ui5_cl_utk_util_context=>rtti_get_t_attri_by_any( val ).
+        LOOP AT temp44 REFERENCE INTO lr_comp.
           IF lr_comp->type IS NOT BOUND.
             CONTINUE.
           ENDIF.
-          DATA(lv_label) = z2ui5_cl_utk_util_context=>rtti_get_label_by_descr( lr_comp->type ).
+          lv_label = z2ui5_cl_utk_util_context=>rtti_get_label_by_descr( lr_comp->type ).
           IF lv_label IS NOT INITIAL.
-            INSERT VALUE #( name  = lr_comp->name
-                            label = lv_label ) INTO TABLE result.
+            CLEAR temp45.
+            temp45-name = lr_comp->name.
+            temp45-label = lv_label.
+            INSERT temp45 INTO TABLE result.
           ENDIF.
         ENDLOOP.
       CATCH cx_root ##NO_HANDLER.
@@ -592,11 +618,13 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
 
     FIELD-SYMBOLS <component> LIKE LINE OF mt_component.
 
-    LOOP AT val INTO DATA(ls_label).
+    DATA ls_label LIKE LINE OF val.
+      DATA lv_name TYPE string.
+    LOOP AT val INTO ls_label.
       IF ls_label-label IS INITIAL.
         CONTINUE.
       ENDIF.
-      DATA(lv_name) = to_upper( ls_label-name ).
+      lv_name = to_upper( ls_label-name ).
       LOOP AT mt_component ASSIGNING <component>.
         IF to_upper( <component>-name ) = lv_name.
           <component>-label = ls_label-label.
@@ -608,9 +636,11 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
 
   METHOD label.
 
-    DATA(lv_name) = to_upper( name ).
+    DATA lv_name TYPE string.
+    DATA ls_component LIKE LINE OF mt_component.
+    lv_name = to_upper( name ).
 
-    LOOP AT mt_component INTO DATA(ls_component).
+    LOOP AT mt_component INTO ls_component.
       IF to_upper( ls_component-name ) = lv_name AND ls_component-label IS NOT INITIAL.
         result = ls_component-label.
         RETURN.
@@ -629,6 +659,7 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
         DATA lo_popup4 TYPE REF TO z2ui5_cl_utk_var_pop_save.
         DATA temp9 LIKE LINE OF ms_result-t_filter.
         DATA lr_sql LIKE REF TO temp9.
+        DATA temp46 TYPE z2ui5_cl_utk_pop_range=>ty_s_setting.
 
     result = abap_true.
 
@@ -661,9 +692,11 @@ CLASS z2ui5_cl_utk_var_filter IMPLEMENTATION.
         ENDIF.
         mv_popup_name = <ls_open>-name.
         " the label of the field as the title of the dialog
+        CLEAR temp46.
+        temp46-title = label( <ls_open>-name ).
         client->nav_app_call( app = z2ui5_cl_utk_pop_range=>factory(
                                         t_range = <ls_open>-t_range
-                                        setting = VALUE #( title = label( <ls_open>-name ) )
+                                        setting = temp46
                                         texts   = ms_range_texts )
                               tag = nav_tag( cs_nav-range ) ).
 

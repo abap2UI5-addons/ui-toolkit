@@ -990,9 +990,11 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA xml  TYPE string.
     DATA temp TYPE xsdboolean.
+    DATA temp1 LIKE REF TO mo_app->mt_data.
 
     view = z2ui5_cl_ui5_view_builder=>factory( ).
-    z2ui5_cl_utk_layo_builder=>xml_build_table( i_data         = REF #( mo_app->mt_data )
+    GET REFERENCE OF mo_app->mt_data INTO temp1.
+z2ui5_cl_utk_layo_builder=>xml_build_table( i_data         = temp1
                                                 i_xml          = view
                                                 i_client       = mi_client
                                                 i_layout       = mo_app->mo_layout
@@ -1015,6 +1017,8 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     DATA view     TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA xml      TYPE string.
     DATA temp     TYPE xsdboolean.
+    DATA temp2 TYPE ltcl_app_actions=>ty_s_row.
+    DATA temp3 LIKE REF TO app->mt_data.
 
     cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_layo_builder=>cs_cell_control-buttons
                                         act = z2ui5_cl_utk_layo_builder=>cell_control( `TY_S_ACTION_CELL_BUTTONS` ) ).
@@ -1023,7 +1027,9 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
                                         act = z2ui5_cl_utk_layo_builder=>cell_control( `TY_S_CLOSE_CELL_BUTTON` ) ).
 
     CREATE OBJECT app.
-    INSERT VALUE #( resource = `FS01` ) INTO TABLE app->mt_data.
+    CLEAR temp2.
+    temp2-resource = `FS01`.
+    INSERT temp2 INTO TABLE app->mt_data.
     CREATE OBJECT app->mo_layout.
     app->mo_layout->ms_layout-s_head-guid = `GUID2`.
     position-visible = abap_true.
@@ -1039,7 +1045,8 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     client_for( app ).
 
     view = z2ui5_cl_ui5_view_builder=>factory( ).
-    z2ui5_cl_utk_layo_builder=>xml_build_table( i_data     = REF #( app->mt_data )
+    GET REFERENCE OF app->mt_data INTO temp3.
+z2ui5_cl_utk_layo_builder=>xml_build_table( i_data     = temp3
                                                 i_xml      = view
                                                 i_client   = mi_client
                                                 i_layout   = app->mo_layout
@@ -1094,14 +1101,16 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     DATA lv_offset TYPE i.
     DATA lv_length TYPE i.
     DATA lv_item TYPE string.
+    DATA temp4 LIKE REF TO mo_app->mt_data.
 
     " the field of i_col_bind_to first, then the further ones - a field of
     " a structured column as its path
     APPEND `YEAR` TO lt_bind.
     APPEND `STATUS-TEXT` TO lt_bind.
     view = z2ui5_cl_ui5_view_builder=>factory( ).
-    z2ui5_cl_utk_layo_builder=>xml_build_table(
-        i_data          = REF #( mo_app->mt_data )
+    GET REFERENCE OF mo_app->mt_data INTO temp4.
+z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data          = temp4
         i_xml           = view
         i_client        = mi_client
         i_layout        = mo_app->mo_layout
@@ -1123,15 +1132,30 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
     DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
     DATA xml  TYPE string.
     DATA temp TYPE xsdboolean.
+    DATA temp5 LIKE REF TO mo_app->mt_data.
+DATA temp1 TYPE z2ui5_cl_utk_layo_builder=>ty_t_toolbar_button.
+DATA temp2 LIKE LINE OF temp1.
+    DATA temp6 LIKE REF TO mo_app->mt_data.
+DATA temp3 TYPE z2ui5_cl_utk_layo_builder=>ty_t_toolbar_button.
+DATA temp4 LIKE LINE OF temp3.
 
     view = z2ui5_cl_ui5_view_builder=>factory( ).
-    z2ui5_cl_utk_layo_builder=>xml_build_table(
-        i_data             = REF #( mo_app->mt_data )
+    GET REFERENCE OF mo_app->mt_data INTO temp5.
+CLEAR temp1.
+CLEAR temp2.
+temp2-text = `All`.
+temp2-press = `onAll`.
+INSERT temp2 INTO TABLE temp1.
+CLEAR temp2.
+temp2-icon = `sap-icon://refresh`.
+temp2-tooltip = `Reload`.
+INSERT temp2 INTO TABLE temp1.
+z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data             = temp5
         i_xml              = view
         i_client           = mi_client
         i_layout           = mo_app->mo_layout
-        i_t_toolbar_button = VALUE #( ( text = `All` press = `onAll` )
-                                      ( icon = `sap-icon://refresh` tooltip = `Reload` ) ) ).
+        i_t_toolbar_button = temp1 ).
     xml = view->stringify( ).
 
     " in the toolbar, in their order, only the fields given
@@ -1140,13 +1164,18 @@ z2ui5_cl_utk_layo_builder=>xml_build_table( i_data      = temp46
 
     " without the toolbar there are none
     view = z2ui5_cl_ui5_view_builder=>factory( ).
-    z2ui5_cl_utk_layo_builder=>xml_build_table(
-        i_data             = REF #( mo_app->mt_data )
+    GET REFERENCE OF mo_app->mt_data INTO temp6.
+CLEAR temp3.
+temp4-text = `All`.
+temp4-press = `onAll`.
+INSERT temp4 INTO TABLE temp3.
+z2ui5_cl_utk_layo_builder=>xml_build_table(
+        i_data             = temp6
         i_xml              = view
         i_client           = mi_client
         i_layout           = mo_app->mo_layout
         i_toolbar          = abap_false
-        i_t_toolbar_button = VALUE #( ( text = `All` press = `onAll` ) ) ).
+        i_t_toolbar_button = temp3 ).
     temp = boolc( view->stringify( ) CS `text="All"` ).
     cl_abap_unit_assert=>assert_false( temp ).
 

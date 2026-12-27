@@ -750,6 +750,7 @@ CLASS ltcl_pure IMPLEMENTATION.
     DATA lv_amount TYPE p LENGTH 10 DECIMALS 2.
     DATA lv_exp    TYPE p LENGTH 10 DECIMALS 2.
     DATA lv_float  TYPE decfloat34.
+    DATA temp1 TYPE decfloat34.
 
     lv_exp = '1234.56'.
     try_cell( EXPORTING val   = `1234.56`
@@ -802,7 +803,8 @@ CLASS ltcl_pure IMPLEMENTATION.
 
     try_cell( EXPORTING val   = `0,125`
               CHANGING  field = lv_float ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV decfloat34( '0.125' )
+    temp1 = '0.125'.
+    cl_abap_unit_assert=>assert_equals( exp = temp1
                                         act = lv_float ).
 
   ENDMETHOD.
@@ -994,6 +996,8 @@ CLASS ltcl_pure IMPLEMENTATION.
     DATA lv_date   TYPE d.
     DATA lv_flag   TYPE abap_bool.
     DATA lv_string TYPE string.
+    DATA temp2 TYPE decfloat34.
+    DATA temp3 TYPE d.
 
     " an error of a formula is no value
     try_cell( EXPORTING val   = `#DIV/0!`
@@ -1004,7 +1008,8 @@ CLASS ltcl_pure IMPLEMENTATION.
     try_cell( EXPORTING val   = `1.5`
                         kind  = z2ui5_cl_utk_util_xlsx=>cs_kind-number
               CHANGING  field = lv_amount ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV decfloat34( '1.5' )
+    temp2 = '1.5'.
+    cl_abap_unit_assert=>assert_equals( exp = temp2
                                         act = lv_amount ).
     try_cell( EXPORTING val   = `-12`
                         kind  = z2ui5_cl_utk_util_xlsx=>cs_kind-number
@@ -1014,7 +1019,8 @@ CLASS ltcl_pure IMPLEMENTATION.
     try_cell( EXPORTING val   = `2024-03-15`
                         kind  = z2ui5_cl_utk_util_xlsx=>cs_kind-date
               CHANGING  field = lv_date ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV d( '20240315' )
+    temp3 = '20240315'.
+    cl_abap_unit_assert=>assert_equals( exp = temp3
                                         act = lv_date ).
     " a number shown as a number is a date only as YYYYMMDD
     try_cell( EXPORTING val   = `45366`
@@ -1043,6 +1049,9 @@ CLASS ltcl_pure IMPLEMENTATION.
     DATA ls_message TYPE z2ui5_cl_utk_pop_import=>ty_s_message.
     DATA lt_status  TYPE z2ui5_cl_utk_pop_import=>ty_t_status.
     DATA ls_status  TYPE z2ui5_cl_utk_pop_import=>ty_s_status.
+    DATA temp4 TYPE d.
+    DATA temp5 TYPE decfloat34.
+    DATA temp6 TYPE decfloat34.
 
     ls_grid = csv( |ID;NAME;DATUM;AMOUNT;IGNORED\n|
                 && |1;Alpha;15.03.2024;1.234,50;x\n|
@@ -1066,15 +1075,18 @@ CLASS ltcl_pure IMPLEMENTATION.
     READ TABLE lt_row INTO ls_row INDEX 1.
     cl_abap_unit_assert=>assert_equals( exp = 1
                                         act = ls_row-id ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV d( '20240315' )
+    temp4 = '20240315'.
+    cl_abap_unit_assert=>assert_equals( exp = temp4
                                         act = ls_row-datum ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV decfloat34( '1234.5' )
+    temp5 = '1234.5'.
+    cl_abap_unit_assert=>assert_equals( exp = temp5
                                         act = ls_row-amount ).
     READ TABLE lt_row INTO ls_row INDEX 2.
     cl_abap_unit_assert=>assert_equals( exp = `Gamma`
                                         act = ls_row-name ).
     cl_abap_unit_assert=>assert_initial( ls_row-datum ).
-    cl_abap_unit_assert=>assert_equals( exp = CONV decfloat34( '-7.25' )
+    temp6 = '-7.25'.
+    cl_abap_unit_assert=>assert_equals( exp = temp6
                                         act = ls_row-amount ).
 
     " the bad row: its row in the file, a message per field
@@ -1354,11 +1366,13 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD popup_destroyed.
+    DATA temp1 TYPE xsdboolean.
 
     READ TABLE mo_action->ms_next-t_action_front
          WITH KEY slot   = z2ui5_if_client=>cs_view-popup
                   method = `destroy` TRANSPORTING NO FIELDS.
-    result = xsdbool( sy-subrc = 0 ).
+    temp1 = boolc( sy-subrc = 0 ).
+    result = temp1.
 
   ENDMETHOD.
 
@@ -1378,14 +1392,18 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     DATA lt_row TYPE ty_t_row.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_import.
     DATA lv_xml TYPE string.
+    DATA temp2 TYPE xsdboolean.
+    DATA temp3 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_import=>factory( i_tab   = lt_row
                                                i_title = `Import Orders` ).
     roundtrip( lo_pop ).
 
     lv_xml = popup_xml( ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `Import Orders` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `FileUploader` ) ).
+    temp2 = boolc( lv_xml CS `Import Orders` ).
+    cl_abap_unit_assert=>assert_true( temp2 ).
+    temp3 = boolc( lv_xml CS `FileUploader` ).
+    cl_abap_unit_assert=>assert_true( temp3 ).
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
     cl_abap_unit_assert=>assert_initial( lo_pop->value_string( ) ).
     cl_abap_unit_assert=>assert_initial( rows_of( lo_pop ) ).
@@ -1401,6 +1419,9 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     FIELD-SYMBOLS <preview> TYPE STANDARD TABLE.
     FIELD-SYMBOLS <line>    TYPE any.
     FIELD-SYMBOLS <field>   TYPE any.
+    DATA temp4 TYPE xsdboolean.
+    DATA temp5 TYPE xsdboolean.
+    DATA temp6 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_import=>factory( lt_row ).
     upload( io_pop  = lo_pop
@@ -1441,9 +1462,12 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
                                         act = <field> ).
 
     lv_xml = popup_xml( ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `3 rows: 2 good, 1 with errors` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `{ZTEXT}` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `{C3}` ) ).
+    temp4 = boolc( lv_xml CS `3 rows: 2 good, 1 with errors` ).
+    cl_abap_unit_assert=>assert_true( temp4 ).
+    temp5 = boolc( lv_xml CS `{ZTEXT}` ).
+    cl_abap_unit_assert=>assert_true( temp5 ).
+    temp6 = boolc( lv_xml CS `{C3}` ).
+    cl_abap_unit_assert=>assert_true( temp6 ).
 
   ENDMETHOD.
 
@@ -1451,12 +1475,14 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
 
     DATA lt_row TYPE ty_t_row.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_import.
+    DATA temp7 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_import=>factory( lt_row ).
     upload( io_pop  = lo_pop
             iv_name = `orders.txt`
             iv_text = `ID;NAME` ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `orders.txt is no .xlsx and no .csv file` ) ).
+    temp7 = boolc( popup_xml( ) CS `orders.txt is no .xlsx and no .csv file` ).
+    cl_abap_unit_assert=>assert_true( temp7 ).
     cl_abap_unit_assert=>assert_initial( lo_pop->result( )-file_name ).
 
     roundtrip( io_app   = lo_pop
@@ -1469,13 +1495,15 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
 
     DATA lt_row TYPE ty_t_row.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_import.
+    DATA temp8 TYPE xsdboolean.
 
     " a text with the name of a workbook - an error in the popup, no dump
     lo_pop = z2ui5_cl_utk_pop_import=>factory( lt_row ).
     upload( io_pop  = lo_pop
             iv_name = `orders.xlsx`
             iv_text = `ID;NAME` ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `MessageStrip` ) ).
+    temp8 = boolc( popup_xml( ) CS `MessageStrip` ).
+    cl_abap_unit_assert=>assert_true( temp8 ).
     cl_abap_unit_assert=>assert_initial( lo_pop->result( )-file_name ).
     cl_abap_unit_assert=>assert_false( popup_destroyed( ) ).
 
@@ -1527,13 +1555,15 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
 
     DATA lt_row TYPE ty_t_row.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_import.
+    DATA temp9 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_import=>factory( i_tab            = lt_row
                                                i_all_or_nothing = abap_true ).
     upload( io_pop  = lo_pop
             iv_name = `orders.csv`
             iv_text = |Id;Name;Amount\n1;Alpha;1,5\n2;Beta;many\n| ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `nothing is imported` ) ).
+    temp9 = boolc( popup_xml( ) CS `nothing is imported` ).
+    cl_abap_unit_assert=>assert_true( temp9 ).
 
     " a crafted request presses the disabled button
     roundtrip( io_app   = lo_pop
@@ -1635,6 +1665,7 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     DATA lt_field TYPE z2ui5_cl_utk_pop_import=>ty_t_field.
     DATA ls_field TYPE z2ui5_cl_utk_pop_import=>ty_s_field.
     DATA lo_pop   TYPE REF TO z2ui5_cl_utk_pop_import.
+    DATA temp10 TYPE xsdboolean.
 
     ls_field-name      = `AMOUNT`.
     ls_field-label     = `Net amount`.
@@ -1649,8 +1680,9 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     upload( io_pop  = lo_pop
             iv_name = `orders.csv`
             iv_text = |Name;Price\nAlpha;1\n| ).
+    temp10 = boolc( popup_xml( ) CS `The mandatory field Net amount has no column in the file` ).
     cl_abap_unit_assert=>assert_true(
-        xsdbool( popup_xml( ) CS `The mandatory field Net amount has no column in the file` ) ).
+        temp10 ).
 
     roundtrip( io_app   = lo_pop
                iv_event = `BUTTON_CONFIRM` ).
@@ -1688,6 +1720,7 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     DATA lo_xlsx  TYPE REF TO z2ui5_cl_utk_util_xlsx.
     DATA lo_pop   TYPE REF TO z2ui5_cl_utk_pop_import.
     DATA lt_read  TYPE ty_t_row.
+    DATA temp11 TYPE xsdboolean.
 
     ls_row-id   = 1.
     ls_row-name = `First sheet`.
@@ -1713,7 +1746,8 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
                                         act = lines( lo_pop->mt_sheet ) ).
     cl_abap_unit_assert=>assert_equals( exp = `One`
                                         act = lo_pop->mv_sheet ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `SHEET` ) ).
+    temp11 = boolc( popup_xml( ) CS `SHEET` ).
+    cl_abap_unit_assert=>assert_true( temp11 ).
 
     lo_pop->mv_sheet = `Two`.
     roundtrip( io_app   = lo_pop
@@ -1732,6 +1766,7 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
     DATA lt_row TYPE ty_t_row.
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_import.
     FIELD-SYMBOLS <preview> TYPE STANDARD TABLE.
+    DATA temp12 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_import=>factory( i_tab          = lt_row
                                                i_preview_rows = 2 ).
@@ -1743,7 +1778,8 @@ CLASS ltcl_roundtrip IMPLEMENTATION.
                                         act = lines( <preview> ) ).
     cl_abap_unit_assert=>assert_equals( exp = 4
                                         act = lo_pop->result( )-rows_total ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `2 of them shown` ) ).
+    temp12 = boolc( popup_xml( ) CS `2 of them shown` ).
+    cl_abap_unit_assert=>assert_true( temp12 ).
 
     " every row is imported, shown or not
     roundtrip( io_app   = lo_pop

@@ -76,25 +76,35 @@ CLASS z2ui5_cl_utk_app_smp_36 IMPLEMENTATION.
 
   METHOD on_navigation.
 
-    DATA(lo_prev) = client->get_app_prev( ).
+    DATA lo_prev TYPE REF TO z2ui5_if_app.
+        DATA temp1 TYPE REF TO z2ui5_cl_utk_pop_show_tr.
+        DATA lo_transport LIKE temp1.
+        DATA temp2 TYPE string.
+        DATA temp3 TYPE REF TO z2ui5_cl_utk_pop_confirm.
+    lo_prev = client->get_app_prev( ).
 
     " back from the transport popup - or from the question of record_ask( )
     TRY.
-        DATA(lo_transport) = CAST z2ui5_cl_utk_pop_show_tr( lo_prev ).
+        temp1 ?= lo_prev.
+        lo_transport = temp1.
         IF lo_transport->check_confirmed( ) = abap_false.
           client->message_toast_display( `Cancelled` ).
           RETURN.
         ENDIF.
         ms_transport = lo_transport->ms_transport.
-        mv_request   = COND #( WHEN ms_transport-locl = abap_true
-                               THEN `No Transport - a local change`
-                               ELSE |{ ms_transport-transport } { ms_transport-short_description }| ).
+        IF ms_transport-locl = abap_true.
+          temp2 = `No Transport - a local change`.
+        ELSE.
+          temp2 = |{ ms_transport-transport } { ms_transport-short_description }|.
+        ENDIF.
+        mv_request   = temp2.
         RETURN.
       CATCH cx_sy_move_cast_error ##NO_HANDLER.
     ENDTRY.
 
     TRY.
-        IF CAST z2ui5_cl_utk_pop_confirm( lo_prev )->check_confirmed( ) = abap_true.
+        temp3 ?= lo_prev.
+        IF temp3->check_confirmed( ) = abap_true.
           record( ).
         ENDIF.
       CATCH cx_sy_move_cast_error ##NO_HANDLER.
@@ -107,20 +117,26 @@ CLASS z2ui5_cl_utk_app_smp_36 IMPLEMENTATION.
 
     DATA lt_handle TYPE z2ui5_cl_utk_layo_manager=>ty_r_handle.
     DATA lv_class  TYPE string.
+    DATA temp4 TYPE z2ui5_cl_utk_layo_manager=>ty_r_handle.
+    DATA temp5 LIKE LINE OF temp4.
 
     " the samples save their layouts under the name of their class
     " (HANDLE01) - all of them start as this one does, up to its number
     lv_class = z2ui5_cl_utk_util_context=>rtti_get_classname_by_ref( me ).
-    lt_handle = VALUE #( ( sign   = `I`
-                           option = `CP`
-                           low    = substring( val = lv_class
-                                               len = strlen( lv_class ) - 2 ) && `*` ) ).
+    CLEAR temp4.
+    temp5-sign = `I`.
+    temp5-option = `CP`.
+    temp5-low = substring( val = lv_class
+len = strlen( lv_class ) - 2 ) && `*`.
+    INSERT temp5 INTO TABLE temp4.
+    lt_handle = temp4.
     result = z2ui5_cl_utk_layo_manager=>select_layouts_by_range( handle01 = lt_handle ).
 
   ENDMETHOD.
 
 
   METHOD record_ask.
+    DATA lv_rows TYPE i.
 
     " every reason not to write, before the question
     IF z2ui5_cl_utk_util_context=>check_abap_cloud( ) = abap_true.
@@ -131,7 +147,7 @@ CLASS z2ui5_cl_utk_app_smp_36 IMPLEMENTATION.
       client->message_box_display( `Choose a transport request first - without one nothing is recorded.` ).
       RETURN.
     ENDIF.
-    DATA(lv_rows) = lines( sample_rows( ) ).
+    lv_rows = lines( sample_rows( ) ).
     IF lv_rows = 0.
       client->message_box_display( `The samples have saved no layout for you yet - save one in the layout popup of sample 41, then record it here.` ).
       RETURN.
@@ -147,20 +163,27 @@ CLASS z2ui5_cl_utk_app_smp_36 IMPLEMENTATION.
 
   METHOD record.
 
-    DATA(lt_row) = sample_rows( ).
+    DATA lt_row TYPE z2ui5_cl_utk_layo_manager=>ty_t_head.
+    DATA temp6 TYPE z2ui5_cl_utk_layo_manager=>ty_s_head.
+    DATA lv_table TYPE string.
+        DATA temp7 LIKE REF TO lt_row.
+        DATA lx_error TYPE REF TO cx_root.
+    lt_row = sample_rows( ).
     " the table by the type of its row - no literal, a renamed installation
     " has another name for it
-    DATA(lv_table) = cl_abap_typedescr=>describe_by_data( VALUE z2ui5_cl_utk_layo_manager=>ty_s_head( ) )->get_relative_name( ).
+    CLEAR temp6.
+    lv_table = cl_abap_typedescr=>describe_by_data( temp6 )->get_relative_name( ).
 
     TRY.
         " iv_commit = abap_true (the default): the entries are committed at
         " once - an app that writes the rows itself passes abap_false and
         " commits both together
-        z2ui5_cl_utk_pop_show_tr=>add_data_to_transport( ir_data      = REF #( lt_row )
+        GET REFERENCE OF lt_row INTO temp7.
+z2ui5_cl_utk_pop_show_tr=>add_data_to_transport( ir_data      = temp7
                                                          iv_tabname   = lv_table
                                                          is_transport = ms_transport ).
         client->message_toast_display( |{ lines( lt_row ) } row(s) of { lv_table } recorded on { ms_transport-transport }| ).
-      CATCH cx_root INTO DATA(lx_error).
+      CATCH cx_root INTO lx_error.
         " the request refuses the entries - released meanwhile, another client
         client->message_box_display( text = lx_error->get_text( )
                                      type = `error` ).

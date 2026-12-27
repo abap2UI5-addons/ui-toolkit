@@ -11,8 +11,19 @@ ENDCLASS.
 CLASS ltd_source IMPLEMENTATION.
 
   METHOD z2ui5_if_utk_var_source~fields.
-    result = VALUE #( ( name = `CARRID` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option )
-                      ( name = `FLDATE` kind = z2ui5_cl_utk_var_store=>cs_kind-select_option is_date = abap_true ) ).
+    DATA temp1 TYPE z2ui5_if_utk_var_source=>ty_t_field.
+    DATA temp2 LIKE LINE OF temp1.
+    CLEAR temp1.
+    CLEAR temp2.
+    temp2-name = `CARRID`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    INSERT temp2 INTO TABLE temp1.
+    CLEAR temp2.
+    temp2-name = `FLDATE`.
+    temp2-kind = z2ui5_cl_utk_var_store=>cs_kind-select_option.
+    temp2-is_date = abap_true.
+    INSERT temp2 INTO TABLE temp1.
+    result = temp1.
   ENDMETHOD.
 
   METHOD z2ui5_if_utk_var_source~read.
@@ -42,6 +53,24 @@ CLASS ltcl_selection IMPLEMENTATION.
     DATA lt_value     TYPE z2ui5_cl_utk_var_store=>ty_t_value.
     DATA ls_value     LIKE LINE OF lt_value.
     DATA ls_selection TYPE z2ui5_if_utk_var_source=>ty_s_selection.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF ls_selection-filter.
+    DATA temp4 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp1> LIKE LINE OF <temp3>-t_range.
+    DATA temp2 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp5> LIKE LINE OF ls_selection-blocks.
+    DATA temp6 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp7> LIKE LINE OF ls_selection-blocks.
+    DATA temp8 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp4> LIKE LINE OF <temp7>-filter.
+    DATA temp5 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp2> LIKE LINE OF <temp4>-t_range.
+    DATA temp3 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp9> LIKE LINE OF ls_selection-blocks.
+    DATA temp10 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp6> LIKE LINE OF <temp9>-filter.
+    DATA temp7 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp8> LIKE LINE OF <temp6>-t_range.
+    DATA temp9 LIKE sy-tabix.
 
     ls_value-name   = `CARRID`.
     ls_value-sign   = `I`.
@@ -61,17 +90,71 @@ CLASS ltcl_selection IMPLEMENTATION.
     cl_abap_unit_assert=>assert_true( ls_selection-count_only ).
     cl_abap_unit_assert=>assert_equals( exp = 1
                                         act = lines( ls_selection-filter ) ).
+    temp4 = sy-tabix.
+    READ TABLE ls_selection-filter INDEX 1 ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp2 = sy-tabix.
+    READ TABLE <temp3>-t_range INDEX 1 ASSIGNING <temp1>.
+    sy-tabix = temp2.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `LH`
-                                        act = ls_selection-filter[ 1 ]-t_range[ 1 ]-low ).
+                                        act = <temp1>-low ).
     " the further blocks in their order
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = lines( ls_selection-blocks ) ).
+    temp6 = sy-tabix.
+    READ TABLE ls_selection-blocks INDEX 1 ASSIGNING <temp5>.
+    sy-tabix = temp6.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = 1
-                                        act = ls_selection-blocks[ 1 ]-block ).
+                                        act = <temp5>-block ).
+    temp8 = sy-tabix.
+    READ TABLE ls_selection-blocks INDEX 1 ASSIGNING <temp7>.
+    sy-tabix = temp8.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp5 = sy-tabix.
+    READ TABLE <temp7>-filter INDEX 1 ASSIGNING <temp4>.
+    sy-tabix = temp5.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp3 = sy-tabix.
+    READ TABLE <temp4>-t_range INDEX 1 ASSIGNING <temp2>.
+    sy-tabix = temp3.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `UA`
-                                        act = ls_selection-blocks[ 1 ]-filter[ 1 ]-t_range[ 1 ]-low ).
+                                        act = <temp2>-low ).
+    temp10 = sy-tabix.
+    READ TABLE ls_selection-blocks INDEX 2 ASSIGNING <temp9>.
+    sy-tabix = temp10.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp7 = sy-tabix.
+    READ TABLE <temp9>-filter INDEX 1 ASSIGNING <temp6>.
+    sy-tabix = temp7.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp9 = sy-tabix.
+    READ TABLE <temp6>-t_range INDEX 1 ASSIGNING <temp8>.
+    sy-tabix = temp9.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `AA`
-                                        act = ls_selection-blocks[ 2 ]-filter[ 1 ]-t_range[ 1 ]-low ).
+                                        act = <temp8>-low ).
 
   ENDMETHOD.
 
@@ -83,6 +166,14 @@ CLASS ltcl_selection IMPLEMENTATION.
     DATA ls_filter    LIKE LINE OF lt_filter.
     DATA ls_range     LIKE LINE OF ls_filter-t_range.
     DATA ls_selection TYPE z2ui5_if_utk_var_source=>ty_s_selection.
+    FIELD-SYMBOLS <temp11> LIKE LINE OF ls_selection-filter.
+    DATA temp12 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp8> LIKE LINE OF <temp11>-t_range.
+    DATA temp9 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp13> LIKE LINE OF ls_selection-filter.
+    DATA temp14 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp10> LIKE LINE OF <temp13>-t_range.
+    DATA temp11 LIKE sy-tabix.
 
     ls_value-name   = `CARRID`.
     ls_value-sign   = `I`.
@@ -106,10 +197,34 @@ CLASS ltcl_selection IMPLEMENTATION.
     " the added filter is an entry of its own after the variant's - both apply
     cl_abap_unit_assert=>assert_equals( exp = 2
                                         act = lines( ls_selection-filter ) ).
+    temp12 = sy-tabix.
+    READ TABLE ls_selection-filter INDEX 1 ASSIGNING <temp11>.
+    sy-tabix = temp12.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp9 = sy-tabix.
+    READ TABLE <temp11>-t_range INDEX 1 ASSIGNING <temp8>.
+    sy-tabix = temp9.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `LH`
-                                        act = ls_selection-filter[ 1 ]-t_range[ 1 ]-low ).
+                                        act = <temp8>-low ).
+    temp14 = sy-tabix.
+    READ TABLE ls_selection-filter INDEX 2 ASSIGNING <temp13>.
+    sy-tabix = temp14.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    temp11 = sy-tabix.
+    READ TABLE <temp13>-t_range INDEX 1 ASSIGNING <temp10>.
+    sy-tabix = temp11.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `L*`
-                                        act = ls_selection-filter[ 2 ]-t_range[ 1 ]-low ).
+                                        act = <temp10>-low ).
 
   ENDMETHOD.
 
@@ -158,8 +273,8 @@ CLASS ltcl_db IMPLEMENTATION.
 
     lv_key = cv_key.
     lv_app = to_upper( z2ui5_cl_utk_var_sel=>app_of_source( mo_source ) ).
-    DELETE FROM z2ui5_utk1 WHERE layout = @lv_key ##SUBRC_OK.
-    DELETE FROM z2ui5_utk1 WHERE handle01 = @lv_app ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE layout = lv_key ##SUBRC_OK.
+    DELETE FROM z2ui5_utk1 WHERE handle01 = lv_app ##SUBRC_OK.
     COMMIT WORK.
 
   ENDMETHOD.
@@ -169,6 +284,8 @@ CLASS ltcl_db IMPLEMENTATION.
     DATA ls_key  TYPE z2ui5_cl_utk_var_sel=>ty_s_key.
     DATA ls_read TYPE z2ui5_cl_utk_var_sel=>ty_s_key.
     DATA lt_keys TYPE z2ui5_cl_utk_var_sel=>ty_t_key.
+    DATA temp1 TYPE xsdboolean.
+    DATA temp2 LIKE sy-subrc.
 
     ls_key-key     = cv_key.
     ls_key-source  = `ZCL_SOME_SOURCE`.
@@ -184,7 +301,10 @@ CLASS ltcl_db IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals( exp = `V1`
                                         act = ls_read-variant ).
     lt_keys = z2ui5_cl_utk_var_sel=>keys( ).
-    cl_abap_unit_assert=>assert_true( xsdbool( line_exists( lt_keys[ key = cv_key ] ) ) ).
+    READ TABLE lt_keys WITH KEY key = cv_key TRANSPORTING NO FIELDS.
+    temp2 = sy-subrc.
+    temp1 = boolc( temp2 = 0 ).
+    cl_abap_unit_assert=>assert_true( temp1 ).
 
     " saved again: replaced, not a second key
     ls_key-variant = `V2`.
@@ -202,14 +322,21 @@ CLASS ltcl_db IMPLEMENTATION.
 
     DATA ls_key  TYPE z2ui5_cl_utk_var_sel=>ty_s_key.
     DATA lt_head TYPE z2ui5_cl_utk_layo_db=>ty_t_head.
+    DATA temp15 TYPE z2ui5_cl_utk_layo_db=>ty_r_layout.
+    DATA temp16 LIKE LINE OF temp15.
 
     ls_key-key    = cv_key.
     ls_key-source = `ZCL_SOME_SOURCE`.
     z2ui5_cl_utk_var_sel=>save( ls_key ).
 
     " a selection key is no layout - a selection of layouts leaves it out
+    CLEAR temp15.
+    temp16-sign = `I`.
+    temp16-option = `EQ`.
+    temp16-low = cv_key.
+    INSERT temp16 INTO TABLE temp15.
     lt_head = z2ui5_cl_utk_layo_db=>select(
-        layout = VALUE #( ( sign = `I` option = `EQ` low = cv_key ) ) ).
+        layout = temp15 ).
     cl_abap_unit_assert=>assert_initial( lt_head ).
 
   ENDMETHOD.
@@ -220,6 +347,8 @@ CLASS ltcl_db IMPLEMENTATION.
     DATA ls_value   LIKE LINE OF ls_variant-values.
     DATA ls_data    TYPE z2ui5_if_utk_var_source=>ty_s_data.
     DATA ls_filter  LIKE LINE OF mo_source->ms_selection-filter.
+    FIELD-SYMBOLS <temp17> LIKE LINE OF ls_filter-t_range.
+    DATA temp18 LIKE sy-tabix.
 
     ls_variant-name   = `LTCL`.
     ls_variant-shared = abap_true.
@@ -247,8 +376,14 @@ CLASS ltcl_db IMPLEMENTATION.
                                         act = ls_data-count ).
     READ TABLE mo_source->ms_selection-filter INTO ls_filter WITH KEY name = `FLDATE`.
     cl_abap_unit_assert=>assert_subrc( ).
+    temp18 = sy-tabix.
+    READ TABLE ls_filter-t_range INDEX 1 ASSIGNING <temp17>.
+    sy-tabix = temp18.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `20260214`
-                                        act = ls_filter-t_range[ 1 ]-low ).
+                                        act = <temp17>-low ).
 
     " no variant: no restriction
     ls_data = z2ui5_cl_utk_var_sel=>run_variant( mo_source ).

@@ -48,7 +48,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD defaults.
 
     " the report is the job name, the start is now, once
-    DATA(lo_pop) = z2ui5_cl_utk_pop_job=>factory( `zmy_report` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    lo_pop = z2ui5_cl_utk_pop_job=>factory( `zmy_report` ).
     cl_abap_unit_assert=>assert_equals( exp = `ZMY_REPORT`
                                         act = lo_pop->mv_job_name ).
     cl_abap_unit_assert=>assert_equals( exp = z2ui5_cl_utk_pop_job=>cs_start-now
@@ -60,7 +61,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD no_job_name.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    lo_pop = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
     CLEAR lo_pop->mv_job_name.
     lo_pop->mv_cloud = abap_false.
     roundtrip( io_app   = lo_pop
@@ -73,7 +75,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD at_without_date.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    lo_pop = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
     lo_pop->mv_cloud = abap_false.
     lo_pop->mv_start = z2ui5_cl_utk_pop_job=>cs_start-at.
     CLEAR lo_pop->mv_date.
@@ -88,7 +91,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD schedule_fails.
 
     " where the job functions are not there the popup shows why - no dump
-    DATA(lo_pop) = z2ui5_cl_utk_pop_job=>factory( `ZUTK_NO_SUCH_REPORT` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    lo_pop = z2ui5_cl_utk_pop_job=>factory( `ZUTK_NO_SUCH_REPORT` ).
     lo_pop->mv_cloud = abap_false.
     lo_pop->mv_period = z2ui5_cl_utk_pop_job=>cs_period-daily.
     roundtrip( io_app   = lo_pop
@@ -101,7 +105,8 @@ CLASS ltcl_test IMPLEMENTATION.
 
   METHOD cancel.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    lo_pop = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_job=>cs_event-cancel ).
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
@@ -225,6 +230,12 @@ CLASS ltcl_cloud IMPLEMENTATION.
 
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
     DATA lv_xml TYPE string.
+    DATA temp1 TYPE xsdboolean.
+    DATA temp2 TYPE xsdboolean.
+    DATA temp3 TYPE xsdboolean.
+    DATA temp4 TYPE xsdboolean.
+    DATA temp5 TYPE xsdboolean.
+    DATA temp6 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_job=>factory( i_report   = `ZMY_REPORT`
                                             i_template = `ZMY_TEMPLATE` ).
@@ -232,12 +243,18 @@ CLASS ltcl_cloud IMPLEMENTATION.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_job=>cs_event-change ).
     lv_xml = popup_xml( ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `Job template` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `ZMY_TEMPLATE` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `Every week` ) ).
-    cl_abap_unit_assert=>assert_false( xsdbool( lv_xml CS `Every hour` ) ).
-    cl_abap_unit_assert=>assert_false( xsdbool( lv_xml CS `Every month` ) ).
-    cl_abap_unit_assert=>assert_false( xsdbool( lv_xml CS `ZMY_REPORT` ) ).
+    temp1 = boolc( lv_xml CS `Job template` ).
+    cl_abap_unit_assert=>assert_true( temp1 ).
+    temp2 = boolc( lv_xml CS `ZMY_TEMPLATE` ).
+    cl_abap_unit_assert=>assert_true( temp2 ).
+    temp3 = boolc( lv_xml CS `Every week` ).
+    cl_abap_unit_assert=>assert_true( temp3 ).
+    temp4 = boolc( lv_xml CS `Every hour` ).
+    cl_abap_unit_assert=>assert_false( temp4 ).
+    temp5 = boolc( lv_xml CS `Every month` ).
+    cl_abap_unit_assert=>assert_false( temp5 ).
+    temp6 = boolc( lv_xml CS `ZMY_REPORT` ).
+    cl_abap_unit_assert=>assert_false( temp6 ).
 
   ENDMETHOD.
 
@@ -245,6 +262,10 @@ CLASS ltcl_cloud IMPLEMENTATION.
 
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
     DATA lv_xml TYPE string.
+    DATA temp7 TYPE xsdboolean.
+    DATA temp8 TYPE xsdboolean.
+    DATA temp9 TYPE xsdboolean.
+    DATA temp10 TYPE xsdboolean.
 
     lo_pop = z2ui5_cl_utk_pop_job=>factory( i_report   = `ZMY_REPORT`
                                             i_template = `ZMY_TEMPLATE` ).
@@ -252,16 +273,21 @@ CLASS ltcl_cloud IMPLEMENTATION.
     roundtrip( io_app   = lo_pop
                iv_event = z2ui5_cl_utk_pop_job=>cs_event-change ).
     lv_xml = popup_xml( ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `ZMY_REPORT` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `Every hour` ) ).
-    cl_abap_unit_assert=>assert_true( xsdbool( lv_xml CS `Every month` ) ).
-    cl_abap_unit_assert=>assert_false( xsdbool( lv_xml CS `Job template` ) ).
+    temp7 = boolc( lv_xml CS `ZMY_REPORT` ).
+    cl_abap_unit_assert=>assert_true( temp7 ).
+    temp8 = boolc( lv_xml CS `Every hour` ).
+    cl_abap_unit_assert=>assert_true( temp8 ).
+    temp9 = boolc( lv_xml CS `Every month` ).
+    cl_abap_unit_assert=>assert_true( temp9 ).
+    temp10 = boolc( lv_xml CS `Job template` ).
+    cl_abap_unit_assert=>assert_false( temp10 ).
 
   ENDMETHOD.
 
   METHOD without_template.
 
     DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_job.
+    DATA temp11 TYPE xsdboolean.
 
     " a report alone schedules nothing on ABAP Cloud - the popup says so
     lo_pop = z2ui5_cl_utk_pop_job=>factory( `ZMY_REPORT` ).
@@ -271,7 +297,8 @@ CLASS ltcl_cloud IMPLEMENTATION.
     cl_abap_unit_assert=>assert_false( lo_pop->check_confirmed( ) ).
     cl_abap_unit_assert=>assert_char_cp( act = lo_pop->mv_info
                                          exp = `*job template*` ).
-    cl_abap_unit_assert=>assert_true( xsdbool( popup_xml( ) CS `MessageStrip` ) ).
+    temp11 = boolc( popup_xml( ) CS `MessageStrip` ).
+    cl_abap_unit_assert=>assert_true( temp11 ).
 
   ENDMETHOD.
 

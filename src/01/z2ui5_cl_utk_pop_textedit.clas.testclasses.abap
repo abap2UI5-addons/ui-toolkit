@@ -398,7 +398,8 @@ CLASS ltcl_ai IMPLEMENTATION.
   METHOD off_without_config.
 
     " without a model and without an answer class the popup is as before
-    DATA(lo_pop) = z2ui5_cl_utk_pop_textedit=>factory( i_textarea       = `My text`
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_textedit.
+    lo_pop = z2ui5_cl_utk_pop_textedit=>factory( i_textarea       = `My text`
                                                        i_check_editable = abap_true ).
     cl_abap_unit_assert=>assert_false( lo_pop->mv_ai_active ).
     lo_pop->on_ai( z2ui5_cl_utk_pop_textedit=>cs_event-improve ).
@@ -410,7 +411,8 @@ CLASS ltcl_ai IMPLEMENTATION.
 
   METHOD off_when_read_only.
 
-    DATA(lo_pop) = z2ui5_cl_utk_pop_textedit=>factory( i_textarea     = `My text`
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_textedit.
+    lo_pop = z2ui5_cl_utk_pop_textedit=>factory( i_textarea     = `My text`
                                                        i_answer_class = `zcl_any` ).
     cl_abap_unit_assert=>assert_false( lo_pop->mv_ai_active ).
 
@@ -418,15 +420,32 @@ CLASS ltcl_ai IMPLEMENTATION.
 
   METHOD improve_and_undo.
 
-    DATA(lo_pop) = create( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_textedit.
+    FIELD-SYMBOLS <temp1> LIKE LINE OF mo_answer->mt_received.
+    DATA temp2 LIKE sy-tabix.
+    FIELD-SYMBOLS <temp3> LIKE LINE OF mo_answer->mt_received.
+    DATA temp4 LIKE sy-tabix.
+    lo_pop = create( ).
     cl_abap_unit_assert=>assert_true( lo_pop->mv_ai_active ).
     lo_pop->on_ai( z2ui5_cl_utk_pop_textedit=>cs_event-improve ).
     cl_abap_unit_assert=>assert_equals( exp = `Better text`
                                         act = lo_pop->ms_result-text ).
+    temp2 = sy-tabix.
+    READ TABLE mo_answer->mt_received INDEX 2 ASSIGNING <temp1>.
+    sy-tabix = temp2.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `My text`
-                                        act = mo_answer->mt_received[ 2 ]-content ).
+                                        act = <temp1>-content ).
+    temp4 = sy-tabix.
+    READ TABLE mo_answer->mt_received INDEX 1 ASSIGNING <temp3>.
+    sy-tabix = temp4.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
     cl_abap_unit_assert=>assert_equals( exp = `system`
-                                        act = mo_answer->mt_received[ 1 ]-role ).
+                                        act = <temp3>-role ).
 
     lo_pop->on_ai( z2ui5_cl_utk_pop_textedit=>cs_event-undo ).
     cl_abap_unit_assert=>assert_equals( exp = `My text`
@@ -437,16 +456,26 @@ CLASS ltcl_ai IMPLEMENTATION.
 
   METHOD translate_language.
 
-    DATA(lo_pop) = create( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_textedit.
+    FIELD-SYMBOLS <temp5> LIKE LINE OF mo_answer->mt_received.
+    DATA temp6 LIKE sy-tabix.
+    lo_pop = create( ).
     lo_pop->on_ai( z2ui5_cl_utk_pop_textedit=>cs_event-translate ).
-    cl_abap_unit_assert=>assert_char_cp( act = mo_answer->mt_received[ 1 ]-content
+    temp6 = sy-tabix.
+    READ TABLE mo_answer->mt_received INDEX 1 ASSIGNING <temp5>.
+    sy-tabix = temp6.
+    IF sy-subrc <> 0.
+      ASSERT 1 = 0.
+    ENDIF.
+    cl_abap_unit_assert=>assert_char_cp( act = <temp5>-content
                                          exp = `*into German*` ).
 
   ENDMETHOD.
 
   METHOD no_text.
 
-    DATA(lo_pop) = create( ).
+    DATA lo_pop TYPE REF TO z2ui5_cl_utk_pop_textedit.
+    lo_pop = create( ).
     CLEAR lo_pop->ms_result-text.
     lo_pop->on_ai( z2ui5_cl_utk_pop_textedit=>cs_event-shorten ).
     cl_abap_unit_assert=>assert_not_initial( lo_pop->mv_ai_info ).
